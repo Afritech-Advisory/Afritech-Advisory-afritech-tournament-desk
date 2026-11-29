@@ -16,19 +16,19 @@
 {{FONTS}}
 /* Layout: navy masthead with the tournament thesis, then decision-first sections: what it means, the board, ten nations, match centre, approach, offer, contact. */
 :root{
-  --navy:#1A365D;--navy-2:#122847;--teal:#0D9488;--orange:#E8701A;--orange-text:#B5530A;
-  --purple:#7C3AED;--rose:#E11D48;--blue:#2563EB;
-  --bg:#F6F8FB;--card:#FFFFFF;--soft:#EDF2F7;--line:#D6DEE8;--fg:#1B2A41;--muted:#55627A;--on-navy:#F4F7FB;--on-navy-muted:#B9C6D8;
+  --navy:#1B2C55;--navy-2:#0E1B3F;--teal:#106A30;--orange:#16843D;--orange-text:#106A30;
+  --purple:#7C3AED;--rose:#B91C1C;--blue:#1B2C55;
+  --bg:#EEF1F7;--card:#E4EAF3;--soft:#E4EAF3;--line:#D6DEE8;--fg:#1B2A41;--muted:#55627A;--on-navy:#F4F7FB;--on-navy-muted:#B9C6D8;
   --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --teal:#2CC2B3;--orange:#F08A3A;--orange-text:#F5A465;--purple:#A98BF5;--rose:#F27896;--blue:#7AA5F5;
-  --bg:#0C1626;--card:#132139;--soft:#1A2A45;--line:#2A3D5A;--fg:#E4EBF4;--muted:#9EAEC4;color-scheme:dark}}
+  --teal:#7FD39B;--orange:#106A30;--orange-text:#7FD39B;--purple:#A98BF5;--rose:#F27896;--blue:#7AA5F5;
+  --bg:#0E1B3F;--card:#13254F;--soft:#1A2A45;--line:#2A3D5A;--fg:#E4EBF4;--muted:#9EAEC4;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --teal:#2CC2B3;--orange:#F08A3A;--orange-text:#F5A465;--purple:#A98BF5;--rose:#F27896;--blue:#7AA5F5;
-  --bg:#0C1626;--card:#132139;--soft:#1A2A45;--line:#2A3D5A;--fg:#E4EBF4;--muted:#9EAEC4;color-scheme:dark}
+  --teal:#7FD39B;--orange:#106A30;--orange-text:#7FD39B;--purple:#A98BF5;--rose:#F27896;--blue:#7AA5F5;
+  --bg:#0E1B3F;--card:#13254F;--soft:#1A2A45;--line:#2A3D5A;--fg:#E4EBF4;--muted:#9EAEC4;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--body);-webkit-text-size-adjust:100%}
@@ -47,12 +47,12 @@ p{margin:0}
 .bar{position:sticky;top:0;z-index:5;background:var(--navy-2);color:var(--on-navy);padding-top:env(safe-area-inset-top,0px)}
 .bar .wrap{display:flex;align-items:center;gap:14px;min-height:56px}
 .bar .brand{display:flex;align-items:center;gap:10px;color:var(--on-navy);text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:.02em;white-space:nowrap}
-.bar .brand img{width:36px;height:39px;background:#fff;border-radius:6px;padding:2px;object-fit:contain}
+.bar .brand img{width:36px;height:39px;background:#E4EAF3;border-radius:6px;padding:2px;object-fit:contain}
 .bar nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
 .bar nav::-webkit-scrollbar{display:none}
 .bar nav a{color:var(--on-navy-muted);text-decoration:none;font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:.04em;text-transform:uppercase;padding:8px 10px;white-space:nowrap}
 .bar nav a:hover,.bar nav a:focus-visible{color:#fff}
-.bar nav a.cta{color:#1B1206;background:var(--orange);border-radius:6px;margin-left:6px}
+.bar nav a.cta{color:#FFFFFF;background:var(--orange);border-radius:6px;margin-left:6px}
 
 /* hero */
 .hero{background:var(--navy);color:var(--on-navy);position:relative;overflow:hidden}
@@ -66,7 +66,7 @@ p{margin:0}
 .hero .lead{font-size:1.12rem;max-width:58ch;color:#DCE5F0}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn{display:inline-block;font:700 1rem var(--body);text-decoration:none;border-radius:8px;padding:11px 18px;border:2px solid transparent}
-.btn.primary{background:var(--orange);color:#1B1206}
+.btn.primary{background:var(--orange);color:#FFFFFF}
 .btn.ghost{border-color:rgba(255,255,255,.45);color:#fff}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -172,13 +172,13 @@ section.s{padding-block:52px 8px}
 /* contact */
 .ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:st}
 .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:6px;counter-increment:st;align-content:start}
-.step::before{content:counter(st);width:30px;height:30px;border-radius:50%;background:var(--orange);color:#1B1206;font-family:var(--display);font-weight:700;font-size:1.1rem;display:grid;place-items:center}
+.step::before{content:counter(st);width:30px;height:30px;border-radius:50%;background:var(--orange);color:#FFFFFF;font-family:var(--display);font-weight:700;font-size:1.1rem;display:grid;place-items:center}
 .contact{margin-top:14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:10px;padding:18px;display:grid;gap:8px}
 .contact .co{font-weight:700}
 .email{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .email code{font-family:var(--mono);font-size:1rem;user-select:all;background:var(--soft);padding:4px 8px;border-radius:6px}
 .copy{font:600 .85rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;padding:5px 10px;cursor:pointer}
-.wa{display:inline-block;padding:10px 16px;border-radius:8px;background:#1F8F4E;color:#fff!important;font-weight:700;text-decoration:none;justify-self:start}
+.wa{display:inline-block;padding:10px 16px;border-radius:8px;background:#16843D;color:#fff!important;font-weight:700;text-decoration:none;justify-self:start}
 details.src{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
 details.src summary{cursor:pointer;font-weight:700}
 details.src ol{margin:10px 0 0;padding-left:1.3em;display:grid;gap:5px;font-size:.92rem}
@@ -230,7 +230,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 28px;
     <svg viewBox="0 0 220 220" role="img" aria-labelledby="ringT">
       <title id="ringT">Africa holds 10 of the 48 places, 21 percent of the field</title>
       <circle cx="110" cy="110" r="84" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="26"/>
-      <circle cx="110" cy="110" r="84" fill="none" stroke="#E8701A" stroke-width="26" stroke-dasharray="109.96 527.79" transform="rotate(-90 110 110)"/>
+      <circle cx="110" cy="110" r="84" fill="none" stroke="#16843D" stroke-width="26" stroke-dasharray="109.96 527.79" transform="rotate(-90 110 110)"/>
       <text x="110" y="112" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="58" fill="#F4F7FB">10/48</text>
       <text x="110" y="140" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" letter-spacing="1.5" fill="#B9C6D8">PLACES · 21%</text>
     </svg>

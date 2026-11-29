@@ -45,21 +45,21 @@ EXTRA_CSS = """
 .tl{width:100%;max-width:560px;height:auto;display:block}
 .dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
 .dec div{background:var(--soft);border-radius:10px;padding:10px 12px;border-top:4px solid var(--teal)}
-.dec .coaches{border-top-color:var(--orange,#E8701A)}.dec .directors{border-top-color:var(--navy)}
+.dec .coaches{border-top-color:var(--orange,#16843D)}.dec .directors{border-top-color:var(--navy)}
 .dec b{display:block;font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:.9rem;margin-bottom:2px}
 .dec p{margin:0;font-size:.95rem}
 @media (max-width:760px){.dec{grid-template-columns:1fr}}
 .an{display:grid;gap:10px}
 .an div{border-top:1px solid var(--line);padding-top:10px}
 .an h4{font-family:var(--display);font-size:1.15rem;margin:0 0 4px}
-.player{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.player{position:relative;aspect-ratio:16/9;background:#0E1B3F;border-radius:10px;overflow:hidden}
 .player iframe,.player>div{position:absolute;inset:0;width:100%;height:100%;border:0}
-.player .ph{display:grid;place-items:center;color:#fff;text-align:center;padding:16px;font-size:.95rem;background:linear-gradient(135deg,#0F2442,#1A365D)}
+.player .ph{display:grid;place-items:center;color:#fff;text-align:center;padding:16px;font-size:.95rem;background:linear-gradient(135deg,#0E1B3F,#1B2C55)}
 .now{font-family:var(--mono);font-size:.82rem;color:var(--muted);min-height:1.2em}
 .clipbtn{font:700 .9rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:22px;padding:8px 14px;cursor:pointer;white-space:normal;max-width:100%;min-height:44px;text-align:left;overflow-wrap:anywhere}
 .goals li>span:last-child,.goals li>div{min-width:0;overflow-wrap:anywhere}
-.clipbtn.on{background:var(--orange);color:#1B1206;border-color:var(--orange)}
-.playall{font:700 1rem var(--body);background:var(--orange);color:#1B1206;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;justify-self:start}
+.clipbtn.on{background:var(--orange);color:#FFFFFF;border-color:var(--orange)}
+.playall{font:700 1rem var(--body);background:var(--orange);color:#FFFFFF;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;justify-self:start}
 .gtype{display:inline-block;font:600 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--soft);border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:1px}
 .cta-box{background:var(--navy);color:var(--on-navy);border-radius:12px;padding:22px;display:grid;gap:10px;margin-top:8px}
 .cta-box h2{color:#fff}.cta-box p{color:#DCE5F0}
