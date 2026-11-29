@@ -84,3 +84,10 @@ context and judge it on what it says.
 - No public prices: the page explains how organisers pay (an add-on to each team's entry fee; scouts follow free) and sends them to book a briefing or message for a quote. Prices stay internal (Afritech Sports price list) and go only into quotes and the organiser service sheet sent after a conversation. Internal prices (USA and rest of the world / Africa): Desk Starter US$3,000 / US$1,500 (up to 16 teams, highlights); Desk Pro US$9,000 / US$4,500 (up to 48 teams, full matches); Custom desk from US$25,000 / US$12,000; between editions US$500 / US$250 a month; suggested add-on US$250 / US$125 per team. Player Evidence Pack US$400 / US$200. Change a figure only on Andrew's word, in the price list and the service sheet. Never put a figure on a public page without his say-so.
 - Priority buyers: clubs, academies and youth institutions at every level, especially elite youth showcases for players aiming at college soccer, MLS NEXT and MLS.
 - Market wording: "resume" for US readers, "CV" everywhere else.
+
+## Brand colours (Andrew, 29 Nov 2026)
+- Same rule as the home site (afritechsports.github.io, CLAUDE.md "Brand rules"): one main colour, Afritech navy #1B2C55, and one accent, Afritech green #16843D. No orange, teal, gold or blue accents.
+- Never plain white or plain black backgrounds. Light areas use tints (#EEF1F7 page, #E4EAF3 cards, #EAF4EE green band); dark areas use deep navy #0E1B3F.
+- Green text on light tints is #106A30; green text on navy is #7FD39B; button text on green is white. All text passes WCAG AA.
+- Chart series colours, the red error and loss state and the amber "to fill" markers on sample templates are kept for meaning.
+- The shared top bar (sitebar.py) carries a small "brand fixes v6" block that every page gets.
