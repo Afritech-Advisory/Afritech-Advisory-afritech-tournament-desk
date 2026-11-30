@@ -1348,6 +1348,169 @@
      "apid": "ognjen-matanovic"
     }
    ]
+  },
+  {
+   "id": "bel-ksa",
+   "date": "30 Nov",
+   "stage": "Round of 32",
+   "home": "Belgium",
+   "away": "Saudi Arabia",
+   "score": "2-0",
+   "goals": [
+    {
+     "min": "34'",
+     "team": "Belgium",
+     "who": "Jelle Driessen",
+     "pid": "jelle-driessen"
+    },
+    {
+     "min": "57'",
+     "team": "Belgium",
+     "who": "Xander Dierckx"
+    }
+   ]
+  },
+  {
+   "id": "cro-uru",
+   "date": "30 Nov",
+   "stage": "Round of 32",
+   "home": "Croatia",
+   "away": "Uruguay",
+   "score": "2-2",
+   "pens": "6-5",
+   "goals": [
+    {
+     "min": "41'",
+     "team": "Croatia",
+     "who": "Jona Benkotić",
+     "pid": "jona-benkotic"
+    },
+    {
+     "min": "47'",
+     "team": "Uruguay",
+     "who": "Facundo Rodríguez"
+    },
+    {
+     "min": "67'",
+     "team": "Uruguay",
+     "who": "Pablo Barreiro",
+     "pid": "pablo-barreiro",
+     "type": "Penalty"
+    },
+    {
+     "min": "81'",
+     "team": "Croatia",
+     "who": "Jona Benkotić",
+     "pid": "jona-benkotic",
+     "type": "Penalty"
+    }
+   ]
+  },
+  {
+   "id": "ita-tjk",
+   "date": "30 Nov",
+   "stage": "Round of 32",
+   "home": "Italy",
+   "away": "Tajikistan",
+   "score": "3-0",
+   "goals": [
+    {
+     "min": "22'",
+     "team": "Italy",
+     "who": "Davide Rigo",
+     "pid": "davide-rigo"
+    },
+    {
+     "min": "28'",
+     "team": "Italy",
+     "who": "Diego Perillo"
+    },
+    {
+     "min": "73'",
+     "team": "Italy",
+     "who": "Jacopo Landi"
+    }
+   ]
+  },
+  {
+   "id": "mex-arg",
+   "date": "30 Nov",
+   "stage": "Round of 32",
+   "home": "Mexico",
+   "away": "Argentina",
+   "score": "1-4",
+   "goals": [
+    {
+     "min": "6'",
+     "team": "Argentina",
+     "who": "Giovanni Baroni"
+    },
+    {
+     "min": "43'",
+     "team": "Mexico",
+     "who": "Adán Sánchez"
+    },
+    {
+     "min": "63'",
+     "team": "Argentina",
+     "who": "Alan Alcaraz",
+     "pid": "alan-alcaraz",
+     "apid": "juan-cruz-policella"
+    },
+    {
+     "min": "73'",
+     "team": "Argentina",
+     "who": "Simón Escobar",
+     "apid": "alan-alcaraz"
+    },
+    {
+     "min": "89'",
+     "team": "Argentina",
+     "who": "Tobias Goytia",
+     "apid": "alan-alcaraz"
+    }
+   ]
+  },
+  {
+   "id": "esp-uzb",
+   "date": "30 Nov",
+   "stage": "Round of 32",
+   "home": "Spain",
+   "away": "Uzbekistan",
+   "score": "4-1",
+   "goals": [
+    {
+     "min": "19'",
+     "team": "Spain",
+     "who": "Ebrima Tunkara",
+     "pid": "ebrima-tunkara"
+    },
+    {
+     "min": "35'",
+     "team": "Spain",
+     "who": "Rafa Cruz",
+     "pid": "rafa-cruz"
+    },
+    {
+     "min": "41'",
+     "team": "Uzbekistan",
+     "who": "Muhammad Khakimov",
+     "pid": "muhammad-khakimov"
+    },
+    {
+     "min": "45+2'",
+     "team": "Spain",
+     "who": "Ebrima Tunkara",
+     "pid": "ebrima-tunkara",
+     "type": "Penalty"
+    },
+    {
+     "min": "83'",
+     "team": "Spain",
+     "who": "Guillermo Trujillano",
+     "pid": "guillermo-trujillano"
+    }
+   ]
   }
  ]
 }

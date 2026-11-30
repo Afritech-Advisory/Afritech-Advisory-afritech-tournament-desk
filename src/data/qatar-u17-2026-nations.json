@@ -1,5 +1,5 @@
 {
- "updated": "28 November 2026",
+ "updated": "30 November 2026",
  "highlightsNote": "Every goal plays as its own clip from FIFA's official highlights.",
  "nations": [
   {
@@ -553,7 +553,46 @@
      "home": "Republic of Ireland",
      "away": "Côte d'Ivoire",
      "venue": "Aspire Zone, Pitch 3",
-     "stage": "Round of 32"
+     "stage": "Round of 32",
+     "id": "civ-irl",
+     "score": "0-0",
+     "pens": "4-2",
+     "goals": [],
+     "story": "Côte d'Ivoire had most of the ball against Republic of Ireland but could not score, and Bassirou Cissé hit the crossbar after 68 minutes. Ireland goalkeeper Darragh Brunton saved two penalties in the shoot-out, which Ireland won 4-2. Côte d'Ivoire go out in the round of 32.",
+     "keyNumbers": [
+      [
+       "62%",
+       "possession for Côte d'Ivoire"
+      ],
+      [
+       "21",
+       "attempts, one on target"
+      ],
+      [
+       "2",
+       "penalties saved by Ireland's goalkeeper"
+      ]
+     ],
+     "analysis": [
+      {
+       "h": "The ball, not the goal",
+       "p": "Côte d'Ivoire had 62% of the ball and 21 attempts, but only one was on target. Bassirou Cissé's effort from a corner hit the crossbar after 68 minutes."
+      },
+      {
+       "h": "Settled by the shoot-out",
+       "p": "Ireland goalkeeper Darragh Brunton saved two of Côte d'Ivoire's penalties, and Ireland won the shoot-out 4-2."
+      },
+      {
+       "h": "What it means",
+       "p": "Côte d'Ivoire leave after two group wins, over Uzbekistan and Jamaica, and five goals. Ireland play Spain in the round of 16."
+      }
+     ],
+     "scout": "Côte d'Ivoire's tournament is over; follow their players at club level, led by Koudougnon Drebo (two goals, Player of the Match against Jamaica), captain Hubert Yao and Abass Luc Diarrassouba.",
+     "decisions": {
+      "scouts": "Koudougnon Drebo, Hubert Yao and Abass Luc Diarrassouba scored the goals that took Côte d'Ivoire through the group: follow them at club level from here.",
+      "coaches": "21 attempts and one on target: Côte d'Ivoire created the volume but not the quality of chance.",
+      "directors": "A team that controlled a knockout match for 90 minutes and lost it on penalties. Finishing is the gap to work on."
+     }
     }
    ]
   },
@@ -1516,7 +1555,90 @@
      "home": "Chile",
      "away": "Morocco",
      "venue": "Aspire Zone, Pitch 7",
-     "stage": "Round of 32"
+     "stage": "Round of 32",
+     "id": "mar-chi",
+     "score": "1-4",
+     "goals": [
+      {
+       "min": "8'",
+       "team": "Chile",
+       "who": "Amaro Pérez",
+       "type": "Open play",
+       "pid": "amaro-perez"
+      },
+      {
+       "min": "22'",
+       "team": "Morocco",
+       "who": "Rami Lougmani",
+       "type": "Open play",
+       "how": "Finished Adam Soudi's pass to level",
+       "pid": "rami-lougmani",
+       "apid": "adam-soudi"
+      },
+      {
+       "min": "44'",
+       "team": "Morocco",
+       "who": "Anas El Khazri",
+       "type": "Open play",
+       "how": "A low curling shot just before half-time, Adam Soudi's second assist",
+       "pid": "anas-el-khazri",
+       "apid": "adam-soudi"
+      },
+      {
+       "min": "68'",
+       "team": "Morocco",
+       "who": "Ismail El Aoud",
+       "type": "Open play",
+       "pid": "ismail-el-aoud"
+      },
+      {
+       "min": "76'",
+       "team": "Morocco",
+       "who": "Ibrahim Rabbaj",
+       "type": "Open play",
+       "how": "The end of a counter-attack",
+       "pid": "ibrahim-rabbaj"
+      }
+     ],
+     "story": "Chile, winners of Group J, led after eight minutes through Amaro Pérez. Rami Lougmani levelled after 22 minutes, Chile went down to ten men after 37, and Anas El Khazri put Morocco ahead before half-time. Ismail El Aoud and Ibrahim Rabbaj made it 4-1 in the second half. Morocco meet Brazil in the round of 16.",
+     "keyNumbers": [
+      [
+       "4",
+       "goals after going behind"
+      ],
+      [
+       "2",
+       "assists for Adam Soudi"
+      ],
+      [
+       "10",
+       "men for Chile from the 37th minute"
+      ]
+     ],
+     "analysis": [
+      {
+       "h": "Back from a goal down",
+       "p": "Amaro Pérez scored for Chile after eight minutes. Morocco levelled after 22 through Rami Lougmani, from Adam Soudi's pass."
+      },
+      {
+       "h": "The red card and the turn",
+       "p": "Chile lost a player to a red card after 37 minutes. Anas El Khazri's low curling shot just before half-time, again set up by Adam Soudi, put Morocco ahead."
+      },
+      {
+       "h": "Goals spread across the team",
+       "p": "Ismail El Aoud and Ibrahim Rabbaj, the second at the end of a counter-attack, scored in the second half: five Moroccan players involved in the four goals."
+      },
+      {
+       "h": "What comes next",
+       "p": "Morocco meet Brazil in the round of 16 on Thursday 3 December. Brazil beat Mozambique 5-0 earlier the same day."
+      }
+     ],
+     "scout": "Adam Soudi (two assists) and Anas El Khazri (the winning goal) are the names to add after this match; Rami Lougmani, Ismail El Aoud and Ibrahim Rabbaj all scored again. Follow them against Brazil on 3 December.",
+     "decisions": {
+      "scouts": "Adam Soudi set up two goals and Anas El Khazri scored the winner. Follow both against Brazil on 3 December.",
+      "coaches": "Morocco came from a goal down and used the extra player well: three more goals after Chile's red card.",
+      "directors": "Five different players involved in four goals: Morocco's depth is the story of their tournament so far."
+     }
     }
    ]
   },
@@ -2647,7 +2769,82 @@
      "home": "Brazil",
      "away": "Mozambique",
      "venue": "Aspire Zone, Pitch 1",
-     "stage": "Round of 32"
+     "stage": "Round of 32",
+     "id": "moz-bra",
+     "score": "5-0",
+     "goals": [
+      {
+       "min": "52'",
+       "team": "Brazil",
+       "who": "Rodrigo Júnior",
+       "type": "Open play",
+       "how": "Tapped in after Mozambique's goalkeeper saved and spilled the first shot"
+      },
+      {
+       "min": "64'",
+       "team": "Brazil",
+       "who": "João Couto",
+       "type": "Open play",
+       "how": "Finished Rodrigo Júnior's low pass across goal on the counter-attack"
+      },
+      {
+       "min": "70'",
+       "team": "Brazil",
+       "who": "Kauê Furquim",
+       "type": "Open play"
+      },
+      {
+       "min": "85'",
+       "team": "Brazil",
+       "who": "Lucas Emanuel",
+       "type": "Open play",
+       "how": "The substitute's first goal",
+       "pid": "lucas-emanuel"
+      },
+      {
+       "min": "90+1'",
+       "team": "Brazil",
+       "who": "Lucas Emanuel",
+       "type": "Open play",
+       "how": "His second, in stoppage time",
+       "pid": "lucas-emanuel"
+      }
+     ],
+     "story": "Mozambique held Brazil to 0-0 at half-time in their first World Cup knockout match. Brazil scored all five goals after the break: Rodrigo Júnior after 52 minutes, then João Couto, Kauê Furquim and two late goals from substitute Lucas Emanuel. Mozambique go home after a first World Cup with seven goals and a 4-0 win over Denmark.",
+     "keyNumbers": [
+      [
+       "0-0",
+       "at half-time"
+      ],
+      [
+       "5",
+       "Brazil goals after the break"
+      ],
+      [
+       "7",
+       "Mozambique goals at their first World Cup"
+      ]
+     ],
+     "analysis": [
+      {
+       "h": "A first half held",
+       "p": "Mozambique kept Brazil out for 45 minutes. The first goal came after 52 minutes, when their goalkeeper saved but spilled the ball to Rodrigo Júnior."
+      },
+      {
+       "h": "The game opened up",
+       "p": "Once behind, Mozambique had to come forward and Brazil scored three times in 18 minutes, the second from a counter-attack finished by Player of the Match João Couto."
+      },
+      {
+       "h": "What it means",
+       "p": "Mozambique's first World Cup ends in the round of 32 with a win over Denmark, a 2-2 draw with Australia and seven goals. Brazil meet Morocco in the round of 16 on Thursday 3 December."
+      }
+     ],
+     "scout": "Mozambique's tournament is over; follow their players at club level, led by Alírio Cuna Júnior (three goals) and Khensane Machel (two).",
+     "decisions": {
+      "scouts": "Alírio Cuna Júnior and Khensane Machel finish with five of Mozambique's seven goals: follow them at club level from here.",
+      "coaches": "Mozambique held Brazil for 45 minutes, then conceded five in the second half.",
+      "directors": "A first World Cup with a 4-0 win and a knockout place. The step to the next level is holding shape for 90 minutes against the best sides."
+     }
     }
    ]
   },
