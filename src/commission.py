@@ -105,7 +105,7 @@ def build(root, fonts, emblem, flags):
     r0 = next(r for r in rows if r["p"]["id"] == star["id"])
     rd = (f'<div class="rdemo"><header>{radar.flag(r0["t"])}<div><h3>{H.escape(star["name"])}</h3><p class="meta">{H.escape(r0["t"]["name"])}</p></div></header>'
           + radar.radar_svg(radar.P_AXES, r0["v"], bavg, "Tournament radar of six areas against the comparison average")
-          + f'<p class="read">{H.escape(radar.read_player(r0["v"], bavg))}</p></div>')
+          + f'<p class="read">{radar.read_player(r0, bavg)}</p></div>')
     show = None
     for n in nd["nations"]:
         for m in n["matches"]:

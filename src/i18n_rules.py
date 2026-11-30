@@ -1,6 +1,7 @@
 """Pattern rules for the desk translations: team names, dates and the repeating page phrases.
 Anything a rule does not cover is looked up word for word in src/i18n/<lang>.json."""
 import re
+import radar_i18n
 
 COUNTRIES = {
  "fr": {"Algeria": "Algérie", "Argentina": "Argentine", "Australia": "Australie", "Belgium": "Belgique", "Brazil": "Brésil", "Cameroon": "Cameroun", "Chile": "Chili", "China PR": "RP Chine", "Colombia": "Colombie", "Costa Rica": "Costa Rica", "Croatia": "Croatie", "Cuba": "Cuba", "Côte d'Ivoire": "Côte d'Ivoire", "Denmark": "Danemark", "Dominican Republic": "République dominicaine", "Ecuador": "Équateur", "Egypt": "Égypte", "Fiji": "Fidji", "France": "France", "Greece": "Grèce", "Haiti": "Haïti", "Honduras": "Honduras", "Italy": "Italie", "Jamaica": "Jamaïque", "Japan": "Japon", "Korea Republic": "République de Corée", "Mali": "Mali", "Mexico": "Mexique", "Montenegro": "Monténégro", "Morocco": "Maroc", "Mozambique": "Mozambique", "New Caledonia": "Nouvelle-Calédonie", "New Zealand": "Nouvelle-Zélande", "Panama": "Panama", "Qatar": "Qatar", "Republic of Ireland": "République d'Irlande", "Romania": "Roumanie", "Saudi Arabia": "Arabie saoudite", "Senegal": "Sénégal", "Serbia": "Serbie", "Spain": "Espagne", "Tajikistan": "Tadjikistan", "Tanzania": "Tanzanie", "Uganda": "Ouganda", "Uruguay": "Uruguay", "Uzbekistan": "Ouzbékistan", "Venezuela": "Venezuela", "Vietnam": "Viêt Nam", "Greece's": "de la Grèce"},
@@ -132,6 +133,9 @@ def rule(lang, s, names, tr):
     d = date(lang, s)
     if d:
         return d
+    r = radar_i18n.rule(lang, s, C, le, o, do, du, tr)
+    if r:
+        return r
     pats = [
         (r"(.+) flag", lambda m: c(m[1]) and t["flag"].format(**k(m[1]))),
         (r"\((.+)\)", lambda m: c(m[1]) and f"({c(m[1])})"),
