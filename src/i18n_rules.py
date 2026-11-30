@@ -65,7 +65,7 @@ T = {  # phrase templates; {c}/{c2} = team, {n}/{m} = numbers or minutes, {x} = 
   "played": "{n} joué : {w} victoire(s), {dr} nul(s), {l} défaite(s). Regardez chaque but en extrait, puis lisez notre analyse de ce que chaque match apprend aux clubs, agents et fédérations.",
   "doha": "{t} Doha", "pitch": "Aspire Zone, terrain {n}", "all": "Tous ({n})", "africa": "Afrique ({n})", "world": "Reste du monde ({n})",
   "playall": "Voir les {n} buts : chaque but est un extrait vidéo qui s'arrête puis enchaîne sur le suivant.", "playallbtn": "▶ Voir les {n} buts", "assistby": "Passe décisive : {x}.",
-  "group": "Groupe {x}", "updated": "Mis à jour le {d}", "date": "{wd} {n} {mo}", "dm": "{n} {mo}", "dmy": "{n} {mo} {y}",
+  "pens": "{C} s'impose {n} aux tirs au but", "group": "Groupe {x}", "updated": "Mis à jour le {d}", "date": "{wd} {n} {mo}", "dm": "{n} {mo}", "dmy": "{n} {mo} {y}",
  },
  "sw": {
   "flag": "Bendera ya {c}", "at": "{c} kwenye Kombe la Dunia la FIFA U-17, Qatar 2026",
@@ -81,7 +81,7 @@ T = {  # phrase templates; {c}/{c2} = team, {n}/{m} = numbers or minutes, {x} = 
   "played": "Mechi {n}: ushindi {w}, sare {dr}, kupoteza {l}. Tazama kila bao kama kipande chake, kisha soma tathmini yetu ya kile kila mechi inachoonyesha vilabu, mawakala na mashirikisho.",
   "doha": "{t} Doha", "pitch": "Aspire Zone, Uwanja {n}", "all": "Wote ({n})", "africa": "Afrika ({n})", "world": "Nje ya Afrika ({n})",
   "playall": "Tazama mabao yote {n}: kila bao ni video yake, inasimama kisha inaendelea na bao linalofuata.", "playallbtn": "▶ Tazama mabao yote {n}", "assistby": "Pasi ya bao: {x}.",
-  "group": "Kundi {x}", "updated": "Imesasishwa {d}", "date": "{wd} {n} {mo}", "dm": "{n} {mo}", "dmy": "{n} {mo} {y}",
+  "pens": "{c} walishinda {n} kwa mikwaju ya penalti", "group": "Kundi {x}", "updated": "Imesasishwa {d}", "date": "{wd} {n} {mo}", "dm": "{n} {mo}", "dmy": "{n} {mo} {y}",
  },
  "pt": {
   "flag": "Bandeira: {c}", "at": "{c} na Copa do Mundo Sub-17 da FIFA, Catar 2026",
@@ -97,7 +97,7 @@ T = {  # phrase templates; {c}/{c2} = team, {n}/{m} = numbers or minutes, {x} = 
   "played": "{n} jogo: {w} vitória(s), {dr} empate(s), {l} derrota(s). Veja cada gol em seu próprio clipe e depois leia nossa análise do que cada partida mostra a clubes, agentes e federações.",
   "doha": "{t} Doha", "pitch": "Aspire Zone, Campo {n}", "all": "Todos ({n})", "africa": "África ({n})", "world": "Resto do mundo ({n})",
   "playall": "Assista aos {n} gols: cada lance é reproduzido separadamente e, ao terminar, o próximo começa.", "playallbtn": "▶ Assistir aos {n} gols", "assistby": "Assistência de {x}.",
-  "group": "Grupo {x}", "updated": "Atualizado em {d}", "date": "{wd}, {n} {mo}", "dm": "{n} {mo}", "dmy": "{n} {mo} de {y}",
+  "pens": "{O} venceu por {n} nos pênaltis", "group": "Grupo {x}", "updated": "Atualizado em {d}", "date": "{wd}, {n} {mo}", "dm": "{n} {mo}", "dmy": "{n} {mo} de {y}",
  },
 }
 
@@ -172,6 +172,7 @@ def rule(lang, s, names, tr):
         (r"Aspire Zone|Doha|[\w.+-]+@[\w.-]+", lambda m: s),
         (r"Built from public sources up to (\d+ \w+ \d{4})", lambda m: {"fr": "Construit à partir de sources publiques jusqu'au {d}", "sw": "Imetokana na vyanzo vya umma hadi {d}", "pt": "Feito com fontes públicas até {d}"}[lang].format(d=date(lang, m[1]))),
         (r"Group ([A-L])", lambda m: t["group"].format(x=m[1])),
+        (r"(.+) won (\d+-\d+) on penalties", lambda m: c(m[1]) and t["pens"].format(n=m[2], C=(le(c(m[1]))[:1].upper() + le(c(m[1]))[1:]) if lang == "fr" else c(m[1]), O=(o(c(m[1]))[:1].upper() + o(c(m[1]))[1:]) if lang == "pt" else c(m[1]), **k(m[1]))),
         (r"Updated (\d+ \w+ \d{4})", lambda m: date(lang, m[1]) and t["updated"].format(d=date(lang, m[1]))),
     ]
     for p, f in pats:

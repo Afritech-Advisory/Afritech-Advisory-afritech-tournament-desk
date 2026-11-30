@@ -22,6 +22,7 @@ EXTRA_CSS = """
 .res.W{background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--teal)}
 .res.L{background:color-mix(in srgb,var(--rose) 16%,transparent);color:var(--rose)}
 .res.D{background:var(--soft);color:var(--muted)}
+.pens{margin:0;font-weight:600;color:var(--muted);text-align:center}
 .goals{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .goals li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:.97rem}
 .goals .m{font-family:var(--mono);font-weight:600;color:var(--orange-text)}
@@ -77,8 +78,23 @@ def team(t, nation):
 
 def outcome(m, nation):
     a, b = (int(x) for x in m["score"].split("-"))
+    if a == b and m.get("pens"):  # knockout level after 90 minutes: the shoot-out decides (home-away order)
+        a, b = (int(x) for x in m["pens"].split("-"))
     mine, theirs = (a, b) if m["home"] == nation else (b, a)
     return "W" if mine > theirs else "L" if mine < theirs else "D"
+
+
+def pens_line(m):
+    """'Republic of Ireland won 4-2 on penalties' for a knockout match settled by a shoot-out."""
+    if not m.get("pens"):
+        return ""
+    return f'<p class="pens">{H.escape(pens_text(m))}</p>'
+
+
+def pens_text(m):
+    a, b = (int(x) for x in m["pens"].split("-"))
+    w, x = (m["home"], f"{a}-{b}") if a > b else (m["away"], f"{b}-{a}")
+    return f"{w} won {x} on penalties"
 
 
 def vid_id(url):
@@ -119,6 +135,8 @@ def timeline(m, nation):
 def match_report(m, nation):
     o = outcome(m, nation)
     word = {"W": "Win", "L": "Defeat", "D": "Draw"}[o]
+    if m.get("pens"):
+        word = {"W": "Win on penalties", "L": "Out on penalties"}[o]
     mid = m["id"]
     # A goalless match shows its key moments (chances and saves) the same way goals are shown (Andrew, 23 Nov 2026)
     moments = not m.get("goals") and bool(m.get("moments"))
@@ -155,13 +173,13 @@ def match_report(m, nation):
         player = ""
     head = "Key moments" if moments else "The goals"
     tl = "" if moments else timeline(m, nation)
-    return (f'<article class="mr" id="{mid}"><p class="when">{m["date"]} · {m["time"]} Doha · {H.escape(m["venue"])}</p>'
+    return (f'<article class="mr" id="{mid}"><p class="when">{m["date"]} · {m["time"]} Doha · {H.escape(m["venue"])}{(" · " + H.escape(m["stage"])) if m.get("stage") else ""}</p>'
             f'<span class="res {o}">{word}</span>'
             f'<div class="sc"><span class="r">{team(m["home"], nation)}</span>{motion.score(m["score"])}<span>{team(m["away"], nation)}</span></div>'
-            f'<p>{H.escape(m["story"])}</p>'
+            f'{pens_line(m)}<p>{H.escape(m["story"])}</p>'
             f'{f"<div class=kn>{kn}</div>" if kn else ""}{motion.halves(m)}{motion.replay()}'
-            f'<h3>{head}</h3>{player}{tl}<ul class="goals">{"".join(goals)}</ul>'
-            f'{f"<h3>Our analysis</h3>{dec}<div class=an>{an}</div>" if an or dec else ""}'
+            + (f'<h3>{head}</h3>{player}{tl}<ul class="goals">{"".join(goals)}</ul>' if items else player)
+            + f'{f"<h3>Our analysis</h3>{dec}<div class=an>{an}</div>" if an or dec else ""}'
             f'<p class="scout"><b>For clubs</b>{H.escape(m["scout"])}</p>'
             + (f'<p class="fine" style="margin:0">Clips play from FIFA\'s official highlights on YouTube.</p>' if m.get("video") else '<p class="fine" style="margin:0">Goal clips are added once FIFA\'s official highlights are checked on video.</p>') + '</article>')
 

@@ -451,26 +451,29 @@ def board_html(nations, scout):
 
 
 def results_html(nations, flag):
+    import nations as nations_mod
     """Results first on the main page: every finished African match with scorers and key numbers,
     linking to the full match report on the nation page, then the other results at the tournament."""
     seen, cards = set(), []
-    order = lambda m: int(re.search(r"(\d+)", m["date"]).group(1))
+    order = lambda m: (1 if "Dec" in m["date"] else 0, int(re.search(r"(\d+)", m["date"]).group(1)))  # November, then December
+    stage = lambda m, g: H.escape(m["stage"]) if m.get("stage") else f"Group {g}"
     rows = []
     for n in nations["nations"]:
         for m in n["matches"]:
             if m.get("score") and m["id"] not in seen:
                 seen.add(m["id"]); rows.append((n, m))
-    rows.sort(key=lambda r: (-order(r[1]), r[0]["group"]))
+    rows.sort(key=lambda r: (tuple(-x for x in order(r[1])), r[0]["group"]))
     for n, m in rows:
         side = lambda x: (flag(n["flag"], x) if x == n["name"] else "") + H.escape(x)
         goals = "".join(f'<li><span class="m">{g["min"]}</span><span>{H.escape(g["who"])}{(" <i>Own goal</i>" if g.get("type") == "Own goal" else "")} ({H.escape(g["team"])})</span></li>' for g in m.get("goals", []))
         kn = "".join(f'<div><b>{H.escape(a)}</b><span>{H.escape(b)}</span></div>' for a, b in m.get("keyNumbers", [])[:3])
-        cards.append(f'<article class="rc"><p class="when">{H.escape(m["date"])} · Group {n["group"]}</p>'
-                     f'<p class="sc2"><span>{side(m["home"])}</span>{motion.score(m["score"])}<span class="r">{side(m["away"])}</span></p>'
+        cards.append(f'<article class="rc"><p class="when">{H.escape(m["date"])} · {stage(m, n["group"])}</p>'
+                     f'<p class="sc2"><span>{side(m["home"])}</span>{motion.score(m["score"])}<span class="r">{side(m["away"])}</span></p>{nations_mod.pens_line(m)}'
                      f'{f"<ul class=rg>{goals}</ul>" if goals else ""}{f"<div class=kn>{kn}</div>" if kn else ""}{motion.halves(m)}{motion.replay()}'
                      f'<a class="btn primary" href="{n["slug"]}/#{m["id"]}">Match report, goal clips and analysis &rsaquo;</a></article>')
-    other = "".join(f'<li><span>{H.escape(m["home"])}</span> <b>{m["score"]}</b> <span>{H.escape(m["away"])}</span> <i>Group {m["group"]}</i></li>'
-                    for m in nations.get("_results", []))
+    other = "".join(f'<li><span>{H.escape(m["home"])}</span> <b>{m["score"]}</b> <span>{H.escape(m["away"])}</span> <i>{stage(m, m.get("group"))}</i>'
+                    + (f'<i class="pn">{H.escape(nations_mod.pens_text(m))}</i>' if m.get("pens") else "") + '</li>'
+                    for m in sorted(nations.get("_results", []), key=lambda m: tuple(-x for x in order(m))))
     return (f'<section class="s" id="results"><div class="s-head"><p class="eyebrow">Results</p><h2>Every African match so far</h2>'
             f'<p class="sub">Final scores, the goals and the numbers that tell each match. Tap a match for the goals, the official clips as they are checked, and our full analysis.</p></div>'
             f'<div class="rgrid">{"".join(cards)}</div>'
@@ -495,5 +498,6 @@ RESULTS_CSS = """
 .rc .btn{justify-self:stretch;text-align:center;white-space:normal}
 .ores{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
 .ores li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.ores .pn{display:block;margin:2px 0 0}.rc .pens{margin:0;font-weight:600;color:var(--muted);text-align:center}
 .ores b{font-variant-numeric:tabular-nums;margin:0 4px}.ores i{font-style:normal;color:var(--muted);font-size:.82rem;margin-left:6px}
 """

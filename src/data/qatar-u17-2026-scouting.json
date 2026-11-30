@@ -1,5 +1,5 @@
 {
- "updated": "28 November 2026",
+ "updated": "30 November 2026",
  "_note": "Public scout cards (Stage 1, public-domain evidence). Every player is under 18: club signal capped at MONITOR, agent at DEVELOP FIRST, no valuation. Numeric grades are published only after Andrew approves them in the private tracker.",
  "players": [
   {
@@ -16,9 +16,9 @@
     "Scored from the penalty spot against China PR to start Morocco's comeback from 0-2: three goals in two matches."
    ],
    "fed": "WATCHLIST",
-   "next": "Follow him against Chile in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal in the round of 32.",
-   "down": "No shot on target in the round of 32."
+   "next": "Follow him against Brazil in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "id": "ahmed-safwat",
@@ -69,9 +69,9 @@
     "Ran midfield in the 4-0 win over Denmark and hit the woodwork."
    ],
    "fed": "WATCHLIST",
-   "next": "Follow him against Brazil in the round of 32: Monday 30 November, 16:00 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "No goal involvement in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "id": "alirio-cuna",
@@ -87,9 +87,9 @@
     "Scored again against Argentina in first-half added time: three goals in two matches."
    ],
    "fed": "WATCHLIST",
-   "next": "Follow him against Brazil in the round of 32: Monday 30 November, 16:00 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "No goal involvement in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "id": "khensane-machel",
@@ -104,9 +104,9 @@
     "Scored again against Australia, after 28 minutes: two goals in three group matches."
    ],
    "fed": "WATCHLIST",
-   "next": "Follow him against Brazil in the round of 32: Monday 30 November, 16:00 Doha time.",
-   "up": "A third goal in the round of 32.",
-   "down": "No goal involvement in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "id": "chausson-nhabanga",
@@ -119,9 +119,9 @@
     "Set up Mozambique's opening goal against Denmark."
    ],
    "fed": "WATCHLIST",
-   "next": "Follow him against Brazil in the round of 32: Monday 30 November, 16:00 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "No goal involvement in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "id": "joaquim-mubai",
@@ -134,9 +134,9 @@
     "Scored Mozambique's fourth goal against Denmark in added time."
    ],
    "fed": "WATCHLIST",
-   "next": "Follow him against Brazil in the round of 32: Monday 30 November, 16:00 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "No goal involvement in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "id": "karel-krys",
@@ -182,11 +182,12 @@
    "shirt": "",
    "facts": [
     "Scored after three minutes against Fiji and set up the second two minutes later.",
-    "Set up Ziyad Baha's first goal against Fiji, four minutes after the break."
+    "Set up Ziyad Baha's first goal against Fiji, four minutes after the break.",
+    "Scored Morocco's third goal against Chile in the round of 32, after 68 minutes."
    ],
-   "next": "Follow him against Chile in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32.",
+   "next": "Follow him against Brazil in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16.",
    "fed": "WATCHLIST"
   },
   {
@@ -198,11 +199,12 @@
    "shirt": "",
    "facts": [
     "Scored Morocco's second goal against Fiji in the fifth minute.",
-    "Set up Imran Talai's goal for 3-0 against Fiji."
+    "Set up Imran Talai's goal for 3-0 against Fiji.",
+    "Finished a counter-attack for the fourth goal against Chile in the round of 32, after 76 minutes."
    ],
-   "next": "Follow him against Chile in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32.",
+   "next": "Follow him against Brazil in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16.",
    "fed": "WATCHLIST"
   },
   {
@@ -215,9 +217,9 @@
    "facts": [
     "Scored Morocco's third goal against Fiji, three minutes before half-time."
    ],
-   "next": "Follow him against Chile in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32.",
+   "next": "Follow him against Brazil in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16.",
    "fed": "WATCHLIST"
   },
   {
@@ -229,11 +231,12 @@
    "shirt": "",
    "facts": [
     "Came off the bench and scored Morocco's sixth goal against Fiji.",
-    "Equalised against China PR in the ninth minute of added time: a goal in each of Morocco's two matches."
+    "Equalised against China PR in the ninth minute of added time: a goal in each of Morocco's two matches.",
+    "Equalised against Chile in the round of 32 after 22 minutes, from Adam Soudi's pass: a goal in three of Morocco's four matches."
    ],
-   "next": "Follow him against Chile in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32.",
+   "next": "Follow him against Brazil in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16.",
    "fed": "WATCHLIST"
   },
   {
@@ -246,9 +249,9 @@
    "facts": [
     "Set up Morocco's opening goal against Fiji after three minutes."
    ],
-   "next": "Follow him against Chile in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32.",
+   "next": "Follow him against Brazil in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16.",
    "fed": "WATCHLIST"
   },
   {
@@ -377,9 +380,9 @@
    "facts": [
     "Scored twice from the penalty spot against Uruguay."
    ],
-   "next": "Follow him against Belgium in the round of 32: Monday 30 November, 16:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "No goal involvement in the round of 32.",
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament.",
    "fed": "WATCHLIST"
   },
   {
@@ -394,9 +397,9 @@
    "facts": [
     "Two goals in three minutes as Tajikistan came from behind to beat Cuba 5-3."
    ],
-   "next": "Follow him against Italy in the round of 32: Monday 30 November, 15:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32.",
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament.",
    "fed": "WATCHLIST"
   },
   {
@@ -481,9 +484,9 @@
     "Captain of Côte d'Ivoire at this World Cup.",
     "Scored the opener after seven minutes in the 2-1 win over Uzbekistan."
    ],
-   "next": "Follow him against Republic of Ireland in the round of 32: Monday 30 November, 17:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "role": "",
@@ -496,9 +499,9 @@
    "facts": [
     "Came off the bench and scored the 89th-minute winner against Uzbekistan."
    ],
-   "next": "Follow him against Republic of Ireland in the round of 32: Monday 30 November, 17:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "role": "",
@@ -514,9 +517,9 @@
     "Two goals in the first 15 minutes of Italy's 6-0 win over Jamaica.",
     "Scored a penalty after 31 minutes in the 3-1 win over Uzbekistan as Italy won Group E with nine points."
    ],
-   "next": "Follow him against Tajikistan in the round of 32: Monday 30 November, 15:30 Doha time.",
-   "up": "A goal in the round of 32.",
-   "down": "No shot on target in the round of 32."
+   "next": "Follow him against Belgium in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "role": "",
@@ -532,9 +535,9 @@
     "FIFA Player of the Match in Spain's 5-0 win over China PR.",
     "Two goals in six minutes in the second half."
    ],
-   "next": "Follow him against Uzbekistan in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal in the round of 32.",
-   "down": "No shot on target in the round of 32."
+   "next": "Follow him against Republic of Ireland in the round of 16, on 3 or 4 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "role": "",
@@ -665,9 +668,9 @@
    "facts": [
     "Scored Brazil's 71st-minute winner against Republic of Ireland."
    ],
-   "next": "Follow him against Mozambique in the round of 32: Monday 30 November, 16:00 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "Follow him against Morocco in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "role": "",
@@ -715,11 +718,12 @@
    "name": "Pablo Barreiro",
    "facts": [
     "Scored in both of Uruguay's group wins, against Saudi Arabia and Haiti.",
-    "Set up Alan Soares's goal for 4-1 against Haiti."
+    "Set up Alan Soares's goal for 4-1 against Haiti.",
+    "Scored a penalty after 67 minutes against Croatia in the round of 32: three goals at the tournament."
    ],
-   "next": "Follow him against Croatia in the round of 32: Monday 30 November, 15:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "No goal involvement in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "role": "",
@@ -734,9 +738,9 @@
    "facts": [
     "Scored the only goal as Saudi Arabia beat France 1-0, after 73 minutes."
    ],
-   "next": "Follow him against Belgium in the round of 32: Monday 30 November, 16:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "No goal involvement in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "role": "",
@@ -768,11 +772,12 @@
    "facts": [
     "FIFA Player of the Match as Argentina beat Mozambique 2-1.",
     "Set up Simón Escobar's goal for 2-0 against Mozambique.",
-    "Scored as Argentina came from 2-0 down to draw 3-3 with Denmark and reach the round of 32."
+    "Scored as Argentina came from 2-0 down to draw 3-3 with Denmark and reach the round of 32.",
+    "Set up Alan Alcaraz's goal for 2-1 as Argentina beat Mexico 4-1 in the round of 32."
    ],
-   "next": "Follow him against Mexico in the round of 32: Monday 30 November, 18:00 Doha time.",
-   "up": "Another goal in the round of 32.",
-   "down": "Less influence in the round of 32."
+   "next": "Follow him in the round of 16, on 3 or 4 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "role": "",
@@ -893,11 +898,12 @@
    "flag": "uz",
    "name": "Muhammad Khakimov",
    "facts": [
-    "FIFA Player of the Match against Côte d'Ivoire; scored Uzbekistan's goal in the 2-1 defeat."
+    "FIFA Player of the Match against Côte d'Ivoire; scored Uzbekistan's goal in the 2-1 defeat.",
+    "Scored Uzbekistan's goal against Spain in the round of 32, after 41 minutes: goals against Côte d'Ivoire and Spain."
    ],
-   "next": "Follow him against Spain in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "role": "",
@@ -912,9 +918,9 @@
    "facts": [
     "FIFA Player of the Match as Tajikistan beat Cuba 5-3; scored their first goal after 48 minutes."
    ],
-   "next": "Follow him against Italy in the round of 32: Monday 30 November, 15:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "role": "",
@@ -927,11 +933,12 @@
    "flag": "hr",
    "name": "Jona Benkotić",
    "facts": [
-    "FIFA Player of the Match in the 1-1 draw with Senegal; set up Croatia's goal after eight minutes."
+    "FIFA Player of the Match in the 1-1 draw with Senegal; set up Croatia's goal after eight minutes.",
+    "FIFA Player of the Match in the round of 32: both of Croatia's goals against Uruguay, the second a penalty after 81 minutes, before Croatia won the shoot-out 6-5."
    ],
-   "next": "Follow him against Uruguay in the round of 32: Monday 30 November, 15:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "Follow him in the round of 16, on 3 or 4 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "role": "",
@@ -946,9 +953,9 @@
    "facts": [
     "FIFA Player of the Match as Belgium beat Vietnam 3-2; his goal after 60 minutes proved the winner."
    ],
-   "next": "Follow him against Saudi Arabia in the round of 32: Monday 30 November, 16:30 Doha time.",
-   "up": "A goal in the round of 32.",
-   "down": "No shot on target in the round of 32."
+   "next": "Follow him against Italy in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "role": "",
@@ -979,11 +986,12 @@
    "name": "Amaro Pérez",
    "facts": [
     "FIFA Player of the Match as Chile came from 2-0 down to beat Algeria 4-2; scored the third goal after 34 minutes.",
-    "Scored Chile's goal in the 2-1 defeat by the Dominican Republic, from the rebound of a saved penalty: two goals in two matches."
+    "Scored Chile's goal in the 2-1 defeat by the Dominican Republic, from the rebound of a saved penalty: two goals in two matches.",
+    "Gave Chile an eighth-minute lead against Morocco in the round of 32: three goals at the tournament."
    ],
-   "next": "Follow him against Morocco in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "role": "",
@@ -998,9 +1006,9 @@
    "facts": [
     "FIFA Player of the Match in the 1-0 win over Romania."
    ],
-   "next": "Follow him against Argentina in the round of 32: Monday 30 November, 18:00 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "role": "",
@@ -1049,9 +1057,9 @@
    "facts": [
     "FIFA Player of the Match as Saudi Arabia beat France 1-0."
    ],
-   "next": "Follow him against Belgium in the round of 32: Monday 30 November, 16:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "No goal involvement in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "id": "ibrahima-dione",
@@ -1186,9 +1194,9 @@
    "facts": [
     "Scored Côte d'Ivoire's penalty against Italy in the tenth minute of added time, after an earlier penalty was overturned by VAR."
    ],
-   "next": "Follow him against Republic of Ireland in the round of 32: Monday 30 November, 17:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32.",
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament.",
    "fed": "WATCHLIST"
   },
   {
@@ -1232,12 +1240,13 @@
    "club": "",
    "shirt": "",
    "facts": [
-    "Started in defence against China PR and crossed for Rami Lougmani's equaliser in the ninth minute of added time."
+    "Started in defence against China PR and crossed for Rami Lougmani's equaliser in the ninth minute of added time.",
+    "Set up two goals in the 4-1 win over Chile in the round of 32: Rami Lougmani's equaliser and Anas El Khazri's goal before half-time."
    ],
    "fed": "WATCHLIST",
-   "next": "Follow him against Chile in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "Follow him against Brazil in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "id": "issiaka-kone",
@@ -1269,9 +1278,9 @@
     "Player of the Match.",
     "Scored Uzbekistan's goal against Italy after 75 minutes."
    ],
-   "next": "Follow him against Spain in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "role": "",
@@ -1302,11 +1311,12 @@
    "name": "Rafa Cruz",
    "facts": [
     "Five goals in Spain's 15-0 win over Fiji, three of them in the first 21 minutes.",
-    "Winger at UD Las Palmas."
+    "Winger at UD Las Palmas.",
+    "Scored from long range after 35 minutes as Spain beat Uzbekistan 4-1 in the round of 32."
    ],
-   "next": "Follow him against Uzbekistan in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal in the round of 32.",
-   "down": "No shot on target in the round of 32."
+   "next": "Follow him against Republic of Ireland in the round of 16, on 3 or 4 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "role": "",
@@ -1322,9 +1332,9 @@
     "Hat-trick inside 35 minutes against Fiji, the third from the penalty spot.",
     "Plays for FC Barcelona."
    ],
-   "next": "Follow him against Uzbekistan in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal in the round of 32.",
-   "down": "No shot on target in the round of 32."
+   "next": "Follow him against Republic of Ireland in the round of 16, on 3 or 4 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "role": "",
@@ -1338,11 +1348,12 @@
    "name": "Guillermo Trujillano",
    "facts": [
     "Hat-trick, including a penalty, in Spain's 15-0 win over Fiji.",
-    "Scored Spain's second against Morocco after 61 minutes as Spain won Group H with nine points."
+    "Scored Spain's second against Morocco after 61 minutes as Spain won Group H with nine points.",
+    "Scored Spain's fourth goal against Uzbekistan in the round of 32, after 83 minutes."
    ],
-   "next": "Follow him against Uzbekistan in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal in the round of 32.",
-   "down": "No shot on target in the round of 32."
+   "next": "Follow him against Republic of Ireland in the round of 16, on 3 or 4 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "role": "",
@@ -1357,9 +1368,9 @@
    "facts": [
     "Two goals in the second half of Spain's 15-0 win over Fiji."
    ],
-   "next": "Follow him against Uzbekistan in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal in the round of 32.",
-   "down": "No shot on target in the round of 32."
+   "next": "Follow him against Republic of Ireland in the round of 16, on 3 or 4 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "role": "Midfielder",
@@ -1375,9 +1386,9 @@
     "Scored Italy's second against Côte d'Ivoire with a direct free kick after 70 minutes, the goal that decided the match.",
     "Midfielder at Atalanta, one of two players born in 2010 in Italy's squad."
    ],
-   "next": "Follow him against Tajikistan in the round of 32: Monday 30 November, 15:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "Follow him against Belgium in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "role": "Full-back",
@@ -1392,9 +1403,9 @@
    "facts": [
     "Full-back who scored the only goal against Tanzania, a first-time shot after 15 minutes that put Brazil into the round of 32."
    ],
-   "next": "Follow him against Mozambique in the round of 32: Monday 30 November, 16:00 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "Follow him against Morocco in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "role": "",
@@ -1409,9 +1420,9 @@
    "facts": [
     "Scored twice from close range in six minutes as Mexico beat Cameroon 4-0."
    ],
-   "next": "Follow him against Argentina in the round of 32: Monday 30 November, 18:00 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "role": "",
@@ -1426,9 +1437,9 @@
    "facts": [
     "FIFA Player of the Match against Cameroon; opened the scoring six minutes after half-time in the 4-0 win."
    ],
-   "next": "Follow him against Argentina in the round of 32: Monday 30 November, 18:00 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
   },
   {
    "role": "Forward",
@@ -1445,9 +1456,9 @@
     "Scored twice, after 6 and 26 minutes, as Ireland beat Tanzania 3-1 and finished second in Group I.",
     "Scored a first-half hat-trick against Slovakia that sent Ireland to the World Cup."
    ],
-   "next": "Follow him against Côte d'Ivoire in the round of 32: Monday 30 November, 17:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "Follow him against Spain in the round of 16, on 3 or 4 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   },
   {
    "role": "Goalkeeper",
@@ -1601,9 +1612,9 @@
     "Opened the scoring after 18 minutes in the 2-2 draw with Australia, the Group C winners."
    ],
    "fed": "WATCHLIST",
-   "next": "Follow him against Brazil in the round of 32: Monday 30 November, 16:00 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "No minutes in the round of 32.",
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament.",
    "nation": "mozambique"
   },
   {
@@ -1630,9 +1641,9 @@
    "facts": [
     "FIFA Player of the Match against Jamaica: two goals before half-time, after 44 minutes and in the sixth minute of added time, in the 3-1 win that took Côte d'Ivoire into the round of 32."
    ],
-   "next": "Follow him against Republic of Ireland in the round of 32: Monday 30 November, 17:30 Doha time.",
-   "up": "A goal in the round of 32.",
-   "down": "No shot on target in the round of 32.",
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament.",
    "role": "",
    "club": "",
    "shirt": "",
@@ -1645,9 +1656,9 @@
    "facts": [
     "Opened the scoring against Jamaica after 27 minutes, his first goal of the tournament."
    ],
-   "next": "Follow him against Republic of Ireland in the round of 32: Monday 30 November, 17:30 Doha time.",
-   "up": "A second goal in the round of 32.",
-   "down": "No goal involvement in the round of 32.",
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament.",
    "role": "",
    "club": "",
    "shirt": "",
@@ -1677,9 +1688,9 @@
    "facts": [
     "FIFA Player of the Match against Cuba: a hat-trick, starting with a penalty after 18 minutes, as Croatia won 7-0 and took Group F."
    ],
-   "next": "Follow him against Uruguay in the round of 32: Monday 30 November, 15:30 Doha time.",
-   "up": "A goal in the round of 32.",
-   "down": "No shot on target in the round of 32.",
+   "next": "Follow him in the round of 16, on 3 or 4 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16.",
    "role": "",
    "club": "",
    "shirt": "",
@@ -1694,9 +1705,9 @@
    "facts": [
     "Two goals in the 7-0 win over Cuba, after 36 and 58 minutes."
    ],
-   "next": "Follow him against Uruguay in the round of 32: Monday 30 November, 15:30 Doha time.",
-   "up": "A goal in the round of 32.",
-   "down": "No shot on target in the round of 32.",
+   "next": "Follow him in the round of 16, on 3 or 4 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16.",
    "role": "",
    "club": "",
    "shirt": "",
@@ -1745,9 +1756,9 @@
    "facts": [
     "Two goals in three minutes, after 15 and 18, in Belgium's 6-0 win over New Zealand."
    ],
-   "next": "Follow him against Saudi Arabia in the round of 32: Monday 30 November, 16:30 Doha time.",
-   "up": "A goal in the round of 32.",
-   "down": "No shot on target in the round of 32.",
+   "next": "Follow him against Italy in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16.",
    "role": "",
    "club": "",
    "shirt": "",
@@ -1760,11 +1771,12 @@
    "flag": "be",
    "name": "Jelle Driessen",
    "facts": [
-    "FIFA Player of the Match against New Zealand; scored Belgium's sixth goal after 51 minutes."
+    "FIFA Player of the Match against New Zealand; scored Belgium's sixth goal after 51 minutes.",
+    "FIFA Player of the Match again as Belgium beat Saudi Arabia 2-0 in the round of 32; scored from close range after 34 minutes."
    ],
-   "next": "Follow him against Saudi Arabia in the round of 32: Monday 30 November, 16:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32.",
+   "next": "Follow him against Italy in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16.",
    "role": "",
    "club": "",
    "shirt": "",
@@ -1779,9 +1791,9 @@
    "facts": [
     "FIFA Player of the Match in the 3-1 win over Uzbekistan, as Italy won Group E with three wins from three."
    ],
-   "next": "Follow him against Tajikistan in the round of 32: Monday 30 November, 15:30 Doha time.",
-   "up": "Another standout display in the round of 32.",
-   "down": "Little influence in the round of 32.",
+   "next": "Follow him against Belgium in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16.",
    "role": "",
    "club": "",
    "shirt": "",
@@ -1795,11 +1807,12 @@
    "name": "Ebrima Tunkara",
    "facts": [
     "Scored Spain's first goal against Morocco after 18 minutes; Spain won Group H with three wins from three.",
-    "Named Player of the Tournament at the 2026 Under-17 EURO by UEFA."
+    "Named Player of the Tournament at the 2026 Under-17 EURO by UEFA.",
+    "Two goals against Uzbekistan in the round of 32: he beat two defenders to open the scoring after 19 minutes, then scored a penalty in first-half added time."
    ],
-   "next": "Follow him against Uzbekistan in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal in the round of 32.",
-   "down": "No shot on target in the round of 32.",
+   "next": "Follow him against Republic of Ireland in the round of 16, on 3 or 4 December.",
+   "up": "A goal in the round of 16.",
+   "down": "No shot on target in the round of 16.",
    "role": "",
    "club": "",
    "shirt": "",
@@ -1914,9 +1927,109 @@
    "facts": [
     "Started and finished a solo move for the only goal against Montenegro after 32 minutes, the win that put Chile top of Group J."
    ],
-   "next": "Follow him against Morocco in the round of 32: Monday 30 November, 18:30 Doha time.",
-   "up": "A goal or assist in the round of 32.",
-   "down": "Little influence in the round of 32."
+   "next": "His tournament is over: follow his progress at club level from here.",
+   "up": "Regular minutes for his club after the tournament.",
+   "down": "Few minutes for his club after the tournament."
+  },
+  {
+   "id": "anas-el-khazri",
+   "nation": "morocco",
+   "name": "Anas El Khazri",
+   "role": "",
+   "club": "",
+   "shirt": "",
+   "facts": [
+    "Put Morocco ahead for good against Chile in the round of 32, a low curling shot just before half-time from Adam Soudi's pass."
+   ],
+   "fed": "WATCHLIST",
+   "next": "Follow him against Brazil in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
+  },
+  {
+   "id": "lucas-emanuel",
+   "country": "Brazil",
+   "code": "BRA",
+   "flag": "br",
+   "name": "Lucas Emanuel",
+   "role": "",
+   "club": "",
+   "shirt": "",
+   "fed": "WATCHLIST",
+   "facts": [
+    "Came off the bench and scored twice, after 85 minutes and in added time, as Brazil beat Mozambique 5-0 in the round of 32."
+   ],
+   "next": "Follow him against Morocco in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
+  },
+  {
+   "id": "joao-couto",
+   "country": "Brazil",
+   "code": "BRA",
+   "flag": "br",
+   "name": "João Couto",
+   "role": "",
+   "club": "",
+   "shirt": "",
+   "fed": "WATCHLIST",
+   "facts": [
+    "FIFA Player of the Match as Brazil beat Mozambique 5-0 in the round of 32; scored the second goal after 64 minutes, finishing a counter-attack."
+   ],
+   "next": "Follow him against Morocco in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
+  },
+  {
+   "id": "darragh-brunton",
+   "country": "Republic of Ireland",
+   "code": "IRL",
+   "flag": "ie",
+   "name": "Darragh Brunton",
+   "role": "Goalkeeper",
+   "club": "St Patrick's Athletic",
+   "shirt": "",
+   "fed": "WATCHLIST",
+   "facts": [
+    "Kept a clean sheet against Côte d'Ivoire in the round of 32, then saved two penalties as Ireland won the shoot-out 4-2."
+   ],
+   "next": "Follow him against Spain in the round of 16, on 3 or 4 December.",
+   "up": "Another clean sheet in the round of 16.",
+   "down": "Conceding early in the round of 16."
+  },
+  {
+   "id": "alan-alcaraz",
+   "country": "Argentina",
+   "code": "ARG",
+   "flag": "ar",
+   "name": "Alan Alcaraz",
+   "role": "",
+   "club": "",
+   "shirt": "",
+   "fed": "WATCHLIST",
+   "facts": [
+    "Scored Argentina's second goal after 63 minutes against Mexico in the round of 32, then set up the third and fourth in a 4-1 win."
+   ],
+   "next": "Follow him in the round of 16, on 3 or 4 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
+  },
+  {
+   "id": "davide-rigo",
+   "country": "Italy",
+   "code": "ITA",
+   "flag": "it",
+   "name": "Davide Rigo",
+   "role": "",
+   "club": "",
+   "shirt": "",
+   "fed": "WATCHLIST",
+   "facts": [
+    "FIFA Player of the Match as Italy, the European champions, beat Tajikistan 3-0 in the round of 32; opened the scoring after 22 minutes."
+   ],
+   "next": "Follow him against Belgium in the round of 16: Thursday 3 December.",
+   "up": "A goal or assist in the round of 16.",
+   "down": "Little influence in the round of 16."
   }
  ]
 }
