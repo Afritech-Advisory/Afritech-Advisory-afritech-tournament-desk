@@ -43,7 +43,7 @@
   {
    "id": "ziad-saudi",
    "nation": "egypt",
-   "name": "Ziad Saudi",
+   "name": "Ziad Soudi",
    "role": "Forward",
    "club": "",
    "shirt": "14",
@@ -111,7 +111,7 @@
   {
    "id": "chausson-nhabanga",
    "nation": "mozambique",
-   "name": "Chausson Nhabanga",
+   "name": "Chauson Nhabanga",
    "role": "Midfielder",
    "club": "",
    "shirt": "10",
@@ -304,7 +304,7 @@
   {
    "id": "e-sadio",
    "nation": "senegal",
-   "name": "E. Sadio",
+   "name": "Emile Sadio",
    "role": "Midfielder",
    "club": "",
    "shirt": "",
@@ -390,7 +390,7 @@
    "country": "Tajikistan",
    "code": "TJK",
    "flag": "tj",
-   "name": "A. Makhtumov",
+   "name": "Asadbek Makhtumov",
    "role": "Forward",
    "club": "",
    "shirt": "",
@@ -407,7 +407,7 @@
    "country": "Cuba",
    "code": "CUB",
    "flag": "cu",
-   "name": "Y. González Jiménez",
+   "name": "Yojanny González Jiménez",
    "role": "Forward",
    "club": "",
    "shirt": "",
@@ -697,7 +697,7 @@
    "country": "Korea Republic",
    "code": "KOR",
    "flag": "kr",
-   "name": "Kim Ji-woo",
+   "name": "Kim Jiwoo",
    "facts": [
     "Hat-trick in the 6-0 win over New Caledonia, after scoring against Uganda in the opener.",
     "Four goals in two matches."
@@ -734,7 +734,7 @@
    "country": "Saudi Arabia",
    "code": "KSA",
    "flag": "sa",
-   "name": "Shaman Al-Qahtani",
+   "name": "Shaman Alkahtani",
    "facts": [
     "Scored the only goal as Saudi Arabia beat France 1-0, after 73 minutes."
    ],
@@ -751,7 +751,7 @@
    "country": "Greece",
    "code": "GRE",
    "flag": "gr",
-   "name": "Papasarafianos",
+   "name": "Sarafianos Papasarafianos",
    "facts": [
     "Scored Greece's winner against Panama in the fifth minute of added time; Greece are through to the round of 32."
    ],
@@ -1241,7 +1241,7 @@
    "shirt": "",
    "facts": [
     "Started in defence against China PR and crossed for Rami Lougmani's equaliser in the ninth minute of added time.",
-    "Set up two goals in the 4-1 win over Chile in the round of 32: Rami Lougmani's equaliser and Anas El Khazri's goal before half-time."
+    "Set up two goals in the 4-1 win over Chile in the round of 32: Rami Lougmani's equaliser and Anass El Khazri's goal before half-time."
    ],
    "fed": "WATCHLIST",
    "next": "Follow him against Brazil in the round of 16: Thursday 3 December.",
@@ -1442,7 +1442,7 @@
    "down": "Few minutes for his club after the tournament."
   },
   {
-   "role": "Forward",
+   "role": "Midfielder",
    "club": "Cork City",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1559,7 +1559,7 @@
   },
   {
    "id": "junior-ofoyirwoth",
-   "name": "Junior Ofoyirwoth",
+   "name": "Junior Ofoyrwth",
    "role": "Forward",
    "club": "Masaka Sunshine FC",
    "shirt": "",
@@ -1934,7 +1934,7 @@
   {
    "id": "anas-el-khazri",
    "nation": "morocco",
-   "name": "Anas El Khazri",
+   "name": "Anass El Khazri",
    "role": "Forward",
    "club": "",
    "shirt": "",

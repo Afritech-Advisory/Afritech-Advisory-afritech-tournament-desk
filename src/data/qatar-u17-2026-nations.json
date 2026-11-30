@@ -53,7 +53,7 @@
       {
        "min": "71'",
        "team": "Egypt",
-       "who": "Ziad Saudi",
+       "who": "Ziad Soudi",
        "how": "Strike from outside the box",
        "t": 98,
        "s": 88,
@@ -67,8 +67,8 @@
        ]
       }
      ],
-     "story": "Egypt played from the 23rd minute with ten men and still pulled a goal back: Ziad Saudi's strike from distance, with the keeper at full stretch. Captain Ahmed Safwat started in midfield.",
-     "scout": "Saudi's goal is the clip clubs will ask for: a clean strike under pressure, in a match Egypt were chasing a man down.",
+     "story": "Egypt played from the 23rd minute with ten men and still pulled a goal back: Ziad Soudi's strike from distance, with the keeper at full stretch. Captain Ahmed Safwat started in midfield.",
+     "scout": "Soudi's goal is the clip clubs will ask for: a clean strike under pressure, in a match Egypt were chasing a man down.",
      "keyNumbers": [
       [
        "67",
@@ -80,7 +80,7 @@
       ],
       [
        "71'",
-       "Ziad Saudi's goal from distance"
+       "Ziad Soudi's goal from distance"
       ],
       [
        "0",
@@ -94,7 +94,7 @@
       },
       {
        "h": "Still a threat with ten men",
-       "p": "Ziad Saudi's strike from outside the box at 71 minutes kept the match alive. A clean finish under pressure, chasing the game a man down, is exactly the kind of moment clubs ask to see."
+       "p": "Ziad Soudi's strike from outside the box at 71 minutes kept the match alive. A clean finish under pressure, chasing the game a man down, is exactly the kind of moment clubs ask to see."
       },
       {
        "h": "What it means for the group",
@@ -102,7 +102,7 @@
       }
      ],
      "decisions": {
-      "scouts": "Ziad Saudi moved up: a long-range goal while Egypt were a man down. Still to check: what he does when Egypt have the ball and the lead, in the round of 32.",
+      "scouts": "Ziad Soudi moved up: a long-range goal while Egypt were a man down. Still to check: what he does when Egypt have the ball and the lead, in the round of 32.",
       "coaches": "Greece scored twice in eight minutes once they had the extra player. A side down to ten men has to protect the first ten minutes after the break.",
       "directors": "Losing a player after 23 minutes cost Egypt the match, not the level of play: discipline is the gap to close before the knockout rounds."
      }
@@ -635,7 +635,7 @@
        "min": "45'",
        "team": "Senegal",
        "who": "Sega Mbodji",
-       "how": "Assist E. Sadio",
+       "how": "Assist Emile Sadio",
        "type": "Open play",
        "pid": "sega-mbodji",
        "apid": "e-sadio",
@@ -1578,7 +1578,7 @@
       {
        "min": "44'",
        "team": "Morocco",
-       "who": "Anas El Khazri",
+       "who": "Anass El Khazri",
        "type": "Open play",
        "how": "A low curling shot just before half-time, Adam Soudi's second assist",
        "pid": "anas-el-khazri",
@@ -1600,7 +1600,7 @@
        "pid": "ibrahim-rabbaj"
       }
      ],
-     "story": "Chile, winners of Group J, led after eight minutes through Amaro Pérez. Rami Lougmani levelled after 22 minutes, Chile went down to ten men after 37, and Anas El Khazri put Morocco ahead before half-time. Ismail El Aoud and Ibrahim Rabbaj made it 4-1 in the second half. Morocco meet Brazil in the round of 16.",
+     "story": "Chile, winners of Group J, led after eight minutes through Amaro Pérez. Rami Lougmani levelled after 22 minutes, Chile went down to ten men after 37, and Anass El Khazri put Morocco ahead before half-time. Ismail El Aoud and Ibrahim Rabbaj made it 4-1 in the second half. Morocco meet Brazil in the round of 16.",
      "keyNumbers": [
       [
        "4",
@@ -1622,7 +1622,7 @@
       },
       {
        "h": "The red card and the turn",
-       "p": "Chile lost a player to a red card after 37 minutes. Anas El Khazri's low curling shot just before half-time, again set up by Adam Soudi, put Morocco ahead."
+       "p": "Chile lost a player to a red card after 37 minutes. Anass El Khazri's low curling shot just before half-time, again set up by Adam Soudi, put Morocco ahead."
       },
       {
        "h": "Goals spread across the team",
@@ -1633,9 +1633,9 @@
        "p": "Morocco meet Brazil in the round of 16 on Thursday 3 December. Brazil beat Mozambique 5-0 earlier the same day."
       }
      ],
-     "scout": "Adam Soudi (two assists) and Anas El Khazri (the winning goal) are the names to add after this match; Rami Lougmani, Ismail El Aoud and Ibrahim Rabbaj all scored again. Follow them against Brazil on 3 December.",
+     "scout": "Adam Soudi (two assists) and Anass El Khazri (the winning goal) are the names to add after this match; Rami Lougmani, Ismail El Aoud and Ibrahim Rabbaj all scored again. Follow them against Brazil on 3 December.",
      "decisions": {
-      "scouts": "Adam Soudi set up two goals and Anas El Khazri scored the winner. Follow both against Brazil on 3 December.",
+      "scouts": "Adam Soudi set up two goals and Anass El Khazri scored the winner. Follow both against Brazil on 3 December.",
       "coaches": "Morocco came from a goal down and used the extra player well: three more goals after Chile's red card.",
       "directors": "Five different players involved in four goals: Morocco's depth is the story of their tournament so far."
      }
@@ -2490,7 +2490,7 @@
        "min": "4'",
        "team": "Mozambique",
        "who": "Khensane Machel",
-       "how": "Finish from the edge of the box after a break; assist Chausson Nhabanga",
+       "how": "Finish from the edge of the box after a break; assist Chauson Nhabanga",
        "t": 17,
        "s": 5,
        "e": 24,
@@ -2901,7 +2901,7 @@
       {
        "min": "84'",
        "team": "Korea Republic",
-       "who": "Kim Ji-woo",
+       "who": "Kim Jiwoo",
        "type": "Open play",
        "pid": "kim-ji-woo",
        "t": 96,
@@ -3087,7 +3087,7 @@
       {
        "min": "52'",
        "team": "Uganda",
-       "who": "Junior Ofoyirwoth",
+       "who": "Junior Ofoyrwth",
        "type": "Open play",
        "pid": "junior-ofoyirwoth"
       },
@@ -3100,7 +3100,7 @@
        "pid": "owen-mukisa"
       }
      ],
-     "story": "Captain Owen Mukisa scored a hat-trick, starting with a sixth-minute penalty, as Uganda beat New Caledonia 6-0 for their first win at a U-17 World Cup. Joseph Dorongin, Isima Magala and Junior Ofoyirwoth also scored, and Uganda are through to the round of 32.",
+     "story": "Captain Owen Mukisa scored a hat-trick, starting with a sixth-minute penalty, as Uganda beat New Caledonia 6-0 for their first win at a U-17 World Cup. Joseph Dorongin, Isima Magala and Junior Ofoyrwth also scored, and Uganda are through to the round of 32.",
      "keyNumbers": [
       [
        "3",
@@ -3122,7 +3122,7 @@
       },
       {
        "h": "Three goals either side of the break",
-       "p": "Joseph Dorongin scored in first-half added time, Isima Magala straight after the restart and Junior Ofoyirwoth after 52 minutes."
+       "p": "Joseph Dorongin scored in first-half added time, Isima Magala straight after the restart and Junior Ofoyrwth after 52 minutes."
       },
       {
        "h": "What it means for the group",
