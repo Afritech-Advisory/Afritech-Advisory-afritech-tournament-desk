@@ -46,9 +46,9 @@ MONTHS = {
  "pt": {"November": "de novembro", "December": "de dezembro", "Nov": "de nov.", "Dec": "de dez.", "May": "de maio", "June": "de junho"},
 }
 ROLES = {
- "fr": {"Striker": "Attaquant", "Winger": "Ailier", "Midfielder": "Milieu de terrain", "Central midfielder": "Milieu central", "Attacking midfielder": "Milieu offensif", "Forward": "Attaquant", "Goalkeeper": "Gardien", "Centre back": "Défenseur central", "Full back": "Latéral"},
- "sw": {"Striker": "Mshambuliaji", "Winger": "Winga", "Midfielder": "Kiungo", "Central midfielder": "Kiungo wa kati", "Attacking midfielder": "Kiungo mshambuliaji", "Forward": "Mshambuliaji", "Goalkeeper": "Kipa", "Centre back": "Beki wa kati", "Full back": "Beki wa pembeni"},
- "pt": {"Striker": "Centroavante", "Winger": "Ponta", "Midfielder": "Meio-campista", "Central midfielder": "Meio-campista central", "Attacking midfielder": "Meia ofensivo", "Forward": "Atacante", "Goalkeeper": "Goleiro", "Centre back": "Zagueiro", "Full back": "Lateral"},
+ "fr": {"Striker": "Attaquant", "Winger": "Ailier", "Midfielder": "Milieu de terrain", "Central midfielder": "Milieu central", "Attacking midfielder": "Milieu offensif", "Forward": "Attaquant", "Goalkeeper": "Gardien", "Centre back": "Défenseur central", "Full back": "Latéral", "Full-back": "Latéral"},
+ "sw": {"Striker": "Mshambuliaji", "Winger": "Winga", "Midfielder": "Kiungo", "Central midfielder": "Kiungo wa kati", "Attacking midfielder": "Kiungo mshambuliaji", "Forward": "Mshambuliaji", "Goalkeeper": "Kipa", "Centre back": "Beki wa kati", "Full back": "Beki wa pembeni", "Full-back": "Beki wa pembeni"},
+ "pt": {"Striker": "Centroavante", "Winger": "Ponta", "Midfielder": "Meio-campista", "Central midfielder": "Meio-campista central", "Attacking midfielder": "Meia ofensivo", "Forward": "Atacante", "Goalkeeper": "Goleiro", "Centre back": "Zagueiro", "Full back": "Lateral", "Full-back": "Lateral"},
 }
 
 T = {  # phrase templates; {c}/{c2} = team, {n}/{m} = numbers or minutes, {x} = kept as is

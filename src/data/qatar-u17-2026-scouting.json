@@ -44,7 +44,7 @@
    "id": "ziad-saudi",
    "nation": "egypt",
    "name": "Ziad Saudi",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "14",
    "facts": [
@@ -112,7 +112,7 @@
    "id": "chausson-nhabanga",
    "nation": "mozambique",
    "name": "Chausson Nhabanga",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "10",
    "facts": [
@@ -127,7 +127,7 @@
    "id": "joaquim-mubai",
    "nation": "mozambique",
    "name": "Joaquim Mubai",
-   "role": "",
+   "role": "Midfielder",
    "club": "Costa do Sol",
    "shirt": "",
    "facts": [
@@ -177,7 +177,7 @@
    "id": "ismail-el-aoud",
    "nation": "morocco",
    "name": "Ismail El Aoud",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -194,7 +194,7 @@
    "id": "ibrahim-rabbaj",
    "nation": "morocco",
    "name": "Ibrahim Rabbaj",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -211,7 +211,7 @@
    "id": "imran-talai",
    "nation": "morocco",
    "name": "Imran Talai",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "facts": [
@@ -226,7 +226,7 @@
    "id": "rami-lougmani",
    "nation": "morocco",
    "name": "Rami Lougmani",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -243,7 +243,7 @@
    "id": "mohamed-zinbi",
    "nation": "morocco",
    "name": "Mohamed Zinbi",
-   "role": "",
+   "role": "Full-back",
    "club": "",
    "shirt": "",
    "facts": [
@@ -258,7 +258,7 @@
    "id": "halidou-maiga",
    "nation": "mali",
    "name": "Halidou Maiga",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "facts": [
@@ -273,7 +273,7 @@
    "id": "makan-sacko",
    "nation": "mali",
    "name": "Makan Sacko",
-   "role": "",
+   "role": "Full-back",
    "club": "",
    "shirt": "",
    "facts": [
@@ -289,7 +289,7 @@
    "id": "sega-mbodji",
    "nation": "senegal",
    "name": "Sega Mbodji",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -305,7 +305,7 @@
    "id": "e-sadio",
    "nation": "senegal",
    "name": "E. Sadio",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "facts": [
@@ -340,7 +340,7 @@
    "code": "KOR",
    "flag": "kr",
    "name": "Kim Jiho",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "facts": [
@@ -357,7 +357,7 @@
    "code": "FRA",
    "flag": "fr",
    "name": "Loan Merrifield",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -374,7 +374,7 @@
    "code": "KSA",
    "flag": "sa",
    "name": "Faris Bu Shaqraa",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -391,7 +391,7 @@
    "code": "TJK",
    "flag": "tj",
    "name": "A. Makhtumov",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -408,7 +408,7 @@
    "code": "CUB",
    "flag": "cu",
    "name": "Y. González Jiménez",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -472,7 +472,7 @@
    "fed": "WATCHLIST"
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -489,7 +489,7 @@
    "down": "Few minutes for his club after the tournament."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -504,7 +504,7 @@
    "down": "Few minutes for his club after the tournament."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "Fiorentina",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -522,7 +522,7 @@
    "down": "Little influence in the round of 16."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "Granada",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -540,7 +540,7 @@
    "down": "Little influence in the round of 16."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -556,7 +556,7 @@
    "down": "No minutes in the next youth international window."
   },
   {
-   "role": "",
+   "role": "Centre back",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -571,7 +571,7 @@
    "down": "Little influence in the round of 32."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -589,7 +589,7 @@
    "down": "Kept quiet by Venezuela."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -604,7 +604,7 @@
    "down": "No minutes in the next youth international window."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -622,7 +622,7 @@
    "down": "Little influence in the round of 32."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -639,7 +639,7 @@
    "down": "Little influence in the round of 32."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -656,7 +656,7 @@
    "down": "Little influence in the round of 32."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -673,7 +673,7 @@
    "down": "Little influence in the round of 16."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -689,7 +689,7 @@
    "down": "No shot on target in the round of 32."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -707,7 +707,7 @@
    "down": "No goal involvement in the round of 32."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -726,7 +726,7 @@
    "down": "Few minutes for his club after the tournament."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -743,7 +743,7 @@
    "down": "Few minutes for his club after the tournament."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -760,7 +760,7 @@
    "down": "No goal involvement in the round of 32."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -780,7 +780,7 @@
    "down": "Little influence in the round of 16."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -813,7 +813,7 @@
    "down": "Less influence in the round of 32."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -828,7 +828,7 @@
    "down": "Little influence in the round of 32."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -843,7 +843,7 @@
    "down": "Little influence in the round of 32."
   },
   {
-   "role": "",
+   "role": "Full-back",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -858,7 +858,7 @@
    "down": "Little influence in the round of 32."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -873,7 +873,7 @@
    "down": "No minutes in the next youth international window."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -888,7 +888,7 @@
    "down": "No minutes in the next youth international window."
   },
   {
-   "role": "",
+   "role": "Centre back",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -906,7 +906,7 @@
    "down": "Few minutes for his club after the tournament."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -923,7 +923,7 @@
    "down": "Few minutes for his club after the tournament."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -941,7 +941,7 @@
    "down": "Little influence in the round of 16."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -975,7 +975,7 @@
    "down": "Little influence in the round of 32."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1011,7 +1011,7 @@
    "down": "Few minutes for his club after the tournament."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1065,7 +1065,7 @@
    "id": "ibrahima-dione",
    "nation": "senegal",
    "name": "Ibrahima Dione",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1080,7 +1080,7 @@
    "id": "mouhamed-faye",
    "nation": "senegal",
    "name": "Mouhamed Faye",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1095,7 +1095,7 @@
    "id": "sidy-barhama-ndiaye",
    "nation": "senegal",
    "name": "Sidy Barhama Ndiaye",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1111,7 +1111,7 @@
    "id": "ibrahima-konte",
    "nation": "senegal",
    "name": "Ibrahima Konté",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1127,7 +1127,7 @@
    "id": "el-hadji-sow",
    "nation": "senegal",
    "name": "El Hadji Sow",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1142,7 +1142,7 @@
    "id": "maurice-biaye",
    "nation": "senegal",
    "name": "Maurice Biaye",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1157,7 +1157,7 @@
    "id": "djigui-koita",
    "nation": "mali",
    "name": "Djigui Koïta",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1173,7 +1173,7 @@
    "id": "yaya-niang",
    "nation": "mali",
    "name": "Yaya Niang",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1188,7 +1188,7 @@
    "id": "harafat-diabate",
    "nation": "cote-divoire",
    "name": "Harafat Diabaté",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1205,7 +1205,7 @@
    "code": "CHN",
    "flag": "cn",
    "name": "Zhao Songyuan",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1221,7 +1221,7 @@
    "id": "jerome-albis",
    "nation": "senegal",
    "name": "Jérome Albis",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1236,7 +1236,7 @@
    "id": "adam-soudi",
    "nation": "morocco",
    "name": "Adam Soudi",
-   "role": "",
+   "role": "Centre back",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1252,7 +1252,7 @@
    "id": "issiaka-kone",
    "nation": "mali",
    "name": "Issiaka Koné",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1264,7 +1264,7 @@
    "down": "Little influence in the round of 32."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1283,7 +1283,7 @@
    "down": "Few minutes for his club after the tournament."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1319,7 +1319,7 @@
    "down": "Little influence in the round of 16."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "FC Barcelona",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1337,7 +1337,7 @@
    "down": "Little influence in the round of 16."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1356,7 +1356,7 @@
    "down": "Little influence in the round of 16."
   },
   {
-   "role": "",
+   "role": "Centre back",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1408,7 +1408,7 @@
    "down": "Little influence in the round of 16."
   },
   {
-   "role": "",
+   "role": "Full-back",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1425,7 +1425,7 @@
    "down": "Few minutes for his club after the tournament."
   },
   {
-   "role": "",
+   "role": "Centre back",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1514,7 +1514,7 @@
   {
    "id": "owen-mukisa",
    "name": "Owen Mukisa",
-   "role": "",
+   "role": "Forward",
    "club": "Vipers SC",
    "shirt": "10",
    "facts": [
@@ -1530,7 +1530,7 @@
   {
    "id": "joseph-dorongin",
    "name": "Joseph Dorongin",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "9",
    "facts": [
@@ -1545,7 +1545,7 @@
   {
    "id": "isima-magala",
    "name": "Isima Magala",
-   "role": "",
+   "role": "Midfielder",
    "club": "Masaka Sunshine FC",
    "shirt": "",
    "facts": [
@@ -1560,7 +1560,7 @@
   {
    "id": "junior-ofoyirwoth",
    "name": "Junior Ofoyirwoth",
-   "role": "",
+   "role": "Forward",
    "club": "Masaka Sunshine FC",
    "shirt": "",
    "facts": [
@@ -1575,7 +1575,7 @@
   {
    "id": "youssef-abdullah",
    "name": "Youssef Abdullah",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "21",
    "facts": [
@@ -1590,7 +1590,7 @@
   {
    "id": "mohamed-gamal",
    "name": "Mohamed Gamal",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "7",
    "facts": [
@@ -1605,7 +1605,7 @@
   {
    "id": "nhampule-junior",
    "name": "Nhampule Junior",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1620,7 +1620,7 @@
   {
    "id": "konstantinos-souvlatzis",
    "name": "Konstantinos Souvlatzis",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1644,7 +1644,7 @@
    "next": "His tournament is over: follow his progress at club level from here.",
    "up": "Regular minutes for his club after the tournament.",
    "down": "Few minutes for his club after the tournament.",
-   "role": "",
+   "role": "Centre back",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST"
@@ -1659,7 +1659,7 @@
    "next": "His tournament is over: follow his progress at club level from here.",
    "up": "Regular minutes for his club after the tournament.",
    "down": "Few minutes for his club after the tournament.",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST"
@@ -1674,7 +1674,7 @@
    "next": "Follow him against the Dominican Republic in the round of 32: Tuesday 1 December, 15:30 Doha time.",
    "up": "A second goal in the round of 32.",
    "down": "No shot on target in the round of 32.",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST"
@@ -1691,7 +1691,7 @@
    "next": "Follow him in the round of 16, on 3 or 4 December.",
    "up": "A goal or assist in the round of 16.",
    "down": "Little influence in the round of 16.",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST"
@@ -1708,7 +1708,7 @@
    "next": "Follow him in the round of 16, on 3 or 4 December.",
    "up": "A goal or assist in the round of 16.",
    "down": "Little influence in the round of 16.",
-   "role": "",
+   "role": "Centre back",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST"
@@ -1725,7 +1725,7 @@
    "next": "Follow him against Serbia in the round of 32: Tuesday 1 December, 16:30 Doha time.",
    "up": "A goal in the round of 32.",
    "down": "No shot on target in the round of 32.",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST"
@@ -1742,7 +1742,7 @@
    "next": "Follow him against Serbia in the round of 32: Tuesday 1 December, 16:30 Doha time.",
    "up": "A goal in the round of 32.",
    "down": "No shot on target in the round of 32.",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST"
@@ -1759,7 +1759,7 @@
    "next": "Follow him against Italy in the round of 16: Thursday 3 December.",
    "up": "A goal or assist in the round of 16.",
    "down": "Little influence in the round of 16.",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST"
@@ -1777,7 +1777,7 @@
    "next": "Follow him against Italy in the round of 16: Thursday 3 December.",
    "up": "A goal or assist in the round of 16.",
    "down": "Little influence in the round of 16.",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST"
@@ -1813,13 +1813,13 @@
    "next": "Follow him against Republic of Ireland in the round of 16, on 3 or 4 December.",
    "up": "A goal in the round of 16.",
    "down": "No shot on target in the round of 16.",
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST"
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1849,7 +1849,7 @@
    "down": "No minutes in the next youth international window."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1864,7 +1864,7 @@
    "down": "Little influence in the round of 32."
   },
   {
-   "role": "",
+   "role": "Midfielder",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1881,7 +1881,7 @@
    "down": "Little influence in the round of 32."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1898,7 +1898,7 @@
    "down": "Little influence in the round of 32."
   },
   {
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1915,7 +1915,7 @@
    "down": "Little influence in the round of 32."
   },
   {
-   "role": "",
+   "role": "Full-back",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -1935,7 +1935,7 @@
    "id": "anas-el-khazri",
    "nation": "morocco",
    "name": "Anas El Khazri",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "facts": [
@@ -1952,7 +1952,7 @@
    "code": "BRA",
    "flag": "br",
    "name": "Lucas Emanuel",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -2003,7 +2003,7 @@
    "code": "ARG",
    "flag": "ar",
    "name": "Alan Alcaraz",
-   "role": "",
+   "role": "Forward",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
@@ -2020,7 +2020,7 @@
    "code": "ITA",
    "flag": "it",
    "name": "Davide Rigo",
-   "role": "",
+   "role": "Full-back",
    "club": "",
    "shirt": "",
    "fed": "WATCHLIST",
