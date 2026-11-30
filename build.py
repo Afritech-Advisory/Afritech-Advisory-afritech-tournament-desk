@@ -35,6 +35,9 @@ for out, html in pages_n.items():
     built[out] = sitebar.inject(html, "desk", "desk")
 for out, html in commission.build(root, fonts, emblem, flags).items():
     built[out] = sitebar.inject(html, "desk", "desk")
+# Match motion cards (Andrew, 29 Nov 2026): score and key numbers count up once, goals-by-half bars fill.
+import motion
+built = {k: (v.replace("</style>", motion.CSS + "</style>", 1).replace("</body>", motion.JS + "</body>", 1) if 'class="mo-sc"' in v else v) for k, v in built.items()}
 # Findable on Google, unattractive to AI crawlers and copycats (Andrew, 26 Nov 2026): every page asks not to be used for AI.
 ROBOTS = '<meta name="robots" content="index,follow,noai,noimageai">'
 built = {k: (v if ROBOTS in v else v.replace("</head>", ROBOTS + "</head>", 1)) for k, v in built.items()}

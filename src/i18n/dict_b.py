@@ -1,5 +1,9 @@
 # (English, French, Kiswahili, Brazilian Portuguese) — part B: nation pages, match reports, scout cards
 E = [
+('Goals by half', 'Buts par mi-temps', 'Mabao kwa kipindi', 'Gols por tempo'),
+('First half', 'Première mi-temps', 'Kipindi cha kwanza', 'Primeiro tempo'),
+('Second half', 'Deuxième mi-temps', 'Kipindi cha pili', 'Segundo tempo'),
+('↻ Replay', '↻ Revoir', '↻ Rudia', '↻ Ver de novo'),
 ('A fast start after the break', 'Un départ rapide après la pause', 'Mwanzo wa kasi baada ya mapumziko', 'Um começo forte depois do intervalo'),
 ('A first U-17 World Cup, and Brazil in the group. Few clubs have seen these players live, including 14-year-old Dismas Athanasi, the youngest player at the tournament and top scorer at the U-17 AFCON. The Serengeti Boys open against Costa Rica on Saturday 21 November, 16:00 Doha time.', 'Une première Coupe du monde U-17, avec le Brésil dans le groupe. Peu de clubs ont vu ces joueurs en direct, dont Dismas Athanasi, 14 ans, plus jeune joueur du tournoi et meilleur buteur de la CAN U-17. Les Serengeti Boys débutent contre le Costa Rica le samedi 21 novembre à 16h00, heure de Doha.', 'Kombe la Dunia U-17 la kwanza, na Brazil kwenye kundi. Vilabu vichache vimewaona wachezaji hawa uwanjani, akiwemo Dismas Athanasi wa miaka 14, mchezaji mdogo zaidi wa mashindano na mfungaji bora wa AFCON U-17. Serengeti Boys wanaanza dhidi ya Costa Rica Jumamosi 21 Novemba, saa 16:00 kwa saa za Doha.', 'Primeira Copa do Mundo Sub-17, com o Brasil no grupo. Poucos clubes viram esses jogadores ao vivo, entre eles Dismas Athanasi, de 14 anos, o mais jovem do torneio e artilheiro da CAN Sub-17. Os Serengeti Boys estreiam contra a Costa Rica no sábado, 21 de novembro, às 16h00 no horário de Doha.'),
 ('A goal against Belgium.', 'Un but contre la Belgique.', 'Bao dhidi ya Ubelgiji.', 'Um gol contra a Bélgica.'),
