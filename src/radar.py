@@ -37,12 +37,17 @@ def minute(g):
 
 
 def pct(values, v, high_good=True):
-    """Percentile 0-10: the share of the group he matches or beats; 0 when there is nothing to count."""
+    """Mid-rank percentile 0-10 against the rest of the group: the share of the others he is ahead of,
+    with ties counted half, so a crowd on the same count no longer lifts a single goal to 9 out of 10.
+    0 when there is nothing to count; 10 only when he is ahead of every other entry."""
     if high_good and v <= 0:
         return 0.0
-    n = len(values)
-    beat = sum(1 for x in values if (x <= v if high_good else x >= v))
-    return round(10 * beat / n, 1)
+    others = len(values) - 1
+    if others <= 0:
+        return 10.0
+    ahead = sum(1 for x in values if (x < v if high_good else x > v))
+    level = sum(1 for x in values if x == v) - 1
+    return round(10 * (ahead + 0.5 * level) / others, 1)
 
 
 def opp(m, name):
@@ -63,6 +68,31 @@ def inv_label(r, kind, name):
 
 # ---------- players ----------
 
+def opp_note(items, team):
+    """Where the involvements came: ', 5 of them against Fiji' when one match holds more than one,
+    otherwise ', against Cuba, Tajikistan and Croatia'."""
+    if not items:
+        return ""
+    per = {}
+    for r, _ in items:
+        o = opp(r["m"], team)
+        per[o] = per.get(o, 0) + 1
+    top = max(per, key=per.get)
+    if per[top] > 1:
+        if per[top] == len(items):
+            mins = [r["g"]["min"].rstrip("'") for r, _ in items]
+            when = f", after {listing(mins, lower=False)} minutes" if len(mins) <= 3 else ""
+            return f", {'both' if len(mins) == 2 else 'all ' + str(len(mins))} against {top}{when}"
+        return f", {per[top]} of them against {top}"
+    if len(items) == 1:
+        return ", against " + at(items[0][0], team)
+    return ", against " + listing(list(per), lower=False)
+
+
+def at(r, team):
+    return f'{opp(r["m"], team)} after {r["g"]["min"].rstrip("\'")} minutes'
+
+
 def player_rows(nd, sd):
     wins = scouting.wins_by_team(nd)
     rows = []
@@ -79,7 +109,12 @@ def player_rows(nd, sd):
         late = [(r, k) for r, k in inv if minute(r["g"]) >= 75]
         raw = [len(inv) / tm, len(goals) / tg, len(assists) / tm, len(dec), len(vw), len(late)]
         behind = [inv, [(r, "Goal") for r in goals], [(r, "Assist") for r in assists], dec, vw, late]
-        rows.append({"p": p, "t": t, "raw": raw, "behind": [[inv_label(r, k, t["name"]) for r, k in b] for b in behind], "tm": tm})
+        last = max(late, key=lambda x: (minute(x[0]["g"]), x[0]["g"]["min"])) if late else None
+        cnt = {"g": len(goals), "a": len(assists), "k": tm, "tg": scouting.team_goals(t, nd), "d": len(dec), "vw": len(vw),
+               "inv_opp": opp_note(inv, t["name"]), "a_opp": opp_note([(r, "Assist") for r in assists], t["name"]),
+               "g_opp": at(goals[0], t["name"]) if goals else "", "i_opp": at(inv[0][0], t["name"]) if inv else "",
+               "late": len(late), "lopp": opp(last[0]["m"], t["name"]) if last else "", "lmin": last[0]["g"]["min"].rstrip("'") if last else ""}
+        rows.append({"p": p, "t": t, "raw": raw, "cnt": cnt, "behind": [[inv_label(r, k, t["name"]) for r, k in b] for b in behind], "tm": tm})
     for i in range(len(P_AXES)):
         col = [r["raw"][i] for r in rows]
         for r in rows:
@@ -131,7 +166,8 @@ def team_rows(nd):
                     pts_back += pts; back_l.append((lab, m["score"]))
         k = len(ms)
         raw = [gf / k, ga / k, (sp / gf) if gf else 0, late, pts_back, cs]
-        rows.append({"n": n, "raw": raw, "k": k, "behind": [gf_l, ga_l, sp_l, late_l, back_l, cs_l]})
+        rows.append({"n": n, "raw": raw, "k": k, "cnt": {"gf": gf, "ga": ga, "sp": sp, "late": late, "pts": pts_back, "cs": cs, "k": k},
+                     "behind": [gf_l, ga_l, sp_l, late_l, back_l, cs_l]})
     for i in range(len(T_AXES)):
         col = [r["raw"][i] for r in rows]
         for r in rows:
@@ -169,7 +205,7 @@ def radar_svg(axes, vals, cmp_vals, title, alt=None):
         x, y = pt(i, 10)
         o.append(f'<line x1="{CX}" y1="{CY}" x2="{x:.1f}" y2="{y:.1f}" stroke="var(--line)" stroke-width="1"/>')
     data_alt = f' data-alt="{",".join(map(str, alt))}"' if alt else ""
-    o.append(f'<polygon class="ra" data-v="{",".join(map(str, cmp_vals))}" data-b="{",".join(map(str, cmp_vals))}"{data_alt} points="{poly(cmp_vals)}" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round"/>')
+    o.append(f'<polygon class="ra" data-v="{",".join(map(str, cmp_vals))}" data-b="{",".join(map(str, cmp_vals))}"{data_alt} points="{poly(cmp_vals)}" fill="none" stroke="var(--cmp)" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round"/>')
     o.append(f'<polygon class="rp" data-v="{",".join(map(str, vals))}" points="{poly(vals)}" fill="var(--teal)" fill-opacity=".28" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/>')
     for i, v in enumerate(vals):
         x, y = pt(i, v)
@@ -205,19 +241,60 @@ def flag(t):
     return f'<i class="fl fl-{E(t["flag"])}" role="img" aria-label="{E(t["name"])} flag"></i>' if t.get("flag") else f'<span class="ccode">{E(t["code"])}</span>'
 
 
-def read_player(v, b):
-    best = max(range(6), key=lambda i: (v[i] - b[i], v[i]))
-    return P_READ[best] if v[best] > b[best] else "Below the board average on every axis so far: one more match changes this picture."
+def pl(n, one, many):
+    return f"{n} {one if n == 1 else many}"
 
 
-P_READ = [
-    "Above the board in output: he is involved in his team's goals more often than most.",
-    "Above the board in finishing share: his team depends on his goals.",
-    "Above the board in creation: he makes goals for others, not only scores them.",
-    "Above the board in decisive goals: he scores when the match is still open.",
-    "Above the board against strong opposition: his numbers came against sides that win.",
-    "Above the board late in matches: he is still decisive after the 75th minute.",
-]
+def inv_words(g, a):
+    parts = ([pl(g, "goal", "goals")] if g else []) + ([pl(a, "assist", "assists")] if a else [])
+    return " and ".join(parts)
+
+
+def listing(labels, lower=True):
+    labels = [x.lower() for x in labels] if lower else list(labels)
+    return labels[0] if len(labels) == 1 else ", ".join(labels[:-1]) + " and " + labels[-1]
+
+
+def best_axis(v, b):
+    """His or its highest-scoring area (gap to the comparison breaks ties), among areas with something to count."""
+    return max((i for i in range(6) if v[i] > 0), key=lambda i: (v[i], v[i] - b[i]))
+
+
+def player_strength(i, c, team):
+    g, a, k = c["g"], c["a"], c["k"]
+    if i == 0:
+        return f"Strongest area, output: {inv_words(g, a)} in {pl(k, 'match', 'matches')} for {team}{c['inv_opp']}."
+    if i == 1:
+        return f"Strongest area, finishing share: {g} of {team}'s {c['tg']} goals" + (f", against {c['g_opp']}." if g == 1 else ".")
+    if i == 2:
+        return f"Strongest area, creation: {pl(a, 'assist', 'assists')} in {pl(k, 'match', 'matches')} for {team}{c['a_opp']}."
+    if i == 3:
+        if g == 1:
+            return f"Strongest area, decisive goals: his only goal, against {c['g_opp']}, levelled the match or put {team} ahead."
+        if c["d"] == g:
+            return f"Strongest area, decisive goals: {'both' if g == 2 else 'all ' + str(g)} of his goals levelled the match or put {team} ahead."
+        return f"Strongest area, decisive goals: {c['d']} of his {g} goals levelled the match or put {team} ahead."
+    if i == 4:
+        n = g + a
+        if n == 1:
+            return f"Strongest area, opposition quality: his only goal involvement, against {c['i_opp']}, came against a side that has won a match here."
+        if c["vw"] == n:
+            return f"Strongest area, opposition quality: {'both' if n == 2 else 'all ' + str(n)} of his goal involvements came against sides that have won a match here."
+        return f"Strongest area, opposition quality: {c['vw']} of his {n} goal involvements came against sides that have won a match here."
+    return (f"Strongest area, late impact: {pl(c['late'], 'goal involvement', 'goal involvements')} from the 75th minute, "
+            f"the latest against {c['lopp']} after {c['lmin']} minutes.")
+
+
+def read_player(r, b):
+    v, c = r["v"], r["cnt"]
+    best = best_axis(v, b)
+    first = player_strength(best, c, r["t"]["name"])
+    if v[best] < b[best]:
+        first = first.replace("Strongest area,", "Best area so far,", 1)
+    below = [P_AXES[i][0] for i in range(6) if v[i] < b[i] and i != best]
+    second = (f"Below the board average: {listing(below)}." if below else "Above the board average in all six areas.") if v[best] >= b[best] \
+        else "Below the board average in every area so far."
+    return f"<span>{E(first)}</span> <span>{E(second)}</span>"
 
 
 def player_card(r, bavg, aavg):
@@ -229,31 +306,42 @@ def player_card(r, bavg, aavg):
             f'<header>{flag(t)}<div><h3>{E(p["name"])}</h3><p class="meta">{E(t["name"])}{(" · " + E(p["role"])) if p.get("role") else ""}</p></div></header>'
             + radar_svg(P_AXES, r["v"], bavg, title, aavg)
             + tips(P_AXES, r["v"], r["raw"], r["behind"])
-            + f'<p class="read">{E(read_player(r["v"], bavg))}</p>'
+            + f'<p class="read">{read_player(r, bavg)}</p>'
             + (f'<p class="fine">{link}</p>' if link else "") + '</article>')
 
 
-T_READ = [
-    "Scores more per match than most of Africa's ten.",
-    "Concedes less per match than most of Africa's ten.",
-    "Gets more of its goals from penalties and set pieces than most.",
-    "Scores late: more goals in the last 15 minutes than most.",
-    "Wins points back after falling behind.",
-    "Keeps clean sheets more often than most.",
-]
+def team_strength(i, c):
+    k = pl(c["k"], "match", "matches")
+    return ["Strongest area, goals for: " + pl(c["gf"], "goal", "goals") + f" in {k}.",
+            f"Strongest area, goals against: {c['ga']} conceded in {k}.",
+            f"Strongest area, set pieces: {c['sp']} of {pl(c['gf'], 'goal', 'goals')} from penalties and set pieces.",
+            "Strongest area, late goals: " + pl(c["late"], "goal", "goals") + " in the last 15 minutes.",
+            "Strongest area, points from behind: " + pl(c["pts"], "point", "points") + " won after falling behind.",
+            f"Strongest area, clean sheets: {c['cs']} in {k}."][i]
+
+
+def read_team(r, tavg):
+    v = r["v"]
+    best = best_axis(v, tavg)
+    first = team_strength(best, r["cnt"])
+    if v[best] < tavg[best]:
+        first = first.replace("Strongest area,", "Best area so far,", 1)
+    below = [T_AXES[i][0] for i in range(6) if v[i] < tavg[i] and i != best]
+    second = (f"Below the average of Africa's ten: {listing(below)}." if below else "Above the average of Africa's ten in all six areas.") if v[best] >= tavg[best] \
+        else "Below the average of Africa's ten in every area so far."
+    return f"<span>{E(first)}</span> <span>{E(second)}</span>"
 
 
 def team_card(r, tavg):
     n = r["n"]
     v = r["v"]
-    best = max(range(6), key=lambda i: (v[i] - tavg[i], v[i]))
-    read = T_READ[best]
+    read = read_team(r, tavg)
     title = "Team radar of six areas against the average of Africa's ten"
     return (f'<article class="rc" data-k="t">'
             f'<header><i class="fl fl-{E(n["flag"])}" role="img" aria-label="{E(n["name"])} flag"></i><div><h3>{E(n["name"])}</h3><p class="meta">Group {n["group"]}</p></div></header>'
             + radar_svg(T_AXES, v, tavg, title)
             + tips(T_AXES, v, r["raw"], r["behind"], pair=True)
-            + f'<p class="read">{E(read)}</p><p class="fine"><a href="../{n["slug"]}/">{E(n["name"])}: match reports and all scout cards &rsaquo;</a></p></article>')
+            + f'<p class="read">{read}</p><p class="fine"><a href="../{n["slug"]}/">{E(n["name"])}: match reports and all scout cards &rsaquo;</a></p></article>')
 
 
 def build_content(root):

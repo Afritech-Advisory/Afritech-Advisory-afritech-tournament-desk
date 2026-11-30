@@ -46,8 +46,8 @@ p{margin:0}
 .key{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:14px 16px;display:grid;gap:8px;font-size:.95rem;color:#DCE5F0}
 .key div{display:flex;gap:10px;align-items:center}
 .sw{width:30px;height:14px;flex:none;border-radius:3px}
-.sw.p{background:rgba(44,194,179,.35);border:2.5px solid #7FD39B}
-.sw.a{border-top:3px dashed #106A30;height:0;border-radius:0}
+.sw.p{background:rgba(127,211,155,.35);border:2.5px solid #7FD39B}
+.sw.a{border-top:3px dashed #C9D4E5;height:0;border-radius:0}
 .status{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-block:22px 6px}
 .pill{font:500 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:4px 8px;background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange-text)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -113,7 +113,7 @@ h2.sec{font-size:clamp(1.6rem,3.5vw,2.1rem);margin-top:30px}
     <p class="honest">Tournament numbers from final match reports and FIFA's official highlights. Full-match grades follow if FIFA posts full matches.</p>
   </div>
   <div class="key" aria-label="How to read the radars">
-    <div><span class="sw p"></span>The player or team: 0 to 10, the share of the field he or it matches or beats</div>
+    <div><span class="sw p"></span>The player or team: 0 to 10 against the rest of the field; 10 is ahead of everyone, 5 is the middle, and level counts share the rank</div>
     <div><span class="sw a"></span>The comparison: board average, African players' average or Africa's ten</div>
     <div><span style="width:30px;text-align:center;font-family:var(--mono)">{{NM}}</span>matches reported so far</div>
   </div>
