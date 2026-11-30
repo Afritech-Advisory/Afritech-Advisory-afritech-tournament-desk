@@ -37,12 +37,17 @@ def minute(g):
 
 
 def pct(values, v, high_good=True):
-    """Percentile 0-10: the share of the group he matches or beats; 0 when there is nothing to count."""
+    """Mid-rank percentile 0-10 against the rest of the group: the share of the others he is ahead of,
+    with ties counted half, so a crowd on the same count no longer lifts a single goal to 9 out of 10.
+    0 when there is nothing to count; 10 only when he is ahead of every other entry."""
     if high_good and v <= 0:
         return 0.0
-    n = len(values)
-    beat = sum(1 for x in values if (x <= v if high_good else x >= v))
-    return round(10 * beat / n, 1)
+    others = len(values) - 1
+    if others <= 0:
+        return 10.0
+    ahead = sum(1 for x in values if (x < v if high_good else x > v))
+    level = sum(1 for x in values if x == v) - 1
+    return round(10 * (ahead + 0.5 * level) / others, 1)
 
 
 def opp(m, name):
@@ -169,7 +174,7 @@ def radar_svg(axes, vals, cmp_vals, title, alt=None):
         x, y = pt(i, 10)
         o.append(f'<line x1="{CX}" y1="{CY}" x2="{x:.1f}" y2="{y:.1f}" stroke="var(--line)" stroke-width="1"/>')
     data_alt = f' data-alt="{",".join(map(str, alt))}"' if alt else ""
-    o.append(f'<polygon class="ra" data-v="{",".join(map(str, cmp_vals))}" data-b="{",".join(map(str, cmp_vals))}"{data_alt} points="{poly(cmp_vals)}" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round"/>')
+    o.append(f'<polygon class="ra" data-v="{",".join(map(str, cmp_vals))}" data-b="{",".join(map(str, cmp_vals))}"{data_alt} points="{poly(cmp_vals)}" fill="none" stroke="var(--cmp)" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round"/>')
     o.append(f'<polygon class="rp" data-v="{",".join(map(str, vals))}" points="{poly(vals)}" fill="var(--teal)" fill-opacity=".28" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/>')
     for i, v in enumerate(vals):
         x, y = pt(i, v)

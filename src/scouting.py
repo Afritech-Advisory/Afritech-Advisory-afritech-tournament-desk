@@ -402,7 +402,7 @@ def peer_svg(nations, scout, highlight_nation=None):
              f'<text x="{W}" y="{ly}" text-anchor="end" font-size="12" fill="var(--muted)">One dot = one goal or assist</text>')
     o.append("</svg>")
     return ("".join(o) + '<p class="fine">How to read: every player on our board with a goal or assist, from all 48 teams; African players in bold. '
-            'Teal dots are goals, purple dots assists. Counts from final match reports, updated after every matchday.</p>')
+            'Green dots are goals, purple dots assists. Counts from final match reports, updated after every matchday.</p>')
 
 
 def donut_svg(na, nw):
