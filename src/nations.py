@@ -1,7 +1,8 @@
 """One page per African nation: results with goal-by-goal match reports (goal times link to FIFA's
 official highlights), next fixtures, players to watch and a briefing call to action.
 Data: src/data/qatar-u17-2026-nations.json. Styles come from the main desk page so the look stays one system."""
-import json, html as H
+import json
+import motion, html as H
 import scouting
 FULL = {}
 
@@ -156,9 +157,9 @@ def match_report(m, nation):
     tl = "" if moments else timeline(m, nation)
     return (f'<article class="mr" id="{mid}"><p class="when">{m["date"]} · {m["time"]} Doha · {H.escape(m["venue"])}</p>'
             f'<span class="res {o}">{word}</span>'
-            f'<div class="sc"><span class="r">{team(m["home"], nation)}</span><b>{m["score"]}</b><span>{team(m["away"], nation)}</span></div>'
+            f'<div class="sc"><span class="r">{team(m["home"], nation)}</span>{motion.score(m["score"])}<span>{team(m["away"], nation)}</span></div>'
             f'<p>{H.escape(m["story"])}</p>'
-            f'{f"<div class=kn>{kn}</div>" if kn else ""}'
+            f'{f"<div class=kn>{kn}</div>" if kn else ""}{motion.halves(m)}{motion.replay()}'
             f'<h3>{head}</h3>{player}{tl}<ul class="goals">{"".join(goals)}</ul>'
             f'{f"<h3>Our analysis</h3>{dec}<div class=an>{an}</div>" if an or dec else ""}'
             f'<p class="scout"><b>For clubs</b>{H.escape(m["scout"])}</p>'

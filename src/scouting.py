@@ -8,6 +8,7 @@ never typed by hand, so the main board, nation pages and peer comparison always 
 Every player is under 18: club signal MONITOR, agent DEVELOP FIRST, no valuation, and no published
 grades until Andrew approves them in the private tracker."""
 import json, re, html as H
+import motion
 
 CSS = """
 html[lang=sw] .nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}
@@ -465,8 +466,8 @@ def results_html(nations, flag):
         goals = "".join(f'<li><span class="m">{g["min"]}</span><span>{H.escape(g["who"])}{(" <i>Own goal</i>" if g.get("type") == "Own goal" else "")} ({H.escape(g["team"])})</span></li>' for g in m.get("goals", []))
         kn = "".join(f'<div><b>{H.escape(a)}</b><span>{H.escape(b)}</span></div>' for a, b in m.get("keyNumbers", [])[:3])
         cards.append(f'<article class="rc"><p class="when">{H.escape(m["date"])} · Group {n["group"]}</p>'
-                     f'<p class="sc2"><span>{side(m["home"])}</span><b>{m["score"]}</b><span class="r">{side(m["away"])}</span></p>'
-                     f'{f"<ul class=rg>{goals}</ul>" if goals else ""}{f"<div class=kn>{kn}</div>" if kn else ""}'
+                     f'<p class="sc2"><span>{side(m["home"])}</span>{motion.score(m["score"])}<span class="r">{side(m["away"])}</span></p>'
+                     f'{f"<ul class=rg>{goals}</ul>" if goals else ""}{f"<div class=kn>{kn}</div>" if kn else ""}{motion.halves(m)}{motion.replay()}'
                      f'<a class="btn primary" href="{n["slug"]}/#{m["id"]}">Match report, goal clips and analysis &rsaquo;</a></article>')
     other = "".join(f'<li><span>{H.escape(m["home"])}</span> <b>{m["score"]}</b> <span>{H.escape(m["away"])}</span> <i>Group {m["group"]}</i></li>'
                     for m in nations.get("_results", []))
