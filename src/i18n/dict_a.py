@@ -279,4 +279,6 @@ E = [
 ('⌂ Home', '⌂ Accueil', '⌂ Nyumbani', '⌂ Início'),
 ('☰ Menu', '☰ Menu', '☰ Menyu', '☰ Menu'),
 ('· Phone: +254 715 551 506', '· Téléphone : +254 715 551 506', '· Simu: +254 715 551 506', '· Telefone: +254 715 551 506'),
+('African nations still in the tournament', 'Nations africaines encore en course', 'Mataifa ya Afrika bado yako mashindanoni', 'Seleções africanas ainda na disputa'),
+('Africa started with 10 of the 48 places.', "L'Afrique a commencé avec 10 des 48 places.", 'Afrika ilianza na nafasi 10 kati ya 48.', 'A África começou com 10 das 48 vagas.'),
 ]

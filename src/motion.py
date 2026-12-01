@@ -82,3 +82,66 @@ function run(card){
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);run(e.target)}})},{threshold:.35});
 cards.forEach(function(c){if(c.querySelector('.mo-sc')){io.observe(c);var r=c.querySelector('.mo-rp');if(r)r.addEventListener('click',function(){run(c)})}});
 })();</script>"""
+
+
+# Hero "still in" bar (Andrew, 1 Dec 2026): Africa's ten flags as one bar that runs down to the nations still in
+# the tournament and back again, with the count going 10 to N. Worked out from the match reports: a nation is
+# still in when its latest match is a knockout match it won (on goals or penalties). Reduced motion: the bar
+# holds on the current state. Works with scripts off (CSS only).
+def _won(m, name):
+    a, b = (int(x) for x in re.findall(r"\d+", m["score"])[:2])
+    if a == b and m.get("pens"):
+        a, b = (int(x) for x in m["pens"].split("-"))
+    return (a > b) if m["home"] == name else (b > a)
+
+
+def still_in(nations, flag):
+    rows = []
+    for n in nations:
+        played = [m for m in n.get("matches", []) if m.get("score")]
+        last = played[-1] if played else None
+        alive = bool(last and last.get("stage") and _won(last, n["name"]))
+        rows.append((alive, n))
+    rows.sort(key=lambda r: not r[0])
+    total, live = len(rows), sum(1 for a, _ in rows if a)
+    segs, k = [], 0
+    for alive, n in rows:
+        if alive:
+            segs.append(f'<span class="sg in">{flag(n["flag"], n["name"])}<em translate="no">{H.escape(n["code"])}</em></span>')
+        else:
+            k += 1
+            segs.append(f'<span class="sg out" style="--d:{(total - live - k) * 0.12:.2f}s">{flag(n["flag"], n["name"])}<em translate="no">{H.escape(n["code"])}</em></span>')
+    return (f'<div class="still"><div class="st-num"><b class="st-a" aria-hidden="true">{total}</b><b class="st-b">{live}</b></div>'
+            f'<p class="st-lab">African nations still in the tournament</p>'
+            f'<div class="st-bar">{"".join(segs)}</div>'
+            f'<p class="st-cap">Africa started with {total} of the 48 places.</p></div>')
+
+
+STILL_CSS = """
+.still{justify-self:stretch;display:grid;gap:10px;text-align:center;max-width:420px;margin-inline:auto;width:100%}
+.st-num{position:relative;margin:0;height:clamp(84px,14vw,112px);font:700 clamp(84px,14vw,112px)/1 var(--display);color:#F4F7FB}
+.hero .st-num b{position:absolute;inset:0;display:block;font:700 clamp(84px,14vw,112px)/1 var(--display);color:#F4F7FB;letter-spacing:0}
+.st-a{opacity:0}
+.st-lab{margin:0;font-size:16px;font-weight:600;color:#DCE5F0}
+.st-bar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding:6px;border-radius:12px;background:rgba(255,255,255,.08)}
+.sg{display:grid;justify-items:center;gap:4px;padding:8px 0 6px;border-radius:8px;background:#16843D}
+.sg .fl{width:22px;height:15px;border-radius:2px}
+.sg em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.02em;color:#fff}
+.sg.out{background:rgba(255,255,255,.06)}
+.sg.out .fl{filter:grayscale(1);opacity:.35}
+.sg.out em{color:#8FA0BF}
+.st-cap{margin:0;font-size:16px;color:#DCE5F0}
+@media (max-width:520px){.st-bar{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){
+.st-a{animation:stA 9s infinite}
+.st-b{animation:stB 9s infinite}
+.sg.out{animation:stSeg 9s infinite;animation-delay:var(--d,0s);animation-fill-mode:backwards}
+.sg.out .fl{animation:stFl 9s infinite;animation-delay:var(--d,0s);animation-fill-mode:backwards}
+.sg.out em{animation:stEm 9s infinite;animation-delay:var(--d,0s);animation-fill-mode:backwards}
+}
+@keyframes stA{0%,24%{opacity:1}32%,84%{opacity:0}92%,100%{opacity:1}}
+@keyframes stB{0%,24%{opacity:0}32%,84%{opacity:1}92%,100%{opacity:0}}
+@keyframes stSeg{0%,18%{background:#16843D}30%,80%{background:rgba(255,255,255,.06)}92%,100%{background:#16843D}}
+@keyframes stFl{0%,18%{filter:none;opacity:1}30%,80%{filter:grayscale(1);opacity:.35}92%,100%{filter:none;opacity:1}}
+@keyframes stEm{0%,18%{color:#fff}30%,80%{color:#8FA0BF}92%,100%{color:#fff}}
+"""
