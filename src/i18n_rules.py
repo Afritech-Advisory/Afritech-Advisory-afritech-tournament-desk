@@ -106,16 +106,21 @@ DAYRE = "(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)"
 MONRE = "(November|December|Nov|Dec|May|June)"
 
 
+def _first(lang, n):
+    """The first of the month reads 1er in French and 1º in Brazilian Portuguese, as elsewhere on the desk."""
+    return {"fr": "1er", "pt": "1º"}.get(lang, n) if n == "1" else n
+
+
 def date(lang, s):
     m = re.fullmatch(DAYRE + r" (\d+) " + MONRE, s)
     if m:
-        return T[lang]["date"].format(wd=DAYS[lang][m[1]], n=m[2], mo=MONTHS[lang][m[3]])
+        return T[lang]["date"].format(wd=DAYS[lang][m[1]], n=_first(lang, m[2]), mo=MONTHS[lang][m[3]])
     m = re.fullmatch(r"(\d+) " + MONRE + r" (\d{4})", s)
     if m:
-        return T[lang]["dmy"].format(n=m[1], mo=MONTHS[lang][m[2]], y=m[3])
+        return T[lang]["dmy"].format(n=_first(lang, m[1]), mo=MONTHS[lang][m[2]], y=m[3])
     m = re.fullmatch(r"(\d+) " + MONRE, s)
     if m:
-        return T[lang]["dm"].format(n=m[1], mo=MONTHS[lang][m[2]])
+        return T[lang]["dm"].format(n=_first(lang, m[1]), mo=MONTHS[lang][m[2]])
     return None
 
 
