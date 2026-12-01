@@ -304,7 +304,8 @@
       {
        "min": "55'",
        "team": "Egypt",
-       "who": "Daniel Tamer"
+       "who": "Daniel Tamer",
+       "pid": "daniel-tamer"
       },
       {
        "min": "82'",
@@ -1331,7 +1332,8 @@
       {
        "min": "90+3'",
        "team": "Mali",
-       "who": "Cheick Coulibaly"
+       "who": "Cheick Coulibaly",
+       "pid": "cheick-coulibaly"
       }
      ],
      "scout": "Follow Djigui Koïta, Makan Sacko and Issiaka Koné against Venezuela on 4 December: three different scorers inside the first half hour of Mali's first knockout match."

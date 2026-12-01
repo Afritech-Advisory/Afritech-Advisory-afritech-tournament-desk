@@ -1511,6 +1511,97 @@
      "pid": "guillermo-trujillano"
     }
    ]
+  },
+  {
+   "id": "kor-jpn",
+   "date": "1 Dec",
+   "stage": "Round of 32",
+   "home": "Korea Republic",
+   "away": "Japan",
+   "score": "0-3",
+   "goals": [
+    {
+     "min": "25'",
+     "team": "Japan",
+     "who": "Kakeru Saito",
+     "pid": "kakeru-saito"
+    },
+    {
+     "min": "70'",
+     "team": "Japan",
+     "who": "Riku Nakashima"
+    },
+    {
+     "min": "90+3'",
+     "team": "Japan",
+     "who": "Eito Takaki"
+    }
+   ]
+  },
+  {
+   "id": "srb-chn",
+   "date": "1 Dec",
+   "stage": "Round of 32",
+   "home": "Serbia",
+   "away": "China PR",
+   "score": "4-2",
+   "goals": [
+    {
+     "min": "15'",
+     "team": "Serbia",
+     "who": "Tadija Cojić",
+     "pid": "tadija-cojic"
+    },
+    {
+     "min": "18'",
+     "team": "Serbia",
+     "who": "Dragan Anokic"
+    },
+    {
+     "min": "34'",
+     "team": "Serbia",
+     "who": "Tadija Cojić",
+     "pid": "tadija-cojic"
+    },
+    {
+     "min": "42'",
+     "team": "China PR",
+     "who": "Kuang Zhaolei",
+     "pid": "kuang-zhaolei"
+    },
+    {
+     "min": "71'",
+     "team": "Serbia",
+     "who": "David Vajagić"
+    },
+    {
+     "min": "76'",
+     "team": "China PR",
+     "who": "Wan Xiang",
+     "pid": "wan-xiang"
+    }
+   ]
+  },
+  {
+   "id": "gre-ecu",
+   "date": "1 Dec",
+   "stage": "Round of 32",
+   "home": "Greece",
+   "away": "Ecuador",
+   "score": "1-1",
+   "pens": "4-3",
+   "goals": [
+    {
+     "min": "57'",
+     "team": "Greece",
+     "who": "Nikolaos Chaldezos"
+    },
+    {
+     "min": "63'",
+     "team": "Ecuador",
+     "who": "Carlos Medina"
+    }
+   ]
   }
  ]
 }
