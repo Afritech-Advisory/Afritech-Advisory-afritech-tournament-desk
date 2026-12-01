@@ -1,5 +1,5 @@
 {
- "updated": "30 November 2026",
+ "updated": "1 December 2026",
  "highlightsNote": "Every goal plays as its own clip from FIFA's official highlights.",
  "nations": [
   {
@@ -277,7 +277,44 @@
      "home": "Egypt",
      "away": "Colombia",
      "venue": "Aspire Zone, Pitch 2",
-     "stage": "Round of 32"
+     "stage": "Round of 32",
+     "id": "egy-col",
+     "score": "1-2",
+     "story": "Colombia led after six minutes through Adrian Mosquera. Daniel Tamer equalised for Egypt after 55 minutes, but Samuel Martínez scored Colombia's winner after 82. Egypt are out after two group wins, over Qatar and Panama; Colombia meet Japan in the round of 16.",
+     "keyNumbers": [
+      [
+       "55'",
+       "Daniel Tamer's equaliser"
+      ],
+      [
+       "18",
+       "attempts on goal by Colombia, to Egypt's 6 (FIFA match log)"
+      ],
+      [
+       "8",
+       "Egypt goals in four matches"
+      ]
+     ],
+     "goals": [
+      {
+       "min": "6'",
+       "team": "Colombia",
+       "who": "Adrian Mosquera"
+      },
+      {
+       "min": "55'",
+       "team": "Egypt",
+       "who": "Daniel Tamer",
+       "pid": "daniel-tamer"
+      },
+      {
+       "min": "82'",
+       "team": "Colombia",
+       "who": "Samuel Martínez",
+       "pid": "samuel-martinez"
+      }
+     ],
+     "scout": "Egypt are out, but Daniel Tamer, Khaled Mokhtar and Youssef Abdullah stay on the board: follow them at club level from here."
     }
    ]
   },
@@ -936,7 +973,47 @@
      "home": "Australia",
      "away": "Senegal",
      "venue": "Aspire Zone, Pitch 4",
-     "stage": "Round of 32"
+     "stage": "Round of 32",
+     "id": "sen-aus",
+     "score": "0-2",
+     "story": "Goalless at half-time, Senegal scored twice in six minutes: Sega Mbodji after 69 minutes and Ibrahima Dione after 75. Australia did not score, and Senegal meet Greece in the round of 16 on Friday 4 December.",
+     "keyNumbers": [
+      [
+       "2",
+       "goals in six minutes"
+      ],
+      [
+       "16",
+       "attempts on goal by Senegal, to Australia's 12 (FIFA match log)"
+      ],
+      [
+       "4",
+       "matches unbeaten"
+      ]
+     ],
+     "goals": [
+      {
+       "min": "69'",
+       "team": "Senegal",
+       "who": "Sega Mbodji",
+       "pid": "sega-mbodji"
+      },
+      {
+       "min": "75'",
+       "team": "Senegal",
+       "who": "Ibrahima Dione",
+       "pid": "ibrahima-dione"
+      }
+     ],
+     "scout": "Sega Mbodji and Ibrahima Dione scored again: follow both against Greece on 4 December."
+    },
+    {
+     "date": "Friday 4 December",
+     "time": "17:00",
+     "home": "Greece",
+     "away": "Senegal",
+     "venue": "Aspire Zone, Pitch 5",
+     "stage": "Round of 16"
     }
    ]
   },
@@ -1210,7 +1287,64 @@
      "home": "Mali",
      "away": "Dominican Republic",
      "venue": "Aspire Zone, Pitch 9",
-     "stage": "Round of 32"
+     "stage": "Round of 32",
+     "id": "mli-dom",
+     "score": "4-1",
+     "story": "Mali were three goals up after 30 minutes: Djigui Koïta scored after 15, Makan Sacko after 20 and Issiaka Koné after 30. Kamil Castillo pulled one back for the Dominican Republic after 65 minutes and Cheick Coulibaly added a fourth in stoppage time. Mali meet Venezuela in the round of 16 on Friday 4 December.",
+     "keyNumbers": [
+      [
+       "3",
+       "goals in the first 30 minutes"
+      ],
+      [
+       "20",
+       "attempts on goal by Mali, to the Dominican Republic's 8 (FIFA match log)"
+      ],
+      [
+       "4",
+       "wins from four matches"
+      ]
+     ],
+     "goals": [
+      {
+       "min": "15'",
+       "team": "Mali",
+       "who": "Djigui Koïta",
+       "pid": "djigui-koita"
+      },
+      {
+       "min": "20'",
+       "team": "Mali",
+       "who": "Makan Sacko",
+       "pid": "makan-sacko"
+      },
+      {
+       "min": "30'",
+       "team": "Mali",
+       "who": "Issiaka Koné",
+       "pid": "issiaka-kone"
+      },
+      {
+       "min": "65'",
+       "team": "Dominican Republic",
+       "who": "Kamil Castillo"
+      },
+      {
+       "min": "90+3'",
+       "team": "Mali",
+       "who": "Cheick Coulibaly",
+       "pid": "cheick-coulibaly"
+      }
+     ],
+     "scout": "Follow Djigui Koïta, Makan Sacko and Issiaka Koné against Venezuela on 4 December: three different scorers inside the first half hour of Mali's first knockout match."
+    },
+    {
+     "date": "Friday 4 December",
+     "time": "16:00",
+     "home": "Mali",
+     "away": "Venezuela",
+     "venue": "Aspire Zone, Pitch 3",
+     "stage": "Round of 16"
     }
    ]
   },
@@ -1639,6 +1773,14 @@
       "coaches": "Morocco came from a goal down and used the extra player well: three more goals after Chile's red card.",
       "directors": "Five different players involved in four goals: Morocco's depth is the story of their tournament so far."
      }
+    },
+    {
+     "date": "Thursday 3 December",
+     "time": "18:00",
+     "home": "Brazil",
+     "away": "Morocco",
+     "venue": "Aspire Zone, Pitch 2",
+     "stage": "Round of 16"
     }
    ]
   },
@@ -2178,7 +2320,37 @@
      "home": "Venezuela",
      "away": "Algeria",
      "venue": "Aspire Zone, Pitch 8",
-     "stage": "Round of 32"
+     "stage": "Round of 32",
+     "id": "alg-ven",
+     "score": "2-0",
+     "story": "Santiago Sánchez put Venezuela ahead after 37 minutes. Yacine Abed, Algeria's scorer in every group match, was sent off for a second yellow card after 78 minutes, and Daniel Chirinos made it 2-0 four minutes later. Algeria are out after their first U-17 World Cup knockout match; Venezuela meet Mali in the round of 16.",
+     "keyNumbers": [
+      [
+       "78'",
+       "Yacine Abed sent off"
+      ],
+      [
+       "9",
+       "attempts on goal by Algeria, to Venezuela's 10 (FIFA match log)"
+      ],
+      [
+       "4",
+       "Yacine Abed's goals at the tournament"
+      ]
+     ],
+     "goals": [
+      {
+       "min": "37'",
+       "team": "Venezuela",
+       "who": "Santiago Sánchez"
+      },
+      {
+       "min": "82'",
+       "team": "Venezuela",
+       "who": "Daniel Chirinos"
+      }
+     ],
+     "scout": "Yacine Abed scored in every group match and stays the name to follow at club level; Ramy Benkhiat and Ilyes Mekkaoui stay on the board too."
     }
    ]
   },
@@ -3143,7 +3315,33 @@
      "home": "France",
      "away": "Uganda",
      "venue": "Aspire Zone, Pitch 7",
-     "stage": "Round of 32"
+     "stage": "Round of 32",
+     "id": "uga-fra",
+     "score": "1-0",
+     "story": "Loan Merrifield scored the only goal eight minutes after half-time. Uganda had more attempts on goal than France in FIFA's match log, through Owen Mukisa, Eze Kombi and Musa Suuna among others, but could not find an equaliser. Uganda are out after their first U-17 World Cup win and knockout place; France meet Serbia in the round of 16.",
+     "keyNumbers": [
+      [
+       "15",
+       "attempts on goal by Uganda, to France's 10 (FIFA match log)"
+      ],
+      [
+       "53'",
+       "the only goal"
+      ],
+      [
+       "1",
+       "goal conceded to France"
+      ]
+     ],
+     "goals": [
+      {
+       "min": "53'",
+       "team": "France",
+       "who": "Loan Merrifield",
+       "pid": "loan-merrifield"
+      }
+     ],
+     "scout": "Owen Mukisa, hat-trick scorer against New Caledonia, and Henry Muhoozi stay on the board: follow them at club level after Uganda's first U-17 World Cup knockout match."
     }
    ]
   }
