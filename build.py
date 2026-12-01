@@ -27,6 +27,8 @@ for src, (out, extra) in pages.items():
         html = html.replace('<p class="note">All players on this board are under 18.',
                             '<h3 style="margin-top:22px">Goal involvements so far</h3>' + scouting.peer_svg(nd, sd) + '<p class="note">All players on this board are under 18.', 1)
         html = html.replace("{{RESULTS}}", scouting.results_html(nd, nations.flag))
+        import motion as _mo
+        html = html.replace("{{STILLIN}}", _mo.still_in(nd["nations"], nations.flag)).replace("</style>", _mo.STILL_CSS + "</style>", 1)
         html = html.replace("</style>", scouting.CSS + scouting.RESULTS_CSS + "</style>", 1)
         html = html.replace("</body>", scouting.YT_LOADER + scouting.CARD_JS + "</body>", 1)
     built[out] = sitebar.inject(html, "desk", "desk")

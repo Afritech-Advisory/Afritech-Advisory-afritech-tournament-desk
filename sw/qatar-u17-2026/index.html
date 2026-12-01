@@ -77,9 +77,6 @@ p{margin:0}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chips span{font-size:.85rem;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:3px 11px;color:#DCE5F0}
-.share-ring{justify-self:center;display:grid;gap:8px;justify-items:center;text-align:center}
-.share-ring svg{width:min(260px,56vw);height:auto}
-.share-ring p{font-size:.95rem;color:#DCE5F0;max-width:30ch}
 
 /* kpis */
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:-26px;position:relative;z-index:2}
@@ -265,6 +262,33 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 28px;
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+.still{justify-self:stretch;display:grid;gap:10px;text-align:center;max-width:420px;margin-inline:auto;width:100%}
+.st-num{position:relative;margin:0;height:clamp(84px,14vw,112px);font:700 clamp(84px,14vw,112px)/1 var(--display);color:#F4F7FB}
+.hero .st-num b{position:absolute;inset:0;display:block;font:700 clamp(84px,14vw,112px)/1 var(--display);color:#F4F7FB;letter-spacing:0}
+.st-a{opacity:0}
+.st-lab{margin:0;font-size:16px;font-weight:600;color:#DCE5F0}
+.st-bar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding:6px;border-radius:12px;background:rgba(255,255,255,.08)}
+.sg{display:grid;justify-items:center;gap:4px;padding:8px 0 6px;border-radius:8px;background:#16843D}
+.sg .fl{width:22px;height:15px;border-radius:2px}
+.sg em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.02em;color:#fff}
+.sg.out{background:rgba(255,255,255,.06)}
+.sg.out .fl{filter:grayscale(1);opacity:.35}
+.sg.out em{color:#8FA0BF}
+.st-cap{margin:0;font-size:16px;color:#DCE5F0}
+@media (max-width:520px){.st-bar{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){
+.st-a{animation:stA 9s infinite}
+.st-b{animation:stB 9s infinite}
+.sg.out{animation:stSeg 9s infinite;animation-delay:var(--d,0s);animation-fill-mode:backwards}
+.sg.out .fl{animation:stFl 9s infinite;animation-delay:var(--d,0s);animation-fill-mode:backwards}
+.sg.out em{animation:stEm 9s infinite;animation-delay:var(--d,0s);animation-fill-mode:backwards}
+}
+@keyframes stA{0%,24%{opacity:1}32%,84%{opacity:0}92%,100%{opacity:1}}
+@keyframes stB{0%,24%{opacity:0}32%,84%{opacity:1}92%,100%{opacity:0}}
+@keyframes stSeg{0%,18%{background:#16843D}30%,80%{background:rgba(255,255,255,.06)}92%,100%{background:#16843D}}
+@keyframes stFl{0%,18%{filter:none;opacity:1}30%,80%{filter:grayscale(1);opacity:.35}92%,100%{filter:none;opacity:1}}
+@keyframes stEm{0%,18%{color:#fff}30%,80%{color:#8FA0BF}92%,100%{color:#fff}}
+
 html[lang=sw] .nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}
 .scard .clipbtn,.gl .clipbtn{white-space:normal;max-width:100%;min-height:44px;text-align:left;overflow-wrap:anywhere}
 .scard{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;scroll-margin-top:70px;align-content:start}
@@ -408,16 +432,7 @@ html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.ch
 <div class="btns"><a class="btn primary" href="mailto:Advisory@afritechsports.com?subject=U-17%20World%20Cup%20briefing">Panga mazungumzo</a><a class="btn ghost" href="#results">Tazama matokeo</a><a class="btn ghost" href="#players">Tazama wachezaji wa kufuatilia</a></div>
 <div class="chips"><span>Timu 48, makundi 12</span><span>Aspire Zone, Doha</span><span>Fainali: Uwanja wa Ahmad bin Ali</span></div>
 </div>
-<div class="share-ring">
-<svg aria-labelledby="ringT" role="img" viewbox="0 0 220 220">
-<title id="ringT">Afrika ina nafasi 10 kati ya 48, asilimia 21 ya washiriki</title>
-<circle cx="110" cy="110" fill="none" r="84" stroke="rgba(255,255,255,.14)" stroke-width="26"></circle>
-<circle cx="110" cy="110" fill="none" r="84" stroke="#16843D" stroke-dasharray="109.96 527.79" stroke-width="26" transform="rotate(-90 110 110)"></circle>
-<text fill="#F4F7FB" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="58" font-weight="700" text-anchor="middle" x="110" y="112">10/48</text>
-<text fill="#B9C6D8" font-family="IBM Plex Mono,monospace" font-size="12" letter-spacing="1.5" text-anchor="middle" x="110" y="140">NAFASI · 21%</text>
-</svg>
-<p>Afrika ina zaidi ya moja ya tano ya washiriki, ikifuata Ulaya yenye nafasi 11.</p>
-</div>
+<div class="still"><div class="st-num"><b aria-hidden="true" class="st-a">10</b><b class="st-b">3</b></div><p class="st-lab">Mataifa ya Afrika bado yako mashindanoni</p><div class="st-bar"><span class="sg in"><i aria-label="Bendera ya Senegal" class="fl fl-sn" role="img"></i><em translate="no">SEN</em></span><span class="sg in"><i aria-label="Bendera ya Mali" class="fl fl-ml" role="img"></i><em translate="no">MLI</em></span><span class="sg in"><i aria-label="Bendera ya Morocco" class="fl fl-ma" role="img"></i><em translate="no">MAR</em></span><span class="sg out" style="--d:0.72s"><i aria-label="Bendera ya Misri" class="fl fl-eg" role="img"></i><em translate="no">EGY</em></span><span class="sg out" style="--d:0.60s"><i aria-label="Bendera ya Côte d'Ivoire" class="fl fl-ci" role="img"></i><em translate="no">CIV</em></span><span class="sg out" style="--d:0.48s"><i aria-label="Bendera ya Tanzania" class="fl fl-tz" role="img"></i><em translate="no">TAN</em></span><span class="sg out" style="--d:0.36s"><i aria-label="Bendera ya Algeria" class="fl fl-dz" role="img"></i><em translate="no">ALG</em></span><span class="sg out" style="--d:0.24s"><i aria-label="Bendera ya Kamerun" class="fl fl-cm" role="img"></i><em translate="no">CMR</em></span><span class="sg out" style="--d:0.12s"><i aria-label="Bendera ya Msumbiji" class="fl fl-mz" role="img"></i><em translate="no">MOZ</em></span><span class="sg out" style="--d:0.00s"><i aria-label="Bendera ya Uganda" class="fl fl-ug" role="img"></i><em translate="no">UGA</em></span></div><p class="st-cap">Afrika ilianza na nafasi 10 kati ya 48.</p></div>
 </div></section>
 <div class="wrap">
 <div aria-label="Mashindano kwa ufupi" class="kpis">
