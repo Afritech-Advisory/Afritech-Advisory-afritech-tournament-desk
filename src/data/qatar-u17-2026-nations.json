@@ -1013,7 +1013,15 @@
      "home": "Greece",
      "away": "Senegal",
      "venue": "Aspire Zone, Pitch 5",
-     "stage": "Round of 16"
+     "stage": "Round of 16",
+     "watch": {
+      "cues": [
+       "Discipline: Senegal finished two of their four matches with ten men, against Croatia and Tajikistan, and lost neither.",
+       "Goals in bursts: five before half-time against Cuba, then two in six minutes against Australia in the round of 32."
+      ],
+      "pid": "sega-mbodji",
+      "why": "Four goals in three of Senegal's four matches, including the equaliser against Croatia and the opener against Australia."
+     }
     }
    ]
   },
@@ -1344,7 +1352,15 @@
      "home": "Mali",
      "away": "Venezuela",
      "venue": "Aspire Zone, Pitch 3",
-     "stage": "Round of 16"
+     "stage": "Round of 16",
+     "watch": {
+      "cues": [
+       "A fast start: Mali scored inside the first 20 minutes in three of their four matches and were 3-0 up after 30 minutes against the Dominican Republic.",
+       "Makan Sacko as scorer and creator: a goal against New Zealand, the through ball for Sanaba Keita's opener against Vietnam and a goal against the Dominican Republic."
+      ],
+      "pid": "djigui-koita",
+      "why": "Goals in each of Mali's last three matches, including the volley from outside the box against Belgium."
+     }
     }
    ]
   },
@@ -1780,7 +1796,15 @@
      "home": "Brazil",
      "away": "Morocco",
      "venue": "Aspire Zone, Pitch 2",
-     "stage": "Round of 16"
+     "stage": "Round of 16",
+     "watch": {
+      "cues": [
+       "Comebacks: Morocco fell behind against China PR and Chile and came back both times, from 0-2 to 2-2 and from 0-1 to 4-1. Watch how they respond if Brazil score first.",
+       "Adam Soudi's final pass: he set up three of Morocco's last six goals, including the 90+9' equaliser against China PR."
+      ],
+      "pid": "rami-lougmani",
+      "why": "Goals in three of Morocco's four matches, the latest against Chile in the round of 32."
+     }
     }
    ]
   },

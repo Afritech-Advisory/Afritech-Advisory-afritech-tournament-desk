@@ -35,6 +35,12 @@ EXTRA_CSS = """
 .next .fxd b{margin:0}
 .next .fxd .af{font:inherit;color:var(--teal)}
 .next .fxd span{color:var(--muted);font-size:.9rem}
+.w2w{border-left:4px solid var(--teal);padding:4px 0 4px 12px}
+.w2w h3{margin:0 0 4px}
+.w2w ul{margin:0 0 6px;padding-left:18px}
+.w2w li{margin:2px 0}
+.w2w p{margin:0}
+.w2w p b{margin-right:6px}
 .ptw{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .ptw li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
 .others{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
@@ -184,6 +190,18 @@ def match_report(m, nation):
             + (f'<p class="fine" style="margin:0">Clips play from FIFA\'s official highlights on YouTube.</p>' if m.get("video") else '<p class="fine" style="margin:0">Goal clips are added once FIFA\'s official highlights are checked on video.</p>') + '</article>')
 
 
+def watch_block(m, scout):
+    """'What to watch' before a knockout fixture: two cues from the desk's own reports and one player with a scout card (Andrew, 2 Dec 2026)."""
+    w = m.get("watch")
+    if not w:
+        return ""
+    players = {p["id"]: p for p in (scout or {"players": []})["players"]}
+    p = players.get(w["pid"])
+    cues = "".join(f'<li>{H.escape(c)}</li>' for c in w["cues"])
+    who = (f'<p><b>Player to watch</b> <a href="#{p["id"]}">{H.escape(p["name"])}</a></p><p>{H.escape(w["why"])}</p>') if p else ""
+    return f'<div class="w2w" id="watch"><h3>What to watch</h3><ul>{cues}</ul>{who}</div>'
+
+
 def page(n, all_nations, head, emblem, updated, scout=None):
     name = n["name"]
     played = [m for m in n["matches"] if m.get("score")]
@@ -199,7 +217,8 @@ def page(n, all_nations, head, emblem, updated, scout=None):
     reports = "".join(match_report(m, name) for m in played) or \
         '<p class="fine">No match played yet. The report goes up here after the final whistle, with every goal and our read.</p>'
     nxt = "".join(f'<div class="fxd"><b>{team(m["home"], name)} v {team(m["away"], name)}</b>'
-                  f'<span class="num">{m["time"]} Doha</span><span>{m["date"]} · {H.escape(m["venue"])}</span></div>' for m in upcoming)
+                  f'<span class="num">{m["time"]} Doha</span><span>{m["date"]} · {H.escape(m["venue"])}</span></div>'
+                  + watch_block(m, scout) for m in upcoming)
     sc = scout or {"players": []}
     ND = FULL
     mine = [p for p in sc["players"] if p.get("nation") == n["slug"]]
