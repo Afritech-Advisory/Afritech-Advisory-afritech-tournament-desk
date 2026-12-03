@@ -193,6 +193,7 @@ E = [
 ('Role to be confirmed', 'Rôle à confirmer', 'Nafasi itathibitishwa', 'Função a confirmar'),
 ('Round of 16 to semi-finals', 'Huitièmes de finale aux demi-finales', 'Hatua ya 16 bora hadi nusu fainali', 'Oitavas de final às semifinais'),
 ('Round of 32', 'Seizièmes de finale', 'Hatua ya 32 bora', 'Fase de 32'),
+('Round of 16', 'Huitièmes de finale', 'Hatua ya 16 bora', 'Oitavas de final'),
 ('Route', 'Parcours', 'Njia ya kufuzu', 'Caminho'),
 ('Scores appear after his first match is watched in full.', 'Les notes apparaissent après visionnage complet de son premier match.', 'Alama zitaonekana baada ya mechi yake ya kwanza kutazamwa yote.', 'As notas aparecem depois que o primeiro jogo dele for assistido na íntegra.'),
 ('Scores come from complete matches, not highlights. Each card states how much of the player we have seen.', 'Les notes viennent de matchs complets, pas de résumés. Chaque fiche indique ce que nous avons vu du joueur.', 'Alama zinatokana na mechi kamili, si video fupi. Kila kadi inaonyesha kiasi tulichomwona mchezaji.', 'As notas vêm de jogos completos, não de melhores momentos. Cada ficha diz quanto do jogador já vimos.'),

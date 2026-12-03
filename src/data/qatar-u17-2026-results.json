@@ -318,7 +318,8 @@
     {
      "min": "30'",
      "team": "Brazil",
-     "who": "Rodrigo Jr."
+     "who": "Rodrigo Júnior",
+     "pid": "rodrigo-junior"
     },
     {
      "min": "44'",
@@ -977,7 +978,8 @@
     {
      "min": "58'",
      "team": "Argentina",
-     "who": "Giovanni Baroni"
+     "who": "Giovanni Baroni",
+     "pid": "giovanni-baroni"
     },
     {
      "min": "62'",
@@ -1241,7 +1243,8 @@
     {
      "min": "53'",
      "team": "Brazil",
-     "who": "Rodrigo Jr."
+     "who": "Rodrigo Júnior",
+     "pid": "rodrigo-junior"
     },
     {
      "min": "60'",
@@ -1443,7 +1446,8 @@
     {
      "min": "6'",
      "team": "Argentina",
-     "who": "Giovanni Baroni"
+     "who": "Giovanni Baroni",
+     "pid": "giovanni-baroni"
     },
     {
      "min": "43'",
@@ -1600,6 +1604,88 @@
      "min": "63'",
      "team": "Ecuador",
      "who": "Carlos Medina"
+    }
+   ]
+  },
+  {
+   "id": "ita-bel",
+   "date": "3 Dec",
+   "stage": "Round of 16",
+   "home": "Italy",
+   "away": "Belgium",
+   "score": "2-0",
+   "goals": [
+    {
+     "min": "21'",
+     "team": "Italy",
+     "who": "Federico Croci",
+     "pid": "federico-croci"
+    },
+    {
+     "min": "26'",
+     "team": "Italy",
+     "who": "Giampaolo Bonifazi"
+    }
+   ]
+  },
+  {
+   "id": "cro-arg",
+   "date": "3 Dec",
+   "stage": "Round of 16",
+   "home": "Croatia",
+   "away": "Argentina",
+   "score": "2-4",
+   "goals": [
+    {
+     "min": "7'",
+     "team": "Argentina",
+     "who": "Giovanni Baroni",
+     "pid": "giovanni-baroni",
+     "type": "Penalty"
+    },
+    {
+     "min": "12'",
+     "team": "Croatia",
+     "who": "Juraj Frigan"
+    },
+    {
+     "min": "30'",
+     "team": "Croatia",
+     "who": "Marin Modrić"
+    },
+    {
+     "min": "51'",
+     "team": "Argentina",
+     "who": "Facundo Salinas",
+     "pid": "facundo-salinas"
+    },
+    {
+     "min": "75'",
+     "team": "Argentina",
+     "who": "Facundo Salinas",
+     "pid": "facundo-salinas"
+    },
+    {
+     "min": "80'",
+     "team": "Argentina",
+     "who": "Facundo Salinas",
+     "pid": "facundo-salinas"
+    }
+   ]
+  },
+  {
+   "id": "esp-irl",
+   "date": "3 Dec",
+   "stage": "Round of 16",
+   "home": "Spain",
+   "away": "Republic of Ireland",
+   "score": "1-0",
+   "goals": [
+    {
+     "min": "4'",
+     "team": "Spain",
+     "who": "Ebrima Tunkara",
+     "pid": "ebrima-tunkara"
     }
    ]
   }
