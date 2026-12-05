@@ -1688,6 +1688,49 @@
      "pid": "ebrima-tunkara"
     }
    ]
+  },
+  {
+   "id": "jpn-col",
+   "date": "4 Dec",
+   "stage": "Round of 16",
+   "home": "Japan",
+   "away": "Colombia",
+   "score": "2-1",
+   "goals": [
+    {
+     "min": "10'",
+     "team": "Japan",
+     "who": "Maki Kitahara",
+     "pid": "maki-kitahara"
+    },
+    {
+     "min": "25'",
+     "team": "Japan",
+     "who": "Kazato Kimura",
+     "pid": "kazato-kimura"
+    },
+    {
+     "min": "74'",
+     "team": "Colombia",
+     "who": "Jacky Muñoz"
+    }
+   ]
+  },
+  {
+   "id": "srb-fra",
+   "date": "4 Dec",
+   "stage": "Round of 16",
+   "home": "Serbia",
+   "away": "France",
+   "score": "0-1",
+   "goals": [
+    {
+     "min": "90+1'",
+     "team": "France",
+     "who": "Shaï Nkeng Étamé",
+     "pid": "shai-nkeng-etame"
+    }
+   ]
   }
  ]
 }

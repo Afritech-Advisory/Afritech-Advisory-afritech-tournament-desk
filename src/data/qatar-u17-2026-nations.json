@@ -1,5 +1,5 @@
 {
- "updated": "3 December 2026",
+ "updated": "4 December 2026",
  "highlightsNote": "Every goal plays as its own clip from FIFA's official highlights.",
  "nations": [
   {
@@ -1014,13 +1014,57 @@
      "away": "Senegal",
      "venue": "Aspire Zone, Pitch 5",
      "stage": "Round of 16",
-     "watch": {
-      "cues": [
-       "Discipline: Senegal finished two of their four matches with ten men, against Croatia and Tajikistan, and lost neither.",
-       "Goals in bursts: five before half-time against Cuba, then two in six minutes against Australia in the round of 32."
+     "id": "sen-gre",
+     "score": "0-1",
+     "goals": [
+      {
+       "min": "18'",
+       "team": "Senegal",
+       "who": "Sega Mbodji",
+       "type": "Open play",
+       "how": "Scored from Mouhamed Faye's long pass",
+       "pid": "sega-mbodji",
+       "apid": "mouhamed-faye"
+      }
+     ],
+     "story": "Sega Mbodji scored the only goal after 18 minutes, from Mouhamed Faye's long pass. Greece's Konstantinos Souvlatzis was sent off two minutes after half-time for a second yellow card, and Senegal saw the game out. It is Senegal's first U-17 World Cup quarter-final; they meet Mali on Monday 7 December.",
+     "keyNumbers": [
+      [
+       "1st",
+       "U-17 World Cup quarter-final for Senegal"
       ],
-      "pid": "sega-mbodji",
-      "why": "Four goals in three of Senegal's four matches, including the equaliser against Croatia and the opener against Australia."
+      [
+       "5",
+       "goals for Sega Mbodji at the tournament"
+      ],
+      [
+       "5",
+       "matches unbeaten"
+      ]
+     ],
+     "analysis": [
+      {
+       "h": "One goal decides it",
+       "p": "Mouhamed Faye's long pass found Sega Mbodji, who scored after 18 minutes: his fifth goal of the tournament."
+      },
+      {
+       "h": "Greece down to ten",
+       "p": "Konstantinos Souvlatzis, who scored twice against Qatar in the group, was sent off for a second yellow card after 47 minutes."
+      },
+      {
+       "h": "A third clean sheet",
+       "p": "Senegal kept Greece out for 90 minutes, their third clean sheet in five matches after Cuba and Australia."
+      },
+      {
+       "h": "What it means",
+       "p": "Senegal go further than at any previous U-17 World Cup, after round of 16 exits in 2019, 2023 and 2025. Mali are next on Monday 7 December."
+      }
+     ],
+     "scout": "Follow Sega Mbodji against Mali on 7 December: five goals in five matches, including the winner that took Senegal to their first U-17 World Cup quarter-final.",
+     "decisions": {
+      "scouts": "Sega Mbodji is the forward to follow from this squad; Mouhamed Faye now has a goal and an assist.",
+      "coaches": "An early goal from a long pass, then control against ten men for the whole second half.",
+      "directors": "A first quarter-final for Senegal at this level, with five matches unbeaten and three clean sheets."
      }
     }
    ]
@@ -1353,13 +1397,66 @@
      "away": "Venezuela",
      "venue": "Aspire Zone, Pitch 3",
      "stage": "Round of 16",
-     "watch": {
-      "cues": [
-       "A fast start: Mali scored inside the first 20 minutes in three of their four matches and were 3-0 up after 30 minutes against the Dominican Republic.",
-       "Makan Sacko as scorer and creator: a goal against New Zealand, the through ball for Sanaba Keita's opener against Vietnam and a goal against the Dominican Republic."
+     "id": "mli-ven",
+     "score": "2-0",
+     "goals": [
+      {
+       "min": "30'",
+       "team": "Mali",
+       "who": "Ismaël Kamissoko",
+       "type": "Open play",
+       "how": "Finished the chance Issiaka Koné created",
+       "pid": "ismael-kamissoko",
+       "apid": "issiaka-kone"
+      },
+      {
+       "min": "42'",
+       "team": "Mali",
+       "who": "Yaya Niang",
+       "type": "Open play",
+       "how": "Converted Djigui Koïta's cross on a counter-attack",
+       "pid": "yaya-niang",
+       "apid": "djigui-koita"
+      }
+     ],
+     "story": "Mali were 2-0 up at half-time: Ismaël Kamissoko scored after 30 minutes from Issiaka Koné's pass, and Yaya Niang finished Djigui Koïta's cross on a counter-attack after 42. Youssouf Sylla was sent off after 64 minutes for a second yellow card, and ten-man Mali held on. Mali meet Senegal in an all-African quarter-final on Monday 7 December.",
+     "keyNumbers": [
+      [
+       "5",
+       "wins from five matches"
       ],
-      "pid": "djigui-koita",
-      "why": "Goals in each of Mali's last three matches, including the volley from outside the box against Belgium."
+      [
+       "3",
+       "clean sheets in five matches"
+      ],
+      [
+       "26",
+       "minutes plus added time with ten men, without conceding"
+      ]
+     ],
+     "analysis": [
+      {
+       "h": "Goals from the front three",
+       "p": "Both goals came from Mali's attackers combining: Issiaka Koné set up Ismaël Kamissoko after 30 minutes, then Djigui Koïta crossed for Yaya Niang on a counter-attack after 42."
+      },
+      {
+       "h": "Game state",
+       "p": "Two goals up at half-time, Mali could sit deeper and break, the pattern that produced their second goal."
+      },
+      {
+       "h": "Ten men, no goal conceded",
+       "p": "Youssouf Sylla's second yellow card after 64 minutes left Mali a man short; they still kept a third clean sheet in five matches."
+      },
+      {
+       "h": "What it means",
+       "p": "Mali have won all five matches in Qatar. They meet Senegal in the quarter-finals on Monday 7 December, a tie that guarantees Africa a semi-finalist."
+      }
+     ],
+     "scout": "Follow Mali's front line against Senegal on 7 December: Ismaël Kamissoko, Yaya Niang, Issiaka Koné and Djigui Koïta all had a hand in a goal against Venezuela.",
+     "decisions": {
+      "scouts": "Add Ismaël Kamissoko from this match; Koné and Koïta now have goals and assists in the knockout rounds.",
+      "coaches": "Mali scored twice from combinations between their forwards, then defended a two-goal lead with ten men for the last 26 minutes.",
+      "directors": "Five wins from five and three clean sheets: Mali's squad has the depth to absorb a red card in a knockout match."
      }
     }
    ]
