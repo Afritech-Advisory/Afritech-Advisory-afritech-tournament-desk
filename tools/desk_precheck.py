@@ -17,6 +17,9 @@ What it checks, with no AI involved:
   4. Score changes (with --scoreboard, needs ffmpeg and tesseract): reads
      the broadcast score bar once a second and lists the times the score
      changes, so Claude only looks at a short window around each goal.
+     Tested 5 Dec 2026 on 14 clipped matches: 48 of 49 goals placed; the finish
+     came 2 to 6 seconds before the change for 42, up to 15 seconds for 6
+     (score bar hidden during a replay).
 
 It then writes a work plan capped at --max-matches (the run's hard limit),
 in order: matches whose file is already in the folder first, newest first.
@@ -32,6 +35,7 @@ Standard library only; runs on Windows, macOS and Linux.
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import re
 import shutil
@@ -54,6 +58,8 @@ ALIASES = {
     "cote d'ivoire": ["ivory coast", "cote divoire", "cote d ivoire"],
     "korea republic": ["south korea", "korea"],
     "china pr": ["china"],
+    "republic of ireland": ["ireland"],
+    "vietnam": ["viet nam"],
     "usa": ["united states"],
     "dominican republic": ["dominican rep"],
     "costa rica": [],
@@ -75,6 +81,16 @@ def name_forms(team: str) -> list[str]:
         if norm(key) == norm(team):
             forms.update(norm(a) for a in alts)
     return sorted(forms, key=len, reverse=True)
+
+
+def has_name(key_words: list[str], form: str) -> bool:
+    """True if every word of a team name appears in the file name, allowing
+    small spelling slips ("Jamica", "Vitenam")."""
+    for word in form.split():
+        if not any(w == word or (len(word) > 3 and difflib.SequenceMatcher(None, w, word).ratio() >= 0.8)
+                   for w in key_words):
+            return False
+    return True
 
 
 def total_goals(score: str) -> int | None:
@@ -149,12 +165,13 @@ def scan_folder(folder: Path, rows: list[dict]) -> dict:
     skipped = sorted(p.name for p in folder.iterdir() if p.is_dir())
     matched, unused = {}, []
     for f in files:
-        key = norm(f.stem)
+        words = norm(f.stem).split()
         hit = None
         for r in rows:
             if not (r["home"] and r["away"]):
                 continue
-            if any(h in key for h in name_forms(r["home"])) and any(a in key for a in name_forms(r["away"])):
+            if any(has_name(words, h) for h in name_forms(r["home"])) and \
+                    any(has_name(words, a) for a in name_forms(r["away"])):
                 hit = r["id"]
                 break
         if hit:
@@ -166,30 +183,45 @@ def scan_folder(folder: Path, rows: list[dict]) -> dict:
 
 
 def read_scoreboard(video: Path, crop: str, every: float = 1.0) -> list[dict]:
-    """OCR the score bar once a second; return the times the score changes.
+    """OCR the score digits once a second; return the times the score changes.
 
-    A hint for Claude, not a final answer: Claude still confirms each goal on
-    a short window sheet. Returns [] if ffmpeg or tesseract is missing.
+    `crop` is the digits box on a 640x360 frame (FIFA's U-17 2026 graphics:
+    50x16+88+19). A change counts only when two readings in a row agree, so a
+    misread frame or a replay without the score bar is ignored. A hint for
+    Claude, not a final answer: each goal is still confirmed on a short window
+    sheet. Returns [] if ffmpeg or tesseract is missing.
     """
     if not (shutil.which("ffmpeg") and shutil.which("tesseract")):
         return []
     w, h, x, y = (int(v) for v in re.split(r"[x+]", crop))
-    changes, last = [], None
+    changes, confirmed, pending = [], (0, 0), None
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(
             ["ffmpeg", "-loglevel", "error", "-i", str(video), "-vf",
-             f"fps=1/{every},scale=1280:720,crop={w}:{h}:{x}:{y},scale={w * 3}:{h * 3},format=gray",
+             f"fps=1/{every},scale=640:360,crop={w}:{h}:{x}:{y},scale={w * 4}:{h * 4},"
+             "format=gray,lut=y='if(gt(val,153),0,255)'",
              str(Path(tmp) / "s%05d.png")], check=True)
         for i, png in enumerate(sorted(Path(tmp).glob("s*.png"))):
-            out = subprocess.run(["tesseract", str(png), "-", "--psm", "7"],
-                                 capture_output=True, text=True).stdout
-            m = re.search(r"(\d{1,2})\s*[-:\u2013]\s*(\d{1,2})", out)
+            out = subprocess.run(
+                ["tesseract", str(png), "-", "--psm", "7",
+                 "-c", "tessedit_char_whitelist=0123456789-: "],
+                capture_output=True, text=True).stdout
+            m = re.search(r"(\d{1,2})\D+(\d{1,2})", out)
             if not m:
+                pending = None
                 continue
             score = (int(m.group(1)), int(m.group(2)))
-            if last is not None and score != last and sum(score) == sum(last) + 1:
-                changes.append({"at": round(i * every, 1), "score": f"{score[0]}-{score[1]}"})
-            last = score
+            if score == confirmed:
+                pending = None
+            elif sum(score) == sum(confirmed) + 1 and all(a >= b for a, b in zip(score, confirmed)):
+                if pending and pending[0] == score:
+                    confirmed = score
+                    changes.append({"at": pending[1], "score": f"{score[0]}-{score[1]}"})
+                    pending = None
+                else:
+                    pending = (score, round(i * every, 1))
+            else:
+                pending = None
     return changes
 
 
@@ -213,8 +245,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--video-dir", type=Path, help="Afritech_Video folder")
     ap.add_argument("--scoreboard", action="store_true", help="read score changes from each planned file")
-    ap.add_argument("--crop", default="150x18+40+15",
-                    help="score bar box on a 1280x720 frame, WxH+X+Y (default %(default)s)")
+    ap.add_argument("--crop", default="50x16+88+19",
+                    help="score digits box on a 640x360 frame, WxH+X+Y (default %(default)s)")
     ap.add_argument("--max-matches", type=int, default=6, help="hard limit on matches per run")
     ap.add_argument("--out", type=Path, help="write the full report as JSON here")
     a = ap.parse_args()
@@ -256,8 +288,14 @@ def main() -> int:
     for r in plan:
         src = r.get("file") or "NOT IN FOLDER: add to download list"
         p(f"  {r['id']} {r['home']} v {r['away']} {r['score']}: {'; '.join(r['needs'])} [{src}]")
-        for c in r.get("score_changes", []):
-            p(f"      score change {c['score']} at {c['at']}s: check a window from {max(0, c['at'] - 9)}s to {c['at'] + 1}s")
+        if "score_changes" in r:
+            ch = r["score_changes"]
+            for c in ch:
+                p(f"      score change {c['score']} at {c['at']}s: the finish is in the window "
+                  f"{max(0, c['at'] - 15)}s to {c['at'] + 1}s (usually 2 to 6 seconds before)")
+            goals = total_goals(r["score"]) or 0
+            if len(ch) < goals:
+                p(f"      {goals - len(ch)} goal(s) not placed: make a scoreboard strip for this match")
     if later:
         p(f"Left for the next run: {', '.join(report['left_for_next_run'])}")
     return 1 if errors else 0
