@@ -176,6 +176,7 @@ def build(root, fonts, emblem, flags):
   <li>After the final whistle: the result and the scorers, final scores only.</li>
   <li>After every matchday: match reports with decision lines, new and updated scout cards, redrawn radars.</li>
   <li>Every goal checked on the match video before its clip goes live.</li>
+  <li>An automatic check runs on every matchday's results, clip timings and key frames before our review, so mistakes are caught before they reach your page.</li>
   <li>All of it in four languages, and nothing provisional published.</li>
 </ol></section>
 
