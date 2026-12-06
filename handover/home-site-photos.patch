@@ -1,7 +1,7 @@
 From 0a81e9d4b96ee1172d1e424f742618438ccf3c09 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 6 Dec 2026 20:18:38 +0000
-Subject: [PATCH 1/2] Photo fit: whole photos in the home hero, pillar cards
+Subject: [PATCH 1/3] Photo fit: whole photos in the home hero, pillar cards
  and technology galleries
 
 Hero slides show the full photo over a soft blurred copy of itself instead of cropping it (podcast covers, portrait pilot photos). Portrait photos in the pillar cards crop from the top so faces stay in. Technology galleries show the whole kit, case and app screens on the card tint. Checked at 390px and 1280px: no horizontal overflow.
@@ -83,7 +83,7 @@ index 7ecd3e4..c26b235 100644
 From 68ba02192bc4f56c82108000ac75b1c70b34ed7f Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 6 Dec 2026 21:28:34 +0000
-Subject: [PATCH 2/2] INSAIT JOY photos from insaitjoy.com and a weekly photo
+Subject: [PATCH 2/3] INSAIT JOY photos from insaitjoy.com and a weekly photo
  rotation on the Sports Technology card
 
 - Seven INSAIT JOY product photos from insaitjoy.com/pages/smart-shin-guards (WebP, up to 1000px, 26-185 KB): guard and app, kit on grass, case and guards, tracker, fitting and balance, training, app on grass. No faces of under-18s, no other club logos. Added to the technology page galleries, with alt text in four languages.
@@ -14476,6 +14476,49 @@ index 0000000..a4dfbcb
 + }
 +}
 \ No newline at end of file
+-- 
+2.43.0
+
+
+From 3d9a3c3a19f650afb9ffe0a92340bef98eb707f1 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 21:31:00 +0000
+Subject: [PATCH 3/3] Hero: INSAIT JOY fitting and balance photo joins the home
+ slideshow (Andrew, 6 Dec 2026, Gatekeeper 1A)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_012b8CcbMNk4rb7PdC7ZJ49A
+---
+ redesign/hero_photos.json | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/redesign/hero_photos.json b/redesign/hero_photos.json
+index 097cbc3..89ea565 100644
+--- a/redesign/hero_photos.json
++++ b/redesign/hero_photos.json
+@@ -25,6 +25,15 @@
+         "pt": "Jogadores treinam com as caneleiras inteligentes INSAIT JOY enquanto o treinador confere o aplicativo"
+       }
+     },
++    {
++      "file": "technology_insait-joy-fitting-and-balance.webp",
++      "alt": {
++        "en": "A player fits an INSAIT JOY smart shin guard while the app shows the balance score",
++        "fr": "Un joueur ajuste son protège-tibia connecté INSAIT JOY pendant que l’application affiche le score d’équilibre",
++        "sw": "Mchezaji anavaa kilinda-muundi janja cha INSAIT JOY huku programu ikionyesha alama ya uwiano",
++        "pt": "Um jogador ajusta a caneleira inteligente INSAIT JOY enquanto o app mostra a pontuação de equilíbrio"
++      }
++    },
+     {
+       "file": "technology_soccerbee-vest-and-app.webp",
+       "alt": {
+@@ -45,4 +54,4 @@
+     }
+   ],
+   "_parked": "Parked 29 Nov 2026 (Andrew, 1D): hero-1, hero-2, hero-3, advisory_analysts-pitchside-review, tournament-desk_match-filming_KWPL and technology_soccerbee-club-player look AI-generated, so they stay in Drive and off the site until real equivalents exist. technology_soccerbee-youth-academy-player removed (2C). hero-4 held until ownership is confirmed."
+-}
+\ No newline at end of file
++}
 -- 
 2.43.0
 
