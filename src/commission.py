@@ -135,7 +135,7 @@ def build(root, fonts, emblem, flags):
     <p class="eyebrow">For anyone running a football tournament, at any level</p>
     <h1>Commission a tournament desk. <em>Every player seen, every match read.</em></h1>
     <p class="lead">Running a football tournament? Youth or senior, men's or women's, a county cup or an international, we cover it: every result, goal clips, match reports with decision lines, scout cards on every standout and animated radars, in four languages, updated every matchday. Your players get seen by the clubs, scouts and federations who decide their next step.</p>
-    <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a class="btn primary" href="{WA}" target="_blank" rel="noopener">Book a briefing on WhatsApp</a><a class="btn ghost" href="../qatar-u17-2026/">See the live desk</a></p>
+    <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a class="btn primary" href="{WA}" target="_blank" rel="noopener">Book a briefing on WhatsApp</a><a class="btn ghost" href="../qatar-u17-2026/">See the live desk</a><a class="btn ghost" href="https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/app/#/t/u16-league-2026">See the app demo</a></p>
   </div>
   <div class="proof" aria-label="This desk today">{nums}</div>
 </div></section>
@@ -151,6 +151,7 @@ def build(root, fonts, emblem, flags):
   <div><h3>Match reports that lead to a decision</h3><p>Every report ends with three lines: for scouts, for coaches and for technical directors.</p></div>
   <div><h3>A scout card on every standout</h3><p>Every scorer, creator and decisive performer gets a card with their numbers, their clips and what would move them up or down.</p></div>
   <div><h3>Animated radars</h3><p>Player and team radars computed from the match reports, so a club sees in one picture where a player stands.</p></div>
+  <div><h3>Your tournament in the Afritech Sports app</h3><p>Your own colours and logo, live scores, goal and full-time alerts, and an official record for every player that scouts can find. Teams enter results from the touchline, even with no signal.</p></div>
   <div><h3>Four languages, rules for minors built in</h3><p>English, French, Kiswahili and Brazilian Portuguese on every page. Under-18 rules on every card that names a minor: no valuations, no transfer talk.</p></div>
 </div></section>
 
