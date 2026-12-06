@@ -1,0 +1,1 @@
+Handover only, never merge to main. Patch for AfritechSports/afritechsports.github.io (branch source): photo fit, INSAIT JOY photos, weekly Sports Technology photo rotation. Apply with: git am handover/home-site-photos.patch
