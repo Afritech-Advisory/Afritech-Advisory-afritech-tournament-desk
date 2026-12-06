@@ -95,7 +95,7 @@ var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api
    YouTube player itself can be pressed: no logo, no title, no suggested videos, no way off this page. */
 (function(){
 var T={sound:'Sound on',mute:'Sound off',tap:'Tap to play',paused:'Paused',cont:'Continue',replay:'Replay',next:'Next goal',done:'Clip finished.',err:'This clip cannot be shown here right now.',retry:'Try again',pp:'Pause or play the clip',req:'Full clips on request',ask:'Hello Afritech, please send me the full clip for this goal: ',fifa:'Watch the goal on FIFA\u2019s video',blk:'FIFA plays its match video on its own site only. Here are the key frames, or watch the goal on FIFA\u2019s video and come straight back.',away:'FIFA\u2019s video is open in a new tab at this goal. It closes by itself when the goal is over and brings you back here.',back:'Back in ',sec:' s',now:'Close it and come back',home:'Welcome back. Watch the next goal or read our analysis below.',kf:'Key frames from the official broadcast',kfc:'Key frames: FIFA official broadcast, used for match analysis'};
-var WA='https://wa.me/254715551506?text=';
+var WA='https://wa.me/254723859787?text=';
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
 function cover(st,msg,btns){var c=st.cover;c.innerHTML='<p style="margin:0">'+msg+'</p>';var r=el('<div class="row"></div>');
  btns.forEach(function(b){var x=document.createElement('button');x.type='button';x.textContent=b[0];if(b[2])x.className='g';x.addEventListener('click',function(ev){ev.stopPropagation();b[1]()});r.appendChild(x)});
