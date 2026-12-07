@@ -61,7 +61,7 @@ CSS = """
 def numbers(root, nd, sd):
     matches = {m["id"] for m in scouting._uniq(nd)}
     african = {m["id"] for n in nd["nations"] for m in n["matches"] if m.get("score")}
-    clips = sum(1 for n in nd["nations"] for m in n["matches"] if m.get("score") for g in m.get("goals", []) + m.get("moments", []) if g.get("s") is not None)
+    clips = sum(1 for m in scouting._uniq(nd) for g in m.get("goals", []) + m.get("moments", []) if g.get("s") is not None)  # an all-African match counts once
     involved = sum(1 for p in sd["players"] if any(scouting.numbers(p["id"], nd)))
     return [(len(matches), "matches reported with final scores"), (len(african), "African match reports with decision lines"),
             (len(sd["players"]), "scout cards on the board"), (involved, "player radars drawn from match reports"),
