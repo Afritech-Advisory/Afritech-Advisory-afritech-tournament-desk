@@ -286,7 +286,7 @@ def main() -> int:
             p("  files matching no gap (skip): " + "; ".join(folder["unmatched_files"]))
     p(f"Plan for this run (limit {a.max_matches}):")
     for r in plan:
-        src = r.get("file") or "NOT IN FOLDER: add to download list"
+        src = r.get("file") or "NOT IN FOLDER: download FIFA's highlights with yt-dlp"
         p(f"  {r['id']} {r['home']} v {r['away']} {r['score']}: {'; '.join(r['needs'])} [{src}]")
         if "score_changes" in r:
             ch = r["score_changes"]
