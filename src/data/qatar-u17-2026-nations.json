@@ -339,19 +339,43 @@
       {
        "min": "6'",
        "team": "Colombia",
-       "who": "Adrian Mosquera"
+       "who": "Adrian Mosquera",
+       "s": 10,
+       "t": 13,
+       "e": 25,
+       "stills": [
+        "egy-col-1-1.jpg",
+        "egy-col-1-2.jpg",
+        "egy-col-1-3.jpg"
+       ]
       },
       {
        "min": "55'",
        "team": "Egypt",
        "who": "Daniel Tamer",
-       "pid": "daniel-tamer"
+       "pid": "daniel-tamer",
+       "s": 81,
+       "t": 86,
+       "e": 92,
+       "stills": [
+        "egy-col-2-1.jpg",
+        "egy-col-2-2.jpg",
+        "egy-col-2-3.jpg"
+       ]
       },
       {
        "min": "82'",
        "team": "Colombia",
        "who": "Samuel Martínez",
-       "pid": "samuel-martinez"
+       "pid": "samuel-martinez",
+       "s": 93,
+       "t": 99,
+       "e": 103,
+       "stills": [
+        "egy-col-3-1.jpg",
+        "egy-col-3-2.jpg",
+        "egy-col-3-3.jpg"
+       ]
       }
      ],
      "scout": "Egypt are out, but Daniel Tamer, Khaled Mokhtar and Youssef Abdullah stay on the board: follow them at club level from here.",
@@ -703,7 +727,61 @@
       "coaches": "21 attempts and one on target: Côte d'Ivoire created the volume but not the quality of chance.",
       "directors": "A team that controlled a knockout match for 90 minutes and lost it on penalties. Finishing is the gap to work on."
      },
-     "video": "https://www.youtube.com/watch?v=1fgYaNNS83s"
+     "video": "https://www.youtube.com/watch?v=1fgYaNNS83s",
+     "moments": [
+      {
+       "min": "7'",
+       "team": "Côte d'Ivoire",
+       "who": "Save by Côte d'Ivoire's goalkeeper",
+       "how": "Ireland's close-range header kept out",
+       "s": 14,
+       "e": 24,
+       "stills": [
+        "civ-irl-1-1.jpg",
+        "civ-irl-1-2.jpg",
+        "civ-irl-1-3.jpg"
+       ]
+      },
+      {
+       "min": "8'",
+       "team": "Republic of Ireland",
+       "who": "Save by Ireland's goalkeeper",
+       "how": "Côte d'Ivoire's near-post chance after a run down the flank, blocked",
+       "s": 24,
+       "e": 41,
+       "stills": [
+        "civ-irl-2-1.jpg",
+        "civ-irl-2-2.jpg",
+        "civ-irl-2-3.jpg"
+       ]
+      },
+      {
+       "min": "24'",
+       "team": "Côte d'Ivoire",
+       "who": "Côte d'Ivoire chance goes wide",
+       "how": "A Côte d'Ivoire break ends with a shot off target",
+       "s": 41,
+       "e": 47,
+       "stills": [
+        "civ-irl-3-1.jpg",
+        "civ-irl-3-2.jpg",
+        "civ-irl-3-3.jpg"
+       ]
+      },
+      {
+       "min": "42'",
+       "team": "Republic of Ireland",
+       "who": "Goalmouth scramble cleared by Ireland",
+       "how": "Côte d'Ivoire's pressure before half-time, kept out on the line",
+       "s": 47,
+       "e": 56,
+       "stills": [
+        "civ-irl-4-1.jpg",
+        "civ-irl-4-2.jpg",
+        "civ-irl-4-3.jpg"
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1086,13 +1164,29 @@
        "min": "69'",
        "team": "Senegal",
        "who": "Sega Mbodji",
-       "pid": "sega-mbodji"
+       "pid": "sega-mbodji",
+       "s": 56,
+       "t": 62,
+       "e": 74,
+       "stills": [
+        "sen-aus-1-1.jpg",
+        "sen-aus-1-2.jpg",
+        "sen-aus-1-3.jpg"
+       ]
       },
       {
        "min": "75'",
        "team": "Senegal",
        "who": "Ibrahima Dione",
-       "pid": "ibrahima-dione"
+       "pid": "ibrahima-dione",
+       "s": 78,
+       "t": 85,
+       "e": 94,
+       "stills": [
+        "sen-aus-2-1.jpg",
+        "sen-aus-2-2.jpg",
+        "sen-aus-2-3.jpg"
+       ]
       }
      ],
      "scout": "Sega Mbodji and Ibrahima Dione scored again: follow both against Greece on 4 December.",
@@ -1115,7 +1209,15 @@
        "type": "Open play",
        "how": "Scored from Mouhamed Faye's long pass",
        "pid": "sega-mbodji",
-       "apid": "mouhamed-faye"
+       "apid": "mouhamed-faye",
+       "s": 22,
+       "t": 27,
+       "e": 32,
+       "stills": [
+        "sen-gre-1-1.jpg",
+        "sen-gre-1-2.jpg",
+        "sen-gre-1-3.jpg"
+       ]
       }
      ],
      "story": "Sega Mbodji scored the only goal after 18 minutes, from Mouhamed Faye's long pass. Greece's Konstantinos Souvlatzis was sent off two minutes after half-time for a second yellow card, and Senegal saw the game out. It is Senegal's first U-17 World Cup quarter-final; they meet Mali on Monday 7 December.",
@@ -1470,30 +1572,70 @@
        "min": "15'",
        "team": "Mali",
        "who": "Djigui Koïta",
-       "pid": "djigui-koita"
+       "pid": "djigui-koita",
+       "s": 10,
+       "t": 18,
+       "e": 22,
+       "stills": [
+        "mli-dom-1-1.jpg",
+        "mli-dom-1-2.jpg",
+        "mli-dom-1-3.jpg"
+       ]
       },
       {
        "min": "20'",
        "team": "Mali",
        "who": "Makan Sacko",
-       "pid": "makan-sacko"
+       "pid": "makan-sacko",
+       "s": 28,
+       "t": 39,
+       "e": 43,
+       "stills": [
+        "mli-dom-2-1.jpg",
+        "mli-dom-2-2.jpg",
+        "mli-dom-2-3.jpg"
+       ]
       },
       {
        "min": "30'",
        "team": "Mali",
        "who": "Issiaka Koné",
-       "pid": "issiaka-kone"
+       "pid": "issiaka-kone",
+       "s": 54,
+       "t": 63,
+       "e": 66,
+       "stills": [
+        "mli-dom-3-1.jpg",
+        "mli-dom-3-2.jpg",
+        "mli-dom-3-3.jpg"
+       ]
       },
       {
        "min": "65'",
        "team": "Dominican Republic",
-       "who": "Kamil Castillo"
+       "who": "Kamil Castillo",
+       "s": 73,
+       "t": 80,
+       "e": 83,
+       "stills": [
+        "mli-dom-4-1.jpg",
+        "mli-dom-4-2.jpg",
+        "mli-dom-4-3.jpg"
+       ]
       },
       {
        "min": "90+3'",
        "team": "Mali",
        "who": "Cheick Coulibaly",
-       "pid": "cheick-coulibaly"
+       "pid": "cheick-coulibaly",
+       "s": 99,
+       "t": 103,
+       "e": 108,
+       "stills": [
+        "mli-dom-5-1.jpg",
+        "mli-dom-5-2.jpg",
+        "mli-dom-5-3.jpg"
+       ]
       }
      ],
      "scout": "Follow Djigui Koïta, Makan Sacko and Issiaka Koné against Venezuela on 4 December: three different scorers inside the first half hour of Mali's first knockout match.",
@@ -1516,7 +1658,15 @@
        "type": "Open play",
        "how": "Finished the chance Issiaka Koné created",
        "pid": "ismael-kamissoko",
-       "apid": "issiaka-kone"
+       "apid": "issiaka-kone",
+       "s": 36,
+       "t": 43,
+       "e": 46,
+       "stills": [
+        "mli-ven-1-1.jpg",
+        "mli-ven-1-2.jpg",
+        "mli-ven-1-3.jpg"
+       ]
       },
       {
        "min": "42'",
@@ -1525,7 +1675,15 @@
        "type": "Open play",
        "how": "Converted Djigui Koïta's cross on a counter-attack",
        "pid": "yaya-niang",
-       "apid": "djigui-koita"
+       "apid": "djigui-koita",
+       "s": 52,
+       "t": 58,
+       "e": 67,
+       "stills": [
+        "mli-ven-2-1.jpg",
+        "mli-ven-2-2.jpg",
+        "mli-ven-2-3.jpg"
+       ]
       }
      ],
      "story": "Mali were 2-0 up at half-time: Ismaël Kamissoko scored after 30 minutes from Issiaka Koné's pass, and Yaya Niang finished Djigui Koïta's cross on a counter-attack after 42. Youssouf Sylla was sent off after 64 minutes for a second yellow card, and ten-man Mali held on. Mali meet Senegal in an all-African quarter-final on Monday 7 December.",
@@ -1937,7 +2095,15 @@
        "team": "Chile",
        "who": "Amaro Pérez",
        "type": "Open play",
-       "pid": "amaro-perez"
+       "pid": "amaro-perez",
+       "s": 12,
+       "t": 15,
+       "e": 23,
+       "stills": [
+        "mar-chi-1-1.jpg",
+        "mar-chi-1-2.jpg",
+        "mar-chi-1-3.jpg"
+       ]
       },
       {
        "min": "22'",
@@ -1946,7 +2112,15 @@
        "type": "Open play",
        "how": "Finished Adam Soudi's pass to level",
        "pid": "rami-lougmani",
-       "apid": "adam-soudi"
+       "apid": "adam-soudi",
+       "s": 28,
+       "t": 35,
+       "e": 42,
+       "stills": [
+        "mar-chi-2-1.jpg",
+        "mar-chi-2-2.jpg",
+        "mar-chi-2-3.jpg"
+       ]
       },
       {
        "min": "44'",
@@ -1955,14 +2129,30 @@
        "type": "Open play",
        "how": "A low curling shot just before half-time, Adam Soudi's second assist",
        "pid": "anas-el-khazri",
-       "apid": "adam-soudi"
+       "apid": "adam-soudi",
+       "s": 60,
+       "t": 65,
+       "e": 71,
+       "stills": [
+        "mar-chi-3-1.jpg",
+        "mar-chi-3-2.jpg",
+        "mar-chi-3-3.jpg"
+       ]
       },
       {
        "min": "68'",
        "team": "Morocco",
        "who": "Ismail El Aoud",
        "type": "Open play",
-       "pid": "ismail-el-aoud"
+       "pid": "ismail-el-aoud",
+       "s": 87,
+       "t": 89,
+       "e": 93,
+       "stills": [
+        "mar-chi-4-1.jpg",
+        "mar-chi-4-2.jpg",
+        "mar-chi-4-3.jpg"
+       ]
       },
       {
        "min": "76'",
@@ -1970,7 +2160,15 @@
        "who": "Ibrahim Rabbaj",
        "type": "Open play",
        "how": "The end of a counter-attack",
-       "pid": "ibrahim-rabbaj"
+       "pid": "ibrahim-rabbaj",
+       "s": 98,
+       "t": 102,
+       "e": 104,
+       "stills": [
+        "mar-chi-5-1.jpg",
+        "mar-chi-5-2.jpg",
+        "mar-chi-5-3.jpg"
+       ]
       }
      ],
      "story": "Chile, winners of Group J, led after eight minutes through Amaro Pérez. Rami Lougmani levelled after 22 minutes, Chile went down to ten men after 37, and Anass El Khazri put Morocco ahead before half-time. Ismail El Aoud and Ibrahim Rabbaj made it 4-1 in the second half. Morocco meet Brazil in the round of 16.",
@@ -2030,7 +2228,15 @@
        "who": "Lucca Caramico",
        "type": "Open play",
        "how": "Headed in Kauê Furquim's cross from the right",
-       "pid": "lucca-caramico"
+       "pid": "lucca-caramico",
+       "s": 75,
+       "t": 86,
+       "e": 94,
+       "stills": [
+        "mar-bra-1-1.jpg",
+        "mar-bra-1-2.jpg",
+        "mar-bra-1-3.jpg"
+       ]
       },
       {
        "min": "89'",
@@ -2038,7 +2244,15 @@
        "who": "Rodrigo Júnior",
        "type": "Open play",
        "how": "A shot into the corner from Eduardo Pape's pass",
-       "pid": "rodrigo-junior"
+       "pid": "rodrigo-junior",
+       "s": 95,
+       "t": 97,
+       "e": 108,
+       "stills": [
+        "mar-bra-2-1.jpg",
+        "mar-bra-2-2.jpg",
+        "mar-bra-2-3.jpg"
+       ]
       }
      ],
      "story": "Morocco held Brazil to 0-0 at half-time, with goalkeeper Adam Mouak making a string of saves. Brazil broke through after 74 minutes, when Lucca Caramico headed in Kauê Furquim's cross, and Rodrigo Júnior made it 2-0 a minute from time. Morocco go out in the round of 16; Brazil meet Italy in the quarter-finals.",
@@ -2279,7 +2493,15 @@
        "team": "Republic of Ireland",
        "who": "Cillian Murphy",
        "type": "Open play",
-       "pid": "cillian-murphy"
+       "pid": "cillian-murphy",
+       "s": 10,
+       "t": 19,
+       "e": 30,
+       "stills": [
+        "tan-irl-1-1.jpg",
+        "tan-irl-1-2.jpg",
+        "tan-irl-1-3.jpg"
+       ]
       },
       {
        "min": "18'",
@@ -2288,20 +2510,44 @@
        "type": "Open play",
        "how": "Close-range finish after Issa Hamis drove into the box down the right and his cross was deflected",
        "pid": "luqman-mbalasalu",
-       "apid": "issa-hamis"
+       "apid": "issa-hamis",
+       "s": 30,
+       "t": 38,
+       "e": 43,
+       "stills": [
+        "tan-irl-2-1.jpg",
+        "tan-irl-2-2.jpg",
+        "tan-irl-2-3.jpg"
+       ]
       },
       {
        "min": "26'",
        "team": "Republic of Ireland",
        "who": "Cillian Murphy",
        "type": "Open play",
-       "pid": "cillian-murphy"
+       "pid": "cillian-murphy",
+       "s": 48,
+       "t": 58,
+       "e": 66,
+       "stills": [
+        "tan-irl-3-1.jpg",
+        "tan-irl-3-2.jpg",
+        "tan-irl-3-3.jpg"
+       ]
       },
       {
        "min": "31'",
        "team": "Republic of Ireland",
        "who": "Desmond Armstrong",
-       "type": "Open play"
+       "type": "Open play",
+       "s": 66,
+       "t": 74,
+       "e": 82,
+       "stills": [
+        "tan-irl-4-1.jpg",
+        "tan-irl-4-2.jpg",
+        "tan-irl-4-3.jpg"
+       ]
       }
      ],
      "story": "Cillian Murphy scored after 6 and 26 minutes and Desmond Armstrong added a third after 31 as Republic of Ireland beat Tanzania 3-1. Luqman Mbalasalu had levelled after 18 minutes. Tanzania finish third in Group I on one point and go home from their first U-17 World Cup.",
@@ -2505,7 +2751,15 @@
        "min": "41'",
        "team": "Montenegro",
        "who": "Yazid Tifrani",
-       "type": "Own goal"
+       "type": "Own goal",
+       "s": 24,
+       "t": 33,
+       "e": 39,
+       "stills": [
+        "alg-mne-1-1.jpg",
+        "alg-mne-1-2.jpg",
+        "alg-mne-1-3.jpg"
+       ]
       },
       {
        "min": "67'",
@@ -2513,7 +2767,15 @@
        "who": "Yacine Abed",
        "type": "Penalty",
        "how": "Won the penalty himself; an earlier spot kick hit the bar",
-       "pid": "yacine-abed"
+       "pid": "yacine-abed",
+       "s": 80,
+       "t": 90,
+       "e": 92,
+       "stills": [
+        "alg-mne-2-1.jpg",
+        "alg-mne-2-2.jpg",
+        "alg-mne-2-3.jpg"
+       ]
       },
       {
        "min": "81'",
@@ -2521,7 +2783,15 @@
        "who": "Yacine Abed",
        "type": "Open play",
        "how": "Solo run after a midfield interception",
-       "pid": "yacine-abed"
+       "pid": "yacine-abed",
+       "s": 93,
+       "t": 102,
+       "e": 112,
+       "stills": [
+        "alg-mne-3-1.jpg",
+        "alg-mne-3-2.jpg",
+        "alg-mne-3-3.jpg"
+       ]
       }
      ],
      "story": "Algeria's first win at a U-17 World Cup. Montenegro led at half-time through an own goal. Yacine Abed hit the bar with a first penalty, scored a second one after 67 minutes and won the match with a solo run nine minutes from time.",
@@ -2577,7 +2847,15 @@
        "type": "Open play",
        "how": "Finished Ramy Benkhiat's cut-back from the right",
        "pid": "yacine-abed",
-       "apid": "ramy-benkhiat"
+       "apid": "ramy-benkhiat",
+       "s": 46,
+       "t": 57,
+       "e": 64,
+       "stills": [
+        "alg-dom-1-1.jpg",
+        "alg-dom-1-2.jpg",
+        "alg-dom-1-3.jpg"
+       ]
       }
      ],
      "story": "Yacine Abed scored the only goal after 27 minutes, from Ramy Benkhiat's cut-back, as Algeria beat the Dominican Republic 1-0. Algeria finish second in Group J on six points and reach the round of 32 for the first time.",
@@ -2645,12 +2923,28 @@
       {
        "min": "37'",
        "team": "Venezuela",
-       "who": "Santiago Sánchez"
+       "who": "Santiago Sánchez",
+       "s": 35,
+       "t": 44,
+       "e": 48,
+       "stills": [
+        "alg-ven-1-1.jpg",
+        "alg-ven-1-2.jpg",
+        "alg-ven-1-3.jpg"
+       ]
       },
       {
        "min": "82'",
        "team": "Venezuela",
-       "who": "Daniel Chirinos"
+       "who": "Daniel Chirinos",
+       "s": 89,
+       "t": 95,
+       "e": 100,
+       "stills": [
+        "alg-ven-2-1.jpg",
+        "alg-ven-2-2.jpg",
+        "alg-ven-2-3.jpg"
+       ]
       }
      ],
      "scout": "Yacine Abed scored in every group match and stays the name to follow at club level; Ramy Benkhiat and Ilyes Mekkaoui stay on the board too.",
@@ -2883,25 +3177,57 @@
        "min": "46'",
        "team": "Romania",
        "who": "Matei Pădure",
-       "type": "Open play"
+       "type": "Open play",
+       "s": 32,
+       "t": 39,
+       "e": 42,
+       "stills": [
+        "cmr-rou-1-1.jpg",
+        "cmr-rou-1-2.jpg",
+        "cmr-rou-1-3.jpg"
+       ]
       },
       {
        "min": "49'",
        "team": "Romania",
        "who": "Eduardo Bodnar",
-       "type": "Open play"
+       "type": "Open play",
+       "s": 47,
+       "t": 54,
+       "e": 57,
+       "stills": [
+        "cmr-rou-2-1.jpg",
+        "cmr-rou-2-2.jpg",
+        "cmr-rou-2-3.jpg"
+       ]
       },
       {
        "min": "61'",
        "team": "Romania",
        "who": "Denis Aevoaei",
-       "type": "Open play"
+       "type": "Open play",
+       "s": 61,
+       "t": 74,
+       "e": 78,
+       "stills": [
+        "cmr-rou-3-1.jpg",
+        "cmr-rou-3-2.jpg",
+        "cmr-rou-3-3.jpg"
+       ]
       },
       {
        "min": "90+3'",
        "team": "Cameroon",
        "who": "Bassirou Nkoto",
-       "type": "Open play"
+       "type": "Open play",
+       "s": 94,
+       "t": 102,
+       "e": 108,
+       "stills": [
+        "cmr-rou-4-1.jpg",
+        "cmr-rou-4-2.jpg",
+        "cmr-rou-4-3.jpg"
+       ]
       }
      ],
      "story": "Goalless at half-time, Romania scored three times between the 46th and 61st minutes and beat Cameroon 3-1. Cameroon scored in added time. They finish bottom of Group K without a point; Mexico and Venezuela go through.",
@@ -3288,7 +3614,15 @@
        "who": "Rodrigo Júnior",
        "type": "Open play",
        "how": "Tapped in after Mozambique's goalkeeper saved and spilled the first shot",
-       "pid": "rodrigo-junior"
+       "pid": "rodrigo-junior",
+       "s": 31,
+       "t": 35,
+       "e": 47,
+       "stills": [
+        "moz-bra-1-1.jpg",
+        "moz-bra-1-2.jpg",
+        "moz-bra-1-3.jpg"
+       ]
       },
       {
        "min": "64'",
@@ -3297,13 +3631,29 @@
        "type": "Open play",
        "how": "Finished Rodrigo Júnior's low pass across goal on the counter-attack",
        "pid": "joao-couto",
-       "apid": "rodrigo-junior"
+       "apid": "rodrigo-junior",
+       "s": 47,
+       "t": 57,
+       "e": 60,
+       "stills": [
+        "moz-bra-2-1.jpg",
+        "moz-bra-2-2.jpg",
+        "moz-bra-2-3.jpg"
+       ]
       },
       {
        "min": "70'",
        "team": "Brazil",
        "who": "Kauê Furquim",
-       "type": "Open play"
+       "type": "Open play",
+       "s": 66,
+       "t": 72,
+       "e": 79,
+       "stills": [
+        "moz-bra-3-1.jpg",
+        "moz-bra-3-2.jpg",
+        "moz-bra-3-3.jpg"
+       ]
       },
       {
        "min": "85'",
@@ -3311,7 +3661,15 @@
        "who": "Lucas Emanuel",
        "type": "Open play",
        "how": "The substitute's first goal",
-       "pid": "lucas-emanuel"
+       "pid": "lucas-emanuel",
+       "s": 80,
+       "t": 84,
+       "e": 90,
+       "stills": [
+        "moz-bra-4-1.jpg",
+        "moz-bra-4-2.jpg",
+        "moz-bra-4-3.jpg"
+       ]
       },
       {
        "min": "90+1'",
@@ -3319,7 +3677,15 @@
        "who": "Lucas Emanuel",
        "type": "Open play",
        "how": "His second, in stoppage time",
-       "pid": "lucas-emanuel"
+       "pid": "lucas-emanuel",
+       "s": 95,
+       "t": 100,
+       "e": 104,
+       "stills": [
+        "moz-bra-5-1.jpg",
+        "moz-bra-5-2.jpg",
+        "moz-bra-5-3.jpg"
+       ]
       }
      ],
      "story": "Mozambique held Brazil to 0-0 at half-time in their first World Cup knockout match. Brazil scored all five goals after the break: Rodrigo Júnior after 52 minutes, then João Couto, Kauê Furquim and two late goals from substitute Lucas Emanuel. Mozambique go home after a first World Cup with seven goals and a 4-0 win over Denmark.",
@@ -3573,21 +3939,45 @@
        "team": "Uganda",
        "who": "Owen Mukisa",
        "type": "Penalty",
-       "pid": "owen-mukisa"
+       "pid": "owen-mukisa",
+       "s": 17,
+       "t": 27,
+       "e": 32,
+       "stills": [
+        "uga-ncl-1-1.jpg",
+        "uga-ncl-1-2.jpg",
+        "uga-ncl-1-3.jpg"
+       ]
       },
       {
        "min": "34'",
        "team": "Uganda",
        "who": "Owen Mukisa",
        "type": "Open play",
-       "pid": "owen-mukisa"
+       "pid": "owen-mukisa",
+       "s": 35,
+       "t": 38,
+       "e": 48,
+       "stills": [
+        "uga-ncl-2-1.jpg",
+        "uga-ncl-2-2.jpg",
+        "uga-ncl-2-3.jpg"
+       ]
       },
       {
        "min": "45+2'",
        "team": "Uganda",
        "who": "Joseph Dorongin",
        "type": "Open play",
-       "pid": "joseph-dorongin"
+       "pid": "joseph-dorongin",
+       "s": 48,
+       "t": 52,
+       "e": 63,
+       "stills": [
+        "uga-ncl-3-1.jpg",
+        "uga-ncl-3-2.jpg",
+        "uga-ncl-3-3.jpg"
+       ]
       },
       {
        "min": "46'",
@@ -3595,14 +3985,30 @@
        "who": "Isima Magala",
        "type": "Open play",
        "how": "Straight after the restart",
-       "pid": "isima-magala"
+       "pid": "isima-magala",
+       "s": 63,
+       "t": 70,
+       "e": 76,
+       "stills": [
+        "uga-ncl-4-1.jpg",
+        "uga-ncl-4-2.jpg",
+        "uga-ncl-4-3.jpg"
+       ]
       },
       {
        "min": "52'",
        "team": "Uganda",
        "who": "Junior Ofoyrwth",
        "type": "Open play",
-       "pid": "junior-ofoyirwoth"
+       "pid": "junior-ofoyirwoth",
+       "s": 77,
+       "t": 81,
+       "e": 86,
+       "stills": [
+        "uga-ncl-5-1.jpg",
+        "uga-ncl-5-2.jpg",
+        "uga-ncl-5-3.jpg"
+       ]
       },
       {
        "min": "63'",
@@ -3610,7 +4016,15 @@
        "who": "Owen Mukisa",
        "type": "Open play",
        "how": "Completes the captain's hat-trick",
-       "pid": "owen-mukisa"
+       "pid": "owen-mukisa",
+       "s": 96,
+       "t": 101,
+       "e": 108,
+       "stills": [
+        "uga-ncl-6-1.jpg",
+        "uga-ncl-6-2.jpg",
+        "uga-ncl-6-3.jpg"
+       ]
       }
      ],
      "story": "Captain Owen Mukisa scored a hat-trick, starting with a sixth-minute penalty, as Uganda beat New Caledonia 6-0 for their first win at a U-17 World Cup. Joseph Dorongin, Isima Magala and Junior Ofoyrwth also scored, and Uganda are through to the round of 32.",
@@ -3679,7 +4093,15 @@
        "min": "53'",
        "team": "France",
        "who": "Loan Merrifield",
-       "pid": "loan-merrifield"
+       "pid": "loan-merrifield",
+       "s": 66,
+       "t": 73,
+       "e": 80,
+       "stills": [
+        "uga-fra-1-1.jpg",
+        "uga-fra-1-2.jpg",
+        "uga-fra-1-3.jpg"
+       ]
       }
      ],
      "scout": "Owen Mukisa, hat-trick scorer against New Caledonia, and Henry Muhoozi stay on the board: follow them at club level after Uganda's first U-17 World Cup knockout match.",

@@ -1636,4 +1636,12 @@ E += [
 ("Africa in the quarter-finals, Doha time", "L'Afrique en quarts de finale, heure de Doha", "Afrika katika robo fainali, saa za Doha", "A África nas quartas de final, horário de Doha"),
 ("African quarter-final matches by day", "Matchs africains des quarts de finale, jour par jour", "Mechi za Afrika za robo fainali kwa siku", "Jogos africanos das quartas de final, dia a dia"),
 ("QF", "QF", "RF", "QF"),
+("A Côte d'Ivoire break ends with a shot off target.", "Une contre-attaque ivoirienne se termine par une frappe non cadrée.", "Shambulizi la kushtukiza la Côte d'Ivoire laishia kwa shuti nje ya lango.", "Um contra-ataque da Costa do Marfim termina em chute para fora."),
+("Côte d'Ivoire chance goes wide", "Occasion ivoirienne à côté", "Nafasi ya Côte d'Ivoire yapita pembeni", "Chance da Costa do Marfim vai para fora"),
+("Côte d'Ivoire's near-post chance after a run down the flank, blocked.", "L'occasion ivoirienne au premier poteau, après un rush sur le côté, contrée.", "Nafasi ya Côte d'Ivoire kwenye nguzo ya karibu baada ya kukimbia ubavuni, ilizuiwa.", "A chance da Costa do Marfim no primeiro pau, depois de uma arrancada pela ponta, bloqueada."),
+("Côte d'Ivoire's pressure before half-time, kept out on the line.", "La pression ivoirienne avant la pause, repoussée sur la ligne.", "Shinikizo la Côte d'Ivoire kabla ya mapumziko, lilizuiwa kwenye mstari wa goli.", "A pressão da Costa do Marfim antes do intervalo, afastada em cima da linha."),
+("Goalmouth scramble cleared by Ireland", "Cafouillage dans la surface, dégagé par l'Irlande", "Purukushani langoni, Ireland waondoa hatari", "Bate-rebate na área, afastado pela Irlanda"),
+("Ireland's close-range header kept out.", "La tête irlandaise à bout portant, repoussée.", "Kichwa cha karibu cha Ireland kilizuiwa.", "A cabeçada da Irlanda à queima-roupa, defendida."),
+("Save by Côte d'Ivoire's goalkeeper", "Arrêt du gardien ivoirien", "Kipa wa Côte d'Ivoire aokoa", "Defesa do goleiro da Costa do Marfim"),
+("Save by Ireland's goalkeeper", "Arrêt du gardien irlandais", "Kipa wa Ireland aokoa", "Defesa do goleiro da Irlanda"),
 ]
