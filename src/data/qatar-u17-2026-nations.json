@@ -1,5 +1,5 @@
 {
- "updated": "4 December 2026",
+ "updated": "7 December 2026",
  "highlightsNote": "Every goal plays as its own clip from FIFA's official highlights.",
  "nations": [
   {
@@ -1260,6 +1260,90 @@
       "directors": "A first quarter-final for Senegal at this level, with five matches unbeaten and three clean sheets."
      },
      "video": "https://www.youtube.com/watch?v=wacnKu8wiHM"
+    },
+    {
+     "date": "Monday 7 December",
+     "time": "18:00",
+     "home": "Mali",
+     "away": "Senegal",
+     "venue": "Aspire Zone",
+     "stage": "Quarter-final",
+     "id": "mli-sen",
+     "score": "2-2",
+     "pens": "5-6",
+     "goals": [
+      {
+       "min": "13'",
+       "team": "Mali",
+       "who": "Djigui Koïta",
+       "type": "Free kick",
+       "how": "Scored from a free kick two minutes after Senegal went down to ten men",
+       "pid": "djigui-koita"
+      },
+      {
+       "min": "40'",
+       "team": "Mali",
+       "who": "Issiaka Koné",
+       "type": "Open play",
+       "how": "Doubled Mali's lead five minutes before half-time",
+       "pid": "issiaka-kone"
+      },
+      {
+       "min": "46'",
+       "team": "Senegal",
+       "who": "Sega Mbodji",
+       "type": "Open play",
+       "how": "Pulled one back a minute after the restart",
+       "pid": "sega-mbodji"
+      },
+      {
+       "min": "90+5'",
+       "team": "Senegal",
+       "who": "Sega Mbodji",
+       "type": "Penalty",
+       "how": "Equalised from the penalty spot after a VAR review, five minutes into added time",
+       "pid": "sega-mbodji"
+      }
+     ],
+     "story": "Senegal played almost 80 minutes with ten men after Cheikh Dieng was sent off after 11 minutes, following a VAR review. Mali led 2-0 at half-time through Djigui Koïta's free kick after 13 minutes and Issiaka Koné's goal after 40. Sega Mbodji pulled one back a minute after the restart and equalised from the penalty spot five minutes into added time. Senegal scored all six of their penalties: Assane Sarr saved Mali's sixth and Jérome Albis scored the winning kick. Senegal reach their first U-17 World Cup semi-final and meet Spain on Thursday 10 December.",
+     "keyNumbers": [
+      [
+       "7",
+       "goals for Sega Mbodji at the tournament"
+      ],
+      [
+       "6 of 6",
+       "penalties scored by Senegal in the shoot-out"
+      ],
+      [
+       "1st",
+       "U-17 World Cup semi-final for Senegal"
+      ]
+     ],
+     "analysis": [
+      {
+       "h": "Ten men from the 11th minute",
+       "p": "Cheikh Dieng's red card, confirmed after a VAR review, left Senegal a man short for almost 80 minutes. Djigui Koïta punished it at once with a free kick after 13 minutes."
+      },
+      {
+       "h": "Mali in control at half-time",
+       "p": "Issiaka Koné made it 2-0 after 40 minutes, and Mali went in at half-time with a two-goal lead and an extra man."
+      },
+      {
+       "h": "Mbodji brings Senegal back",
+       "p": "Sega Mbodji scored a minute after the restart and again from the spot five minutes into added time: seven goals at the tournament."
+      },
+      {
+       "h": "What it means",
+       "p": "Senegal scored all six penalties to reach the semi-finals for the first time, and meet Spain on Thursday 10 December. Mali go out after five straight wins, beaten only in the shoot-out."
+      }
+     ],
+     "scout": "Follow Sega Mbodji against Spain on 10 December: seven goals in Qatar, including the two that took ten-man Senegal to a shoot-out. Assane Sarr made the save that sent them through.",
+     "decisions": {
+      "scouts": "Sega Mbodji is the finisher to follow; goalkeeper Assane Sarr made the save that settled the shoot-out.",
+      "coaches": "Down to ten after 11 minutes and 2-0 behind at half-time, Senegal scored straight after the restart and kept pushing until the added-time penalty.",
+      "directors": "A first U-17 World Cup semi-final for Senegal. Mali leave after five straight wins and a shoot-out defeat."
+     }
     }
    ]
   },
@@ -1726,6 +1810,90 @@
       "directors": "Five wins from five and three clean sheets: Mali's squad has the depth to absorb a red card in a knockout match."
      },
      "video": "https://www.youtube.com/watch?v=eKzjUqaJ3Vc"
+    },
+    {
+     "date": "Monday 7 December",
+     "time": "18:00",
+     "home": "Mali",
+     "away": "Senegal",
+     "venue": "Aspire Zone",
+     "stage": "Quarter-final",
+     "id": "mli-sen",
+     "score": "2-2",
+     "pens": "5-6",
+     "goals": [
+      {
+       "min": "13'",
+       "team": "Mali",
+       "who": "Djigui Koïta",
+       "type": "Free kick",
+       "how": "Scored from a free kick two minutes after Senegal went down to ten men",
+       "pid": "djigui-koita"
+      },
+      {
+       "min": "40'",
+       "team": "Mali",
+       "who": "Issiaka Koné",
+       "type": "Open play",
+       "how": "Doubled Mali's lead five minutes before half-time",
+       "pid": "issiaka-kone"
+      },
+      {
+       "min": "46'",
+       "team": "Senegal",
+       "who": "Sega Mbodji",
+       "type": "Open play",
+       "how": "Pulled one back a minute after the restart",
+       "pid": "sega-mbodji"
+      },
+      {
+       "min": "90+5'",
+       "team": "Senegal",
+       "who": "Sega Mbodji",
+       "type": "Penalty",
+       "how": "Equalised from the penalty spot after a VAR review, five minutes into added time",
+       "pid": "sega-mbodji"
+      }
+     ],
+     "story": "Senegal played almost 80 minutes with ten men after Cheikh Dieng was sent off after 11 minutes, following a VAR review. Mali led 2-0 at half-time through Djigui Koïta's free kick after 13 minutes and Issiaka Koné's goal after 40. Sega Mbodji pulled one back a minute after the restart and equalised from the penalty spot five minutes into added time. Senegal scored all six of their penalties: Assane Sarr saved Mali's sixth and Jérome Albis scored the winning kick. Senegal reach their first U-17 World Cup semi-final and meet Spain on Thursday 10 December.",
+     "keyNumbers": [
+      [
+       "7",
+       "goals for Sega Mbodji at the tournament"
+      ],
+      [
+       "6 of 6",
+       "penalties scored by Senegal in the shoot-out"
+      ],
+      [
+       "1st",
+       "U-17 World Cup semi-final for Senegal"
+      ]
+     ],
+     "analysis": [
+      {
+       "h": "Ten men from the 11th minute",
+       "p": "Cheikh Dieng's red card, confirmed after a VAR review, left Senegal a man short for almost 80 minutes. Djigui Koïta punished it at once with a free kick after 13 minutes."
+      },
+      {
+       "h": "Mali in control at half-time",
+       "p": "Issiaka Koné made it 2-0 after 40 minutes, and Mali went in at half-time with a two-goal lead and an extra man."
+      },
+      {
+       "h": "Mbodji brings Senegal back",
+       "p": "Sega Mbodji scored a minute after the restart and again from the spot five minutes into added time: seven goals at the tournament."
+      },
+      {
+       "h": "What it means",
+       "p": "Senegal scored all six penalties to reach the semi-finals for the first time, and meet Spain on Thursday 10 December. Mali go out after five straight wins, beaten only in the shoot-out."
+      }
+     ],
+     "scout": "Follow Sega Mbodji against Spain on 10 December: seven goals in Qatar, including the two that took ten-man Senegal to a shoot-out. Assane Sarr made the save that sent them through.",
+     "decisions": {
+      "scouts": "Sega Mbodji is the finisher to follow; goalkeeper Assane Sarr made the save that settled the shoot-out.",
+      "coaches": "Down to ten after 11 minutes and 2-0 behind at half-time, Senegal scored straight after the restart and kept pushing until the added-time penalty.",
+      "directors": "A first U-17 World Cup semi-final for Senegal. Mali leave after five straight wins and a shoot-out defeat."
+     }
     }
    ]
   },

@@ -209,9 +209,12 @@ def team(p, nations):
 
 
 def all_matches(nations):
+    """Each finished match once: an all-African match sits under both nations with the same id."""
+    seen = set()
     for n in nations["nations"]:
         for m in n["matches"]:
-            if m.get("score"):
+            if m.get("score") and m["id"] not in seen:
+                seen.add(m["id"])
                 yield m
     for m in nations.get("_results", []):
         yield m
@@ -463,8 +466,9 @@ def results_html(nations, flag):
             if m.get("score") and m["id"] not in seen:
                 seen.add(m["id"]); rows.append((n, m))
     rows.sort(key=lambda r: (tuple(-x for x in order(r[1])), r[0]["group"]))
+    afl = {x["name"]: x["flag"] for x in nations["nations"]}
     for n, m in rows:
-        side = lambda x: (flag(n["flag"], x) if x == n["name"] else "") + H.escape(x)
+        side = lambda x: (flag(afl[x], x) if x in afl else "") + H.escape(x)  # both flags on an all-African match
         goals = "".join(f'<li><span class="m">{g["min"]}</span><span>{H.escape(g["who"])}{(" <i>Own goal</i>" if g.get("type") == "Own goal" else "")} ({H.escape(g["team"])})</span></li>' for g in m.get("goals", []))
         kn = "".join(f'<div><b>{H.escape(a)}</b><span>{H.escape(b)}</span></div>' for a, b in m.get("keyNumbers", [])[:3])
         cards.append(f'<article class="rc"><p class="when">{H.escape(m["date"])} · {stage(m, n["group"])}</p>'
