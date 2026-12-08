@@ -95,7 +95,7 @@ var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api
    YouTube player itself can be pressed: no logo, no title, no suggested videos, no way off this page. */
 (function(){
 var T={sound:'Sound on',mute:'Sound off',tap:'Tap to play',paused:'Paused',cont:'Continue',replay:'Replay',next:'Next goal',done:'Clip finished.',err:'This clip cannot be shown here right now.',retry:'Try again',pp:'Pause or play the clip',req:'Full clips on request',ask:'Hello Afritech, please send me the full clip for this goal: ',fifa:'Watch the goal on FIFA\u2019s video',blk:'FIFA plays its match video on its own site only. Here are the key frames, or watch the goal on FIFA\u2019s video and come straight back.',away:'FIFA\u2019s video is open in a new tab at this goal. It closes by itself when the goal is over and brings you back here.',back:'Back in ',sec:' s',now:'Close it and come back',home:'Welcome back. Watch the next goal or read our analysis below.',kf:'Key frames from the official broadcast',kfc:'Key frames: FIFA official broadcast, used for match analysis'};
-var WA='https://wa.me/254715551506?text=';
+var WA='https://wa.me/254723859787?text=';
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
 function cover(st,msg,btns){var c=st.cover;c.innerHTML='<p style="margin:0">'+msg+'</p>';var r=el('<div class="row"></div>');
  btns.forEach(function(b){var x=document.createElement('button');x.type='button';x.textContent=b[0];if(b[2])x.className='g';x.addEventListener('click',function(ev){ev.stopPropagation();b[1]()});r.appendChild(x)});
@@ -209,9 +209,12 @@ def team(p, nations):
 
 
 def all_matches(nations):
+    """Each finished match once: an all-African match sits under both nations with the same id."""
+    seen = set()
     for n in nations["nations"]:
         for m in n["matches"]:
-            if m.get("score"):
+            if m.get("score") and m["id"] not in seen:
+                seen.add(m["id"])
                 yield m
     for m in nations.get("_results", []):
         yield m
@@ -463,8 +466,9 @@ def results_html(nations, flag):
             if m.get("score") and m["id"] not in seen:
                 seen.add(m["id"]); rows.append((n, m))
     rows.sort(key=lambda r: (tuple(-x for x in order(r[1])), r[0]["group"]))
+    afl = {x["name"]: x["flag"] for x in nations["nations"]}
     for n, m in rows:
-        side = lambda x: (flag(n["flag"], x) if x == n["name"] else "") + H.escape(x)
+        side = lambda x: (flag(afl[x], x) if x in afl else "") + H.escape(x)  # both flags on an all-African match
         goals = "".join(f'<li><span class="m">{g["min"]}</span><span>{H.escape(g["who"])}{(" <i>Own goal</i>" if g.get("type") == "Own goal" else "")} ({H.escape(g["team"])})</span></li>' for g in m.get("goals", []))
         kn = "".join(f'<div><b>{H.escape(a)}</b><span>{H.escape(b)}</span></div>' for a, b in m.get("keyNumbers", [])[:3])
         cards.append(f'<article class="rc"><p class="when">{H.escape(m["date"])} · {stage(m, n["group"])}</p>'

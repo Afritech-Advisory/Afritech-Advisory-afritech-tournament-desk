@@ -1688,6 +1688,110 @@
      "pid": "ebrima-tunkara"
     }
    ]
+  },
+  {
+   "id": "jpn-col",
+   "date": "4 Dec",
+   "stage": "Round of 16",
+   "home": "Japan",
+   "away": "Colombia",
+   "score": "2-1",
+   "goals": [
+    {
+     "min": "10'",
+     "team": "Japan",
+     "who": "Maki Kitahara",
+     "pid": "maki-kitahara"
+    },
+    {
+     "min": "25'",
+     "team": "Japan",
+     "who": "Kazato Kimura",
+     "pid": "kazato-kimura"
+    },
+    {
+     "min": "74'",
+     "team": "Colombia",
+     "who": "Jacky Muñoz"
+    }
+   ]
+  },
+  {
+   "id": "srb-fra",
+   "date": "4 Dec",
+   "stage": "Round of 16",
+   "home": "Serbia",
+   "away": "France",
+   "score": "0-1",
+   "goals": [
+    {
+     "min": "90+1'",
+     "team": "France",
+     "who": "Shaï Nkeng Étamé",
+     "pid": "shai-nkeng-etame"
+    }
+   ]
+  },
+  {
+   "id": "esp-arg",
+   "date": "7 Dec",
+   "stage": "Quarter-final",
+   "home": "Spain",
+   "away": "Argentina",
+   "score": "2-2",
+   "pens": "4-3",
+   "goals": [
+    {
+     "min": "30'",
+     "team": "Argentina",
+     "who": "Juan Cruz Policella",
+     "pid": "juan-cruz-policella"
+    },
+    {
+     "min": "52'",
+     "team": "Argentina",
+     "who": "Alan Alcaraz",
+     "pid": "alan-alcaraz"
+    },
+    {
+     "min": "81'",
+     "team": "Spain",
+     "who": "Guillermo Trujillano",
+     "pid": "guillermo-trujillano"
+    },
+    {
+     "min": "88'",
+     "team": "Spain",
+     "who": "Junior Zamorano",
+     "pid": "junior-zamorano"
+    }
+   ]
+  },
+  {
+   "id": "ita-bra",
+   "date": "7 Dec",
+   "stage": "Quarter-final",
+   "home": "Italy",
+   "away": "Brazil",
+   "score": "0-0",
+   "pens": "3-2",
+   "goals": []
+  },
+  {
+   "id": "fra-jpn",
+   "date": "7 Dec",
+   "stage": "Quarter-final",
+   "home": "France",
+   "away": "Japan",
+   "score": "1-0",
+   "goals": [
+    {
+     "min": "85'",
+     "team": "France",
+     "who": "Noah Loufoundou",
+     "pid": "noah-loufoundou"
+    }
+   ]
   }
  ]
 }

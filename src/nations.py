@@ -250,7 +250,7 @@ def page(n, all_nations, head, emblem, updated, scout=None):
     <p class="eyebrow">FIFA U-17 World Cup Qatar 2026 · Group {n["group"]} · Updated {updated}</p>
     <h1>{flag(n["flag"], name)}{H.escape(name)}: match by match.</h1>
     <p class="lead">{summary}</p>
-    <div class="btns"><a class="btn primary" href="mailto:Advisory@afritechsports.com?subject={subj}">Book a briefing on {H.escape(name)}</a><a class="btn ghost" href="#results">See the results</a></div>
+    <div class="btns"><a class="btn primary" href="mailto:andrewrukidi@gmail.com?subject={subj}">Book a briefing on {H.escape(name)}</a><a class="btn ghost" href="#results">See the results</a></div>
     <div class="chips"><span>Coach: {H.escape(n["coach"])}</span><span>{H.escape(n["route"])}</span></div>
   </div>
 </div></section>
@@ -275,8 +275,8 @@ def page(n, all_nations, head, emblem, updated, scout=None):
 <section class="s" id="contact">
   <div class="cta-box"><h2>Want the full picture on {H.escape(name)}'s players?</h2>
   <p>We prepare private scout packs on any player in this squad: the moments, the context and a clear recommendation. Message us for a quote.</p>
-  <div class="btns" style="margin-top:6px"><a class="btn primary" href="mailto:Advisory@afritechsports.com?subject={subj}">Email Advisory@afritechsports.com</a><a class="btn ghost" href="{WA}" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
-  <p style="font-size:.95rem">Phone and WhatsApp: +254 715 551 506</p></div>
+  <div class="btns" style="margin-top:6px"><a class="btn primary" href="mailto:andrewrukidi@gmail.com?subject={subj}">Email andrewrukidi@gmail.com</a><a class="btn ghost" href="{WA}" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+  <p style="font-size:.95rem">Phone and WhatsApp: +254 723 859 787</p></div>
 </section>
 <section class="s" id="others">
   <div class="s-head"><p class="eyebrow">Africa's ten</p><h2>The other nations</h2></div>
