@@ -1,0 +1,10 @@
+{
+  "name": "Afritech Sports",
+  "short_name": "Afritech Sports",
+  "description": "Live scores, alerts and official player records for your tournament.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#EEF1F7",
+  "theme_color": "#041448",
+  "icons": [{ "src": "brand/afritech-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
