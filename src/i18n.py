@@ -165,6 +165,8 @@ def build(root, pages):
                 NAMES.update(g["who"] for g in m.get("goals", []))
         for m in data.get("matches", []):
             NAMES.update(g["who"] for g in m.get("goals", []))
+    import icc
+    NAMES.update(icc.names(root))
     NAMES.update({"Afritech Sports", "Afritech Tournament Desk", "Afritech Sports Technology and Innovation Group Limited", "WhatsApp", "html", "Olympique de Marseille", "Zamalek", "Black Bulls", "Costa do Sol", "Sydney FC"})
     for code, _, _ in LANGS[1:]:
         f = root / "src/i18n" / f"{code}.json"

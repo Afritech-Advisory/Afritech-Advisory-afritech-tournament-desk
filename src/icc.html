@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FIFA Intercontinental Cup 2026: Afritech Sports Tournament Desk</title>
+<meta name="description" content="A live desk after every game of the FIFA Intercontinental Cup 2026, built for analysis and recruitment staff at African clubs and federations, with Mamelodi Sundowns in focus.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FIFA Intercontinental Cup 2026: Afritech Sports Tournament Desk">
+<meta property="og:description" content="Match reports, team-style radars and the Doha fixtures, with Mamelodi Sundowns in focus.">
+<meta property="og:url" content="https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/intercontinental-cup-2026/">
+<link rel="canonical" href="https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/intercontinental-cup-2026/">
+<style>
+{{MONTSERRAT}}
+{{FLAGS}}
+.fl-za{background-image:url({{ZA}})}
+/* Intercontinental Cup desk brand (Andrew, 8 Dec 2026): navy #041448, blue #006CD2, Montserrat only. Tinted backgrounds, never plain white or black; all text AA. */
+:root{--navy:#041448;--blue:#006CD2;--blue-t:#0058AB;--bg:#EEF2FA;--card:#E3EAF6;--line:#C9D5EA;--fg:#0A1636;--muted:#3E4B66;--soft:#D5E0F2}
+@media (prefers-color-scheme:dark){:root{--blue-t:#8EC2FF;--bg:#041448;--card:#0B2266;--line:#1E3A80;--fg:#E8EEFA;--muted:#B5C3DE;--soft:#16307A;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Montserrat,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+a{color:var(--blue-t)}
+.hero{background:var(--navy);color:#F2F6FD;padding:26px 0 30px}
+.hero .brand{display:flex;align-items:center;gap:12px}
+.hero .brand img{width:46px;height:50px;background:#E3EAF6;border-radius:8px;padding:3px;object-fit:contain}
+.hero .brand b{font-weight:800;font-size:1.15rem;letter-spacing:.02em}
+.hero h1{font-weight:800;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;margin:20px 0 10px;text-wrap:balance}
+header.hero h1 em{font-style:normal;color:#8EC2FF!important}
+.hero p{max-width:66ch;color:#D9E3F5}
+.live{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:13px;letter-spacing:.08em;border-radius:4px;padding:3px 8px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.ghost{border:2px solid #8EC2FF;color:#F2F6FD}
+nav.sec{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav.sec a{display:inline-block;padding:12px 10px;font-weight:600;font-size:15px;text-decoration:none;color:var(--fg)}
+section{padding:26px 0 8px}
+h2{font-weight:800;font-size:1.6rem;margin:0 0 8px;color:var(--fg)}
+h2 small{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-t)}
+h3{font-weight:700;margin:4px 0 8px}
+h4{font-weight:700;font-size:1.02rem;margin:20px 0 6px;color:var(--blue-t)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-t);margin:0}
+.cap,.meta,.how{color:var(--muted)}
+.fl{display:inline-block;width:1.35em;height:1em;background-size:cover;background-position:center;border-radius:2px;vertical-align:-.12em;margin-right:6px;box-shadow:0 0 0 1px var(--line)}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.four div,.fx,.match,.off,.imp,.method li{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.four div{padding:14px 16px;border-top:4px solid var(--blue)}
+.four b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-t)}
+.path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.path span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;font-size:15px}
+.path .done{border-color:var(--blue)}
+.path .next{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fxs{display:grid;gap:12px}
+.fx{padding:16px}
+.fx.sun{border-left:6px solid var(--blue)}
+.fx .v{color:var(--muted);font-weight:600;margin:0 6px}
+.times b{color:var(--blue-t)}
+.match{padding:18px;margin:0 0 18px;scroll-margin-top:60px}
+.sc{font-size:1.3rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sc b{background:var(--navy);color:#fff;border-radius:8px;padding:2px 12px;font-weight:800}
+.kn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.kn div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.kn b{display:block;font-size:1.35rem;font-weight:800;color:var(--blue-t)}
+.kn span{font-size:16px}
+@media (max-width:640px){.kn{grid-template-columns:1fr}}
+.goals{padding-left:18px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(120px,1.2fr) 52px 2fr 52px;gap:8px;align-items:center;font-size:15px}
+.bar .bv{font-weight:700;text-align:center}
+.track{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;background:var(--blue)}
+.rads{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.rad{margin:0;background:var(--soft);border-radius:12px;padding:10px}
+.rad figcaption{display:flex;flex-direction:column}
+.radar{width:100%;height:auto}
+.radar .rg{fill:none;stroke:var(--line);stroke-width:1}
+.radar .rs{fill:rgba(0,108,210,.28);stroke:var(--blue);stroke-width:2.5}
+.radar .rl{font:600 11px Montserrat,sans-serif;fill:var(--fg)}
+.radar .rv{font:500 10px Montserrat,sans-serif;fill:var(--muted)}
+.scout{border-left:4px solid var(--blue);padding-left:12px;font-weight:600}
+.method{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.method li{padding:14px 16px}
+.method b{display:block;color:var(--blue-t)}
+.offs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.off,.imp{padding:16px}
+.off dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0}
+.off dt{font-weight:700}
+.off dd{margin:0}
+.contact{background:var(--navy);color:#F2F6FD;border-radius:14px;padding:20px;margin:26px 0}
+.contact a{color:#8EC2FF}
+.srcs li{font-size:16px}
+.srcref{font-style:italic}
+footer{padding:24px 0 40px;color:var(--muted);font-size:16px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="{{EMBLEM}}" alt="Afritech Sports logo"><b>Afritech Sports</b></div>
+    <p><span class="live">LIVE DESK</span> <span>Updated</span> <span>{{UPDATED}}</span></p>
+    <h1>FIFA Intercontinental Cup 2026: <em>Mamelodi Sundowns</em> carry Africa into Doha</h1>
+    <p>Built for analysis and recruitment staff at African clubs and federations, and for the scouts and FIFA agents who work with them. After every game you get the match report, position-group radars, scanning and space reads, and rankings against the whole tournament pool.</p>
+    <div class="btns"><a class="btn primary" href="https://wa.me/qr/JU7PO5B5ADCOI1">Commission a desk for your competition</a><a class="btn ghost" href="#doha">See the Doha fixtures</a></div>
+  </div>
+</header>
+<nav class="sec" aria-label="Sections"><div class="wrap"><a href="#doha">Doha fixtures</a><a href="#results">Results</a><a href="#sundowns">Sundowns in focus</a><a href="#method">What each game gets</a><a href="#officials">Officials</a><a href="#talk">Talk to us</a></div></nav>
+<main class="wrap">
+<section id="four">
+  <div class="four">
+    <div><b>Who it's for</b>Analysis and recruitment staff at African clubs and federations, starting with Mamelodi Sundowns, plus scouts and FIFA agents.</div>
+    <div><b>What you get</b>A live desk after every game: match data, position-group radars, scanning and space reads, and tournament-pool rankings.</div>
+    <div><b>Why believe us</b>Afritech Sports ran the live FIFA U-17 World Cup Qatar 2026 desk for Africa's nations on the MatchIQ method.</div>
+    <div><b>One action</b>Contact Andrew to commission a desk for your competition.</div>
+  </div>
+</section>
+<section id="doha">
+  <h2><small>Qatar, 9 to 16 December</small>Doha fixtures</h2>
+  <p>Six club champions, single elimination. Two rounds are played; the last three games are in Qatar.</p>
+  <div class="path"><span class="done">Play-off: Al-Ahli 1–0 Auckland FC</span><span class="done">African-Asian-Pacific Cup: Sundowns 2–1 Al-Ahli</span><span class="next">Derby of the Americas, 9 Dec</span><span>Challenger Cup, 12 Dec</span><span>Final, 16 Dec</span></div>
+  <div class="fxs">{{FIXTURES}}</div>
+  <p class="cap">Times from FIFA's match schedule. Palmeiras won the 2026 Copa Libertadores final 1–0 against Estudiantes on 28 November.</p>
+</section>
+<section id="results">
+  <h2><small>Two rounds played</small>Results</h2>
+  {{PLAYED}}
+</section>
+<section id="sundowns">
+  <h2><small>Africa's representative</small>Mamelodi Sundowns in focus</h2>
+  <p>Sundowns reached Doha as CAF champions by beating the AFC Champions League Elite winners in Pretoria. They kept 68% of the ball, completed 477 passes and scored twice from wide deliveries. On Saturday 12 December they meet the winner of Toluca v Palmeiras for a place in the final against Paris Saint-Germain.</p>
+  <p>Our Sundowns pack follows every game: each player's numbers against the whole tournament pool, the moments that decided the match, and the patterns their next opponent will try to take away.</p>
+  <div class="btns"><a class="btn primary" href="https://wa.me/qr/JU7PO5B5ADCOI1">Ask for the Sundowns pack</a></div>
+</section>
+<section id="method">
+  <h2><small>The MatchIQ method</small>What each game gets</h2>
+  <ul class="method">
+    <li><b>Full event data</b>Every on-ball event for both teams, from Opta data published by FotMob, checked against the official match report.</li>
+    <li><b>Position-group radars</b>Goalkeepers, defenders, midfielders, wingers and strikers, with xG and xA. A group with 10 or more players at 45 minutes or more is ranked against the whole tournament pool; smaller groups get a 0-10 grade.</li>
+    <li><b>Scanning and space</b>Step 5c reads of scanning before receiving and the space players find, tagged from FIFA's official match video.</li>
+    <li><b>Expected threat (xT)</b>Computed only on the possessions we tag from match video, and labelled so.</li>
+    <li><b>Substitutes</b>An impact card for every substitute: what changed after they came on.</li>
+    <li><b>Coaches</b>A team-style radar for each coach's side, ranked against every team performance in the tournament.</li>
+    <li><b>Referees and VAR</b>A neutral count card: fouls, cards, reviewed decisions and added time. No grade, because no public data verifies decision accuracy.</li>
+  </ul>
+  <p class="cap">Anything read from video is marked "Estimated from match video by Afritech Sports".</p>
+</section>
+<section id="impact">
+  <h2><small>From the bench</small>Substitute impact</h2>
+  <div class="offs">{{IMPACT}}</div>
+</section>
+<section id="officials">
+  <h2><small>Neutral count cards</small>Referees and VAR</h2>
+  <div class="offs">{{OFFICIALS}}</div>
+</section>
+<section id="talk">
+  <div class="contact">
+    <h2 style="color:#F2F6FD">Talk to us</h2>
+    <p>Running a competition, or recruiting from one? Contact Andrew to commission a desk for your competition.</p>
+    <p>Email: <a href="mailto:andrewrukidi@gmail.com">andrewrukidi@gmail.com</a><br><span>Phone:</span> <span translate="no">+1 404 578 9519 · +254 723 859 787</span></p>
+    <div class="btns"><a class="btn primary" href="https://wa.me/qr/JU7PO5B5ADCOI1">Chat with Afritech Sports on WhatsApp</a></div>
+  </div>
+</section>
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="srcs" translate="no">{{SOURCES}}</ul>
+</section>
+</main>
+<footer class="wrap">Produced by Afritech Sports Technology and Innovation Group Limited. Match video and data belong to their rights holders; this desk links to the official sources.</footer>
+</body>
+</html>

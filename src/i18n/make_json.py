@@ -4,6 +4,7 @@ here = pathlib.Path(__file__).parent
 sys.path.insert(0, str(here))
 from dict_a import E as A
 from dict_b import E as B, JS
+from dict_c import E as C  # Intercontinental Cup desk; parts A and B win on any shared key
 import re
 # One word list per language, so a country or football term reads the same everywhere on the page.
 SW_WORDS = {"Croatia": "Kroatia", "Cuba": "Kuba", "Ecuador": "Ekwado", "Mexico": "Meksiko", "New Caledonia": "Kaledonia Mpya",
@@ -21,7 +22,7 @@ def words(code, v):
     return v
 
 for i, code in enumerate(["fr", "sw", "pt"], start=1):
-    d = {e[0]: words(code, e[i]) for e in A + B}
+    d = {e[0]: words(code, e[i]) for e in C + A + B}
     d["__js__"] = {e[0]: e[i] for e in JS}
     (here / f"{code}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True))
     print(code, len(d) - 1)
