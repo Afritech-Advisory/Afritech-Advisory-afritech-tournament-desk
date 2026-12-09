@@ -1,0 +1,19 @@
+{
+ "note": "Afritech analysis films (9 Dec 2026). goals: seconds into the film where each goal's footage starts, in the order of the match report's goals. Footage: FIFA official broadcast, used for match analysis.",
+ "films": {
+  "ahl-auk": {
+   "goals": [
+    33.65
+   ],
+   "dur": 86.86
+  },
+  "sun-ahl": {
+   "goals": [
+    4.2,
+    28.2,
+    57.0
+   ],
+   "dur": 90.4
+  }
+ }
+}

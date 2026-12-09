@@ -396,6 +396,8 @@ def coach_radar(facts, M, mid):
 
 STILLS = "/Afritech-Advisory-afritech-tournament-desk/intercontinental-cup-2026/stills/"
 VIDEO = {}
+FILMS = {}   # analysis films per match: src/data/intercontinental-cup-2026-films.json
+FILMDIR = "/Afritech-Advisory-afritech-tournament-desk/intercontinental-cup-2026/films/"
 
 
 def pitch_control_svg(key):
@@ -467,7 +469,10 @@ def goal_block(facts, cm, g, i, ci=None, mid=""):
     lab = (f'{who} <span>(own goal)</span> · <span>shot by</span> {name_html(g["from_shot"])}' if g["og"]
            else who + (f' <span class="as">(<span>assist</span> {name_html(g["assist"])})</span>' if g.get("assist") else ""))
     extra = ""
-    if ci is not None:
+    fl = FILMS.get(mid)
+    if fl and i < len(fl["goals"]):
+        extra += f'<button class="clipbtn" type="button" data-film="{mid}" data-t="{fl["goals"][i]}">&#9654; Watch the goal</button>'
+    elif ci is not None:
         extra += f'<button class="clipbtn" type="button" data-m="{mid}" data-i="{ci}">&#9654; Watch the goal</button>'
     if g.get("tags"):
         rows = "".join(f'<tr><td translate="no">{t} s</td><td>{name_html(w)}</td><td>{E(a)}</td><td translate="no">{z}</td><td>{E(an)}</td><td>{E(se)}</td></tr>'
@@ -504,6 +509,26 @@ document.querySelectorAll('button.clipbtn[data-m]').forEach(function(b){b.addEve
 </script>"""
 
 
+FILM_JS = """<script>
+(function(){
+var lang=(document.documentElement.lang||'en').slice(0,2);if(['en','fr','sw','pt'].indexOf(lang)<0)lang='en';
+document.querySelectorAll('video.film').forEach(function(v){var b=v.getAttribute('data-base');
+ v.poster=b+'-'+lang+'.jpg';v.src=b+'-'+lang+'.mp4'});
+document.querySelectorAll('button.clipbtn[data-film]').forEach(function(b){b.addEventListener('click',function(){
+ var v=document.getElementById('film-'+b.getAttribute('data-film'));v.scrollIntoView({behavior:'smooth',block:'center'});
+ v.currentTime=+b.getAttribute('data-t');v.play()})});
+})();
+</script>"""
+
+
+def film_html(facts, mid, h, a, sc):
+    fl = FILMS[mid]; base = FILMDIR + mid
+    return (f'<figure class="filmbox"><video class="film" id="film-{mid}" data-base="{base}" controls playsinline preload="none" '
+            f'src="{base}-en.mp4" poster="{base}-en.jpg"></video>'
+            f'<figcaption class="cap"><span>Analysis film: the goals and key moments, at real speed and in slow motion, with a tactical reconstruction.</span> '
+            f'<span>Footage: FIFA official broadcast, used for match analysis. Film by Afritech Sports.</span></figcaption></figure>')
+
+
 def report_page(ctx, mid):
     facts, M = ctx["facts"], ctx["M"]
     m = M[mid]; cm = C.MATCHES[mid]; h, a = m["home"], m["away"]
@@ -521,7 +546,9 @@ def report_page(ctx, mid):
     clips = [g for g in cm["goals"] if g.get("s") is not None]
     goals = "".join(goal_block(facts, cm, g, i, clips.index(g) if g in clips else None, mid) for i, g in enumerate(cm["goals"]))
     player = ""
-    if clips:
+    if FILMS.get(mid):
+        player = film_html(facts, mid, h, a, sc)
+    elif clips:
         cl = json.dumps([{"s": g["s"], "e": g["e"], "l": f'{g["min"]}\' {C.DISPLAY.get(g["who"], g["who"])}', "st": [STILLS + x for x in g.get("stills", [])][:3]} for g in clips])
         mt = f'{facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}'
         lab_ = f"Play all {len(clips)} goals" if len(clips) > 1 else "Play the goal"
@@ -609,7 +636,7 @@ def report_page(ctx, mid):
     body += contact_html() + sources_html(facts)
     title = f'{facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}: match report | Afritech Sports'
     desc = f'Full match report: {facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}, FIFA Intercontinental Cup 2026.'
-    js = (scouting.YT_LOADER + PLAY_JS) if clips else ""
+    js = FILM_JS if FILMS.get(mid) else ((scouting.YT_LOADER + PLAY_JS) if clips else "")
     return shell(ctx, f"{mid}/", title, desc, f'<main class="wrap">{body}</main>{js}', 1)
 
 
@@ -751,6 +778,8 @@ def build(root, flags, emblem, desk="https://afritech-advisory.github.io/Afritec
     facts, M = load(root)
     reconcile(facts, M)
     VIDEO.clear(); VIDEO.update(json.loads((root / "src/data/intercontinental-cup-2026-video.json").read_text()))
+    fp = root / "src/data/intercontinental-cup-2026-films.json"
+    FILMS.clear(); FILMS.update(json.loads(fp.read_text())["films"] if fp.exists() else {})
     tpl = (root / "src/icc.html").read_text().replace("{{FLAGS}}", flags)
     ctx = dict(facts=facts, M=M, emblem=emblem, fonts=fonts(root), DESK=desk, tpl=tpl,
                main=(root / "src/icc_main.html").read_text())
