@@ -1,11 +1,26 @@
 {
- "updated": "8 December 2026",
+ "updated": "9 Dec 2026",
  "slug": "intercontinental-cup-2026",
  "sources": [
   {
-   "id": "fifa-sched",
-   "name": "FIFA, Match schedule announced for FIFA Intercontinental Cup Qatar 2026, 21 Nov 2026",
-   "url": "https://inside.fifa.com/tournament-organisation/news/match-schedule-announced-ntercontinental-cup-qatar-2026"
+   "id": "fifa1",
+   "name": "FIFA match report, Al-Ahli 1-0 Auckland FC, 26 Aug 2026",
+   "url": "https://www.fifa.com/en/tournaments/mens/intercontinentalcup/2026/articles/al-ahli-auckland-african-asian-pacific-cup"
+  },
+  {
+   "id": "fifa2",
+   "name": "FIFA match report, Mamelodi Sundowns 2-1 Al-Ahli, 19 Sep 2026",
+   "url": "https://www.fifa.com/en/tournaments/mens/intercontinentalcup/2026/articles/mamelodi-sundowns-al-ahli-match-report-highlights"
+  },
+  {
+   "id": "fotmob1",
+   "name": "FotMob match centre (Opta data), Al-Ahli v Auckland FC, read 9 Dec 2026",
+   "url": "https://www.fotmob.com/en-GB/matches/al-ahli-vs-auckland-fc/h99fj6pb#6072164"
+  },
+  {
+   "id": "fotmob2",
+   "name": "FotMob match centre (Opta data), Mamelodi Sundowns v Al-Ahli, read 9 Dec 2026",
+   "url": "https://www.fotmob.com/en-GB/matches/al-ahli-vs-mamelodi-sundowns-fc/euc04"
   },
   {
    "id": "ofc",
@@ -23,19 +38,34 @@
    "url": "https://www.cafonline.com/news/mamelodi-sundowns-advance-in-fifa-intercontinental-cup-with-victory-over-saudi-arabias-al-ahli/"
   },
   {
-   "id": "sky1",
-   "name": "Sky Sports match stats (Opta), Al-Ahli v Auckland FC",
-   "url": "https://www.skysports.com/football/al-ahli-vs-auckland-fc/stats/577533"
+   "id": "espn1",
+   "name": "ESPN match centre, Al-Ahli v Auckland FC",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401909659/auckland-fc-al-ahli"
   },
   {
-   "id": "sky2",
-   "name": "Sky Sports match stats and teams (Opta), Mamelodi Sundowns v Al-Ahli",
-   "url": "https://www.skysports.com/football/mamelodi-sundowns-vs-al-ahli/stats/577534"
+   "id": "espn2",
+   "name": "ESPN match centre, Mamelodi Sundowns v Al-Ahli",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401913270/al-ahli-mamelodi-sundowns"
   },
   {
-   "id": "fotmob2",
-   "name": "FotMob match centre (Opta), Mamelodi Sundowns v Al-Ahli",
-   "url": "https://www.fotmob.com/en-GB/matches/al-ahli-vs-mamelodi-sundowns-fc/euc04"
+   "id": "fof",
+   "name": "Friends of Football (New Zealand) match report, 27 Aug 2026 (NZT)",
+   "url": "https://www.friendsoffootballnz.com/2026/08/27/auckland-fc-bow-out-of-fifa-intercontinental-cup-after-1-0-loss-to-saudi-side/"
+  },
+  {
+   "id": "fifa-yt1",
+   "name": "FIFA official highlights, Al Ahli FC v Auckland FC (FIFA YouTube channel)",
+   "url": "https://www.youtube.com/watch?v=yWu180j6ebM"
+  },
+  {
+   "id": "fifa-yt2",
+   "name": "FIFA official highlights, Mamelodi Sundowns FC v Al Ahli FC (FIFA YouTube channel)",
+   "url": "https://www.youtube.com/watch?v=HsQhNB5FwoI"
+  },
+  {
+   "id": "fifa-sched",
+   "name": "FIFA, Match schedule announced for FIFA Intercontinental Cup Qatar 2026, 21 Nov 2026",
+   "url": "https://inside.fifa.com/tournament-organisation/news/match-schedule-announced-ntercontinental-cup-qatar-2026"
   },
   {
    "id": "lib",
@@ -113,73 +143,10 @@
      "min": "87",
      "team": "AUK",
      "who": "Sam Cosgrove",
-     "src": "sky1"
+     "src": "fotmob1"
     }
    ],
-   "stats": {
-    "src": "sky1",
-    "possession": [
-     67.8,
-     32.2
-    ],
-    "shots": [
-     17,
-     7
-    ],
-    "on_target": [
-     3,
-     3
-    ],
-    "chances": [
-     13,
-     7
-    ],
-    "box_touches": [
-     43,
-     9
-    ],
-    "pass_acc": [
-     89.3,
-     72.1
-    ],
-    "acc_passes": [
-     416,
-     163
-    ],
-    "duel_pct": [
-     51.1,
-     48.9
-    ],
-    "tackle_pct": [
-     71.4,
-     56.3
-    ],
-    "corners": [
-     9,
-     1
-    ],
-    "fouls": [
-     14,
-     13
-    ],
-    "yellow": [
-     1,
-     2
-    ],
-    "red": [
-     0,
-     1
-    ],
-    "saves": [
-     3,
-     2
-    ],
-    "big_missed": [
-     1,
-     1
-    ]
-   },
-   "story": "Al-Ahli held 68% of the ball and had 43 touches in the Auckland box to 9, yet the first half stayed goalless. Auckland's best chances fell to Logan Rogerson, twice denied by Edouard Mendy. Marino Pušić's changes decided it: substitute Saleh Abu Al-Shamat scored with his first touch on 63 minutes.",
+   "story": "Al-Ahli held 68% of the ball and had 43 touches in the Auckland box to 9, yet the first half stayed goalless. Auckland's best chances fell to Logan Rogerson, twice denied by Édouard Mendy. Marino Pušić's changes decided it: substitute Saleh Abu Al-Shamat scored with his first touch on 63 minutes.",
    "keys": [
     [
      "Possession, Al-Ahli",
@@ -199,7 +166,8 @@
     "Auckland matched Al-Ahli for shots on target (3 each) on 32% of the ball, which shows how a well-organised block can stay in a match against a far richer squad.",
     "Sam Cosgrove's straight red card on 87 minutes ended any late push."
    ],
-   "scout": "For clubs: Saleh Abu Al-Shamat's first-touch finish from the bench is the kind of impact a desk tracks across a whole tournament, not one highlight."
+   "scout": "For clubs: Saleh Abu Al-Shamat's first-touch finish from the bench is the kind of impact a desk tracks across a whole tournament, not one highlight.",
+   "ref": "Amin Mohamed Omar (Egypt)"
   },
   {
    "id": "sun-ahl",
@@ -235,8 +203,8 @@
      "min": "19",
      "team": "AHL",
      "who": "Ronwen Williams (own goal)",
-     "how": "Ivan Toney's low cross from the left; Firas Al-Buraikan's effort was saved and rebounded in off the goalkeeper. Sky Sports and FotMob record it as an own goal",
-     "src": "sky2"
+     "how": "Ivan Toney's low cross from the left; Firas Al-Buraikan's effort was saved and rebounded in off the goalkeeper. FIFA, FotMob and ESPN record it as an own goal",
+     "src": "fotmob2"
     },
     {
      "min": "80",
@@ -247,73 +215,6 @@
      "src": "caf"
     }
    ],
-   "stats": {
-    "src": "sky2",
-    "possession": [
-     67.5,
-     32.5
-    ],
-    "shots": [
-     13,
-     8
-    ],
-    "on_target": [
-     6,
-     3
-    ],
-    "chances": [
-     11,
-     7
-    ],
-    "box_touches": [
-     19,
-     14
-    ],
-    "pass_acc": [
-     88.2,
-     75.4
-    ],
-    "acc_passes": [
-     477,
-     196
-    ],
-    "duel_pct": [
-     43.5,
-     56.5
-    ],
-    "tackle_pct": [
-     62.5,
-     77.8
-    ],
-    "corners": [
-     8,
-     3
-    ],
-    "fouls": [
-     20,
-     14
-    ],
-    "yellow": [
-     3,
-     4
-    ],
-    "red": [
-     0,
-     0
-    ],
-    "saves": [
-     3,
-     4
-    ],
-    "big_missed": [
-     1,
-     4
-    ],
-    "crosses": [
-     32,
-     12
-    ]
-   },
    "story": "Sundowns kept 68% of the ball and completed 477 passes to Al-Ahli's 196. Nuno Santos headed them ahead from Teboho Mokoena's cross on 17 minutes; two minutes later Ivan Toney's low ball led to Firas Al-Buraikan's effort, which rebounded in off Ronwen Williams. Al-Ahli had a penalty overturned for offside in the build-up. Santos settled it on 80 minutes with a diving header from Thabang Matuludi's cross.",
    "keys": [
     [
@@ -334,7 +235,8 @@
     "Al-Ahli won more duels (56.5% to 43.5%) and missed four big chances: the margin was finishing, not control.",
     "Sundowns move on to Doha with a 4-1-4-1 that keeps the ball and a wide-delivery threat that any opponent has to plan for."
    ],
-   "scout": "For clubs: Nuno Santos (two headers) and the deliveries of Teboho Mokoena and Thabang Matuludi are the patterns to follow in Doha."
+   "scout": "For clubs: Nuno Santos (two headers) and the deliveries of Teboho Mokoena and Thabang Matuludi are the patterns to follow in Doha.",
+   "ht": "1-1"
   }
  ],
  "fixtures": [
@@ -375,33 +277,6 @@
    "venue": "Ahmad Bin Ali Stadium, Al Rayyan"
   }
  ],
- "impact": [
-  {
-   "who": "Saleh Abu Al-Shamat",
-   "team": "AHL",
-   "match": "ahl-auk",
-   "line": "Came on in the second half and scored the only goal with his first touch, 63 minutes.",
-   "src": "ofc"
-  }
- ],
- "officials": [
-  {
-   "match": "ahl-auk",
-   "ref": "Not published",
-   "fouls": 27,
-   "yellow": 3,
-   "red": 1,
-   "var": "Not published",
-   "added": "Not published"
-  },
-  {
-   "match": "sun-ahl",
-   "ref": "Sandro Schärer (Switzerland)",
-   "fouls": 34,
-   "yellow": 7,
-   "red": 0,
-   "var": "Penalty to Al-Ahli overturned for offside in the build-up (CAF)",
-   "added": "Not published"
-  }
- ]
+ "impact": [],
+ "officials": []
 }

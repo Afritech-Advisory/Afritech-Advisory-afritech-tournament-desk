@@ -1,27 +1,124 @@
-"""FIFA Intercontinental Cup 2026 desk (Andrew, 8 Dec 2026): Mamelodi Sundowns, Africa's representative, is the focus.
+"""FIFA Intercontinental Cup 2026 desk, rebuilt 9 Dec 2026 to the Afritech Sports method (U-17 desk structure).
 
-Built from src/data/intercontinental-cup-2026.json. Every number on the page comes from that file, and every entry
-there names its source. Team-style radars (used for coaches) are mid-rank percentiles 0-10 against every team
-performance in the tournament so far, computed here, never typed. Brand for this desk (Andrew, 8 Dec 2026): navy
-#041448, blue #006CD2, Montserrat only."""
-import base64, html, json, math, pathlib
+Pages: the main desk (Results, Brief, Players, Radars, Teams, Match centre, Approach, Book a briefing), the radar
+page, one page per club and one full report per played match. Every number comes from FotMob's Opta data in
+src/data/intercontinental-cup-2026-players.json (built by tools/icc_fotmob.py) or from the facts file
+src/data/intercontinental-cup-2026.json; the written analysis is src/icc_content.py. reconcile() stops the build on
+any mismatch between the players' numbers, the team totals, the goals and the numbers written in the analysis.
+Brand for this desk (Andrew, 8 Dec 2026): navy #041448, blue #006CD2, Montserrat only."""
+import base64, html, json, math
+import icc_content as C
 
 E = html.escape
 SLUG = "intercontinental-cup-2026"
-DESK = "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"
+MIN_POOL = 45  # minutes for a performance to enter the radar pool
+NAMED_GROUP = 10  # a group of 10 or more is scaled 5th to 95th percentile; a smaller one gets a 0-10 grade
 
-# South Africa flag (no flag-icons PNG in src/flags), drawn to the official construction.
 ZA = ("data:image/svg+xml;base64," + base64.b64encode(b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">'
       b'<rect width="900" height="600" fill="#002395"/><rect width="900" height="300" fill="#E03C31"/>'
       b'<path d="M0 0L450 300H900M0 600L450 300" stroke="#fff" stroke-width="200" fill="none"/>'
       b'<path d="M0 0L450 300H900M0 600L450 300" stroke="#007A4D" stroke-width="120" fill="none"/>'
       b'<path d="M0 100L300 300L0 500z" fill="#FFB612"/><path d="M0 160L210 300L0 440z" fill="#000"/></svg>').decode())
 
-AXES = [("possession", "Possession", "%"), ("pass_acc", "Pass accuracy", "%"), ("shots", "Shots", ""),
-        ("on_target", "Shots on target", ""), ("chances", "Chances created", ""), ("box_touches", "Touches in the box", ""),
-        ("duel_pct", "Duels won", "%"), ("tackle_pct", "Tackles won", "%")]
+TEAM_AXES = [("possession", "Possession", "%"), ("pass_acc", "Pass accuracy", "%"), ("shots", "Shots", ""),
+             ("on_target", "Shots on target", ""), ("box_touches", "Touches in the box", ""), ("big_chances", "Big chances", ""),
+             ("duel_pct", "Duels won", "%"), ("tackles", "Tackles", "")]
+
+# Position-group radars: (stat key, label, how to read the raw value). Values per 90 minutes unless marked %.
+GROUP_AXES = {
+    "GK": [("saves", "Saves"), ("saves_box", "Saves inside the box"), ("claims", "Claims and punches"),
+           ("pass_pct", "Pass accuracy %"), ("long_acc", "Long balls completed"), ("recoveries", "Recoveries")],
+    "DEF": [("tackles", "Tackles"), ("interceptions", "Interceptions"), ("clearances", "Clearances"), ("duels_won", "Duels won"),
+            ("aerials", "Aerial duels won"), ("pass_pct", "Pass accuracy %"), ("final_third", "Passes into the final third")],
+    "MID": [("acc_passes", "Passes completed"), ("pass_pct", "Pass accuracy %"), ("final_third", "Passes into the final third"),
+            ("chances", "Chances created"), ("tackles", "Tackles"), ("recoveries", "Recoveries"), ("duels_won", "Duels won")],
+    "WING": [("shots", "Shots"), ("chances", "Chances created"), ("dribbles", "Dribbles completed"), ("crosses", "Crosses completed"),
+             ("box_touches", "Touches in the box"), ("duels_won", "Duels won"), ("tackles", "Tackles")],
+    "ST": [("shots", "Shots"), ("on_target", "Shots on target"), ("goals", "Goals"), ("box_touches", "Touches in the box"),
+           ("chances", "Chances created"), ("aerials", "Aerial duels won"), ("duels_won", "Duels won")],
+}
+GROUP_NAME = {"GK": "Goalkeepers", "DEF": "Defenders", "MID": "Midfielders", "WING": "Wingers", "ST": "Strikers"}
 
 
+# ---------- data ----------
+def load(root):
+    facts = json.loads((root / f"src/data/{SLUG}.json").read_text())
+    P = json.loads((root / f"src/data/{SLUG}-players.json").read_text())
+    return facts, {m["id"]: m for m in P["matches"]}
+
+
+def nm(n):
+    return C.DISPLAY.get(n, n)
+
+
+def player(M, mid, name):
+    return next(p for p in M[mid]["players"] if nm(p["name"]) == nm(name))
+
+
+def tstat(M, mid, code, key):
+    m = M[mid]; i = 0 if m["home"] == code else 1
+    per, _, k = key.rpartition(":")
+    if "+" in k:
+        k, other = k.split("+")
+        return m["team"]["all"][0][k] + m["team"]["all"][1][k]
+    return m["team"][per or "all"][i][k]
+
+
+def score(M, mid):
+    m = M[mid]
+    g = {c: 0 for c in (m["home"], m["away"])}
+    for p in m["players"]:
+        s = p["stats"]
+        g[p["team"]] += s.get("goals") or 0
+        other = m["away"] if p["team"] == m["home"] else m["home"]
+        g[other] += s.get("own_goals") or 0
+    return g[m["home"]], g[m["away"]]
+
+
+def reconcile(facts, M):
+    """Stops the build if the Opta numbers, the goals or the numbers written in the analysis disagree."""
+    bad = []
+    for mid, m in M.items():
+        for i, code in enumerate((m["home"], m["away"])):
+            ps = [p["stats"] for p in m["players"] if p["team"] == code]
+            tot = m["team"]["all"][i]
+            for k, tk in (("shots", "shots"), ("on_target", "on_target"), ("tackles", "tackles"), ("interceptions", "interceptions"),
+                          ("clearances", "clearances"), ("saves", "saves"), ("fouls", "fouls")):
+                s = sum(p.get(k) or 0 for p in ps)
+                if s != tot[tk]:
+                    bad.append(f"{mid} {code} {k}: players {s}, team {tot[tk]}")
+            acc = sum((p.get("passes") or [0, 0])[0] for p in ps)
+            if acc != tot["acc_passes"][0]:
+                bad.append(f"{mid} {code} accurate passes: players {acc}, team {tot['acc_passes'][0]}")
+        cm = C.MATCHES[mid]
+        sc = score(M, mid)
+        fs = next(x for x in facts["matches"] if x["id"] == mid)["score"]
+        if list(sc) != list(fs):
+            bad.append(f"{mid} score: players {sc}, facts {fs}")
+        for code in (m["home"], m["away"]):
+            n = sum(1 for g in cm["goals"] if g["team"] == code)
+            if n != sc[0 if code == m["home"] else 1]:
+                bad.append(f"{mid} {code}: {n} goals written, score says {sc}")
+        for g in cm["goals"]:
+            p = player(M, mid, g["who"])
+            key = "own_goals" if g["og"] else "goals"
+            if not p["stats"].get(key):
+                bad.append(f"{mid} {g['who']}: written as {key}, data has none")
+            if g.get("assist") and not player(M, mid, g["assist"])["stats"].get("assists"):
+                bad.append(f"{mid} assist {g['assist']}: data has none")
+    for mid, who, k, want in C.CLAIMS:
+        try:
+            got = tstat(M, mid, who, k) if who in ("SUN", "AHL", "AUK") else player(M, mid, who)["stats"].get(k)
+        except (StopIteration, KeyError) as e:
+            bad.append(f"claim {mid} {who} {k}: not found ({e})"); continue
+        if got != want:
+            bad.append(f"claim {mid} {who} {k}: written {want}, data {got}")
+    if bad:
+        raise SystemExit("Intercontinental Cup reconciliation failed:\n  " + "\n  ".join(bad))
+    return True
+
+
+# ---------- small pieces ----------
 def fonts(root):
     a = root / "app/assets"
     out = []
@@ -32,7 +129,23 @@ def fonts(root):
     return "\n".join(out)
 
 
-def pct(values, v):
+def club(facts, c, link=None):
+    if c in ("W1", "W2"):
+        return E({"W1": "Winner, Derby of the Americas", "W2": "Winner, Challenger Cup"}[c])
+    k = facts["clubs"][c]
+    inner = f'<i class="fl fl-{k["flag"]}" role="img" aria-label="{E(k["country"])}"></i><span translate="no">{E(k["name"])}</span>'
+    return f'<a class="cl" href="{link}{C.TEAMS[c]["slug"]}/">{inner}</a>' if link is not None else inner
+
+
+def tn(facts, c):
+    return f'<span translate="no">{E(facts["clubs"][c]["name"])}</span>'
+
+
+def name_html(n):
+    return f'<span translate="no">{E(nm(n))}</span>'
+
+
+def pct_rank(values, v):
     others = len(values) - 1
     if others <= 0:
         return 10.0
@@ -41,139 +154,510 @@ def pct(values, v):
     return round(10 * (ahead + 0.5 * level) / others, 1)
 
 
-def team_rows(d):
-    """One row per team performance: (match id, club code, opponent code, raw stats)."""
+def quantile(vals, q):
+    s = sorted(vals); i = (len(s) - 1) * q; lo = int(math.floor(i)); hi = min(lo + 1, len(s) - 1)
+    return s[lo] + (s[hi] - s[lo]) * (i - lo)
+
+
+def fmt(v):
+    return f"{v:.0f}" if abs(v - round(v)) < 0.05 else f"{v:.1f}"
+
+
+# ---------- charts ----------
+def team_raw(t):
+    a, n = t["acc_passes"]; dw = t["duels_won"]
+    return {"possession": t["possession"], "pass_acc": round(100 * a / n), "shots": t["shots"], "on_target": t["on_target"],
+            "box_touches": t["box_touches"], "big_chances": t["big_chances"], "tackles": t["tackles"], "_dw": dw}
+
+
+def team_rows(M):
     rows = []
-    for m in d["matches"]:
+    for mid, m in M.items():
         for i, c in enumerate((m["home"], m["away"])):
-            rows.append((m["id"], c, (m["away"], m["home"])[i], {k: m["stats"][k][i] for k, _, _ in AXES}))
+            r = team_raw(m["team"]["all"][i])
+            o = m["team"]["all"][1 - i]["duels_won"]
+            r["duel_pct"] = round(100 * r["_dw"] / (r["_dw"] + o))
+            rows.append((mid, c, r))
     return rows
 
 
-def radar_svg(scores, raw, size=300):
-    n = len(AXES); cx = cy = size / 2; r = size * 0.34
+def overlay_svg(series, axes, size=300, label="Team-style radar", heads=None):
+    """Polygon radar, used only to overlay two profiles (Afritech chart rule). series: [(css class, [0-10 scores], {raw})].
+    Axes are numbered on the chart; the legend table under it gives each side's raw value and grade."""
+    n = len(axes); cx = cy = size / 2; r = size * 0.42
     pt = lambda i, v: (cx + r * v / 10 * math.sin(2 * math.pi * i / n), cy - r * v / 10 * math.cos(2 * math.pi * i / n))
     g = "".join(f'<polygon points="{" ".join("%.1f,%.1f" % pt(i, lv) for i in range(n))}" class="rg"/>' for lv in (2.5, 5, 7.5, 10))
     g += "".join(f'<line x1="{cx}" y1="{cy}" x2="%.1f" y2="%.1f" class="rg"/>' % pt(i, 10) for i in range(n))
-    shape = " ".join("%.1f,%.1f" % pt(i, s) for i, s in enumerate(scores))
-    labels = ""
-    for i, (k, lab, u) in enumerate(AXES):
-        x, y = pt(i, 12.6)
-        anc = "middle" if abs(x - cx) < 8 else ("start" if x > cx else "end")
-        labels += f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anc}" class="rl">{E(lab)}</text>'
-        labels += f'<text x="{x:.1f}" y="{y + 14:.1f}" text-anchor="{anc}" class="rv" translate="no">{raw[k]:g}{u} · {scores[i]:.1f}</text>'
-    return (f'<svg viewBox="-70 -10 {size + 140} {size + 20}" role="img" aria-label="Team-style radar" class="radar">{g}'
-            f'<polygon points="{shape}" class="rs"/>{labels}</svg>')
+    shapes = "".join(f'<polygon points="{" ".join("%.1f,%.1f" % pt(i, s) for i, s in enumerate(sc))}" class="rs {cls}" style="transform-origin:{cx}px {cy}px"/>'
+                     for cls, sc, _ in series)
+    nums = "".join(f'<text x="{pt(i, 11.3)[0]:.1f}" y="{pt(i, 11.3)[1] + 5:.1f}" text-anchor="middle" class="pn">{i + 1}</text>' for i in range(n))
+    rows = "".join(f'<tr><th><b>{i + 1}</b> {E(lab)}</th>' + "".join(f'<td translate="no">{s[2][k]:g}{u} · {s[1][i]:.1f}</td>' for s in series) + "</tr>"
+                   for i, (k, lab, u) in enumerate(axes))
+    return (f'<svg viewBox="-24 -24 {size + 48} {size + 48}" role="img" aria-label="{E(label)}" class="radar ov">{g}{shapes}{nums}</svg>'
+            f'<div class="tw"><table class="nt leg2">' + (f'<thead><tr><th></th>{"".join(f"<th>{h}</th>" for h in heads)}</tr></thead>' if heads else "")
+            + f'<tbody>{rows}</tbody></table></div>')
 
 
-def club(d, c):
-    if c in ("W1", "W2"):
-        return E({"W1": "Winner, Derby of the Americas", "W2": "Winner, Challenger Cup"}[c])
-    k = d["clubs"][c]
-    return f'<i class="fl fl-{k["flag"]}" role="img" aria-label="{E(k["country"])}"></i><span translate="no">{E(k["name"])}</span>'
+def pizza_svg(vals, axes, scale_max, size=260):
+    """Pizza chart (default player chart): one numbered slice per axis, length = score; the legend under it names each
+    slice with its raw value and score. Dashed ring at 70% of the scale. vals: [(score, raw)]."""
+    n = len(axes); cx = cy = size / 2; R = size * 0.44; r0 = size * 0.07
+    out = [f'<circle cx="{cx}" cy="{cy}" r="{R:.1f}" class="pz-ring"/>',
+           f'<circle cx="{cx}" cy="{cy}" r="{r0 + (R - r0) * 0.7:.1f}" class="pz-ref"/>']
+    for i, (sc, raw) in enumerate(vals):
+        a0 = 2 * math.pi * i / n - math.pi / 2 + 0.03; a1 = 2 * math.pi * (i + 1) / n - math.pi / 2 - 0.03
+        rr = r0 + (R - r0) * max(sc, 0.02 * scale_max) / scale_max
+        p = lambda a, rad: (cx + rad * math.cos(a), cy + rad * math.sin(a))
+        x0, y0 = p(a0, r0); x1, y1 = p(a0, rr); x2, y2 = p(a1, rr); x3, y3 = p(a1, r0)
+        d = f"M{x0:.1f},{y0:.1f}L{x1:.1f},{y1:.1f}A{rr:.1f},{rr:.1f} 0 0 1 {x2:.1f},{y2:.1f}L{x3:.1f},{y3:.1f}A{r0:.1f},{r0:.1f} 0 0 0 {x0:.1f},{y0:.1f}z"
+        out.append(f'<path d="{d}" class="pz pz{i % 4}" style="transform-origin:{cx}px {cy}px;animation-delay:{i * 70}ms"/>')
+        lx, ly = p((a0 + a1) / 2, R + 13)
+        out.append(f'<text x="{lx:.1f}" y="{ly + 5:.1f}" text-anchor="middle" class="pn">{i + 1}</text>')
+    leg = "".join(f'<li><b>{i + 1}</b> <span>{E(lab)}</span> <span class="lv" translate="no">{fmt(raw)} · {fmt(sc)}</span></li>'
+                  for i, ((sc, raw), (k, lab)) in enumerate(zip(vals, axes)))
+    return (f'<svg viewBox="-24 -24 {size + 48} {size + 48}" role="img" aria-label="Position radar" class="radar pizza">{"".join(out)}</svg>'
+            f'<ol class="leg">{leg}</ol>')
 
 
-def src(d, sid):
-    s = next(x for x in d["sources"] if x["id"] == sid)
-    return f'<span class="srcref" translate="no">{E(s["name"])}</span>'
+def per90(p):
+    s = p["stats"]; mins = s.get("minutes") or 0
+    f = 90 / mins
+    get = lambda k: (s.get(k) or 0)
+    pair = lambda k, j=0: (s.get(k) or [0, 0])[j]
+    acc, tot = pair("passes"), pair("passes", 1)
+    raw = {"saves": get("saves"), "saves_box": get("saves_box"), "claims": get("high_claims") + get("punches"),
+           "long_acc": pair("long_balls"), "recoveries": get("recoveries"), "tackles": get("tackles"),
+           "interceptions": get("interceptions"), "clearances": get("clearances"), "duels_won": get("duels_won"),
+           "aerials": pair("aerials_won"), "final_third": get("final_third"), "acc_passes": acc, "chances": get("chances"),
+           "shots": get("shots"), "on_target": get("on_target"), "goals": get("goals"), "dribbles": pair("dribbles"),
+           "crosses": pair("crosses"), "box_touches": get("box_touches")}
+    out = {k: v * f for k, v in raw.items()}
+    out["pass_pct"] = round(100 * acc / tot) if tot else 0
+    return out
 
 
-def match_html(d, m, rows):
-    h, a = m["home"], m["away"]
-    goals = "".join(
-        f'<li><b translate="no">{E(g["min"])}\'</b> <span translate="no">{E(g["who"])}</span>'
-        + (f' <span class="as">(<span>assist</span> <span translate="no">{E(g["assist"])}</span>)</span>' if g.get("assist") else "")
-        + f' · <span translate="no">{E(d["clubs"][g["team"]]["name"])}</span><br><span class="how">{E(g["how"])}</span></li>' for g in m["goals"])
-    reds = "".join(f'<li><b translate="no">{E(r["min"])}\'</b> <span>Red card</span>: <span translate="no">{E(r["who"])}</span></li>' for r in m.get("red", []))
-    keys = "".join(f'<div><b translate="no">{E(v)}</b><span>{E(k)}</span></div>' for k, v in m["keys"])
-    an = "".join(f"<li>{E(x)}</li>" for x in m["analysis"])
-    st = m["stats"]
-    bars = ""
-    for k, lab, u in AXES[:6] + [("fouls", "Fouls", "")]:
-        hv, av = st[k]; tot = (hv + av) or 1
-        bars += (f'<div class="bar"><span class="bl">{E(lab)}</span><span class="bv" translate="no">{hv:g}{u}</span>'
-                 f'<span class="track"><i style="width:{100 * hv / tot:.1f}%"></i></span><span class="bv" translate="no">{av:g}{u}</span></div>')
-    radars = ""
-    for mid, c, o, raw in rows:
-        if mid != m["id"]:
+def pool(M):
+    """Every performance of MIN_POOL minutes or more, by position group, across the whole tournament so far."""
+    g = {k: [] for k in GROUP_AXES}
+    for mid, m in M.items():
+        for p in m["players"]:
+            if (p["stats"].get("minutes") or 0) >= MIN_POOL:
+                g[p["group"]].append((mid, p, per90(p)))
+    return g
+
+
+def group_scores(rows, axes):
+    named = len(rows) >= NAMED_GROUP
+    out = []
+    for mid, p, v in rows:
+        sc = []
+        for k, _ in axes:
+            col = [x[2][k] for x in rows]
+            if named:
+                lo, hi = quantile(col, 0.05), quantile(col, 0.95)
+                s = 50.0 if hi == lo else round(max(0.0, min(100.0, 100 * (v[k] - lo) / (hi - lo))))
+            else:
+                s = pct_rank(col, v[k])
+            sc.append((s, v[k]))
+        out.append((mid, p, sc))
+    return named, out
+
+
+# ---------- shared page shell ----------
+NAV = [("#results", "Results"), ("#brief", "Brief"), ("#players", "Players"), ("radars/", "Radars"), ("#teams", "Teams"),
+       ("#matches", "Match centre"), ("#approach", "Approach"), ("../commission/", "Commission a desk")]
+
+
+def nav(depth):
+    up = "../" * depth
+    links = "".join(f'<a href="{up}{h}">{E(t)}</a>' for h, t in NAV)
+    return f'<nav class="sec" aria-label="Sections"><div class="wrap">{links}<a class="cta" href="{up}#contact">Book a briefing</a></div></nav>'
+
+
+def shell(ctx, rel, title, desc, body, depth):
+    canon = ctx["DESK"] + SLUG + "/" + rel
+    t = ctx["tpl"]
+    for k, v in (("{{TITLE}}", E(title)), ("{{DESC}}", E(desc)), ("{{CANON}}", canon), ("{{MONTSERRAT}}", ctx["fonts"]),
+                 ("{{ZA}}", ZA), ("{{EMBLEM}}", ctx["emblem"]), ("{{NAV}}", nav(depth)), ("{{BODY}}", body),
+                 ("{{UPDATED}}", E(ctx["facts"]["updated"])), ("{{HOME}}", "../" * depth or "./")):
+        t = t.replace(k, v)
+    return t
+
+
+def contact_html():
+    return """<section id="contact"><div class="contact">
+  <h2>Book a briefing</h2>
+  <p>Ask for your club's pack before the Doha games, or commission a desk for your own competition. Send us the recording of a match and we will report it to this standard.</p>
+  <p><span>Email:</span> <a href="mailto:andrewrukidi@gmail.com" translate="no">andrewrukidi@gmail.com</a><br><span>Phone and WhatsApp:</span> <span translate="no">+254 723 859 787 · +1 404 578 9519</span></p>
+  <div class="btns"><a class="btn primary" href="https://wa.me/qr/JU7PO5B5ADCOI1">Chat with Afritech Sports on WhatsApp</a></div>
+</div></section>"""
+
+
+# ---------- match report ----------
+NUM_ROWS = [("possession", "Possession", "%"), ("shots", "Shots", ""), ("on_target", "Shots on target", ""),
+            ("box_touches", "Touches in the opposition box", ""), ("big_chances", "Big chances", ""),
+            ("acc_passes", "Accurate passes", "pair"), ("crosses", "Crosses completed", "pair"), ("tackles", "Tackles", ""),
+            ("clearances", "Clearances", ""), ("blocks", "Shots blocked", ""), ("corners", "Corners", ""), ("fouls", "Fouls", "")]
+
+CHIPS = {"GK": ["saves", "passes", "high_claims", "recoveries"],
+         "DEF": ["goals", "assists", "passes", "clearances", "interceptions", "tackles", "duels_won"],
+         "MID": ["goals", "assists", "passes", "final_third", "chances", "tackles", "recoveries"],
+         "WING": ["goals", "assists", "shots", "chances", "dribbles", "tackles", "duels_won"],
+         "ST": ["goals", "assists", "shots", "on_target", "chances", "duels_won"]}
+CHIP_LABEL = {"saves": "saves", "passes": "passes", "high_claims": "claims", "recoveries": "recoveries", "goals": "goals",
+              "assists": "assists", "clearances": "clearances", "interceptions": "interceptions", "tackles": "tackles",
+              "duels_won": "duels won", "final_third": "into the final third", "chances": "chances created",
+              "shots": "shots", "on_target": "on target", "dribbles": "dribbles"}
+
+
+SING = {"saves": "save", "claims": "claim", "recoveries": "recovery", "goals": "goal", "assists": "assist",
+        "clearances": "clearance", "interceptions": "interception", "tackles": "tackle", "duels won": "duel won",
+        "chances created": "chance created", "shots": "shot"}
+
+
+def chips(p, n=3):
+    s = p["stats"]; out = []
+    for k in CHIPS[p["group"]]:
+        v = s.get(k)
+        if isinstance(v, list):
+            if v[1]:
+                out.append((f"{v[0]}/{v[1]}", CHIP_LABEL[k]))
+        elif v:
+            lab = CHIP_LABEL[k]
+            if v == 1:
+                lab = SING.get(lab, lab)
+            out.append((str(v), lab))
+        if len(out) == n:
+            break
+    return "".join(f'<span class="chip"><b translate="no">{a}</b> <span>{E(b)}</span></span>' for a, b in out)
+
+
+def score_at(cm, code, home, minute):
+    h = sum(1 for g in cm["goals"] if g["team"] == home and int(g["min"]) < minute)
+    a = sum(1 for g in cm["goals"] if g["team"] != home and int(g["min"]) < minute)
+    return (h, a) if code == home else (a, h)
+
+
+def sub_cards(facts, M, mid, link_prefix=""):
+    m = M[mid]; cm = C.MATCHES[mid]; ids = {p["id"]: p for p in m["players"]}
+    out = []
+    for p in m["players"]:
+        if p["started"]:
             continue
-        sc = [pct([r[3][k] for r in rows], raw[k]) for k, _, _ in AXES]
-        coach = m.get("coaches", {}).get(c)
-        who = f'<span>Coach</span>: <span translate="no">{E(coach)}</span>'
-        radars += f'<figure class="rad"><figcaption><b>{club(d, c)}</b><span class="cap">{who}</span></figcaption>{radar_svg(sc, raw)}</figure>'
-    meta = f'<span>{E(m["date"])}</span> · <span>{E(m["stage"])}</span> · <span translate="no">{E(m["venue"])}</span> · <span>Attendance</span> <span translate="no">{E(m["att"])}</span>'
-    if m.get("shape"):
-        meta += f' · <span translate="no">{E(d["clubs"][h]["name"])} {E(m["shape"][h])}, {E(d["clubs"][a]["name"])} {E(m["shape"][a])}</span>'
-    return f"""<article class="match" id="{m['id']}">
-  <p class="meta">{meta}</p>
-  <h3 class="sc"><span>{club(d, h)}</span> <b translate="no">{m['score'][0]}–{m['score'][1]}</b> <span>{club(d, a)}</span></h3>
-  <p>{E(m['story'])}</p>
-  <div class="kn">{keys}</div>
-  <h4>Goals</h4><ul class="goals">{goals}{reds}</ul>
-  <h4>Match numbers</h4><p class="cap"><span translate="no">{E(d['clubs'][h]['name'])}</span> <span>left</span>, <span translate="no">{E(d['clubs'][a]['name'])}</span> <span>right</span>. <span>Source:</span> {src(d, st['src'])}</p>
-  <div class="bars">{bars}</div>
-  <h4>Coaches: team-style radars</h4>
-  <p class="cap">Each axis is a 0-10 rank against every team performance in the tournament so far. The raw number sits under each label.</p>
-  <div class="rads">{radars}</div>
-  <h4>What it means</h4><ul>{an}</ul>
-  <p class="scout">{E(m['scout'])}</p>
-</article>"""
+        s = p["stats"]; on = p["on"]
+        rep = ids.get(p["replaced"])
+        f, a = score_at(cm, p["team"], m["home"], on)
+        fin = score(M, mid); fin = fin if p["team"] == m["home"] else fin[::-1]
+        if s.get("goals"):
+            read = "Changed the score: a goal."
+        elif s.get("assists"):
+            read = "Changed the score: an assist."
+        elif (s.get("minutes") or 0) <= 2:
+            read = "Came on in stoppage time: too short to judge."
+        elif f > a and fin[0] > fin[1]:
+            read = "Helped protect the lead to the final whistle."
+        elif f == a and fin[0] > fin[1]:
+            read = "Came on with the score level; his side went on to win."
+        elif f == a:
+            read = "Came on with the score level; his side lost."
+        else:
+            read = "Came on with his side behind; the score did not change."
+        out.append(f'<div class="imp"><p class="eyebrow">Substitute impact card</p><h4>{name_html(p["name"])}</h4>'
+                   f'<p class="cap">{tn(facts, p["team"])} · <span>On for</span> {name_html(rep["name"]) if rep else ""} · '
+                   f'<b translate="no">{on}\'</b></p>'
+                   f'<p class="cap"><span>Score when he came on</span> <b translate="no">{f}-{a}</b> · <span>Full time</span> <b translate="no">{fin[0]}-{fin[1]}</b> · '
+                   f'<span>Minutes</span> <b translate="no">{s.get("minutes") or 0}</b></p>'
+                   f'<p class="chips">{chips(p)}</p><p><b>{E(read)}</b></p></div>')
+    return "".join(out)
 
 
-def fixtures_html(d):
-    out = ""
-    for f in d["fixtures"]:
-        sun = ' class="fx sun"' if "SUN" in (f["home"], f["away"]) else ' class="fx"'
-        out += (f'<div{sun} id="{f["id"]}"><p class="eyebrow">{E(f["name"])}</p><h3>{club(d, f["home"])} <span class="v">v</span> {club(d, f["away"])}</h3>'
-                f'<p><span>{E(f["date"])}</span> · <span translate="no">{E(f["venue"])}</span></p>'
-                f'<p class="times"><span>Kick-off</span>: <b translate="no">{f["doha"]}</b> <span>Doha</span> · <b translate="no">{f["sast"]}</b> <span>Pretoria</span> · '
-                f'<b translate="no">{f["eat"]}</b> <span>Nairobi</span> · <b translate="no">{f["utc"]}</b> <span translate="no">UTC</span></p>'
-                f'<p class="cap">Desk update, position-group radars and match report after the final whistle.</p></div>')
+def ref_card(facts, M, mid):
+    m = M[mid]; cm = C.MATCHES[mid]; a = m["team"]["all"]
+    var = f'<dt>VAR</dt><dd translate="no">{E(cm["var_ref"])}</dd>' if cm["var_ref"] else ""
+    return (f'<div class="off"><p class="eyebrow">Neutral count card</p><dl><dt>Referee</dt><dd translate="no">{E(cm["ref"])}</dd>{var}'
+            f'<dt>Fouls</dt><dd translate="no">{a[0]["fouls"] + a[1]["fouls"]}</dd>'
+            f'<dt>Yellow cards</dt><dd translate="no">{a[0]["yellow"] + a[1]["yellow"]}</dd>'
+            f'<dt>Red cards</dt><dd translate="no">{a[0]["red"] + a[1]["red"]}</dd>'
+            f'<dt>Reviewed decisions</dt><dd>{E(cm["var_count"])}</dd><dt>Added time</dt><dd>Not published</dd></dl>'
+            f'<p class="cap">No grade: no public data verifies the accuracy of each decision.</p></div>')
+
+
+def coach_radar(facts, M, mid):
+    rows = team_rows(M); m = M[mid]; cm = C.MATCHES[mid]
+    series, caps = [], []
+    for cls, code in (("a", m["home"]), ("b", m["away"])):
+        raw = next(r for x, c, r in rows if x == mid and c == code)
+        series.append((cls, [pct_rank([r[k] for _, _, r in rows], raw[k]) for k, _, _ in TEAM_AXES], raw))
+        caps.append(f'<span class="key {cls}"></span>{tn(facts, code)} · <span>Coach</span>: <span translate="no">{E(cm["coaches"][code])}</span>')
+    return (f'<figure class="rad"><figcaption>{"<br>".join(caps)}</figcaption>{overlay_svg(series, TEAM_AXES, heads=[f'<span class="key {c}"></span>{tn(facts, x)}' for c, x in (("a", m["home"]), ("b", m["away"]))])}'
+            f'<p class="cap">Team-style radar. Pool: <b translate="no">{len(rows)}</b> <span>team performances in the tournament so far, fewer than 10, so each axis is a 0-10 grade by rank. The raw number for each side is printed under each label.</span></p></figure>')
+
+
+def goal_block(facts, cm, g, i):
+    who = name_html(g["who"])
+    lab = (f'{who} <span>(own goal)</span> · <span>shot by</span> {name_html(g["from_shot"])}' if g["og"]
+           else who + (f' <span class="as">(<span>assist</span> {name_html(g["assist"])})</span>' if g.get("assist") else ""))
+    clip = ""
+    if g.get("s") is not None:
+        clip = (f'<button class="clipbtn" type="button" data-v="{cm["video"]}" data-s="{g["s"]}" data-e="{g["e"]}" data-g="{E(g["min"])}\'">&#9654; Watch the goal</button>')
+    else:
+        clip = '<p class="cap">Clip, key frames, drawn replay and pitch-control picture: next update, after our tagging of FIFA\'s official highlights.</p>'
+    return (f'<li><b translate="no">{g["min"]}\'</b> {lab} · {tn(facts, g["team"])}<br><span class="how">{E(g["how"])}</span>'
+            f'<br><span class="cap"><span>Sources:</span> {E(g["src"])}.</span>{clip}</li>')
+
+
+def report_page(ctx, mid):
+    facts, M = ctx["facts"], ctx["M"]
+    m = M[mid]; cm = C.MATCHES[mid]; h, a = m["home"], m["away"]
+    sc = score(M, mid); all_ = m["team"]["all"]
+    hp = lambda c: f'{club(facts, c, "../")}'
+    cover = (f'<section class="cover"><div class="brand2"><img src="{ctx["emblem"]}" alt="Afritech Sports logo"><span>Afritech Sports · <span>Match report</span></span></div>'
+             f'<p class="eyebrow">FIFA Intercontinental Cup 2026 · <span>{E(cm["stage"])}</span></p>'
+             f'<h1 class="big"><span>{hp(h)}</span> <b translate="no">{sc[0]}-{sc[1]}</b> <span>{hp(a)}</span></h1>'
+             f'<p class="meta"><span>{E(cm["date"])}</span> · <span translate="no">{E(cm["venue"])}</span> · <span>Attendance</span> <span translate="no">{E(cm["att"])}</span> · '
+             f'<span>Half-time</span> <span translate="no">{cm["ht"]}</span></p>'
+             f'<p class="meta"><span>Kick-off</span>: <span>{E(cm["kickoff"])}</span> · <span>Shapes</span>: {tn(facts, h)} <span translate="no">{m["formation"][h]}</span>, {tn(facts, a)} <span translate="no">{m["formation"][a]}</span> · '
+             f'<span>Player of the match</span>: {name_html(cm["potm"])}</p></section>')
+    sec = []
+    sec.append(("verdict", "Executive verdict", f'<p class="verdict">{E(cm["verdict"])}</p><p><b>Why it matters.</b> {E(cm["matters"])}</p>'))
+    goals = "".join(goal_block(facts, cm, g, i) for i, g in enumerate(cm["goals"]))
+    reds = "".join(f'<li><b translate="no">{r["min"]}\'</b> <span>Red card</span>: {name_html(r["who"])} · {tn(facts, r["team"])}<br><span class="how">{E(r["how"])}</span></li>' for r in cm["red"])
+    ev = "".join(f"<li>{E(x)}</li>" for x in cm["evidence"])
+    sec.append(("facts", "Verified facts and evidence", f'<ul class="goals">{goals}{reds}</ul><h4>Evidence integrity</h4><ul>{ev}</ul>'))
+    tl = "".join(f'<li><b translate="no">{t if t in ("HT", "FT") else t + chr(39)}</b> {E(x)}</li>' if t not in ("HT", "FT")
+                 else f'<li><b>{t}</b> {E(x)}</li>' for t, x in cm["timeline"])
+    sec.append(("timeline", "Timeline and game state", f'<ol class="tl">{tl}</ol>'))
+    rows = ""
+    for k, lab, u in NUM_ROWS:
+        hv, av = all_[0][k], all_[1][k]
+        if u == "pair":
+            hs, as_ = f"{hv[0]}/{hv[1]}", f"{av[0]}/{av[1]}"
+        else:
+            hs, as_ = f"{hv}{u}", f"{av}{u}"
+        rows += f'<tr><th>{E(lab)}</th><td translate="no">{hs}</td><td translate="no">{as_}</td><td>{E(cm["meaning"][k])}</td></tr>'
+    sec.append(("numbers", "The numbers", f'<div class="tw"><table class="nt"><thead><tr><th>Metric</th><th>{tn(facts, h)}</th><th>{tn(facts, a)}</th><th>What it meant</th></tr></thead><tbody>{rows}</tbody></table></div>'
+               f'<p class="cap"><span>Source:</span> <span translate="no">FotMob (Opta)</span>. <span>Expected goals (xG) not published for this match, so left out.</span></p>'))
+    split = lambda i: f'<b translate="no">{all_[i]["shots"]}</b> <span>shots</span>: <b translate="no">{all_[i]["in_box"]}</b> <span>inside the box</span>, <b translate="no">{all_[i]["out_box"]}</b> <span>outside</span>; <b translate="no">{all_[i]["on_target"]}</b> <span>on target</span>, <b translate="no">{all_[i]["off_target"]}</b> <span>off target</span>, <b translate="no">{all_[i]["blocked"]}</b> <span>blocked</span>.'
+    ch = "".join(f'<tr><td translate="no">{t}{"" if not t[0].isdigit() or t.endswith("half") else chr(39)}</td><td>{tn(facts, c)}</td><td>{E(x)}</td><td>{E(y)}</td></tr>'
+                 if t[0].isdigit() and not t.endswith("half") else
+                 f'<tr><td>{E(t)}</td><td>{tn(facts, c)}</td><td>{E(x)}</td><td>{E(y)}</td></tr>' for t, c, x, y in cm["chances"])
+    sec.append(("shots", "Every goal and chance, and what it led to",
+                f'<p>{tn(facts, h)}: {split(0)}<br>{tn(facts, a)}: {split(1)}</p><p class="cap">{E(cm["shots_note"])}</p>'
+                f'<div class="tw"><table class="nt"><thead><tr><th>Minute</th><th>Team</th><th>Chance</th><th>What it led to</th></tr></thead><tbody>{ch}</tbody></table></div>'))
+    ph = ""
+    for code in (h, a):
+        ph += f'<h4>{tn(facts, code)}</h4><div class="tw"><table class="nt ph"><thead><tr><th>Phase</th><th>What works</th><th>Where it breaks down</th></tr></thead><tbody>'
+        ph += "".join(f'<tr><th>{E(p)}</th><td>{E(w)}</td><td>{E(b)}</td></tr>' for p, w, b in cm["phases"][code])
+        ph += "</tbody></table></div>"
+    sec.append(("phases", "Phase diagnosis", ph))
+    rt = ""
+    for code in (h, a):
+        ps = sorted((p for p in m["players"] if p["team"] == code), key=lambda p: (not p["started"], p.get("on") or 0))
+        rt += f'<h4>{tn(facts, code)}</h4><div class="tw"><table class="nt rt"><thead><tr><th>Player</th><th>Rating</th><th>Evidence</th></tr></thead><tbody>'
+        for p in ps:
+            r = p["stats"].get("rating")
+            sub = f' <span class="cap">(<span>on</span> <span translate="no">{p["on"]}\'</span>)</span>' if not p["started"] else ""
+            rt += (f'<tr><td>{name_html(p["name"])}{sub}</td><td translate="no">{"%.1f" % r if r else ""}</td>'
+                   f'<td>{chips(p) if r else "<span>Too few minutes to rate</span>"}</td></tr>')
+        rt += "</tbody></table></div>"
+    sec.append(("ratings", "Ratings: both teams, every player",
+                f'<p class="cap">Rating: FotMob (Opta) match rating, 1 to 10. Evidence: the numbers behind it.</p>{rt}'))
+    so = ""
+    for s in cm["standouts"]:
+        so += f'<div class="so"><h4>{name_html(s["name"])} · {tn(facts, s["team"])}</h4><p>{E(s["line"])}</p>'
+        if s.get("mental"):
+            so += '<div class="tw"><table class="nt"><thead><tr><th>Mental profile</th><th>What we saw</th><th>Reference</th></tr></thead><tbody>'
+            refs = {"Desire": "Deci and Ryan (1985), self-determination", "Ability": "Ericsson (1993), deliberate practice",
+                    "Positioning": "Goffman (1959), presentation of self", "Intelligence": "Goleman (1995), emotional intelligence",
+                    "Exit power": "Jensen and Meckling (1976), agency theory"}
+            so += "".join(f'<tr><th>{E(k)}</th><td>{E(v)}</td><td class="cap">{E(refs[k])}</td></tr>' for k, v in cm["mental"].items())
+            so += f'</tbody></table></div><p><b>Recruitment read.</b> {E(cm["recruit"])}</p>'
+        so += "</div>"
+    eco = "".join(f'<h4><span>Club context:</span> {tn(facts, t)}</h4><div class="tw"><table class="nt"><tbody>'
+                  + "".join(f'<tr><th>{E(k)}</th><td>{E(v)}</td></tr>' for k, v in C.ECOSYSTEM[t]) + "</tbody></table></div>"
+                  for t in (h, a))
+    sec.append(("standouts", "Standouts and recruitment read",
+                so + '<p class="cap">Physical development index: next review, once tracking data (distance, sprints) is available. No grade is published until it is approved.</p>' + eco))
+    co = "".join(f'<tr><td>{tn(facts, c)}</td><td translate="no">{mn}\'</td><td><b>{E(kind)}</b></td><td>{E(what)}</td><td>{E(cf)}</td></tr>' for c, mn, kind, what, cf in cm["coach"])
+    sec.append(("coaches", "Coach decisions",
+                f'<div class="tw"><table class="nt"><thead><tr><th>Team</th><th>Minute</th><th>Type</th><th>Decision</th><th>If they had done otherwise</th></tr></thead><tbody>{co}</tbody></table></div>'
+                f'<div class="rads">{coach_radar(facts, M, mid)}</div><h4>From the bench</h4><div class="offs">{sub_cards(facts, M, mid)}</div>'))
+    mo = "".join(f"<li>{E(x)}</li>" for x in cm["moments"])
+    sec.append(("moments", "Critical moments and the chances story", f'<ul>{mo}</ul><p>{E(cm["xg_story"])}</p>'))
+    sec.append(("discipline", "Discipline, referee and VAR", f'<p>{E(cm["discipline"])}</p><div class="offs">{ref_card(facts, M, mid)}</div>'))
+    cr = "".join(f'<div class="cr{" inv" if c["inversion"] else ""}"><p class="eyebrow">{"Inversion" if c["inversion"] else "Counter-read"}</p>'
+                 f'<p><b>The official story.</b> {E(c["official"])}</p><p><b>Our read.</b> {E(c["counter"])}</p><p><b>If this is right.</b> {E(c["ifright"])}</p></div>'
+                 for c in cm["counter"])
+    sec.append(("counter", "Counter-reads", cr))
+    sec.append(("space", "Space and scanning",
+                '<p>Next review: scanning before receiving and the space each player found are read from FIFA\'s official highlights on our video workstation. They will appear here, labelled "Estimated from match video by Afritech Sports", once tagged.</p>'))
+    owner, dec, date, evd = cm["decision"]
+    nx = "".join(f"<li>{E(x)}</li>" for x in cm["next"])
+    sec.append(("decision", "Verdict and decision",
+                f'<p class="verdict">{E(cm["final"])}</p><dl class="dc"><dt>Owner</dt><dd>{E(owner)}</dd><dt>Decision</dt><dd>{E(dec)}</dd>'
+                f'<dt>Date</dt><dd>{E(date)}</dd><dt>Evidence</dt><dd>{E(evd)}</dd></dl><h4>Three next steps</h4><ol>{nx}</ol>'))
+    toc = "".join(f'<a href="#{i}">{E(t)}</a>' for i, t, _ in sec)
+    body = cover + f'<nav class="toc" aria-label="Report sections">{toc}</nav>' + "".join(
+        f'<section id="{i}"><h2><small>{n + 2:02d}</small>{E(t)}</h2>{b}</section>' for n, (i, t, b) in enumerate(sec))
+    body += contact_html() + sources_html(facts)
+    title = f'{facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}: match report | Afritech Sports'
+    desc = f'Full match report: {facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}, FIFA Intercontinental Cup 2026.'
+    return shell(ctx, f"{mid}/", title, desc, f'<main class="wrap">{body}</main>', 1)
+
+
+def sources_html(facts):
+    srcs = "".join(f'<li><a href="{E(s["url"])}">{E(s["name"])}</a></li>' for s in facts["sources"])
+    return (f'<section id="sources"><h2>Sources</h2><p class="cap">Times are given in UTC with the local time beside them. '
+            f'The play-off was played on 26 August in Jeddah, which was already 27 August in New Zealand.</p><ul class="srcs" translate="no">{srcs}</ul></section>')
+
+
+# ---------- scout cards ----------
+SIL = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="7"/><path d="M6 38c1-9 7-14 14-14s13 5 14 14z"/></svg>'
+
+
+def card(facts, M, c, prefix=""):
+    perf = [(mid, p) for mid, m in M.items() for p in m["players"] if nm(p["name"]) == nm(c["name"])]
+    tot = lambda k: sum(p["stats"].get(k) or 0 for _, p in perf)
+    apps = sum(1 for _, p in perf if (p["stats"].get("minutes") or 0) > 0)
+    age = perf[0][1]["age"]
+    shirt = next((p["shirt"] for _, p in perf if p["team"] == c["team"]), "")
+    meta = f'{club(facts, c["team"])} · <span>{E(c["role"])}</span> · <span>No. {E(shirt)}</span> · <span>Age {age}</span>'
+    nums = "".join(f'<div><b translate="no">{v}</b><span>{E(l)}</span></div>' for v, l in
+                   ((tot("goals"), "Goals"), (tot("assists"), "Assists"), (tot("minutes"), "Minutes"), (apps, "Matches")))
+    rated = [p["stats"]["rating"] for _, p in perf if p["stats"].get("rating")]
+    read = ""
+    if rated:
+        read = (f'<div class="intel"><p class="ih">Tournament read</p><p class="iread"><span>Average match rating</span> '
+                f'<b translate="no">{sum(rated) / len(rated):.1f}</b> <span>over</span> <b translate="no">{len(rated)}</b> '
+                f'<span>{"rated match" if len(rated) == 1 else "rated matches"} (FotMob, Opta)</span></p></div>')
+    links = "".join(f'<li><a class="clipbtn" href="{prefix}{mid}/#ratings">{tn(facts, M[mid]["home"])} <span translate="no">{"-".join(map(str, score(M, mid)))}</span> {tn(facts, M[mid]["away"])} ›</a></li>' for mid, _ in perf)
+    seen = "".join(f"<li>{E(f)}</li>" for f in c["facts"])
+    region = c["team"].lower()
+    return (f'<article class="scard" data-region="{region}" id="p-{c["name"].lower().replace(" ", "-").replace("é", "e").replace("ñ", "n")}">'
+            f'<header><div class="sil">{SIL}</div><div><h3>{name_html(c["name"])}</h3><p class="meta">{meta}</p></div></header>'
+            f'<p><b>Next:</b> {E(c["next"])}</p><div class="nums">{nums}</div>{read}<ul class="gl">{links}</ul>'
+            f'<h4>What we have seen</h4><ul class="seen">{seen}</ul>'
+            f'<div class="ladder2"><div class="u"><b>Moves him up</b>{E(c["up"])}</div><div class="d"><b>Moves him down</b>{E(c["down"])}</div></div>'
+            f'<p class="fine">Built from FotMob (Opta) match data and the FIFA, CAF and OFC match reports. His full four-area and position profile follows after the Doha games.</p></article>')
+
+
+# ---------- radar page ----------
+def radars_page(ctx):
+    facts, M = ctx["facts"], ctx["M"]
+    G = pool(M); out = []
+    for g, rows in G.items():
+        axes = GROUP_AXES[g]
+        named, sc = group_scores(rows, axes)
+        sc.sort(key=lambda x: -(x[1]["stats"].get("rating") or 0))
+        how = ("Named group of 10 or more: each slice is scaled from the group's 5th percentile (0) to its 95th percentile (100)."
+               if named else "Group under 10: each slice is a 0-10 grade by rank within the group.")
+        figs = "".join(f'<figure class="rad"><figcaption><b>{name_html(p["name"])}</b><span class="cap">{tn(facts, p["team"])} · '
+                       f'<a href="{mid}/#ratings">{tn(facts, M[mid]["home"])} <span translate="no">{"-".join(map(str, score(M, mid)))}</span> {tn(facts, M[mid]["away"])}</a> · '
+                       f'<span translate="no">{p["stats"]["minutes"]}\'</span></span></figcaption>{pizza_svg(s, axes, 100 if named else 10)}</figure>'
+                       for mid, p, s in sc)
+        out.append(f'<section id="{g.lower()}"><h2><small>Pool: <span translate="no">{len(rows)}</span></small>{E(GROUP_NAME[g])}</h2>'
+                   f'<p class="cap">{E(how)} Pool: every performance of 45 minutes or more in the tournament so far. Values are per 90 minutes, except pass accuracy. The raw value is printed first, then the score.</p>'
+                   f'<div class="rads">{figs}</div></section>')
+    rows = team_rows(M)
+    coach = "".join(f'<div>{coach_radar(facts, M, mid)}<p class="cap"><a href="{mid}/#coaches">Coach decisions in the match report ›</a></p></div>' for mid in M)
+    body = (f'<section class="cover"><p class="eyebrow">FIFA Intercontinental Cup 2026</p><h1>Radars</h1>'
+            f'<p>Position-group radars for every player with 45 minutes or more, ranked against the whole tournament pool, and a team-style radar for each coach. They grow after each Doha game.</p></section>'
+            + "".join(out) + f'<section id="coaches"><h2><small>Pool: <span translate="no">{len(rows)}</span></small>Coaches: team-style radars</h2><div class="rads">{coach}</div></section>'
+            + contact_html())
+    return shell(ctx, "radars/", "Radars: FIFA Intercontinental Cup 2026 | Afritech Sports",
+                 "Position-group radars for every player with 45 minutes or more at the FIFA Intercontinental Cup 2026, and a team-style radar for each coach.",
+                 f'<main class="wrap">{body}</main>', 1)
+
+
+# ---------- team pages ----------
+def team_page(ctx, code):
+    facts, M = ctx["facts"], ctx["M"]
+    k = facts["clubs"][code]; t = C.TEAMS[code]
+    played = [mid for mid, m in M.items() if code in (m["home"], m["away"])]
+    res = ""
+    for mid in played:
+        m = M[mid]; sc = score(M, mid); cm = C.MATCHES[mid]
+        res += (f'<div class="fx"><p class="eyebrow">{E(cm["stage"])} · <span>{E(cm["date"])}</span></p><h3>{club(facts, m["home"], "../")} <b translate="no">{sc[0]}-{sc[1]}</b> {club(facts, m["away"], "../")}</h3>'
+                f'<p>{E(cm["verdict"])}</p><p><span>Coach</span>: <span translate="no">{E(cm["coaches"][code])}</span></p>'
+                f'<p><a class="btn primary" href="../{mid}/">Full match report ›</a></p></div>')
+    fx = "".join(fixture_card(facts, f, "../") for f in facts["fixtures"] if code in (f["home"], f["away"]))
+    cards = "".join(card(facts, M, c, "../") for c in C.CARDS if c["team"] == code)
+    coach = "".join(coach_radar(facts, M, mid) for mid in played)
+    body = (f'<section class="cover"><p class="eyebrow">FIFA Intercontinental Cup 2026 · <span>{E(k["conf"])}</span></p>'
+            f'<h1>{club(facts, code)}</h1><p>{E(t["intro"])}</p></section>'
+            + (f'<section id="results"><h2>Results</h2><div class="fxs">{res}</div></section>' if res else "")
+            + (f'<section id="next"><h2>Coming up</h2><div class="fxs">{fx}</div></section>' if fx else "")
+            + (f'<section id="players"><h2>Scout cards</h2><div class="board">{cards}</div></section>' if cards else "")
+            + (f'<section id="coach"><h2>Team-style radar</h2><div class="rads">{coach}</div></section>' if coach else "")
+            + ("" if played else '<section><p>Team report, position-group radars and scout cards after their first game.</p></section>')
+            + contact_html())
+    return shell(ctx, f'{t["slug"]}/', f'{k["name"]}: FIFA Intercontinental Cup 2026 | Afritech Sports',
+                 f'{k["name"]} at the FIFA Intercontinental Cup 2026: results, match reports, scout cards and radars from Afritech Sports.',
+                 f'<main class="wrap">{body}</main>', 1)
+
+
+def fixture_card(facts, f, link=""):
+    sun = ' sun' if "SUN" in (f["home"], f["away"]) else ""
+    return (f'<div class="fx{sun}" id="{f["id"]}"><p class="eyebrow">{E(f["name"])}</p><h3>{club(facts, f["home"], link) if f["home"] in C.TEAMS else club(facts, f["home"])} <span class="v">v</span> '
+            f'{club(facts, f["away"], link) if f["away"] in C.TEAMS else club(facts, f["away"])}</h3>'
+            f'<p><span>{E(f["date"])}</span> · <span translate="no">{E(f["venue"])}</span></p>'
+            f'<p class="times"><span>Kick-off</span>: <b translate="no">{f["doha"]}</b> <span>Doha</span> · <b translate="no">{f["sast"]}</b> <span>Pretoria</span> · '
+            f'<b translate="no">{f["eat"]}</b> <span>Nairobi</span> · <b translate="no">{f["utc"]}</b> <span translate="no">UTC</span></p>'
+            f'<p class="cap">Desk update, position-group radars and full match report after the final whistle.</p></div>')
+
+
+# ---------- main page ----------
+def main_page(ctx):
+    facts, M = ctx["facts"], ctx["M"]
+    res = ""
+    for mid in ("sun-ahl", "ahl-auk"):
+        m = M[mid]; sc = score(M, mid); cm = C.MATCHES[mid]; t = m["team"]["all"]
+        sc_line = "".join(f'<li><b translate="no">{g["min"]}\'</b> {name_html(g["who"])}'
+                          + (' <span>(own goal)</span>' if g["og"] else (f' <span class="as">(<span>assist</span> {name_html(g["assist"])})</span>' if g.get("assist") else ""))
+                          + "</li>" for g in cm["goals"])
+        acc = lambda i: f'{t[i]["acc_passes"][0]}'
+        tiles = [(f'{t[0]["possession"]}%', "Possession, " + facts["clubs"][m["home"]]["name"]),
+                 (f'{t[0]["on_target"]} to {t[1]["on_target"]}', "Shots on target"),
+                 (f'{t[0]["box_touches"]} to {t[1]["box_touches"]}', "Touches in the opposition box")]
+        kn = "".join(f'<div><b translate="no">{v}</b><span>{E(l)}</span></div>' for v, l in tiles)
+        res += (f'<article class="match"><p class="meta"><span>{E(cm["stage"])}</span> · <span>{E(cm["date"])}</span></p>'
+                f'<h3 class="sc"><span>{club(facts, m["home"], "")}</span> <b translate="no">{sc[0]}-{sc[1]}</b> <span>{club(facts, m["away"], "")}</span></h3>'
+                f'<p>{E(cm["verdict"])}</p><ul class="goals">{sc_line}</ul><div class="kn">{kn}</div>'
+                f'<p><a class="btn primary" href="{mid}/">Full match report ›</a></p></article>')
+    cards = "".join(card(facts, M, c) for c in C.CARDS)
+    teams = "".join(f'<a class="tm" href="{C.TEAMS[c]["slug"]}/">{club(facts, c)}<span class="cap">{E(facts["clubs"][c]["conf"])}</span></a>' for c in ("SUN", "AHL", "AUK", "TOL", "PAL", "PSG"))
+    fx = "".join(fixture_card(facts, f) for f in facts["fixtures"])
+    tpl = ctx["main"]
+    body = (tpl.replace("{{RESULTS}}", res).replace("{{CARDS}}", cards).replace("{{TEAMS}}", teams).replace("{{FIXTURES}}", fx)
+            .replace("{{NALL}}", str(len(C.CARDS))).replace("{{CLUBFILT}}", "".join(
+                f'<button type="button" data-f="{t.lower()}" aria-pressed="false"><span translate="no">{E(facts["clubs"][t]["name"])}</span> ({n})</button>'
+                for t in ("SUN", "AHL", "AUK", "TOL", "PAL", "PSG") for n in [sum(1 for c in C.CARDS if c["team"] == t)] if n))
+            .replace("{{CONTACT}}", contact_html()).replace("{{SOURCES}}", sources_html(facts)).replace("{{UPDATED}}", E(facts["updated"]))
+            .replace("{{EMBLEM}}", ctx["emblem"]))
+    return shell(ctx, "", "FIFA Intercontinental Cup 2026: Afritech Sports Tournament Desk",
+                 "A live desk after every game of the FIFA Intercontinental Cup 2026, built for analysis and recruitment staff at clubs worldwide, with all six champions covered.",
+                 body, 0)
+
+
+def build(root, flags, emblem, desk="https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"):
+    facts, M = load(root)
+    reconcile(facts, M)
+    tpl = (root / "src/icc.html").read_text().replace("{{FLAGS}}", flags)
+    ctx = dict(facts=facts, M=M, emblem=emblem, fonts=fonts(root), DESK=desk, tpl=tpl,
+               main=(root / "src/icc_main.html").read_text())
+    out = {f"{SLUG}/index.html": main_page(ctx), f"{SLUG}/radars/index.html": radars_page(ctx)}
+    for mid in M:
+        out[f"{SLUG}/{mid}/index.html"] = report_page(ctx, mid)
+    for code, t in C.TEAMS.items():
+        out[f"{SLUG}/{t['slug']}/index.html"] = team_page(ctx, code)
     return out
-
-
-def officials_html(d):
-    out = ""
-    for o in d["officials"]:
-        m = next(x for x in d["matches"] if x["id"] == o["match"])
-        ref = o["ref"]
-        ref_h = f'<span translate="no">{E(ref)}</span>' if "(" in ref else f"<span>{E(ref)}</span>"
-        out += (f'<div class="off"><p class="eyebrow"><span translate="no">{E(d["clubs"][m["home"]]["name"])} {m["score"][0]}–{m["score"][1]} {E(d["clubs"][m["away"]]["name"])}</span></p>'
-                f'<dl><dt>Referee</dt><dd>{ref_h}</dd><dt>Fouls</dt><dd translate="no">{o["fouls"]}</dd>'
-                f'<dt>Yellow cards</dt><dd translate="no">{o["yellow"]}</dd><dt>Red cards</dt><dd translate="no">{o["red"]}</dd>'
-                f'<dt>Reviewed decisions</dt><dd>{E(o["var"])}</dd><dt>Added time</dt><dd>{E(o["added"])}</dd></dl></div>')
-    return out
-
-
-def impact_html(d):
-    out = ""
-    for i in d["impact"]:
-        out += (f'<div class="imp"><p class="eyebrow">Substitute impact card</p><h3 translate="no">{E(i["who"])}</h3>'
-                f'<p class="cap"><span translate="no">{E(d["clubs"][i["team"]]["name"])}</span></p><p>{E(i["line"])}</p><p class="cap"><span>Source:</span> {src(d, i["src"])}</p></div>')
-    return out
-
-
-def page(root, d, emblem):
-    rows = team_rows(d)
-    played = "".join(match_html(d, m, rows) for m in d["matches"])
-    srcs = "".join(f'<li><a href="{E(s["url"])}">{E(s["name"])}</a></li>' for s in d["sources"])
-    tpl = (root / "src/icc.html").read_text()
-    return (tpl.replace("{{MONTSERRAT}}", fonts(root)).replace("{{EMBLEM}}", emblem).replace("{{ZA}}", ZA)
-            .replace("{{UPDATED}}", E(d["updated"])).replace("{{PLAYED}}", played).replace("{{FIXTURES}}", fixtures_html(d))
-            .replace("{{OFFICIALS}}", officials_html(d)).replace("{{IMPACT}}", impact_html(d)).replace("{{SOURCES}}", srcs))
-
-
-def build(root, flags, emblem):
-    d = json.loads((root / f"src/data/{SLUG}.json").read_text())
-    html_ = page(root, d, emblem).replace("{{FLAGS}}", flags)
-    return {f"{SLUG}/index.html": html_}
 
 
 def names(root):
-    d = json.loads((root / f"src/data/{SLUG}.json").read_text())
-    out = {c["name"] for c in d["clubs"].values()}
-    for m in d["matches"]:
-        out.update(m.get("coaches", {}).values())
-        for g in m["goals"]:
-            out.update(x for x in (g["who"], g.get("assist")) if x)
+    facts, M = load(root)
+    out = {c["name"] for c in facts["clubs"].values()}
+    for mid, m in M.items():
+        out.update(nm(p["name"]) for p in m["players"])
+        out.update(C.MATCHES[mid]["coaches"].values())
+    out.update({"Al-Ahli", "Auckland", "Sundowns", "Mamelodi Sundowns", "Toluca", "Palmeiras", "VAR"})
     return out
