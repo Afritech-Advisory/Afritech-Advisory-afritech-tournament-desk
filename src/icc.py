@@ -715,7 +715,7 @@ def team_page(ctx, code):
     facts, M = ctx["facts"], ctx["M"]
     k = facts["clubs"][code]; t = C.TEAMS[code]
     played = [mid for mid, m in M.items() if code in (m["home"], m["away"])]
-    res = ""
+    res = "".join(light_card(facts, fm, "../", "fx") for fm in facts["matches"] if fm["id"] not in M and code in (fm["home"], fm["away"]))
     for mid in played:
         m = M[mid]; sc = score(M, mid); cm = C.MATCHES[mid]
         res += (f'<div class="fx"><p class="eyebrow">{E(cm["stage"])} · <span>{E(cm["date"])}</span></p><h3>{club(facts, m["home"], "../")} <b translate="no">{sc[0]}-{sc[1]}</b> {club(facts, m["away"], "../")}</h3>'
@@ -730,7 +730,7 @@ def team_page(ctx, code):
             + (f'<section id="next"><h2>Coming up</h2><div class="fxs">{fx}</div></section>' if fx else "")
             + (f'<section id="players"><h2>Scout cards</h2><div class="board">{cards}</div></section>' if cards else "")
             + (f'<section id="coach"><h2>Team-style radar</h2><div class="rads">{coach}</div></section>' if coach else "")
-            + ("" if played else '<section><p>Team report, position-group radars and scout cards after their first game.</p></section>')
+            + ("" if played or res else '<section><p>Team report, position-group radars and scout cards after their first game.</p></section>')
             + contact_html())
     return shell(ctx, f'{t["slug"]}/', f'{k["name"]}: FIFA Intercontinental Cup 2026 | Afritech Sports',
                  f'{k["name"]} at the FIFA Intercontinental Cup 2026: results, match reports, scout cards and radars from Afritech Sports.',
@@ -747,10 +747,33 @@ def fixture_card(facts, f, link=""):
             f'<p class="cap">Desk update, position-group radars and full match report after the final whistle.</p></div>')
 
 
+# ---------- result cards for matches whose Opta player feed is not in yet ----------
+def light_card(facts, fm, link="", cls="match"):
+    """A finished match from the facts file alone (published reports and team stats). The full report, ratings and
+    radars follow once the FotMob (Opta) player feed is in src/data/intercontinental-cup-2026-players.json."""
+    h, a = fm["home"], fm["away"]
+    gl = "".join(f'<li><b translate="no">{g["min"]}\'</b> {name_html(g["who"])}'
+                 + (f' <span class="as">(<span>assist</span> {name_html(g["assist"])})</span>' if g.get("assist") else "")
+                 + f'<br><span class="how">{E(g["how"])}</span></li>' for g in fm["goals"])
+    kn = "".join(f'<div><b>{E(v)}</b><span>{E(k)}</span></div>' for k, v in fm["keys"])
+    an = "".join(f"<li>{E(x)}</li>" for x in fm["analysis"])
+    srcs = ", ".join(next(x["name"] for x in facts["sources"] if x["id"] == i) for i in fm["src"])
+    return (f'<article class="{cls}" id="{fm["id"]}"><p class="meta"><span>{E(fm["stage"])}</span> · <span>{E(fm["date"])}</span> · <span translate="no">{E(fm["venue"])}</span></p>'
+            f'<h3 class="sc"><span>{club(facts, h, link)}</span> <b translate="no">{fm["score"][0]}-{fm["score"][1]}</b> <span>{club(facts, a, link)}</span></h3>'
+            f'<p>{E(fm["story"])}</p><ul class="goals">{gl}</ul><div class="kn">{kn}</div><ul>{an}</ul>'
+            f'<p><b>{E(fm["scout"])}</b></p>'
+            f'<p class="cap"><span>From the bench</span>: <span>{E(fm["bench"])}</span></p>'
+            f'<p class="cap"><span>Discipline</span>: <span>{E(fm["discipline"])}</span> <span>Referee</span>: <span translate="no">{E(fm["ref"])}</span>. '
+            f'<span>Coaches</span>: <span translate="no">{E(fm["coaches"][h])}</span> ({tn(facts, h)}, <span translate="no">{fm["shape"][h]}</span>), '
+            f'<span translate="no">{E(fm["coaches"][a])}</span> ({tn(facts, a)}, <span translate="no">{fm["shape"][a]}</span>).</p>'
+            f'<p class="cap">Full match report, player ratings and position-group radars follow once the Opta player feed is in.</p>'
+            f'<p class="cap"><span>Sources</span>: <span translate="no">{E(srcs)}</span>.</p></article>')
+
+
 # ---------- main page ----------
 def main_page(ctx):
     facts, M = ctx["facts"], ctx["M"]
-    res = ""
+    res = "".join(light_card(facts, fm) for fm in facts["matches"] if fm["id"] not in M)
     for mid in ("sun-ahl", "ahl-auk"):
         m = M[mid]; sc = score(M, mid); cm = C.MATCHES[mid]; t = m["team"]["all"]
         sc_line = "".join(f'<li><b translate="no">{g["min"]}\'</b> {name_html(g["who"])}'
