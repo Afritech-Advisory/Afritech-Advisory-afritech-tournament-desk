@@ -139,6 +139,7 @@ E = [
 ("Officials", "Arbitres", "Waamuzi", "Arbitragem"),
 ("One action", "Une seule action", "Hatua moja", "Uma ação"),
 ("Open the Intercontinental Cup desk", "Ouvrir le desk de la Coupe intercontinentale", "Fungua dawati la Kombe la Intercontinental", "Abrir a central da Copa Intercontinental"),
+("New: analysis films of every Intercontinental Cup goal, at real speed and in slow motion ›", "Nouveau : les films d'analyse de chaque but de la Coupe intercontinentale, à vitesse réelle et au ralenti ›", "Mpya: filamu za uchambuzi wa kila bao la Kombe la Intercontinental, kwa kasi halisi na kwa mwendo wa polepole ›", "Novo: filmes de análise de cada gol da Copa Intercontinental, em velocidade real e em câmera lenta ›"),
 ("Our Sundowns pack follows every game: each player's numbers against the whole tournament pool, the moments that decided the match, and the patterns their next opponent will try to take away.",
  "Notre dossier Sundowns suit chaque match : les chiffres de chaque joueur face à tout le tournoi, les moments qui ont décidé du match, et les schémas que le prochain adversaire voudra neutraliser.",
  "Kifurushi chetu cha Sundowns kinafuata kila mechi: takwimu za kila mchezaji dhidi ya mashindano yote, matukio yaliyoamua mechi, na mifumo ambayo mpinzani ajaye atajaribu kuizima.",
