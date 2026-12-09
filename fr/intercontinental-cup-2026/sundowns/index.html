@@ -117,6 +117,16 @@ h4{font-weight:700;font-size:1.02rem;margin:20px 0 6px;color:var(--blue-t)}
 .kn span{font-size:16px}
 @media (max-width:640px){.kn{grid-template-columns:1fr}}
 .goals{padding-left:18px}
+.player{position:relative;aspect-ratio:16/9;background:#041448;border-radius:10px;overflow:hidden;margin:10px 0 8px}
+.player .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;color:#E8EEFA;text-align:center}
+.playall,.clipbtn{font:600 15px Montserrat,system-ui,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;margin:6px 0}
+.goals button.clipbtn{display:block;margin-top:8px;background:var(--blue);color:#fff;border:0}.goals button.clipbtn.on{background:var(--navy);color:#fff;outline:2px solid #8EC2FF}
+.now{min-height:1.2em;color:var(--muted);font-size:16px}
+details.tags{margin:8px 0}details.tags summary{cursor:pointer;font-weight:600}
+.tw{overflow-x:auto}
+.pc{margin:8px 0 14px;max-width:460px}.pc svg{width:100%;height:auto;display:block;border-radius:6px}
+.pc figcaption{font-size:16px;color:var(--muted);display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.pc .k{display:flex;align-items:center;gap:8px}.pc .k i{width:14px;height:14px;border-radius:3px;display:inline-block}
 .bars{display:grid;gap:6px}
 .bar{display:grid;grid-template-columns:minmax(120px,1.2fr) 52px 2fr 52px;gap:8px;align-items:center;font-size:15px}
 .bar .bv{font-weight:700;text-align:center}
