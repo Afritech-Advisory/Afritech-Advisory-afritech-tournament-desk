@@ -1703,3 +1703,19 @@ E += [
 ('Win on penalties', 'Victoire aux tirs au but', 'Ushindi kwa penalti', 'Vitória nos pênaltis'),
 ('penalties scored by Senegal in the shoot-out', 'tirs au but réussis par le Sénégal', 'penalti zilizofungwa na Senegal katika mikwaju', 'pênaltis convertidos pelo Senegal na disputa'),
 ]
+
+# What to watch before the semi-final, Spain v Senegal (9 Dec 2026)
+E += [
+("Ten men, then a comeback: Senegal played almost 80 minutes with ten men against Mali, came back from 2-0 down and scored all six of their penalties in the shoot-out.",
+ "À dix, puis la remontée : le Sénégal a joué près de 80 minutes à dix contre le Mali, est revenu de 0-2 et a réussi ses six tirs au but lors de la séance.",
+ "Wachezaji kumi, kisha kurudi mchezoni: Senegal walicheza karibu dakika 80 wakiwa kumi dhidi ya Mali, wakarudi kutoka 2-0 nyuma na kufunga penalti zao zote sita katika mikwaju.",
+ "Com dez, e depois a virada: o Senegal jogou quase 80 minutos com dez contra o Mali, buscou o empate depois de estar perdendo por 2 a 0 e converteu as seis cobranças na disputa de pênaltis."),
+("Spain have been taken to penalties too: 2-2 with Argentina in the quarter-final and a 4-3 shoot-out win, after 4-1 against Uzbekistan and 1-0 against the Republic of Ireland.",
+ "L'Espagne est aussi passée par les tirs au but : 2-2 contre l'Argentine en quart de finale et une victoire 4-3 aux tirs au but, après 4-1 contre l'Ouzbékistan et 1-0 contre la République d'Irlande.",
+ "Hispania nao walifika kwenye penalti: 2-2 dhidi ya Argentina katika robo fainali na ushindi wa 4-3 kwa mikwaju, baada ya 4-1 dhidi ya Uzbekistan na 1-0 dhidi ya Jamhuri ya Ireland.",
+ "A Espanha também foi aos pênaltis: 2 a 2 com a Argentina nas quartas de final e vitória por 4 a 3 nas cobranças, depois de 4 a 1 sobre o Uzbequistão e 1 a 0 sobre a República da Irlanda."),
+("Seven goals in Qatar, including both against Mali: one a minute after the restart and the added-time equaliser from the penalty spot.",
+ "Sept buts au Qatar, dont les deux contre le Mali : l'un une minute après la reprise, l'autre l'égalisation sur penalty dans le temps additionnel.",
+ "Mabao saba nchini Qatar, yakiwemo mawili dhidi ya Mali: moja dakika moja baada ya kipindi cha pili kuanza na la kusawazisha kwa penalti katika muda wa nyongeza.",
+ "Sete gols no Catar, incluindo os dois contra o Mali: um logo no primeiro minuto do segundo tempo e o empate de pênalti nos acréscimos."),
+]
