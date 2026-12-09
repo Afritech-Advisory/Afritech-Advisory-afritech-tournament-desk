@@ -57,13 +57,15 @@ def radar_svg(scores, raw, size=300):
     g += "".join(f'<line x1="{cx}" y1="{cy}" x2="%.1f" y2="%.1f" class="rg"/>' % pt(i, 10) for i in range(n))
     shape = " ".join("%.1f,%.1f" % pt(i, s) for i, s in enumerate(scores))
     labels = ""
-    for i, (k, lab, u) in enumerate(AXES):
-        x, y = pt(i, 12.6)
-        anc = "middle" if abs(x - cx) < 8 else ("start" if x > cx else "end")
-        labels += f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anc}" class="rl">{E(lab)}</text>'
-        labels += f'<text x="{x:.1f}" y="{y + 14:.1f}" text-anchor="{anc}" class="rv" translate="no">{raw[k]:g}{u} · {scores[i]:.1f}</text>'
-    return (f'<svg viewBox="-70 -10 {size + 140} {size + 20}" role="img" aria-label="Team-style radar" class="radar">{g}'
-            f'<polygon points="{shape}" class="rs"/>{labels}</svg>')
+    for i in range(n):
+        x, y = pt(i, 11.9)
+        labels += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="13" class="rn"/><text x="{x:.1f}" y="{y + 5.5:.1f}" text-anchor="middle" class="rl" translate="no">{i + 1}</text>'
+    # QA 9 Dec 2026: axis names and values sit in an HTML table under the radar, so no text on a phone is under 13px.
+    rows = "".join(f'<tr><td translate="no">{i + 1}</td><td>{E(lab)}</td><td class="num" translate="no">{raw[k]:g}{u}</td><td class="num" translate="no">{scores[i]:.1f}</td></tr>'
+                   for i, (k, lab, u) in enumerate(AXES))
+    return (f'<svg viewBox="-20 -20 {size + 40} {size + 40}" role="img" aria-label="Team-style radar" class="radar">{g}'
+            f'<polygon points="{shape}" class="rs"/>{labels}</svg>'
+            f'<table class="rt"><thead><tr><th>#</th><th>Axis</th><th class="num">Value</th><th class="num">Rank 0-10</th></tr></thead><tbody>{rows}</tbody></table>')
 
 
 def club(d, c):
@@ -85,7 +87,7 @@ def match_html(d, m, rows):
         + (f' <span class="as">(<span>assist</span> <span translate="no">{E(g["assist"])}</span>)</span>' if g.get("assist") else "")
         + f' · <span translate="no">{E(d["clubs"][g["team"]]["name"])}</span><br><span class="how">{E(g["how"])}</span></li>' for g in m["goals"])
     reds = "".join(f'<li><b translate="no">{E(r["min"])}\'</b> <span>Red card</span>: <span translate="no">{E(r["who"])}</span></li>' for r in m.get("red", []))
-    keys = "".join(f'<div><b translate="no">{E(v)}</b><span>{E(k)}</span></div>' for k, v in m["keys"])
+    keys = "".join(f'<div><b>{E(v)}</b><span>{E(k)}</span></div>' for k, v in m["keys"])
     an = "".join(f"<li>{E(x)}</li>" for x in m["analysis"])
     st = m["stats"]
     bars = ""
@@ -113,7 +115,7 @@ def match_html(d, m, rows):
   <h4>Match numbers</h4><p class="cap"><span translate="no">{E(d['clubs'][h]['name'])}</span> <span>left</span>, <span translate="no">{E(d['clubs'][a]['name'])}</span> <span>right</span>. <span>Source:</span> {src(d, st['src'])}</p>
   <div class="bars">{bars}</div>
   <h4>Coaches: team-style radars</h4>
-  <p class="cap">Each axis is a 0-10 rank against every team performance in the tournament so far. The raw number sits under each label.</p>
+  <p class="cap">Each axis is a 0-10 rank against every team performance in the tournament so far. The table under each radar gives the match figure and its rank.</p>
   <div class="rads">{radars}</div>
   <h4>What it means</h4><ul>{an}</ul>
   <p class="scout">{E(m['scout'])}</p>
