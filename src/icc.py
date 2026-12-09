@@ -547,7 +547,7 @@ def report_page(ctx, mid):
     cover = (f'<section class="cover"><div class="brand2"><img src="{ctx["emblem"]}" alt="Afritech Sports logo"><span>Afritech Sports · <span>Match report</span></span></div>'
              f'<p class="eyebrow">FIFA Intercontinental Cup 2026 · <span>{E(cm["stage"])}</span></p>'
              f'<h1 class="big"><span>{hp(h)}</span> <b translate="no">{sc[0]}-{sc[1]}</b> <span>{hp(a)}</span></h1>'
-             f'<p class="meta"><span>{E(cm["date"])}</span> · <span translate="no">{E(cm["venue"])}</span> · <span>Attendance</span> <span translate="no">{E(cm["att"])}</span> · '
+             f'<p class="meta"><span>{E(cm["date"])}</span> · <span translate="no">{E(cm["venue"])}</span> · <span>Attendance</span> <span{' translate="no"' if cm["att"][:1].isdigit() else ""}>{E(cm["att"])}</span> · '
              f'<span>Half-time</span> <span translate="no">{cm["ht"]}</span></p>'
              f'<p class="meta"><span>Kick-off</span>: <span>{E(cm["kickoff"])}</span> · <span>Shapes</span>: {tn(facts, h)} <span translate="no">{m["formation"][h]}</span>, {tn(facts, a)} <span translate="no">{m["formation"][a]}</span> · '
              f'<span>Player of the match</span>: {name_html(cm["potm"])}</p></section>')
