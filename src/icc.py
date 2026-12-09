@@ -535,7 +535,6 @@ def card(facts, M, c, prefix=""):
     region = c["team"].lower()
     return (f'<article class="scard" data-region="{region}" id="p-{c["name"].lower().replace(" ", "-").replace("é", "e").replace("ñ", "n")}">'
             f'<header><div class="sil">{SIL}</div><div><h3>{name_html(c["name"])}</h3><p class="meta">{meta}</p></div></header>'
-            f'<div class="sig"><span>Club: <b>MONITOR</b></span><span>Agent: <b>DEVELOP FIRST</b></span><span>Federation: <b>WATCHLIST</b></span></div>'
             f'<p><b>Next:</b> {E(c["next"])}</p><div class="nums">{nums}</div>{read}<ul class="gl">{links}</ul>'
             f'<h4>What we have seen</h4><ul class="seen">{seen}</ul>'
             f'<div class="ladder2"><div class="u"><b>Moves him up</b>{E(c["up"])}</div><div class="d"><b>Moves him down</b>{E(c["down"])}</div></div>'

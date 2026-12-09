@@ -284,7 +284,7 @@ MATCHES = {
 ),
 }
 
-# Scout cards (U-17 desk card). Caps until Andrew approves grades: Club MONITOR, Agent DEVELOP FIRST, Federation WATCHLIST.
+# Scout cards (U-17 desk card layout). No verdict labels on senior cards (Andrew, 9 Dec 2026, Gatekeeper 1C).
 CARDS = [
     dict(name="Nuno Santos", team="SUN", role="Midfielder", facts=[
         "Two goals against Al-Ahli, both headers: 17 minutes from Teboho Mokoena's cross, 80 minutes diving from Thabang Matuludi's.",
