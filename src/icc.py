@@ -8,6 +8,7 @@ any mismatch between the players' numbers, the team totals, the goals and the nu
 Brand for this desk (Andrew, 8 Dec 2026): navy #041448, blue #006CD2, Montserrat only."""
 import base64, html, json, math
 import icc_content as C
+import scouting
 
 E = html.escape
 SLUG = "intercontinental-cup-2026"
@@ -393,17 +394,114 @@ def coach_radar(facts, M, mid):
             f'<p class="cap">Team-style radar. Pool: <b translate="no">{len(rows)}</b> <span>team performances in the tournament so far, fewer than 10, so each axis is a 0-10 grade by rank. The raw number for each side is printed under each label.</span></p></figure>')
 
 
-def goal_block(facts, cm, g, i):
+STILLS = "/Afritech-Advisory-afritech-tournament-desk/intercontinental-cup-2026/stills/"
+VIDEO = {}
+
+
+def pitch_control_svg(key):
+    """Key-moment pitch control (Spearman 2018, time-to-intercept form) from positions estimated on FIFA's highlights.
+    Players off camera are left out; speed comes from the frame 0.5 s later."""
+    d = VIDEO["pc"][key]
+    L, W, vmax, react, sig = 105.0, 68.0, 5.0, 0.7, 0.45
+    m = lambda x, y: (x / 100 * L, y / 100 * W)
+    now = [(a, *m(x, y)) for a, x, y in d["t"]["p"]]
+    later = [(a, *m(x, y)) for a, x, y in d["t5"]["p"]]
+    dt = d["t5"]["t"] - d["t"]["t"]
+    pl = []
+    used = set()
+    for a, x, y in now:
+        best, bi = 9e9, None
+        for j, (b, x2, y2) in enumerate(later):
+            if b == a and j not in used:
+                dd = math.hypot(x2 - x, y2 - y)
+                if dd < best:
+                    best, bi = dd, j
+        vx = vy = 0.0
+        if bi is not None and best <= vmax * 2 * dt:
+            used.add(bi); vx, vy = (later[bi][1] - x) / dt, (later[bi][2] - y) / dt
+        pl.append((a, x, y, vx, vy))
+    cell, x0 = 1.5, 66.0
+    cells = []
+    k = math.pi / math.sqrt(3) / sig
+    gx = x0
+    while gx < L:
+        gy = 0.0
+        while gy < W:
+            cx, cy = gx + cell / 2, gy + cell / 2
+            ta = td = 99.0
+            for a, x, y, vx, vy in pl:
+                rx, ry = x + vx * react, y + vy * react
+                tt = react + math.hypot(cx - rx, cy - ry) / vmax
+                if a: ta = min(ta, tt)
+                else: td = min(td, tt)
+            pa = 1 / (1 + math.exp(-k * (td - ta)))
+            cells.append((gx, gy, pa))
+            gy += cell
+        gx += cell
+    S = 6.0  # px per metre; attacking upwards, attacker's left on the viewer's left
+    X = lambda y: (W - y) * S
+    Y = lambda x: (L - x) * S
+    h = (L - x0) * S
+    def col(p):
+        a, b = (0, 108, 210), (176, 186, 204)
+        return "#%02x%02x%02x" % tuple(int(b[i] + (a[i] - b[i]) * p) for i in range(3))
+    r = "".join(f'<rect x="{X(gy + cell):.1f}" y="{Y(gx + cell):.1f}" width="{cell * S + .6:.1f}" height="{cell * S + .6:.1f}" fill="{col(pa)}"/>' for gx, gy, pa in cells)
+    lines = (f'<g fill="none" stroke="#fff" stroke-width="2" opacity=".9"><rect x="0" y="0" width="{W * S}" height="{h}"/>'
+             f'<rect x="{X(W / 2 + 20.16):.1f}" y="0" width="{40.32 * S:.1f}" height="{16.5 * S:.1f}"/>'
+             f'<rect x="{X(W / 2 + 9.16):.1f}" y="0" width="{18.32 * S:.1f}" height="{5.5 * S:.1f}"/>'
+             f'<rect x="{X(W / 2 + 3.66):.1f}" y="-10" width="{7.32 * S:.1f}" height="10"/></g>')
+    dots = "".join(f'<circle cx="{X(y):.1f}" cy="{Y(x):.1f}" r="7" fill="{"#041448" if a else "#fff"}" stroke="{"#fff" if a else "#041448"}" stroke-width="2"/>'
+                   + (f'<line x1="{X(y):.1f}" y1="{Y(x):.1f}" x2="{X(y + vy * .5):.1f}" y2="{Y(x + vx * .5):.1f}" stroke="{"#041448" if a else "#fff"}" stroke-width="2"/>' if (vx or vy) else "")
+                   for a, x, y, vx, vy in pl)
+    natt = sum(1 for p_ in pl if p_[0]); ndef = len(pl) - natt
+    return (f'<figure class="pc"><svg viewBox="0 -12 {W * S:.0f} {h + 12:.0f}" shape-rendering="crispEdges" role="img" aria-label="Pitch control at the moment of the header">{r}{lines}{dots}</svg>'
+            f'<figcaption><span class="k"><i style="background:#006CD2"></i><span>Space Sundowns would reach first</span></span>'
+            f'<span class="k"><i style="background:#B0BACC"></i><span>Space Al-Ahli would reach first</span></span>'
+            f'<span><span>Dots: Sundowns players dark, Al-Ahli players white; each line shows where the player is heading in the next half second.</span> '
+            f'<span>Players on camera:</span> <span translate="no">{natt} + {ndef}</span>.</span>'
+            f'<span class="cap">Pitch control estimated from match video by Afritech Sports. Method: Spearman (2018). Positions are accurate to about 3 metres; players off camera are left out.</span></figcaption></figure>')
+
+
+def goal_block(facts, cm, g, i, ci=None, mid=""):
     who = name_html(g["who"])
     lab = (f'{who} <span>(own goal)</span> · <span>shot by</span> {name_html(g["from_shot"])}' if g["og"]
            else who + (f' <span class="as">(<span>assist</span> {name_html(g["assist"])})</span>' if g.get("assist") else ""))
-    clip = ""
-    if g.get("s") is not None:
-        clip = (f'<button class="clipbtn" type="button" data-v="{cm["video"]}" data-s="{g["s"]}" data-e="{g["e"]}" data-g="{E(g["min"])}\'">&#9654; Watch the goal</button>')
+    extra = ""
+    if ci is not None:
+        extra += f'<button class="clipbtn" type="button" data-m="{mid}" data-i="{ci}">&#9654; Watch the goal</button>'
+    if g.get("tags"):
+        rows = "".join(f'<tr><td translate="no">{t} s</td><td>{name_html(w)}</td><td>{E(a)}</td><td translate="no">{z}</td><td>{E(an)}</td><td>{E(se)}</td></tr>'
+                       for t, w, a, z, an, se in g["tags"])
+        extra += (f'<details class="tags"><summary>Tagged moments</summary><div class="tw"><table class="nt"><thead><tr><th>Video time</th><th>Player</th><th>Action</th>'
+                  f'<th>Zone</th><th>Angle</th><th>Seen</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                  f'<p class="cap">Estimated from match video by Afritech Sports. Zones on a 12 by 16 grid across the pitch, 16 at the goal attacked.</p></details>')
+    if g.get("pc"):
+        extra += f'<h4>Who owned the space as the ball was headed</h4>{pitch_control_svg(g["pc"])}'
+    elif g.get("s") is not None:
+        extra += '<p class="cap">Pitch-control picture and drawn replay: next update.</p>'
     else:
-        clip = '<p class="cap">Clip, key frames, drawn replay and pitch-control picture: next update, after our tagging of FIFA\'s official highlights.</p>'
+        extra += '<p class="cap">Clip, key frames, drawn replay and pitch-control picture: next update, after our tagging of FIFA\'s official highlights.</p>'
     return (f'<li><b translate="no">{g["min"]}\'</b> {lab} · {tn(facts, g["team"])}<br><span class="how">{E(g["how"])}</span>'
-            f'<br><span class="cap"><span>Sources:</span> {E(g["src"])}.</span>{clip}</li>')
+            f'<br><span class="cap"><span>Sources:</span> {E(g["src"])}.</span>{extra}</li>')
+
+
+PLAY_JS = """<script>
+(function(){
+var state={};
+function mark(m,i){document.querySelectorAll('.clipbtn[data-m="'+m+'"]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-i')===i)})}
+function play(m,i){var el=document.getElementById('pl-'+m),clips=JSON.parse(el.getAttribute('data-clips')),v=el.getAttribute('data-v'),st=state[m];
+ var now=document.getElementById('now-'+m),c=clips[i];st.i=i;
+ now.textContent='Now playing: '+c.l+(st.all?' ('+(i+1)+' of '+clips.length+')':'');mark(m,i);
+ var last=i+1>=clips.length;
+ window.afClip(el,{v:v,s:c.s,e:c.e,fb:{m:el.getAttribute('data-mt'),g:c.l,st:c.st||[]},
+  next:last?null:function(){st.all=false;play(m,i+1)},
+  onEnd:function(){if(st.all&&!last){setTimeout(function(){if(st.all&&st.i===i)play(m,i+1)},1200)}
+   else{st.all=false;mark(m,-1);now.textContent=clips.length>1?'Clip finished. Press Play all or pick another goal.':'Clip finished.'}}})}
+document.querySelectorAll('.playall').forEach(function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-m');state[m]=state[m]||{};state[m].all=true;play(m,0)})});
+document.querySelectorAll('button.clipbtn[data-m]').forEach(function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-m');state[m]=state[m]||{};state[m].all=false;
+ document.getElementById('pl-'+m).scrollIntoView({behavior:'smooth',block:'center'});play(m,+b.getAttribute('data-i'))})});
+})();
+</script>"""
 
 
 def report_page(ctx, mid):
@@ -420,10 +518,18 @@ def report_page(ctx, mid):
              f'<span>Player of the match</span>: {name_html(cm["potm"])}</p></section>')
     sec = []
     sec.append(("verdict", "Executive verdict", f'<p class="verdict">{E(cm["verdict"])}</p><p><b>Why it matters.</b> {E(cm["matters"])}</p>'))
-    goals = "".join(goal_block(facts, cm, g, i) for i, g in enumerate(cm["goals"]))
+    clips = [g for g in cm["goals"] if g.get("s") is not None]
+    goals = "".join(goal_block(facts, cm, g, i, clips.index(g) if g in clips else None, mid) for i, g in enumerate(cm["goals"]))
+    player = ""
+    if clips:
+        cl = json.dumps([{"s": g["s"], "e": g["e"], "l": f'{g["min"]}\' {C.DISPLAY.get(g["who"], g["who"])}', "st": [STILLS + x for x in g.get("stills", [])][:3]} for g in clips])
+        mt = f'{facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}'
+        lab_ = f"Play all {len(clips)} goals" if len(clips) > 1 else "Play the goal"
+        player = (f'<div class="player" id="pl-{mid}" data-v="{cm["video"]}" data-mt="{E(mt)}" data-clips=\'{E(cl)}\'><div class="ph"><p>{"Each goal plays as its own clip from FIFA\'s official highlights, stops, and moves to the next." if len(clips) > 1 else "The goal plays as a clip from FIFA\'s official highlights, then stops."}</p></div></div>'
+                  f'<button class="playall" type="button" data-m="{mid}">&#9654; {lab_}</button><p class="now" id="now-{mid}" aria-live="polite"></p>')
     reds = "".join(f'<li><b translate="no">{r["min"]}\'</b> <span>Red card</span>: {name_html(r["who"])} · {tn(facts, r["team"])}<br><span class="how">{E(r["how"])}</span></li>' for r in cm["red"])
     ev = "".join(f"<li>{E(x)}</li>" for x in cm["evidence"])
-    sec.append(("facts", "Verified facts and evidence", f'<ul class="goals">{goals}{reds}</ul><h4>Evidence integrity</h4><ul>{ev}</ul>'))
+    sec.append(("facts", "Verified facts and evidence", f'{player}<ul class="goals">{goals}{reds}</ul><h4>Evidence integrity</h4><ul>{ev}</ul>'))
     tl = "".join(f'<li><b translate="no">{t if t in ("HT", "FT") else t + chr(39)}</b> {E(x)}</li>' if t not in ("HT", "FT")
                  else f'<li><b>{t}</b> {E(x)}</li>' for t, x in cm["timeline"])
     sec.append(("timeline", "Timeline and game state", f'<ol class="tl">{tl}</ol>'))
@@ -490,7 +596,8 @@ def report_page(ctx, mid):
                  for c in cm["counter"])
     sec.append(("counter", "Counter-reads", cr))
     sec.append(("space", "Space and scanning",
-                '<p>Next review: scanning before receiving and the space each player found are read from FIFA\'s official highlights on our video workstation. They will appear here, labelled "Estimated from match video by Afritech Sports", once tagged.</p>'))
+                ('<p>Each goal now carries its clip, key frames and tagged moments (Verified facts and evidence, above).' + (' The opening goal also has a pitch-control picture of who owned the space as the ball was headed.' if any(g.get("pc") for g in cm["goals"]) else "")
+                 + ' Pitch-control pictures for the other goals, drawn replays and scanning before receiving come next, labelled "Estimated from match video by Afritech Sports".</p>')))
     owner, dec, date, evd = cm["decision"]
     nx = "".join(f"<li>{E(x)}</li>" for x in cm["next"])
     sec.append(("decision", "Verdict and decision",
@@ -502,7 +609,8 @@ def report_page(ctx, mid):
     body += contact_html() + sources_html(facts)
     title = f'{facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}: match report | Afritech Sports'
     desc = f'Full match report: {facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}, FIFA Intercontinental Cup 2026.'
-    return shell(ctx, f"{mid}/", title, desc, f'<main class="wrap">{body}</main>', 1)
+    js = (scouting.YT_LOADER + PLAY_JS) if clips else ""
+    return shell(ctx, f"{mid}/", title, desc, f'<main class="wrap">{body}</main>{js}', 1)
 
 
 def sources_html(facts):
@@ -642,6 +750,7 @@ def main_page(ctx):
 def build(root, flags, emblem, desk="https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"):
     facts, M = load(root)
     reconcile(facts, M)
+    VIDEO.clear(); VIDEO.update(json.loads((root / "src/data/intercontinental-cup-2026-video.json").read_text()))
     tpl = (root / "src/icc.html").read_text().replace("{{FLAGS}}", flags)
     ctx = dict(facts=facts, M=M, emblem=emblem, fonts=fonts(root), DESK=desk, tpl=tpl,
                main=(root / "src/icc_main.html").read_text())
