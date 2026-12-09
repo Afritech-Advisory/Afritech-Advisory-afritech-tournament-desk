@@ -93,7 +93,8 @@ def reconcile(facts, M):
                 bad.append(f"{mid} {code} accurate passes: players {acc}, team {tot['acc_passes'][0]}")
         cm = C.MATCHES[mid]
         sc = score(M, mid)
-        fs = next(x for x in facts["matches"] if x["id"] == mid)["score"]
+        fm = next(x for x in facts["matches"] if x["id"] == mid)
+        fs = fm["score"] if fm["home"] == m["home"] else fm["score"][::-1]  # FotMob may list the clubs the other way round
         if list(sc) != list(fs):
             bad.append(f"{mid} score: players {sc}, facts {fs}")
         for code in (m["home"], m["away"]):
@@ -109,7 +110,7 @@ def reconcile(facts, M):
                 bad.append(f"{mid} assist {g['assist']}: data has none")
     for mid, who, k, want in C.CLAIMS:
         try:
-            got = tstat(M, mid, who, k) if who in ("SUN", "AHL", "AUK") else player(M, mid, who)["stats"].get(k)
+            got = tstat(M, mid, who, k) if who in ("SUN", "AHL", "AUK", "PAL", "TOL") else player(M, mid, who)["stats"].get(k)
         except (StopIteration, KeyError) as e:
             bad.append(f"claim {mid} {who} {k}: not found ({e})"); continue
         if got != want:
@@ -546,7 +547,7 @@ def report_page(ctx, mid):
     cover = (f'<section class="cover"><div class="brand2"><img src="{ctx["emblem"]}" alt="Afritech Sports logo"><span>Afritech Sports · <span>Match report</span></span></div>'
              f'<p class="eyebrow">FIFA Intercontinental Cup 2026 · <span>{E(cm["stage"])}</span></p>'
              f'<h1 class="big"><span>{hp(h)}</span> <b translate="no">{sc[0]}-{sc[1]}</b> <span>{hp(a)}</span></h1>'
-             f'<p class="meta"><span>{E(cm["date"])}</span> · <span translate="no">{E(cm["venue"])}</span> · <span>Attendance</span> <span translate="no">{E(cm["att"])}</span> · '
+             f'<p class="meta"><span>{E(cm["date"])}</span> · <span translate="no">{E(cm["venue"])}</span> · <span>Attendance</span> <span{' translate="no"' if cm["att"][:1].isdigit() else ""}>{E(cm["att"])}</span> · '
              f'<span>Half-time</span> <span translate="no">{cm["ht"]}</span></p>'
              f'<p class="meta"><span>Kick-off</span>: <span>{E(cm["kickoff"])}</span> · <span>Shapes</span>: {tn(facts, h)} <span translate="no">{m["formation"][h]}</span>, {tn(facts, a)} <span translate="no">{m["formation"][a]}</span> · '
              f'<span>Player of the match</span>: {name_html(cm["potm"])}</p></section>')
@@ -774,7 +775,7 @@ def light_card(facts, fm, link="", cls="match"):
 def main_page(ctx):
     facts, M = ctx["facts"], ctx["M"]
     res = "".join(light_card(facts, fm) for fm in facts["matches"] if fm["id"] not in M)
-    for mid in ("sun-ahl", "ahl-auk"):
+    for mid in ("pal-tol", "sun-ahl", "ahl-auk"):
         m = M[mid]; sc = score(M, mid); cm = C.MATCHES[mid]; t = m["team"]["all"]
         sc_line = "".join(f'<li><b translate="no">{g["min"]}\'</b> {name_html(g["who"])}'
                           + (' <span>(own goal)</span>' if g["og"] else (f' <span class="as">(<span>assist</span> {name_html(g["assist"])})</span>' if g.get("assist") else ""))
