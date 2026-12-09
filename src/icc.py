@@ -521,9 +521,13 @@ document.querySelectorAll('button.clipbtn[data-film]').forEach(function(b){b.add
 </script>"""
 
 
+def film_link(mid, pre):
+    return f' <a class="btn" href="{pre}{mid}/#film">▶ Watch the analysis film</a>' if FILMS.get(mid) else ""
+
+
 def film_html(facts, mid, h, a, sc):
     fl = FILMS[mid]; base = FILMDIR + mid
-    return (f'<figure class="filmbox"><video class="film" id="film-{mid}" data-base="{base}" controls playsinline preload="none" '
+    return (f'<figure class="filmbox" id="film"><video class="film" id="film-{mid}" data-base="{base}" controls playsinline preload="none" '
             f'src="{base}-en.mp4" poster="{base}-en.jpg"></video>'
             f'<figcaption class="cap"><span>Analysis film: the goals and key moments, at real speed and in slow motion, with a tactical reconstruction.</span> '
             f'<span>Footage: FIFA official broadcast, used for match analysis. Film by Afritech Sports.</span></figcaption></figure>')
@@ -714,7 +718,7 @@ def team_page(ctx, code):
         m = M[mid]; sc = score(M, mid); cm = C.MATCHES[mid]
         res += (f'<div class="fx"><p class="eyebrow">{E(cm["stage"])} · <span>{E(cm["date"])}</span></p><h3>{club(facts, m["home"], "../")} <b translate="no">{sc[0]}-{sc[1]}</b> {club(facts, m["away"], "../")}</h3>'
                 f'<p>{E(cm["verdict"])}</p><p><span>Coach</span>: <span translate="no">{E(cm["coaches"][code])}</span></p>'
-                f'<p><a class="btn primary" href="../{mid}/">Full match report ›</a></p></div>')
+                f'<p><a class="btn primary" href="../{mid}/">Full match report ›</a>{film_link(mid, "../")}</p></div>')
     fx = "".join(fixture_card(facts, f, "../") for f in facts["fixtures"] if code in (f["home"], f["away"]))
     cards = "".join(card(facts, M, c, "../") for c in C.CARDS if c["team"] == code)
     coach = "".join(coach_radar(facts, M, mid) for mid in played)
@@ -758,7 +762,7 @@ def main_page(ctx):
         res += (f'<article class="match"><p class="meta"><span>{E(cm["stage"])}</span> · <span>{E(cm["date"])}</span></p>'
                 f'<h3 class="sc"><span>{club(facts, m["home"], "")}</span> <b translate="no">{sc[0]}-{sc[1]}</b> <span>{club(facts, m["away"], "")}</span></h3>'
                 f'<p>{E(cm["verdict"])}</p><ul class="goals">{sc_line}</ul><div class="kn">{kn}</div>'
-                f'<p><a class="btn primary" href="{mid}/">Full match report ›</a></p></article>')
+                f'<p><a class="btn primary" href="{mid}/">Full match report ›</a>{film_link(mid, "")}</p></article>')
     cards = "".join(card(facts, M, c) for c in C.CARDS)
     teams = "".join(f'<a class="tm" href="{C.TEAMS[c]["slug"]}/">{club(facts, c)}<span class="cap">{E(facts["clubs"][c]["conf"])}</span></a>' for c in ("SUN", "AHL", "AUK", "TOL", "PAL", "PSG"))
     fx = "".join(fixture_card(facts, f) for f in facts["fixtures"])
