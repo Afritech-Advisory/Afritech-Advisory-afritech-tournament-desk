@@ -23,7 +23,7 @@ MATCHES = {
                       ("76.0", "Saleh Abu Al-Shamat", "Runs onto the pass and takes on the keeper", "F15", "Live", "Clearly seen"),
                       ("77.0", "Saleh Abu Al-Shamat", "Finish, goal", "G16", "Live", "Clearly seen")])],
     red=[dict(min="87", team="AUK", who="Sam Cosgrove", how="Straight red card for a high tackle.")],
-    verdict="A bench decision, not territory, settled the tie: 17 shots produced one goal, and it came from a substitute a minute after he came on.",
+    verdict="A bench decision settled the tie. Al-Ahli's 17 shots produced one goal, and it came from a substitute a minute after he came on.",
     matters="The win sent Al-Ahli, the Asian champions, to Pretoria to face Mamelodi Sundowns for a place in Doha. Auckland FC, Oceania's representative, went out at the first step.",
     evidence=[
         "Final score 1-0 confirmed by FIFA, the Oceania Football Confederation and FotMob (Opta).",
