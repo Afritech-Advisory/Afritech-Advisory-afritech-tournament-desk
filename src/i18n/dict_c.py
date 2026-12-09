@@ -138,6 +138,7 @@ E = [
 ("Not published", "Non publié", "Haijachapishwa", "Não publicado"),
 ("Officials", "Arbitres", "Waamuzi", "Arbitragem"),
 ("One action", "Une seule action", "Hatua moja", "Uma ação"),
+("New: goal breakdown films with the move drawn on the footage, voiced in English, French, Kiswahili and Portuguese ›", "Nouveau : des films de décryptage des buts, avec l'action dessinée sur les images et commentée en anglais, en français, en kiswahili et en portugais ›", "Mpya: filamu za uchambuzi wa mabao, mchezo ukiwa umechorwa juu ya picha, kwa sauti ya Kiingereza, Kifaransa, Kiswahili na Kireno ›", "Novo: filmes de análise dos gols, com a jogada desenhada sobre as imagens e narração em inglês, francês, suaíli e português ›"),
 ("Open the Intercontinental Cup desk", "Ouvrir le desk de la Coupe intercontinentale", "Fungua dawati la Kombe la Intercontinental", "Abrir a central da Copa Intercontinental"),
 ("New: analysis films of every Intercontinental Cup goal, at real speed and in slow motion ›", "Nouveau : les films d'analyse de chaque but de la Coupe intercontinentale, à vitesse réelle et au ralenti ›", "Mpya: filamu za uchambuzi wa kila bao la Kombe la Intercontinental, kwa kasi halisi na kwa mwendo wa polepole ›", "Novo: filmes de análise de cada gol da Copa Intercontinental, em velocidade real e em câmera lenta ›"),
 ("Our Sundowns pack follows every game: each player's numbers against the whole tournament pool, the moments that decided the match, and the patterns their next opponent will try to take away.",

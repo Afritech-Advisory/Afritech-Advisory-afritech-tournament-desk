@@ -475,7 +475,7 @@ def goal_block(facts, cm, g, i, ci=None, mid=""):
         extra += f'<button class="clipbtn" type="button" data-film="{mid}" data-t="{fl["goals"][i]}">&#9654; Watch the goal</button>'
     tb = TELE.get(mid, {}).get(str(i))
     if tb:
-        extra += (f'<figure class="telebox"><video class="tele" data-base="{FILMDIR}tele/{tb}" controls playsinline preload="none" '
+        extra += (f'<figure class="telebox" id="tele-{tb}"><video class="tele" data-base="{FILMDIR}tele/{tb}" controls playsinline preload="none" '
                   f'src="{FILMDIR}tele/{tb}-en.mp4" poster="{FILMDIR}tele/{tb}.jpg"></video>'
                   f'<figcaption class="cap"><span>Goal breakdown: the move drawn on the footage, with player rings, ball lines and slow motion, and a voice-over.</span> '
                   f'<span>Footage: FIFA official broadcast, used for match analysis. Film by Afritech Sports.</span></figcaption></figure>')
