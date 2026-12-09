@@ -189,8 +189,8 @@ def overlay_svg(series, axes, size=300, label="Team-style radar", heads=None):
     pt = lambda i, v: (cx + r * v / 10 * math.sin(2 * math.pi * i / n), cy - r * v / 10 * math.cos(2 * math.pi * i / n))
     g = "".join(f'<polygon points="{" ".join("%.1f,%.1f" % pt(i, lv) for i in range(n))}" class="rg"/>' for lv in (2.5, 5, 7.5, 10))
     g += "".join(f'<line x1="{cx}" y1="{cy}" x2="%.1f" y2="%.1f" class="rg"/>' % pt(i, 10) for i in range(n))
-    shapes = "".join(f'<polygon points="{" ".join("%.1f,%.1f" % pt(i, s) for i, s in enumerate(sc))}" class="rs {cls}" style="transform-origin:{cx}px {cy}px"/>'
-                     for cls, sc, _ in series)
+    shapes = "".join(f'<polygon points="{" ".join("%.1f,%.1f" % pt(i, s) for i, s in enumerate(sc))}" class="rs {cls}" style="transform-origin:{cx}px {cy}px;animation-delay:{j * 900}ms"/>'
+                     for j, (cls, sc, _) in enumerate(series))
     nums = "".join(f'<text x="{pt(i, 11.3)[0]:.1f}" y="{pt(i, 11.3)[1] + 5:.1f}" text-anchor="middle" class="pn">{i + 1}</text>' for i in range(n))
     rows = "".join(f'<tr><th><b>{i + 1}</b> {E(lab)}</th>' + "".join(f'<td translate="no">{s[2][k]:g}{u} · {s[1][i]:.1f}</td>' for s in series) + "</tr>"
                    for i, (k, lab, u) in enumerate(axes))
@@ -211,7 +211,7 @@ def pizza_svg(vals, axes, scale_max, size=260):
         p = lambda a, rad: (cx + rad * math.cos(a), cy + rad * math.sin(a))
         x0, y0 = p(a0, r0); x1, y1 = p(a0, rr); x2, y2 = p(a1, rr); x3, y3 = p(a1, r0)
         d = f"M{x0:.1f},{y0:.1f}L{x1:.1f},{y1:.1f}A{rr:.1f},{rr:.1f} 0 0 1 {x2:.1f},{y2:.1f}L{x3:.1f},{y3:.1f}A{r0:.1f},{r0:.1f} 0 0 0 {x0:.1f},{y0:.1f}z"
-        out.append(f'<path d="{d}" class="pz pz{i % 4}" style="transform-origin:{cx}px {cy}px;animation-delay:{i * 70}ms"/>')
+        out.append(f'<path d="{d}" class="pz pz{i % 4}" style="transform-origin:{cx}px {cy}px;animation-delay:{i * 220}ms"/>')
         lx, ly = p((a0 + a1) / 2, R + 13)
         out.append(f'<text x="{lx:.1f}" y="{ly + 5:.1f}" text-anchor="middle" class="pn">{i + 1}</text>')
     leg = "".join(f'<li><b>{i + 1}</b> <span>{E(lab)}</span> <span class="lv" translate="no">{fmt(raw)} · {fmt(sc)}</span></li>'
