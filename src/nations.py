@@ -219,6 +219,8 @@ def page(n, all_nations, head, emblem, updated, scout=None):
     nxt = "".join(f'<div class="fxd"><b>{team(m["home"], name)} v {team(m["away"], name)}</b>'
                   f'<span class="num">{m["time"]} Doha</span><span>{m["date"]} · {H.escape(m["venue"])}</span></div>'
                   + watch_block(m, scout) for m in upcoming)
+    # Campaign close card for a nation that is out (9 Dec 2026): written from the desk's own match reports.
+    close = (f'<div class="w2w" id="close"><h3>Campaign close</h3><p>{H.escape(n["close"])}</p></div>') if n.get("close") and not upcoming else ""
     sc = scout or {"players": []}
     ND = FULL
     mine = [p for p in sc["players"] if p.get("nation") == n["slug"]]
@@ -262,7 +264,7 @@ def page(n, all_nations, head, emblem, updated, scout=None):
 </section>
 <section class="s" id="next">
   <div class="s-head"><p class="eyebrow">Next</p><h2>Coming up for {H.escape(name)}</h2></div>
-  <div class="next">{nxt or '<p class="fine">Group stage complete. Knockout fixtures follow on the main desk page.</p>'}</div>
+  <div class="next">{nxt or close or '<p class="fine">Group stage complete. Knockout fixtures follow on the main desk page.</p>'}</div>
 </section>
 <section class="s" id="players">
   <div class="s-head"><p class="eyebrow">Scout cards</p><h2>Who clubs should follow</h2>
