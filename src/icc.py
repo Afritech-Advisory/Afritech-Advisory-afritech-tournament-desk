@@ -398,6 +398,7 @@ STILLS = "/Afritech-Advisory-afritech-tournament-desk/intercontinental-cup-2026/
 VIDEO = {}
 FILMS = {}   # analysis films per match: src/data/intercontinental-cup-2026-films.json
 FILMDIR = "/Afritech-Advisory-afritech-tournament-desk/intercontinental-cup-2026/films/"
+TELE = {}    # per-goal telestration films, from the "tele" key of the films file
 
 
 def pitch_control_svg(key):
@@ -472,6 +473,12 @@ def goal_block(facts, cm, g, i, ci=None, mid=""):
     fl = FILMS.get(mid)
     if fl and i < len(fl["goals"]):
         extra += f'<button class="clipbtn" type="button" data-film="{mid}" data-t="{fl["goals"][i]}">&#9654; Watch the goal</button>'
+    tb = TELE.get(mid, {}).get(str(i))
+    if tb:
+        extra += (f'<figure class="telebox" id="tele-{tb}"><video class="tele" data-base="{FILMDIR}tele/{tb}" controls playsinline preload="none" '
+                  f'src="{FILMDIR}tele/{tb}-en.mp4" poster="{FILMDIR}tele/{tb}.jpg"></video>'
+                  f'<figcaption class="cap"><span>Goal breakdown: the move drawn on the footage, with player rings, ball lines and slow motion, and a voice-over.</span> '
+                  f'<span>Footage: FIFA official broadcast, used for match analysis. Film by Afritech Sports.</span></figcaption></figure>')
     elif ci is not None:
         extra += f'<button class="clipbtn" type="button" data-m="{mid}" data-i="{ci}">&#9654; Watch the goal</button>'
     if g.get("tags"):
@@ -514,6 +521,8 @@ FILM_JS = """<script>
 var lang=(document.documentElement.lang||'en').slice(0,2);if(['en','fr','sw','pt'].indexOf(lang)<0)lang='en';
 document.querySelectorAll('video.film').forEach(function(v){var b=v.getAttribute('data-base');
  v.poster=b+'-'+lang+'.jpg';v.src=b+'-'+lang+'.mp4'});
+document.querySelectorAll('video.tele').forEach(function(v){var b=v.getAttribute('data-base');v.src=b+'-'+lang+'.mp4';
+ var t=document.createElement('track');t.kind='subtitles';t.srclang=lang;t.label={en:'English',fr:'Français',sw:'Kiswahili',pt:'Português'}[lang];t.src=b+'-'+lang+'.vtt';v.appendChild(t)});
 document.querySelectorAll('button.clipbtn[data-film]').forEach(function(b){b.addEventListener('click',function(){
  var v=document.getElementById('film-'+b.getAttribute('data-film'));v.scrollIntoView({behavior:'smooth',block:'center'});
  v.currentTime=+b.getAttribute('data-t');v.play()})});
@@ -783,7 +792,9 @@ def build(root, flags, emblem, desk="https://afritech-advisory.github.io/Afritec
     reconcile(facts, M)
     VIDEO.clear(); VIDEO.update(json.loads((root / "src/data/intercontinental-cup-2026-video.json").read_text()))
     fp = root / "src/data/intercontinental-cup-2026-films.json"
-    FILMS.clear(); FILMS.update(json.loads(fp.read_text())["films"] if fp.exists() else {})
+    fd = json.loads(fp.read_text()) if fp.exists() else {}
+    FILMS.clear(); FILMS.update(fd.get("films", {}))
+    TELE.clear(); TELE.update(fd.get("tele", {}))
     tpl = (root / "src/icc.html").read_text().replace("{{FLAGS}}", flags)
     ctx = dict(facts=facts, M=M, emblem=emblem, fonts=fonts(root), DESK=desk, tpl=tpl,
                main=(root / "src/icc_main.html").read_text())
