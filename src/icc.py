@@ -457,7 +457,7 @@ def report_page(ctx, mid):
         for p in ps:
             r = p["stats"].get("rating")
             sub = f' <span class="cap">(<span>on</span> <span translate="no">{p["on"]}\'</span>)</span>' if not p["started"] else ""
-            rt += (f'<tr><td>{name_html(p["name"])}{sub}</td><td translate="no">{"%.1f" % r if r else "–"}</td>'
+            rt += (f'<tr><td>{name_html(p["name"])}{sub}</td><td translate="no">{"%.1f" % r if r else ""}</td>'
                    f'<td>{chips(p) if r else "<span>Too few minutes to rate</span>"}</td></tr>')
         rt += "</tbody></table></div>"
     sec.append(("ratings", "Ratings: both teams, every player",

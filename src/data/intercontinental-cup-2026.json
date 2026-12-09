@@ -143,73 +143,10 @@
      "min": "87",
      "team": "AUK",
      "who": "Sam Cosgrove",
-     "src": "sky1"
+     "src": "fotmob1"
     }
    ],
-   "stats": {
-    "src": "sky1",
-    "possession": [
-     67.8,
-     32.2
-    ],
-    "shots": [
-     17,
-     7
-    ],
-    "on_target": [
-     3,
-     3
-    ],
-    "chances": [
-     13,
-     7
-    ],
-    "box_touches": [
-     43,
-     9
-    ],
-    "pass_acc": [
-     89.3,
-     72.1
-    ],
-    "acc_passes": [
-     416,
-     163
-    ],
-    "duel_pct": [
-     51.1,
-     48.9
-    ],
-    "tackle_pct": [
-     71.4,
-     56.3
-    ],
-    "corners": [
-     9,
-     1
-    ],
-    "fouls": [
-     14,
-     13
-    ],
-    "yellow": [
-     1,
-     2
-    ],
-    "red": [
-     0,
-     1
-    ],
-    "saves": [
-     3,
-     2
-    ],
-    "big_missed": [
-     1,
-     1
-    ]
-   },
-   "story": "Al-Ahli held 68% of the ball and had 43 touches in the Auckland box to 9, yet the first half stayed goalless. Auckland's best chances fell to Logan Rogerson, twice denied by Edouard Mendy. Marino Pušić's changes decided it: substitute Saleh Abu Al-Shamat scored with his first touch on 63 minutes.",
+   "story": "Al-Ahli held 68% of the ball and had 43 touches in the Auckland box to 9, yet the first half stayed goalless. Auckland's best chances fell to Logan Rogerson, twice denied by Édouard Mendy. Marino Pušić's changes decided it: substitute Saleh Abu Al-Shamat scored with his first touch on 63 minutes.",
    "keys": [
     [
      "Possession, Al-Ahli",
@@ -266,8 +203,8 @@
      "min": "19",
      "team": "AHL",
      "who": "Ronwen Williams (own goal)",
-     "how": "Ivan Toney's low cross from the left; Firas Al-Buraikan's effort was saved and rebounded in off the goalkeeper. Sky Sports and FotMob record it as an own goal",
-     "src": "sky2"
+     "how": "Ivan Toney's low cross from the left; Firas Al-Buraikan's effort was saved and rebounded in off the goalkeeper. FIFA, FotMob and ESPN record it as an own goal",
+     "src": "fotmob2"
     },
     {
      "min": "80",
@@ -278,73 +215,6 @@
      "src": "caf"
     }
    ],
-   "stats": {
-    "src": "sky2",
-    "possession": [
-     67.5,
-     32.5
-    ],
-    "shots": [
-     13,
-     8
-    ],
-    "on_target": [
-     6,
-     3
-    ],
-    "chances": [
-     11,
-     7
-    ],
-    "box_touches": [
-     19,
-     14
-    ],
-    "pass_acc": [
-     88.2,
-     75.4
-    ],
-    "acc_passes": [
-     477,
-     196
-    ],
-    "duel_pct": [
-     43.5,
-     56.5
-    ],
-    "tackle_pct": [
-     62.5,
-     77.8
-    ],
-    "corners": [
-     8,
-     3
-    ],
-    "fouls": [
-     20,
-     14
-    ],
-    "yellow": [
-     3,
-     4
-    ],
-    "red": [
-     0,
-     0
-    ],
-    "saves": [
-     3,
-     4
-    ],
-    "big_missed": [
-     1,
-     4
-    ],
-    "crosses": [
-     32,
-     12
-    ]
-   },
    "story": "Sundowns kept 68% of the ball and completed 477 passes to Al-Ahli's 196. Nuno Santos headed them ahead from Teboho Mokoena's cross on 17 minutes; two minutes later Ivan Toney's low ball led to Firas Al-Buraikan's effort, which rebounded in off Ronwen Williams. Al-Ahli had a penalty overturned for offside in the build-up. Santos settled it on 80 minutes with a diving header from Thabang Matuludi's cross.",
    "keys": [
     [
@@ -365,7 +235,8 @@
     "Al-Ahli won more duels (56.5% to 43.5%) and missed four big chances: the margin was finishing, not control.",
     "Sundowns move on to Doha with a 4-1-4-1 that keeps the ball and a wide-delivery threat that any opponent has to plan for."
    ],
-   "scout": "For clubs: Nuno Santos (two headers) and the deliveries of Teboho Mokoena and Thabang Matuludi are the patterns to follow in Doha."
+   "scout": "For clubs: Nuno Santos (two headers) and the deliveries of Teboho Mokoena and Thabang Matuludi are the patterns to follow in Doha.",
+   "ht": "1-1"
   }
  ],
  "fixtures": [
