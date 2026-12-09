@@ -1269,7 +1269,7 @@
      "venue": "Aspire Zone",
      "stage": "Quarter-final",
      "id": "mli-sen",
-        "video": "https://www.youtube.com/watch?v=mv5f9Cgh7fE",
+     "video": "https://www.youtube.com/watch?v=mv5f9Cgh7fE",
      "score": "2-2",
      "pens": "5-6",
      "goals": [
@@ -1344,6 +1344,23 @@
       "scouts": "Sega Mbodji is the finisher to follow; goalkeeper Assane Sarr made the save that settled the shoot-out.",
       "coaches": "Down to ten after 11 minutes and 2-0 behind at half-time, Senegal scored straight after the restart and kept pushing until the added-time penalty.",
       "directors": "A first U-17 World Cup semi-final for Senegal. Mali leave after five straight wins and a shoot-out defeat."
+     }
+    },
+    {
+     "id": "esp-sen",
+     "date": "Thursday 10 December",
+     "time": "16:30",
+     "home": "Spain",
+     "away": "Senegal",
+     "venue": "Aspire Zone",
+     "stage": "Semi-final",
+     "watch": {
+      "cues": [
+       "Ten men, then a comeback: Senegal played almost 80 minutes with ten men against Mali, came back from 2-0 down and scored all six of their penalties in the shoot-out.",
+       "Spain have been taken to penalties too: 2-2 with Argentina in the quarter-final and a 4-3 shoot-out win, after 4-1 against Uzbekistan and 1-0 against the Republic of Ireland."
+      ],
+      "pid": "sega-mbodji",
+      "why": "Seven goals in Qatar, including both against Mali: one a minute after the restart and the added-time equaliser from the penalty spot."
      }
     }
    ]
@@ -1820,7 +1837,7 @@
      "venue": "Aspire Zone",
      "stage": "Quarter-final",
      "id": "mli-sen",
-        "video": "https://www.youtube.com/watch?v=mv5f9Cgh7fE",
+     "video": "https://www.youtube.com/watch?v=mv5f9Cgh7fE",
      "score": "2-2",
      "pens": "5-6",
      "goals": [
