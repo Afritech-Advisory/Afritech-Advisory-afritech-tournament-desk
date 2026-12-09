@@ -129,6 +129,7 @@ E = [
 ("Kick-off", "Coup d'envoi", "Mechi inaanza", "Início"),
 ("LIVE DESK", "DESK EN DIRECT", "DAWATI LA MOJA KWA MOJA", "CENTRAL AO VIVO"),
 ("Mamelodi Sundowns carry Africa into Doha · 9 to 16 December 2026", "Mamelodi Sundowns portent l'Afrique jusqu'à Doha · 9 au 16 décembre 2026", "Mamelodi Sundowns wanaipeleka Afrika Doha · 9 hadi 16 Desemba 2026", "O Mamelodi Sundowns leva a África a Doha · 9 a 16 de dezembro de 2026"),
+("Six club champions, one road to Doha · 9 to 16 December 2026", "Six clubs champions, une seule route vers Doha · 9 au 16 décembre 2026", "Mabingwa sita wa vilabu, njia moja kuelekea Doha · 9 hadi 16 Desemba 2026", "Seis clubes campeões, um só caminho até Doha · 9 a 16 de dezembro de 2026"),
 ("Mamelodi Sundowns in focus", "Mamelodi Sundowns en point de mire", "Mamelodi Sundowns kitovuni", "Mamelodi Sundowns em foco"),
 ("Match numbers", "Les chiffres du match", "Takwimu za mechi", "Números da partida"),
 ("Match reports, team-style radars and the Doha fixtures, with Mamelodi Sundowns in focus.", "Rapports de match, radars d'équipe et programme à Doha, avec Mamelodi Sundowns en point de mire.", "Ripoti za mechi, rada za mtindo wa timu na ratiba ya Doha, Mamelodi Sundowns wakiwa kitovu.", "Relatórios de jogo, radares de equipe e os jogos em Doha, com o Mamelodi Sundowns em foco."),
