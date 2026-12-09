@@ -240,6 +240,7 @@ E = [
 ('U-17 AFCON hosts, topped Group A', 'Pays hôte de la CAN U-17, premier du groupe A', 'Wenyeji wa AFCON U-17, waliongoza Kundi A', 'Anfitrião da CAN Sub-17, primeiro do Grupo A'),
 ('U-17 AFCON quarter-finalist', 'Quart-de-finaliste de la CAN U-17', 'Waliofika robo fainali ya AFCON U-17', 'Quartas de final da CAN Sub-17'),
 ('U-17 Tournament Desk', 'Tournament Desk U-17', 'Dawati la Mashindano U-17', 'Central de Análise do Mundial Sub-17'),
+('Intercontinental Cup Desk', 'Desk Coupe intercontinentale', 'Dawati la Kombe la Intercontinental', 'Central da Copa Intercontinental'),
 ('Vision', 'Vision du jeu', 'Kuona mchezo', 'Visão de jogo'),
 ('WATCHLIST', 'LISTE DE SUIVI', 'ORODHA YA UFUATILIAJI', 'LISTA DE OBSERVAÇÃO'),
 ('Want the full picture on a player, with match-by-match evidence and our recommendation?', "Vous voulez le portrait complet d'un joueur, avec des preuves match par match et notre recommandation ?", 'Unataka picha kamili ya mchezaji, pamoja na ushahidi wa kila mechi na pendekezo letu?', 'Quer o quadro completo de um jogador, com evidências jogo a jogo e nossa recomendação?'),
