@@ -487,12 +487,8 @@ def goal_block(facts, cm, g, i, ci=None, mid=""):
         extra += (f'<details class="tags"><summary>Tagged moments</summary><div class="tw"><table class="nt"><thead><tr><th>Video time</th><th>Player</th><th>Action</th>'
                   f'<th>Zone</th><th>Angle</th><th>Seen</th></tr></thead><tbody>{rows}</tbody></table></div>'
                   f'<p class="cap">Estimated from match video by Afritech Sports. Zones on a 12 by 16 grid across the pitch, 16 at the goal attacked.</p></details>')
-    if g.get("pc"):
-        extra += f'<h4>Who owned the space as the ball was headed</h4>{pitch_control_svg(g["pc"])}'
-    elif g.get("s") is not None:
-        extra += '<p class="cap">Pitch-control picture and drawn replay: next update.</p>'
-    else:
-        extra += '<p class="cap">Clip, key frames, drawn replay and pitch-control picture: next update, after our tagging of FIFA\'s official highlights.</p>'
+    # Key-moment pitch control is kept off the public pages (Andrew, 9 Dec 2026): estimated positions from one
+    # broadcast angle did not tell the reader anything the goal breakdown film does not show better.
     return (f'<li><b translate="no">{g["min"]}\'</b> {lab} · {tn(facts, g["team"])}<br><span class="how">{E(g["how"])}</span>'
             f'<br><span class="cap"><span>Sources:</span> {E(g["src"])}.</span>{extra}</li>')
 
@@ -635,9 +631,6 @@ def report_page(ctx, mid):
                  f'<p><b>The official story.</b> {E(c["official"])}</p><p><b>Our read.</b> {E(c["counter"])}</p><p><b>If this is right.</b> {E(c["ifright"])}</p></div>'
                  for c in cm["counter"])
     sec.append(("counter", "Counter-reads", cr))
-    sec.append(("space", "Space and scanning",
-                ('<p>Each goal now carries its clip, key frames and tagged moments (Verified facts and evidence, above).' + (' The opening goal also has a pitch-control picture of who owned the space as the ball was headed.' if any(g.get("pc") for g in cm["goals"]) else "")
-                 + ' Pitch-control pictures for the other goals, drawn replays and scanning before receiving come next, labelled "Estimated from match video by Afritech Sports".</p>')))
     owner, dec, date, evd = cm["decision"]
     nx = "".join(f"<li>{E(x)}</li>" for x in cm["next"])
     sec.append(("decision", "Verdict and decision",
