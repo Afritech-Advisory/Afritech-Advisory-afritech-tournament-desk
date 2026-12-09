@@ -1,0 +1,407 @@
+{
+ "updated": "8 December 2026",
+ "slug": "intercontinental-cup-2026",
+ "sources": [
+  {
+   "id": "fifa-sched",
+   "name": "FIFA, Match schedule announced for FIFA Intercontinental Cup Qatar 2026, 21 Nov 2026",
+   "url": "https://inside.fifa.com/tournament-organisation/news/match-schedule-announced-ntercontinental-cup-qatar-2026"
+  },
+  {
+   "id": "ofc",
+   "name": "Oceania Football Confederation match report, 27 Aug 2026",
+   "url": "https://www.oceaniafootball.com/auckland-fcs-fifa-intercontinental-cup-adventure-ends-in-narrow-defeat/"
+  },
+  {
+   "id": "akl",
+   "name": "Auckland FC post-match report, Al-Ahli Saudi FC 1-0 Auckland FC, Aug 2026",
+   "url": "https://aucklandfc.co.nz/?p=10448"
+  },
+  {
+   "id": "caf",
+   "name": "CAF match report, 19 Sep 2026",
+   "url": "https://www.cafonline.com/news/mamelodi-sundowns-advance-in-fifa-intercontinental-cup-with-victory-over-saudi-arabias-al-ahli/"
+  },
+  {
+   "id": "sky1",
+   "name": "Sky Sports match stats (Opta), Al-Ahli v Auckland FC",
+   "url": "https://www.skysports.com/football/al-ahli-vs-auckland-fc/stats/577533"
+  },
+  {
+   "id": "sky2",
+   "name": "Sky Sports match stats and teams (Opta), Mamelodi Sundowns v Al-Ahli",
+   "url": "https://www.skysports.com/football/mamelodi-sundowns-vs-al-ahli/stats/577534"
+  },
+  {
+   "id": "fotmob2",
+   "name": "FotMob match centre (Opta), Mamelodi Sundowns v Al-Ahli",
+   "url": "https://www.fotmob.com/en-GB/matches/al-ahli-vs-mamelodi-sundowns-fc/euc04"
+  },
+  {
+   "id": "lib",
+   "name": "Buenos Aires Herald, Copa Libertadores final report, 28 Nov 2026",
+   "url": "https://buenosairesherald.com/sports/football/copa-libertadores/copa-libertadores-2026-palmeiras-beats-estudiantes-1-0-to-claim-its-fourth-title"
+  }
+ ],
+ "clubs": {
+  "SUN": {
+   "name": "Mamelodi Sundowns",
+   "conf": "CAF champions",
+   "flag": "za",
+   "country": "South Africa"
+  },
+  "AHL": {
+   "name": "Al-Ahli",
+   "conf": "AFC Champions League Elite winners",
+   "flag": "sa",
+   "country": "Saudi Arabia"
+  },
+  "AUK": {
+   "name": "Auckland FC",
+   "conf": "OFC Pro League champions",
+   "flag": "nz",
+   "country": "New Zealand"
+  },
+  "TOL": {
+   "name": "Toluca",
+   "conf": "Concacaf champions",
+   "flag": "mx",
+   "country": "Mexico"
+  },
+  "PAL": {
+   "name": "Palmeiras",
+   "conf": "CONMEBOL Libertadores winners",
+   "flag": "br",
+   "country": "Brazil"
+  },
+  "PSG": {
+   "name": "Paris Saint-Germain",
+   "conf": "UEFA Champions League holders",
+   "flag": "fr",
+   "country": "France"
+  }
+ },
+ "matches": [
+  {
+   "id": "ahl-auk",
+   "stage": "African-Asian-Pacific Play-off",
+   "date": "26 Aug 2026",
+   "home": "AHL",
+   "away": "AUK",
+   "score": [
+    1,
+    0
+   ],
+   "ht": "0-0",
+   "venue": "King Abdullah Sports City (Alinma Bank Stadium), Jeddah",
+   "att": "46,628",
+   "coaches": {
+    "AHL": "Marino Pušić",
+    "AUK": "Pedro Moreira"
+   },
+   "goals": [
+    {
+     "min": "63",
+     "team": "AHL",
+     "who": "Saleh Abu Al-Shamat",
+     "how": "Substitute, first touch: poked through the goalkeeper's legs after Eduard Spertsyan's pass in behind",
+     "src": "ofc"
+    }
+   ],
+   "red": [
+    {
+     "min": "87",
+     "team": "AUK",
+     "who": "Sam Cosgrove",
+     "src": "sky1"
+    }
+   ],
+   "stats": {
+    "src": "sky1",
+    "possession": [
+     67.8,
+     32.2
+    ],
+    "shots": [
+     17,
+     7
+    ],
+    "on_target": [
+     3,
+     3
+    ],
+    "chances": [
+     13,
+     7
+    ],
+    "box_touches": [
+     43,
+     9
+    ],
+    "pass_acc": [
+     89.3,
+     72.1
+    ],
+    "acc_passes": [
+     416,
+     163
+    ],
+    "duel_pct": [
+     51.1,
+     48.9
+    ],
+    "tackle_pct": [
+     71.4,
+     56.3
+    ],
+    "corners": [
+     9,
+     1
+    ],
+    "fouls": [
+     14,
+     13
+    ],
+    "yellow": [
+     1,
+     2
+    ],
+    "red": [
+     0,
+     1
+    ],
+    "saves": [
+     3,
+     2
+    ],
+    "big_missed": [
+     1,
+     1
+    ]
+   },
+   "story": "Al-Ahli held 68% of the ball and had 43 touches in the Auckland box to 9, yet the first half stayed goalless. Auckland's best chances fell to Logan Rogerson, twice denied by Edouard Mendy. Marino Pušić's changes decided it: substitute Saleh Abu Al-Shamat scored with his first touch on 63 minutes.",
+   "keys": [
+    [
+     "Possession, Al-Ahli",
+     "68%"
+    ],
+    [
+     "Touches in the opposition box",
+     "43 to 9"
+    ],
+    [
+     "Shots on target",
+     "3 each"
+    ]
+   ],
+   "analysis": [
+    "A bench decision, not territory, settled the tie: 17 shots produced one goal, and it came from a substitute's first touch.",
+    "Auckland matched Al-Ahli for shots on target (3 each) on 32% of the ball, which shows how a well-organised block can stay in a match against a far richer squad.",
+    "Sam Cosgrove's straight red card on 87 minutes ended any late push."
+   ],
+   "scout": "For clubs: Saleh Abu Al-Shamat's first-touch finish from the bench is the kind of impact a desk tracks across a whole tournament, not one highlight."
+  },
+  {
+   "id": "sun-ahl",
+   "stage": "African-Asian-Pacific Cup",
+   "date": "19 Sep 2026",
+   "home": "SUN",
+   "away": "AHL",
+   "score": [
+    2,
+    1
+   ],
+   "venue": "Loftus Versfeld Stadium, Pretoria",
+   "att": "29,518",
+   "ref": "Sandro Schärer (Switzerland)",
+   "coaches": {
+    "SUN": "Miguel Cardoso",
+    "AHL": "Marino Pušić"
+   },
+   "shape": {
+    "SUN": "4-1-4-1",
+    "AHL": "4-3-3"
+   },
+   "goals": [
+    {
+     "min": "17",
+     "team": "SUN",
+     "who": "Nuno Santos",
+     "assist": "Teboho Mokoena",
+     "how": "Header into the top corner from Teboho Mokoena's in-swinging cross",
+     "src": "caf"
+    },
+    {
+     "min": "19",
+     "team": "AHL",
+     "who": "Ronwen Williams (own goal)",
+     "how": "Ivan Toney's low cross from the left; Firas Al-Buraikan's effort was saved and rebounded in off the goalkeeper. Sky Sports and FotMob record it as an own goal",
+     "src": "sky2"
+    },
+    {
+     "min": "80",
+     "team": "SUN",
+     "who": "Nuno Santos",
+     "assist": "Thabang Matuludi",
+     "how": "Diving header from debutant Thabang Matuludi's cross",
+     "src": "caf"
+    }
+   ],
+   "stats": {
+    "src": "sky2",
+    "possession": [
+     67.5,
+     32.5
+    ],
+    "shots": [
+     13,
+     8
+    ],
+    "on_target": [
+     6,
+     3
+    ],
+    "chances": [
+     11,
+     7
+    ],
+    "box_touches": [
+     19,
+     14
+    ],
+    "pass_acc": [
+     88.2,
+     75.4
+    ],
+    "acc_passes": [
+     477,
+     196
+    ],
+    "duel_pct": [
+     43.5,
+     56.5
+    ],
+    "tackle_pct": [
+     62.5,
+     77.8
+    ],
+    "corners": [
+     8,
+     3
+    ],
+    "fouls": [
+     20,
+     14
+    ],
+    "yellow": [
+     3,
+     4
+    ],
+    "red": [
+     0,
+     0
+    ],
+    "saves": [
+     3,
+     4
+    ],
+    "big_missed": [
+     1,
+     4
+    ],
+    "crosses": [
+     32,
+     12
+    ]
+   },
+   "story": "Sundowns kept 68% of the ball and completed 477 passes to Al-Ahli's 196. Nuno Santos headed them ahead from Teboho Mokoena's cross on 17 minutes; two minutes later Ivan Toney's low ball led to Firas Al-Buraikan's effort, which rebounded in off Ronwen Williams. Al-Ahli had a penalty overturned for offside in the build-up. Santos settled it on 80 minutes with a diving header from Thabang Matuludi's cross.",
+   "keys": [
+    [
+     "Completed passes",
+     "477 to 196"
+    ],
+    [
+     "Shots on target",
+     "6 to 3"
+    ],
+    [
+     "Big chances missed, Al-Ahli",
+     "4"
+    ]
+   ],
+   "analysis": [
+    "Both Sundowns goals were headers from wide deliveries: Sundowns attempted 32 crosses to Al-Ahli's 12.",
+    "Al-Ahli won more duels (56.5% to 43.5%) and missed four big chances: the margin was finishing, not control.",
+    "Sundowns move on to Doha with a 4-1-4-1 that keeps the ball and a wide-delivery threat that any opponent has to plan for."
+   ],
+   "scout": "For clubs: Nuno Santos (two headers) and the deliveries of Teboho Mokoena and Thabang Matuludi are the patterns to follow in Doha."
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "tol-pal",
+   "name": "FIFA Derby of the Americas",
+   "date": "Wed 9 Dec 2026",
+   "doha": "20:00",
+   "utc": "17:00",
+   "sast": "19:00",
+   "eat": "20:00",
+   "home": "TOL",
+   "away": "PAL",
+   "venue": "Jassim Bin Hamad Stadium, Doha"
+  },
+  {
+   "id": "sun-cc",
+   "name": "FIFA Challenger Cup",
+   "date": "Sat 12 Dec 2026",
+   "doha": "20:00",
+   "utc": "17:00",
+   "sast": "19:00",
+   "eat": "20:00",
+   "home": "SUN",
+   "away": "W1",
+   "venue": "Jassim Bin Hamad Stadium, Doha"
+  },
+  {
+   "id": "final",
+   "name": "FIFA Intercontinental Cup final",
+   "date": "Wed 16 Dec 2026",
+   "doha": "19:00",
+   "utc": "16:00",
+   "sast": "18:00",
+   "eat": "19:00",
+   "home": "PSG",
+   "away": "W2",
+   "venue": "Ahmad Bin Ali Stadium, Al Rayyan"
+  }
+ ],
+ "impact": [
+  {
+   "who": "Saleh Abu Al-Shamat",
+   "team": "AHL",
+   "match": "ahl-auk",
+   "line": "Came on in the second half and scored the only goal with his first touch, 63 minutes.",
+   "src": "ofc"
+  }
+ ],
+ "officials": [
+  {
+   "match": "ahl-auk",
+   "ref": "Not published",
+   "fouls": 27,
+   "yellow": 3,
+   "red": 1,
+   "var": "Not published",
+   "added": "Not published"
+  },
+  {
+   "match": "sun-ahl",
+   "ref": "Sandro Schärer (Switzerland)",
+   "fouls": 34,
+   "yellow": 7,
+   "red": 0,
+   "var": "Penalty to Al-Ahli overturned for offside in the build-up (CAF)",
+   "added": "Not published"
+  }
+ ]
+}

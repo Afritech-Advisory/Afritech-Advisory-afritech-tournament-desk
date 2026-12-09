@@ -3,7 +3,7 @@ and render the player radars from src/data/qatar-u17-2026-radars.json."""
 import base64, pathlib, sys
 root = pathlib.Path(__file__).parent
 sys.path.insert(0, str(root / "src"))
-import radar, sitebar, nations, scouting, i18n, commission
+import radar, sitebar, nations, scouting, i18n, commission, icc
 
 fonts = (root / "src/fonts.css").read_text()
 emblem = "data:image/png;base64," + base64.b64encode((root / "src/emblem.png").read_bytes()).decode()
@@ -34,6 +34,9 @@ for src, (out, extra) in pages.items():
     built[out] = sitebar.inject(html, "desk", "desk")
 pages_n, _ = nations.build(root, fonts, emblem, flags)
 for out, html in pages_n.items():
+    built[out] = sitebar.inject(html, "desk", "desk")
+# FIFA Intercontinental Cup 2026 desk (Andrew, 8 Dec 2026)
+for out, html in icc.build(root, flags, emblem).items():
     built[out] = sitebar.inject(html, "desk", "desk")
 for out, html in commission.build(root, fonts, emblem, flags).items():
     built[out] = sitebar.inject(html, "desk", "desk")
