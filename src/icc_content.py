@@ -176,7 +176,7 @@ MATCHES = {
     ],
     red=[],
     verdict="Sundowns won through delivery, not volume: two crosses, two headers, and a second half in which Al-Ahli did not take one shot inside the box.",
-    matters="Sundowns carry Africa to Doha. They meet the winner of Toluca v Palmeiras on Saturday 12 December for a place in the final against Paris Saint-Germain.",
+    matters="Sundowns carry Africa to Doha. They meet Palmeiras, 2-1 winners over Toluca, on Saturday 12 December for a place in the final against Paris Saint-Germain.",
     evidence=[
         "Final score 2-1 confirmed by FIFA, CAF and FotMob (Opta).",
         "17 minutes: Nuno Santos, header, assisted by Teboho Mokoena's in-swinging cross (FIFA, CAF, FotMob).",
@@ -292,7 +292,7 @@ MATCHES = {
     decision=("Mamelodi Sundowns analysis staff", "Plan for low crosses from runs down the left, the route to Al-Ahli's equaliser", "Before Saturday 12 December 2026",
               "4 big chances conceded in the first half; Toney created 2 of them"),
     next=[
-        "Read our Toluca v Palmeiras update on 10 December for Sundowns' next opponent.",
+        "Read our Palmeiras 2-1 Toluca result card on the desk for Sundowns' next opponent.",
         "Watch both Santos headers on FIFA's highlights: the delivery is the pattern.",
         "Book a briefing for the Sundowns pack before 12 December.",
     ],
@@ -462,8 +462,8 @@ TEAMS = {
     "SUN": dict(slug="sundowns", intro="CAF's champions. Beat Al-Ahli 2-1 in Pretoria to reach Doha, where they play the Challenger Cup on Saturday 12 December."),
     "AHL": dict(slug="al-ahli", intro="The Asian champions. Beat Auckland FC 1-0 in Jeddah, then lost 2-1 to Mamelodi Sundowns in Pretoria."),
     "AUK": dict(slug="auckland", intro="Oceania's representative. Lost 1-0 to Al-Ahli in Jeddah in the first match of the tournament."),
-    "TOL": dict(slug="toluca", intro="CONCACAF's champions. Play Palmeiras in the Derby of the Americas on Wednesday 9 December in Doha."),
-    "PAL": dict(slug="palmeiras", intro="CONMEBOL's champions: won the 2026 Copa Libertadores final 1-0 against Estudiantes on 28 November. Play Toluca on Wednesday 9 December in Doha."),
+    "TOL": dict(slug="toluca", intro="CONCACAF's champions. Lost 2-1 to Palmeiras in the Derby of the Americas on Wednesday 9 December in Doha."),
+    "PAL": dict(slug="palmeiras", intro="CONMEBOL's champions: won the 2026 Copa Libertadores final 1-0 against Estudiantes on 28 November. Beat Toluca 2-1 in Doha on Wednesday 9 December and play Mamelodi Sundowns in the Challenger Cup on Saturday 12 December."),
     "PSG": dict(slug="psg", intro="UEFA's champions. Enter the tournament in the final on Wednesday 16 December at Ahmad Bin Ali Stadium, Al Rayyan."),
 }
 

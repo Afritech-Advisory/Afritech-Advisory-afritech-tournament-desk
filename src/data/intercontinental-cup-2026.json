@@ -71,6 +71,31 @@
    "id": "lib",
    "name": "Buenos Aires Herald, Copa Libertadores final report, 28 Nov 2026",
    "url": "https://buenosairesherald.com/sports/football/copa-libertadores/copa-libertadores-2026-palmeiras-beats-estudiantes-1-0-to-claim-its-fourth-title"
+  },
+  {
+   "id": "fifa3",
+   "name": "FIFA, Palmeiras v Toluca match report, 9 Dec 2026",
+   "url": "https://www.fifa.com/fr/tournaments/mens/intercontinentalcup/2026/articles/resume-temps-forts-palmeiras-toluca-derby-ameriques-coupe-intercontinentale-2026"
+  },
+  {
+   "id": "ap3",
+   "name": "The Associated Press, Palmeiras beat Toluca 2-1, 9 Dec 2026",
+   "url": "https://www.newsday.com/sports/soccer/palmeiras-toluca-intercontinental-cup-fifa-g97765"
+  },
+  {
+   "id": "espn3",
+   "name": "ESPN, Palmeiras 2-1 Toluca team statistics",
+   "url": "https://www.espn.com.br/futebol/partida/_/jogoId/401931552/toluca-palmeiras"
+  },
+  {
+   "id": "fotmob3",
+   "name": "FotMob (Opta), Palmeiras v Toluca events and line-ups",
+   "url": "https://www.fotmob.com/matches/toluca-vs-palmeiras/2d1hpl"
+  },
+  {
+   "id": "bahia3",
+   "name": "Bahia Notícias, Palmeiras vence Toluca, 9 Dec 2026",
+   "url": "https://www.bahianoticias.com.br/esportes/noticia/81332-com-gols-de-flaco-lopez-e-sosa-palmeiras-vence-toluca-e-avanca-de-fase-na-copa-intercontinental-da-fifa"
   }
  ],
  "clubs": {
@@ -112,6 +137,85 @@
   }
  },
  "matches": [
+  {
+   "id": "pal-tol",
+   "stage": "FIFA Derby of the Americas",
+   "date": "9 Dec 2026",
+   "home": "PAL",
+   "away": "TOL",
+   "score": [
+    2,
+    1
+   ],
+   "venue": "Jassim Bin Hamad Stadium, Doha",
+   "att": "Not published",
+   "ref": "Maurizio Mariani (Italy)",
+   "coaches": {
+    "PAL": "Abel Ferreira",
+    "TOL": "Antonio Mohamed"
+   },
+   "shape": {
+    "PAL": "3-4-2-1",
+    "TOL": "5-4-1"
+   },
+   "ht": "1-1",
+   "goals": [
+    {
+     "min": "13",
+     "team": "PAL",
+     "who": "José Manuel López",
+     "assist": "Gustavo Gómez",
+     "how": "First-time left-foot finish into the corner from Gustavo Gómez's pass",
+     "src": "bahia3"
+    },
+    {
+     "min": "18",
+     "team": "TOL",
+     "who": "Nicolás Castro",
+     "assist": "Franco Romero",
+     "how": "Helinho carried the ball down the right and found Franco Romero, who set up Nicolás Castro for a hard shot",
+     "src": "bahia3"
+    },
+    {
+     "min": "81",
+     "team": "PAL",
+     "who": "Ramón Sosa",
+     "assist": "Andreas Pereira",
+     "how": "Toluca lost the ball playing out; substitute Andreas Pereira sent Ramón Sosa through and he finished low from outside the area",
+     "src": "ap3"
+    }
+   ],
+   "story": "Palmeiras beat Toluca 2-1 in the Derby of the Americas and meet Mamelodi Sundowns on Saturday. José Manuel López scored first time from Gustavo Gómez's pass on 13 minutes, and Nicolás Castro equalised five minutes later after Helinho and Franco Romero worked the ball from the right. Ramón Sosa won it on 81 minutes. Toluca lost the ball playing out, and substitute Andreas Pereira sent him through to finish low from outside the area.",
+   "keys": [
+    [
+     "Possession, Palmeiras",
+     "48%"
+    ],
+    [
+     "Shots",
+     "15 to 11"
+    ],
+    [
+     "Shots on target",
+     "4 each"
+    ]
+   ],
+   "analysis": [
+    "Toluca had more of the ball (52%) and completed more passes (486 to 442). Palmeiras took more shots (15 to 11) and scored with two of their four on target.",
+    "Both Palmeiras goals came from one forward pass into a runner: Gustavo Gómez for López, then substitute Andreas Pereira for Sosa.",
+    "Palmeiras lined up in a 3-4-2-1 under Abel Ferreira. On Saturday Sundowns' wide deliveries, which produced both goals against Al-Ahli, meet a back three with wing-backs."
+   ],
+   "scout": "For clubs: Ramón Sosa, who also scored the winner in the Copa Libertadores final, José Manuel López and the passing of substitute Andreas Pereira are the Palmeiras threats to follow on Saturday.",
+   "discipline": "25 fouls: 14 by Palmeiras, 11 by Toluca. Four yellow cards: one to Palmeiras, three to Toluca, one of them to a substitute on the bench.",
+   "bench": "Andreas Pereira came off the bench and made the winning pass for Ramón Sosa.",
+   "src": [
+    "fifa3",
+    "ap3",
+    "espn3",
+    "fotmob3",
+    "bahia3"
+   ]
+  },
   {
    "id": "ahl-auk",
    "stage": "African-Asian-Pacific Play-off",
@@ -241,18 +345,6 @@
  ],
  "fixtures": [
   {
-   "id": "tol-pal",
-   "name": "FIFA Derby of the Americas",
-   "date": "Wed 9 Dec 2026",
-   "doha": "20:00",
-   "utc": "17:00",
-   "sast": "19:00",
-   "eat": "20:00",
-   "home": "TOL",
-   "away": "PAL",
-   "venue": "Jassim Bin Hamad Stadium, Doha"
-  },
-  {
    "id": "sun-cc",
    "name": "FIFA Challenger Cup",
    "date": "Sat 12 Dec 2026",
@@ -261,7 +353,7 @@
    "sast": "19:00",
    "eat": "20:00",
    "home": "SUN",
-   "away": "W1",
+   "away": "PAL",
    "venue": "Jassim Bin Hamad Stadium, Doha"
   },
   {
