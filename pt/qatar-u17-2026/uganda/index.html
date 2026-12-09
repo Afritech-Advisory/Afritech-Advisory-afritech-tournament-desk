@@ -510,7 +510,7 @@ var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api
    and shows Replay / Next. A transparent layer over the video takes every tap (pause, play), so nothing on the
    YouTube player itself can be pressed: no logo, no title, no suggested videos, no way off this page. */
 (function(){
-var T={sound:'Ativar som',mute:'Desativar som',tap:'Toque para assistir',paused:'Pausado',cont:'Continuar',replay:'Ver de novo',next:'Próximo gol',done:'Clipe encerrado.',err:'Este clipe não pode ser exibido aqui no momento.',retry:'Tentar de novo',pp:'Pausar ou reproduzir o clipe',req:'Clipes completos sob pedido',ask:'Olá, Afritech, por favor me enviem o clipe completo deste gol: ',fifa:'Ver o gol no vídeo da FIFA',blk:'A FIFA só exibe seus vídeos de jogo no próprio site. Aqui estão as imagens-chave, ou veja o gol no vídeo da FIFA e volte direto para cá.',away:'O vídeo da FIFA está aberto em uma nova aba, neste gol. Ele se fecha sozinho quando o gol termina e traz você de volta para cá.',back:'Volta em ',sec:' s',now:'Fechar e voltar',home:'Bem-vindo de volta. Veja o próximo gol ou leia nossa análise abaixo.',kf:'Imagens-chave da transmissão oficial',kfc:'Imagens-chave: transmissão oficial da FIFA, usadas para a análise do jogo'};
+var T={sound:'Ativar som',mute:'Desativar som',tap:'Toque para assistir',paused:'Pausado',cont:'Continuar',replay:'Ver de novo',next:'Próximo gol',done:'Clipe encerrado.',err:'Este clipe não pode ser exibido aqui no momento.',retry:'Tentar de novo',pp:'Pausar ou reproduzir o clipe',req:'Clipes completos sob pedido',ask:'Olá, Afritech, por favor me enviem o clipe completo deste gol: ',fifa:'Ver o gol no vídeo da FIFA',blk:'A FIFA só exibe seus vídeos de jogo no próprio site. Aqui estão as imagens-chave, ou veja o gol no vídeo da FIFA e volte direto para cá.',away:'O vídeo da FIFA está aberto em uma nova aba, neste gol. Ele se fecha sozinho quando o gol termina e traz você de volta para cá.',back:'Volta em ',sec:' s',now:'Fechar e voltar',home:'Bem-vindo de volta. Veja o próximo gol ou leia nossa análise abaixo.',kf:'Imagens-chave da transmissão oficial',kfc:'Imagens-chave: transmissão oficial da FIFA, usadas para a análise do jogo',hl:'A FIFA exibe os vídeos das partidas apenas no próprio site. Assista aos melhores momentos oficiais no vídeo da FIFA em uma nova aba e depois volte direto para cá.',hlb:'Ver os melhores momentos no vídeo da FIFA',hla:'Os melhores momentos oficiais da FIFA estão abertos em uma nova aba. Feche-a quando terminar e você volta direto para cá.',hlr:'Bem-vindo de volta. Leia abaixo o nosso relatório da partida e a nossa análise.'};
 var WA='https://wa.me/254723859787?text=';
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
 function cover(st,msg,btns){var c=st.cover;c.innerHTML='<p style="margin:0">'+msg+'</p>';var r=el('<div class="row"></div>');
@@ -524,6 +524,9 @@ function finish(st){stopPoll(st);st.done=true;try{st.p.pauseVideo()}catch(x){}
 function poll(st){stopPoll(st);st.t=setInterval(function(){try{var t=st.p.getCurrentTime(),o=st.o,end=o.e||st.p.getDuration()-0.4;
  if(end>o.s)st.bar.style.width=Math.min(100,Math.max(0,(t-o.s)/(end-o.s)*100))+'%';if(end&&t>=end-0.15)finish(st)}catch(x){}},200)}
 function fail(st){stopPoll(st);clearTimeout(st.w);clearTimeout(st.r);var o=st.o,f=o.fb;st.box.classList.add('afp-open');
+ /* No goal timings yet (Andrew, 9 Dec 2026, Gatekeeper 1D): never show a dead "cannot be shown" screen for FIFA's
+    highlights. Offer FIFA's full official highlights in a new tab instead, and bring the reader back here. */
+ if(o.v&&!(o.e>o.s)){st.box.classList.add('afp-open');cover(st,T.hl,[['▶ '+T.hlb,function(){awayAll(st)},1]]);return}
  cover(st,o.v&&o.e>o.s?T.blk:T.err,[[T.retry,function(){st.quiet=0;window.afClip(st.box,st.o)}]]);
  if(f){var c=st.cover,h='';
   if(f.st&&f.st.length){h='<div class="afp-kf" role="group" aria-label="'+T.kf+'">'+f.st.slice(0,3).map(function(u){return '<img src="'+u+'" alt="" loading="lazy" decoding="async">'}).join('')+'</div><p class="afp-kfc">'+T.kfc+'</p>'}
@@ -537,6 +540,13 @@ function fail(st){stopPoll(st);clearTimeout(st.w);clearTimeout(st.r);var o=st.o,
   var r=st.cover.querySelector('.row');if(r)r.insertBefore(fb,r.firstChild)}
  /* keep the player switched on: try again quietly, so the clip plays by itself as soon as it is allowed */
  st.tries=(st.tries||0)+1;if(st.tries<=6)st.r=setTimeout(function(){if(document.body.contains(st.box)&&!st.cover.hidden&&!st.aw){st.quiet=1;start(st)}},45000)}
+function awayAll(st){var o=st.o,w=null;
+ try{w=window.open('https://www.youtube.com/watch?v='+o.v,'afritech_goal')}catch(x){}
+ if(!w)return;clearTimeout(st.r);
+ function home(){clearInterval(st.aw);st.aw=null;try{w.close()}catch(x){}try{window.focus()}catch(x){}
+  cover(st,T.hlr,[['▶ '+T.hlb,function(){awayAll(st)},1]]);try{st.box.scrollIntoView({block:'center'})}catch(x){}}
+ cover(st,T.hla,[[T.now,home]]);
+ st.aw=setInterval(function(){if(w.closed)home()},1000)}
 function away(st){var o=st.o,w=null,left=Math.ceil(o.e-o.s)+3;
  try{w=window.open('https://www.youtube.com/watch?v='+o.v+'&t='+Math.floor(o.s)+'s','afritech_goal')}catch(x){}
  if(!w)return;clearTimeout(st.r);
@@ -574,7 +584,7 @@ window.afClip=function(box,o){
    onStateChange:function(e){if(e.data===1){clearTimeout(st.w);clearTimeout(st.r);st.quiet=0;st.tries=0;st.hint.hidden=true;st.snd.hidden=false;uncover(st);poll(st)}
     else if(e.data===2&&!st.done){stopPoll(st);cover(st,T.paused,[['▶ '+T.cont,function(){uncover(st);st.p.playVideo()}],['↺ '+T.replay,function(){window.afClip(st.box,st.o)},1]])}
     else if(e.data===0&&!st.done){finish(st)}}}})},
-  function(){cover(st,T.err,[[T.retry,function(){location.reload()}]])});
+  function(){st.loading=0;if(st.o.v&&!(st.o.e>st.o.s))return fail(st);cover(st,T.err,[[T.retry,function(){location.reload()}]])});
 };
 })();
 </script>
