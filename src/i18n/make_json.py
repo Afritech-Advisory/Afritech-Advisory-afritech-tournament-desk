@@ -22,7 +22,10 @@ def words(code, v):
     return v
 
 for i, code in enumerate(["fr", "sw", "pt"], start=1):
-    d = {e[0]: words(code, e[i]) for e in C + A + B}
+    # Intercontinental Cup desk rebuild (9 Dec 2026): src/i18n/icc_<lang>.json, keyed by the English text.
+    icc = here / f"icc_{code}.json"
+    d = json.loads(icc.read_text()) if icc.exists() else {}
+    d.update({e[0]: words(code, e[i]) for e in C + A + B})
     d["__js__"] = {e[0]: e[i] for e in JS}
     (here / f"{code}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True))
     print(code, len(d) - 1)
