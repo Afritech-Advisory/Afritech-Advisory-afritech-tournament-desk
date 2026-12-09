@@ -444,7 +444,7 @@ CLAIMS = [
 ]
 
 TEAMS = {
-    "SUN": dict(slug="sundowns", intro="CAF's champions and Africa's representative. Beat Al-Ahli 2-1 in Pretoria to reach Doha, where they play the Challenger Cup on Saturday 12 December."),
+    "SUN": dict(slug="sundowns", intro="CAF's champions. Beat Al-Ahli 2-1 in Pretoria to reach Doha, where they play the Challenger Cup on Saturday 12 December."),
     "AHL": dict(slug="al-ahli", intro="The Asian champions. Beat Auckland FC 1-0 in Jeddah, then lost 2-1 to Mamelodi Sundowns in Pretoria."),
     "AUK": dict(slug="auckland", intro="Oceania's representative. Lost 1-0 to Al-Ahli in Jeddah in the first match of the tournament."),
     "TOL": dict(slug="toluca", intro="CONCACAF's champions. Play Palmeiras in the Derby of the Americas on Wednesday 9 December in Doha."),
@@ -452,9 +452,30 @@ TEAMS = {
     "PSG": dict(slug="psg", intro="UEFA's champions. Enter the tournament in the final on Wednesday 16 December at Ahmad Bin Ali Stadium, Al Rayyan."),
 }
 
-ECOSYSTEM = [
-    ("League", "South Africa's top division; Sundowns qualified as CAF's champions."),
-    ("Altitude", "Pretoria sits about 1,340 m above sea level; Jeddah and Doha are at sea level. Endurance numbers from Pretoria should not be read straight across to Doha."),
-    ("Pitch", "Next review: the playing surface for each Doha venue, from FIFA's stadium information."),
-    ("Fixture density", "Next review: Sundowns' domestic matches between 19 September and 12 December, from the club's fixture list."),
-]
+NEXT_PITCH = "Next review: the playing surface for each Doha venue, from FIFA's stadium information."
+ECOSYSTEM = {
+    "SUN": [("League", "South Africa's top division; Sundowns qualified as CAF's champions."),
+            ("Altitude", "Pretoria sits about 1,340 m above sea level; Jeddah and Doha are at sea level. Endurance numbers from Pretoria should not be read straight across to Doha."),
+            ("Pitch", NEXT_PITCH),
+            ("Fixture density", "Next review: Sundowns' domestic matches between 19 September and 12 December, from the club's fixture list.")],
+    "AHL": [("League", "Saudi Pro League; Al-Ahli qualified as AFC Champions League Elite winners."),
+            ("Altitude", "Jeddah is at sea level, as is Doha. Pretoria, where Al-Ahli lost to Sundowns, sits about 1,340 m above sea level."),
+            ("Pitch", NEXT_PITCH),
+            ("Fixture density", "Next review: Al-Ahli's league matches around both games, from the club's fixture list.")],
+    "AUK": [("League", "Australia's A-League Men; Auckland FC qualified as OFC Pro League champions."),
+            ("Altitude", "Auckland and Jeddah are both at sea level, so altitude played no part in their match."),
+            ("Pitch", NEXT_PITCH),
+            ("Fixture density", "Next review: Auckland FC's league matches around 26 August, from the club's fixture list.")],
+    "TOL": [("League", "Mexico's Liga MX; Toluca qualified as Concacaf champions."),
+            ("Altitude", "Toluca play at home about 2,600 m above sea level, among the highest grounds in top-flight football; Doha is at sea level."),
+            ("Pitch", NEXT_PITCH),
+            ("Fixture density", "Next review: Toluca's league matches before 9 December, from the club's fixture list.")],
+    "PAL": [("League", "Brazil's Série A; Palmeiras qualified as CONMEBOL Libertadores winners, beating Estudiantes 1-0 in the final on 28 November."),
+            ("Altitude", "São Paulo sits about 760 m above sea level; Doha is at sea level."),
+            ("Pitch", NEXT_PITCH),
+            ("Fixture density", "Next review: Palmeiras' matches between the Libertadores final on 28 November and 9 December, from the club's fixture list.")],
+    "PSG": [("League", "France's Ligue 1; Paris Saint-Germain qualified as UEFA Champions League holders."),
+            ("Altitude", "Paris and Doha are both close to sea level."),
+            ("Pitch", NEXT_PITCH),
+            ("Fixture density", "Next review: Paris Saint-Germain's matches before the final on 16 December, from the club's fixture list.")],
+}

@@ -287,7 +287,7 @@ def shell(ctx, rel, title, desc, body, depth):
 def contact_html():
     return """<section id="contact"><div class="contact">
   <h2>Book a briefing</h2>
-  <p>Ask for the Sundowns pack before the Doha games, or commission a desk for your own competition. Send us the recording of a match and we will report it to this standard.</p>
+  <p>Ask for your club's pack before the Doha games, or commission a desk for your own competition. Send us the recording of a match and we will report it to this standard.</p>
   <p><span>Email:</span> <a href="mailto:andrewrukidi@gmail.com" translate="no">andrewrukidi@gmail.com</a><br><span>Phone and WhatsApp:</span> <span translate="no">+254 723 859 787 · +1 404 578 9519</span></p>
   <div class="btns"><a class="btn primary" href="https://wa.me/qr/JU7PO5B5ADCOI1">Chat with Afritech Sports on WhatsApp</a></div>
 </div></section>"""
@@ -473,10 +473,9 @@ def report_page(ctx, mid):
             so += "".join(f'<tr><th>{E(k)}</th><td>{E(v)}</td><td class="cap">{E(refs[k])}</td></tr>' for k, v in cm["mental"].items())
             so += f'</tbody></table></div><p><b>Recruitment read.</b> {E(cm["recruit"])}</p>'
         so += "</div>"
-    eco = ""
-    if "SUN" in (h, a):
-        eco = ('<h4>African context for Sundowns</h4><div class="tw"><table class="nt"><tbody>'
-               + "".join(f'<tr><th>{E(k)}</th><td>{E(v)}</td></tr>' for k, v in C.ECOSYSTEM) + "</tbody></table></div>")
+    eco = "".join(f'<h4><span>Club context:</span> {tn(facts, t)}</h4><div class="tw"><table class="nt"><tbody>'
+                  + "".join(f'<tr><th>{E(k)}</th><td>{E(v)}</td></tr>' for k, v in C.ECOSYSTEM[t]) + "</tbody></table></div>"
+                  for t in (h, a))
     sec.append(("standouts", "Standouts and recruitment read",
                 so + '<p class="cap">Physical development index: next review, once tracking data (distance, sprints) is available. No grade is published until it is approved.</p>' + eco))
     co = "".join(f'<tr><td>{tn(facts, c)}</td><td translate="no">{mn}\'</td><td><b>{E(kind)}</b></td><td>{E(what)}</td><td>{E(cf)}</td></tr>' for c, mn, kind, what, cf in cm["coach"])
@@ -533,7 +532,7 @@ def card(facts, M, c, prefix=""):
                 f'<span>{"rated match" if len(rated) == 1 else "rated matches"} (FotMob, Opta)</span></p></div>')
     links = "".join(f'<li><a class="clipbtn" href="{prefix}{mid}/#ratings">{tn(facts, M[mid]["home"])} <span translate="no">{"-".join(map(str, score(M, mid)))}</span> {tn(facts, M[mid]["away"])} ›</a></li>' for mid, _ in perf)
     seen = "".join(f"<li>{E(f)}</li>" for f in c["facts"])
-    region = "sun" if c["team"] == "SUN" else "other"
+    region = c["team"].lower()
     return (f'<article class="scard" data-region="{region}" id="p-{c["name"].lower().replace(" ", "-").replace("é", "e").replace("ñ", "n")}">'
             f'<header><div class="sil">{SIL}</div><div><h3>{name_html(c["name"])}</h3><p class="meta">{meta}</p></div></header>'
             f'<div class="sig"><span>Club: <b>MONITOR</b></span><span>Agent: <b>DEVELOP FIRST</b></span><span>Federation: <b>WATCHLIST</b></span></div>'
@@ -627,16 +626,17 @@ def main_page(ctx):
                 f'<p>{E(cm["verdict"])}</p><ul class="goals">{sc_line}</ul><div class="kn">{kn}</div>'
                 f'<p><a class="btn primary" href="{mid}/">Full match report ›</a></p></article>')
     cards = "".join(card(facts, M, c) for c in C.CARDS)
-    nsun = sum(1 for c in C.CARDS if c["team"] == "SUN")
     teams = "".join(f'<a class="tm" href="{C.TEAMS[c]["slug"]}/">{club(facts, c)}<span class="cap">{E(facts["clubs"][c]["conf"])}</span></a>' for c in ("SUN", "AHL", "AUK", "TOL", "PAL", "PSG"))
     fx = "".join(fixture_card(facts, f) for f in facts["fixtures"])
     tpl = ctx["main"]
     body = (tpl.replace("{{RESULTS}}", res).replace("{{CARDS}}", cards).replace("{{TEAMS}}", teams).replace("{{FIXTURES}}", fx)
-            .replace("{{NALL}}", str(len(C.CARDS))).replace("{{NSUN}}", str(nsun)).replace("{{NOTHER}}", str(len(C.CARDS) - nsun))
+            .replace("{{NALL}}", str(len(C.CARDS))).replace("{{CLUBFILT}}", "".join(
+                f'<button type="button" data-f="{t.lower()}" aria-pressed="false"><span translate="no">{E(facts["clubs"][t]["name"])}</span> ({n})</button>'
+                for t in ("SUN", "AHL", "AUK", "TOL", "PAL", "PSG") for n in [sum(1 for c in C.CARDS if c["team"] == t)] if n))
             .replace("{{CONTACT}}", contact_html()).replace("{{SOURCES}}", sources_html(facts)).replace("{{UPDATED}}", E(facts["updated"]))
             .replace("{{EMBLEM}}", ctx["emblem"]))
     return shell(ctx, "", "FIFA Intercontinental Cup 2026: Afritech Sports Tournament Desk",
-                 "A live desk after every game of the FIFA Intercontinental Cup 2026, built for analysis and recruitment staff at African clubs and federations, with Mamelodi Sundowns in focus.",
+                 "A live desk after every game of the FIFA Intercontinental Cup 2026, built for analysis and recruitment staff at clubs worldwide, with all six champions covered.",
                  body, 0)
 
 
