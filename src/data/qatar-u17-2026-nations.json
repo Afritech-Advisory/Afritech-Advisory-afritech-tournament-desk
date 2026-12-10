@@ -1,6 +1,6 @@
 {
  "updated": "7 December 2026",
- "highlightsNote": "Every goal plays as its own clip from FIFA's official highlights.",
+ "highlightsNote": "Every goal plays as its own clip from the official highlights.",
  "nations": [
   {
    "slug": "egypt",
@@ -151,7 +151,7 @@
        ]
       }
      ],
-     "story": "Captain Ahmed Safwat volleyed Egypt ahead inside two minutes and Khaled Mokhtar made it 2-0 after 33. Hosts Qatar pushed for a way back but could not break Egypt's back line. FIFA named Safwat Player of the Match.",
+     "story": "Captain Ahmed Safwat volleyed Egypt ahead inside two minutes and Khaled Mokhtar made it 2-0 after 33. Hosts Qatar pushed for a way back but could not break Egypt's back line. Safwat was named Player of the Match.",
      "keyNumbers": [
       [
        "2'",
@@ -183,7 +183,7 @@
      "scout": "Follow captain Ahmed Safwat and Khaled Mokhtar against Panama on 25 November: a win would put Egypt in the round of 32.",
      "video": "https://www.youtube.com/watch?v=_4dZsVpoKbs",
      "decisions": {
-      "scouts": "Captain Ahmed Safwat moved up: a goal inside two minutes and FIFA's Player of the Match. Khaled Mokhtar is one to keep on the list.",
+      "scouts": "Captain Ahmed Safwat moved up: a goal inside two minutes and Player of the Match. Khaled Mokhtar is one to keep on the list.",
       "coaches": "Egypt scored early and then defended the lead for almost 90 minutes. Opponents should expect a fast start and a compact back line after it.",
       "directors": "A full clean sheet against the hosts, three days after a defeat with ten men: this squad recovers quickly, a quality to build on."
      }
@@ -328,7 +328,7 @@
       ],
       [
        "18",
-       "attempts on goal by Colombia, to Egypt's 6 (FIFA match log)"
+       "attempts on goal by Colombia, to Egypt's 6"
       ],
       [
        "8",
@@ -960,7 +960,7 @@
        "min": "49'",
        "team": "Senegal",
        "who": "Ibrahima Konté",
-       "how": "Player of the Match; FIFA's pick of the day's goals",
+       "how": "Player of the Match; the pick of the day's goals",
        "pid": "ibrahima-konte",
        "t": 74,
        "s": 68,
@@ -1042,7 +1042,7 @@
       },
       {
        "h": "Goals from seven players",
-       "p": "Dione and Mbodji scored twice each, Mouhamed Faye scored on his first start and Ibrahima Konté added FIFA's pick of the day's goals. Clubs get a wide pool to follow, not one striker."
+       "p": "Dione and Mbodji scored twice each, Mouhamed Faye scored on his first start and Ibrahima Konté added the pick of the day's goals. Clubs get a wide pool to follow, not one striker."
       },
       {
        "h": "Read it against the opponent",
@@ -1154,7 +1154,7 @@
       ],
       [
        "16",
-       "attempts on goal by Senegal, to Australia's 12 (FIFA match log)"
+       "attempts on goal by Senegal, to Australia's 12"
       ],
       [
        "4",
@@ -1375,7 +1375,7 @@
    "group": "G",
    "coach": "Soumaïla Coulibaly",
    "route": "U-17 AFCON quarter-finalist",
-   "squad": "Final 21 registered with FIFA, 11 November",
+   "squad": "Final 21 registered, 11 November",
    "matches": [
     {
      "date": "Friday 20 November",
@@ -1664,7 +1664,7 @@
       ],
       [
        "20",
-       "attempts on goal by Mali, to the Dominican Republic's 8 (FIFA match log)"
+       "attempts on goal by Mali, to the Dominican Republic's 8"
       ],
       [
        "4",
@@ -2569,7 +2569,7 @@
        ]
       }
      ],
-     "story": "Tanzania's first match at a U-17 World Cup. Costa Rica led 2-0 after 15 minutes, then Faraji Kayanda scored twice after half-time to earn a 2-2 draw and FIFA's Player of the Match award. A first World Cup point for the Serengeti Boys.",
+     "story": "Tanzania's first match at a U-17 World Cup. Costa Rica led 2-0 after 15 minutes, then Faraji Kayanda scored twice after half-time to earn a 2-2 draw and the Player of the Match award. A first World Cup point for the Serengeti Boys.",
      "keyNumbers": [
       [
        "0-2",
@@ -2591,7 +2591,7 @@
       },
       {
        "h": "Kayanda turned it round",
-       "p": "Faraji Kayanda scored in the 51st and 73rd minutes, and FIFA named him Player of the Match."
+       "p": "Faraji Kayanda scored in the 51st and 73rd minutes, and was named Player of the Match."
       },
       {
        "h": "What it means for the group",
@@ -2601,7 +2601,7 @@
      "scout": "Follow Faraji Kayanda against Brazil on 24 November: two goals in his first World Cup match, against a side that led 2-0.",
      "video": "https://www.youtube.com/watch?v=hm0molZPbFQ",
      "decisions": {
-      "scouts": "Faraji Kayanda moved up: two goals and FIFA's Player of the Match in Tanzania's first World Cup match. Check him against Republic of Ireland on 27 November.",
+      "scouts": "Faraji Kayanda moved up: two goals and Player of the Match in Tanzania's first World Cup match. Check him against Republic of Ireland on 27 November.",
       "coaches": "Costa Rica scored twice in 15 minutes. Tanzania start slowly; an opponent should press them early.",
       "directors": "Two down after 15 minutes and still a point in a first World Cup: the squad answers setbacks, worth noting for a nation at its first World Cup."
      }
@@ -3104,7 +3104,7 @@
       ],
       [
        "9",
-       "attempts on goal by Algeria, to Venezuela's 10 (FIFA match log)"
+       "attempts on goal by Algeria, to Venezuela's 10"
       ],
       [
        "4",
@@ -3153,7 +3153,7 @@
    "group": "K",
    "coach": "Thomas Libiih",
    "route": "U-17 AFCON quarter-finalist",
-   "squad": "Final 21 registered with FIFA; in Doha since 7 November",
+   "squad": "Final 21 registered; in Doha since 7 November",
    "matches": [
     {
      "date": "Saturday 21 November",
@@ -3229,7 +3229,7 @@
      "analysis": [
       {
        "h": "Venezuela took their chances",
-       "p": "Román Lozada, FIFA's Player of the Match, scored after 29 minutes and Santiago Sánchez doubled the lead after 59."
+       "p": "Román Lozada, the Player of the Match, scored after 29 minutes and Santiago Sánchez doubled the lead after 59."
       },
       {
        "h": "A late reply with ten men",
@@ -4268,11 +4268,11 @@
      "stage": "Round of 32",
      "id": "uga-fra",
      "score": "1-0",
-     "story": "Loan Merrifield scored the only goal eight minutes after half-time. Uganda had more attempts on goal than France in FIFA's match log, through Owen Mukisa, Eze Kombi and Musa Suuna among others, but could not find an equaliser. Uganda are out after their first U-17 World Cup win and knockout place; France meet Serbia in the round of 16.",
+     "story": "Loan Merrifield scored the only goal eight minutes after half-time. Uganda had more attempts on goal than France in the match log, through Owen Mukisa, Eze Kombi and Musa Suuna among others, but could not find an equaliser. Uganda are out after their first U-17 World Cup win and knockout place; France meet Serbia in the round of 16.",
      "keyNumbers": [
       [
        "15",
-       "attempts on goal by Uganda, to France's 10 (FIFA match log)"
+       "attempts on goal by Uganda, to France's 10"
       ],
       [
        "53'",

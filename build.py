@@ -80,3 +80,7 @@ for out in sorted(english):
         _rows.append(f'<url><loc>{DESK + ("" if c == "en" else c + "/") + rel}</loc><lastmod>{_today}</lastmod>{alts}</url>')
 (root / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(_rows) + "\n</urlset>\n")
 print("translations complete:", ", ".join(report))
+# Sources-only check (Andrew, 10 Dec 2026, Gatekeeper 1D): third parties are named only in a Sources section
+import subprocess as _sp
+if _sp.run([sys.executable, str(root / "tools/source_names_check.py"), str(root)]).returncode:
+    sys.exit("Build stopped: a third-party name appears outside a Sources section.")

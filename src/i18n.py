@@ -41,6 +41,8 @@ def needs(s):
 
 def skip_node(node):
     for p in node.parents:
+        if p.name == "li" and "tr" in (p.get("class") or []):
+            return False  # a Sources line written by the desk itself is translated (10 Dec 2026)
         if p.name in ("script", "style"):
             return True
         if p.get("translate") == "no":
