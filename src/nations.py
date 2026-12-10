@@ -173,7 +173,7 @@ def match_report(m, nation):
         player = (f'<div class="player" id="pl-{mid}" data-v="{vid}" data-mt="{H.escape(scouting.match_title(m))}" data-clips=\'{H.escape(cl)}\'><div class="ph"><p>{lab}: {how_txt}</p></div></div>'
                   f'<button class="playall" type="button" data-m="{mid}">&#9654; {lab}</button><p class="now" id="now-{mid}" aria-live="polite"></p>')
     elif vid:
-        player = (f'<div class="player" id="pl-{mid}" data-v="{vid}" data-clips="[]"><div class="ph"><p>Official FIFA highlights. Goal-by-goal clips follow once each goal is checked on video.</p></div></div>'
+        player = (f'<div class="player" id="pl-{mid}" data-v="{vid}" data-clips="[]"><div class="ph"><p>Official highlights. Goal-by-goal clips follow once each goal is checked on video.</p></div></div>'
                   f'<button class="playall" type="button" data-m="{mid}">&#9654; Play the official highlights</button><p class="now" id="now-{mid}" aria-live="polite"></p>')
     else:
         player = ""
@@ -187,7 +187,7 @@ def match_report(m, nation):
             + (f'<h3>{head}</h3>{player}{tl}<ul class="goals">{"".join(goals)}</ul>' if items else player)
             + f'{f"<h3>Our analysis</h3>{dec}<div class=an>{an}</div>" if an or dec else ""}'
             f'<p class="scout"><b>For clubs</b>{H.escape(m["scout"])}</p>'
-            + (f'<p class="fine" style="margin:0">Clips play from FIFA\'s official highlights on YouTube.</p>' if m.get("video") else '<p class="fine" style="margin:0">Goal clips are added once FIFA\'s official highlights are checked on video.</p>') + '</article>')
+            + (f'<p class="fine" style="margin:0">Clips play from the official highlights; the source is listed under Sources.</p>' if m.get("video") else '<p class="fine" style="margin:0">Goal clips are added once the official highlights are checked on video.</p>') + '</article>')
 
 
 def watch_block(m, scout):
@@ -259,7 +259,7 @@ def page(n, all_nations, head, emblem, updated, scout=None):
 <main class="wrap">
 <section class="s" id="results">
   <div class="s-head"><p class="eyebrow">Match reports</p><h2>Results and goals</h2>
-  <p>Final scores, the goals with FIFA's official highlights as each one is checked, and our analysis of what the match tells clubs, agents and federations.</p></div>
+  <p>Final scores, the goals with the official highlights as each one is checked, and our analysis of what the match tells clubs, agents and federations.</p></div>
   {reports}
 </section>
 <section class="s" id="next">
@@ -284,6 +284,7 @@ def page(n, all_nations, head, emblem, updated, scout=None):
   <div class="s-head"><p class="eyebrow">Africa's ten</p><h2>The other nations</h2></div>
   <div class="others">{others}</div>
 </section>
+<section class="s" id="sources"><details class="src"><summary>Sources</summary><ol><li class="tr">FIFA official highlights (FIFA YouTube channel): goal clips and key frames, used for match analysis.</li><li class="tr">FIFA match centre and match reports: scores, scorers, line-ups, Player of the Match and match logs.</li><li class="tr">FIFA official squad lists and match schedule, Qatar 2026.</li><li class="tr">The news and federation sources behind the tournament preview are listed on the main desk page.</li></ol></details></section>
 </main>
 <footer><div class="wrap">Independent coverage by Afritech. Not affiliated with or endorsed by FIFA.<br>Produced by Afritech Sports Technology and Innovation Group Limited · Updated {updated}<br><a href="../../commission/">Commission a tournament desk</a></div></footer>
 {scouting.YT_LOADER}

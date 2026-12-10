@@ -562,7 +562,7 @@ def report_page(ctx, mid):
         cl = json.dumps([{"s": g["s"], "e": g["e"], "l": f'{g["min"]}\' {C.DISPLAY.get(g["who"], g["who"])}', "st": [STILLS + x for x in g.get("stills", [])][:3]} for g in clips])
         mt = f'{facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}'
         lab_ = f"Play all {len(clips)} goals" if len(clips) > 1 else "Play the goal"
-        player = (f'<div class="player" id="pl-{mid}" data-v="{cm["video"]}" data-mt="{E(mt)}" data-clips=\'{E(cl)}\'><div class="ph"><p>{"Each goal plays as its own clip from FIFA\'s official highlights, stops, and moves to the next." if len(clips) > 1 else "The goal plays as a clip from FIFA\'s official highlights, then stops."}</p></div></div>'
+        player = (f'<div class="player" id="pl-{mid}" data-v="{cm["video"]}" data-mt="{E(mt)}" data-clips=\'{E(cl)}\'><div class="ph"><p>{"Each goal plays as its own clip from the official highlights, stops, and moves to the next." if len(clips) > 1 else "The goal plays as a clip from the official highlights, then stops."}</p></div></div>'
                   f'<button class="playall" type="button" data-m="{mid}">&#9654; {lab_}</button><p class="now" id="now-{mid}" aria-live="polite"></p>')
     reds = "".join(f'<li><b translate="no">{r["min"]}\'</b> <span>Red card</span>: {name_html(r["who"])} · {tn(facts, r["team"])}<br><span class="how">{E(r["how"])}</span></li>' for r in cm["red"])
     ev = "".join(f"<li>{E(x)}</li>" for x in cm["evidence"])
