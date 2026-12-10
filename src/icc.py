@@ -480,7 +480,7 @@ def goal_block(facts, cm, g, i, ci=None, mid=""):
                   f'src="{FILMDIR}tele/{tb}-en.mp4" poster="{FILMDIR}tele/{tb}.jpg"></video>'
                   f'<figcaption class="cap"><span>Goal breakdown: the move drawn on the footage, with player rings, ball lines and slow motion, and a voice-over.</span> '
                   f'<span>Film by Afritech Sports.</span></figcaption></figure>')
-    elif ci is not None:
+    elif ci is not None and not fl:   # a film replaces the clip player
         extra += f'<button class="clipbtn" type="button" data-m="{mid}" data-i="{ci}">&#9654; Watch the goal</button>'
     if g.get("tags"):
         rows = "".join(f'<tr><td translate="no">{t} s</td><td>{name_html(w)}</td><td>{E(a)}</td><td translate="no">{z}</td><td>{E(an)}</td><td>{E(se)}</td></tr>'
@@ -568,7 +568,8 @@ def report_page(ctx, mid):
     ev = "".join(f"<li>{E(x)}</li>" for x in cm["evidence"])
     gsrc = "".join(f'<li><b translate="no">{g["min"]}\'</b> {name_html(g["who"])}: <span translate="no">{E(g["src"])}</span></li>' for g in cm["goals"] if g.get("src"))
     src_extra = (f'<h4>Evidence integrity</h4><ul>{ev}</ul>' + (f'<h4>Goals</h4><ul>{gsrc}</ul>' if gsrc else "")
-                 + ('<p class="cap"><span>Film footage: FIFA official broadcast, used for match analysis.</span></p>' if (FILMS.get(mid) or TELE.get(mid)) else ""))
+                 + ('<p class="cap"><span>Film footage: FIFA official broadcast, used for match analysis.</span></p>' if (FILMS.get(mid) or TELE.get(mid)) else "")
+                 + ('<p class="cap"><span>Film reconstructions: the expected threat (xT) grid by Karun Singh (2018).</span></p>' if FILMS.get(mid) else ""))
     sec.append(("facts", "Verified facts and evidence", f'{player}<ul class="goals">{goals}{reds}</ul>'))
     tl = "".join(f'<li><b translate="no">{t if t in ("HT", "FT") else t + chr(39)}</b> {E(x)}</li>' if t not in ("HT", "FT")
                  else f'<li><b>{t}</b> {E(x)}</li>' for t, x in cm["timeline"])
