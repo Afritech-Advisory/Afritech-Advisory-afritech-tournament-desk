@@ -73,7 +73,7 @@ MATCHES = {
         ("63", "AHL", "Saleh Abu Al-Shamat beats Woud from close range.", "1-0, the only goal."),
         ("68", "AHL", "Trincão shoots inches wide from Abu Al-Shamat's pass.", "A second goal missed; Auckland stayed in the tie to the end."),
     ],
-    shots_note="Shot-by-shot locations were not in the match data we could read. The list below covers every goal and every chance named by FIFA, the OFC and FotMob.",
+    shots_note="Shot-by-shot locations were not in the match data we could read. The list below covers every goal and every chance named in the match reports.",
     phases={
         "AHL": [
             ("In possession", "Roger Ibañez completed 92 of 100 passes and Eduard Spertsyan completed 5 of 7 dribbles: the ball moved and Auckland were pulled about.",
@@ -140,7 +140,7 @@ MATCHES = {
     decision=("Recruitment staff following Saudi Pro League wide players", "Add Saleh Abu Al-Shamat to the watchlist (Club: MONITOR)", "9 December 2026",
               "Goal at 63 minutes, a minute after coming on; 13 of 14 passes and 2 interceptions in 28 minutes"),
     next=[
-        "Watch Spertsyan's run and pass at 63 minutes on FIFA's highlights: the move that beats a deep block.",
+        "Watch Spertsyan's run and pass at 63 minutes in the analysis film: the move that beats a deep block.",
         "Track Abu Al-Shamat's minutes in the Saudi Pro League: impact from the bench needs a larger sample.",
         "Send us the recording of a match in your competition and we will report it to this standard.",
     ],
@@ -214,7 +214,7 @@ MATCHES = {
         ("Match", "TOL", "Helinho puts all 3 of his shots on target.", "No goal from them: Carlos Miguel made 3 saves, all after the break."),
         ("81", "PAL", "Ramón Sosa scores low from outside the area after Andreas Pereira's pass.", "2-1, the winner."),
     ],
-    shots_note="FotMob did not publish a shot map for this match. The list below covers every goal and every big chance recorded by FotMob (Opta), with the goals as FIFA reports them.",
+    shots_note="No shot map was published for this match. The list below covers every goal and every big chance in the match data, with the goals as the official match report gives them.",
     phases={
         "PAL": [
             ("In possession", "Each goal came from a single pass: Gustavo Gómez's for López's first-time finish, Andreas Pereira's for Sosa. Marlon Freitas completed 73 of 84 passes with 11 into the final third and created 3 chances.",
@@ -236,7 +236,7 @@ MATCHES = {
         ],
     },
     standouts=[
-        dict(name="Franco Romero", team="TOL", line="Player of the match (FotMob): the assist for Castro, 3 chances created, 57 of 61 passes and 9 recoveries.", mental=True),
+        dict(name="Franco Romero", team="TOL", line="Player of the match: the assist for Castro, 3 chances created, 57 of 61 passes and 9 recoveries.", mental=True),
         dict(name="Gustavo Gómez", team="PAL", line="The pass for the first goal from centre-back, and 4 interceptions."),
         dict(name="José Manuel López", team="PAL", line="The opening goal, first time, and 7 duels won in 69 minutes."),
         dict(name="Ramón Sosa", team="PAL", line="The winner from outside the area: 4 shots, 2 on target, in 88 minutes."),
@@ -273,7 +273,7 @@ MATCHES = {
              counter="The bench made the winner: Andreas Pereira came on at 1-1 and made the pass 12 minutes later.",
              ifright="Watch who Abel Ferreira brings on around the hour, not only who starts.", inversion=False),
         dict(official="The result: Toluca are out.",
-             counter="Toluca's best player was on the losing side: Franco Romero was FotMob's player of the match, and Helinho put all 3 of his shots on target.",
+             counter="Toluca's best player was on the losing side: Franco Romero was the highest-rated player on the pitch, and Helinho put all 3 of his shots on target.",
              ifright="Toluca's midfield and right side are worth following in Liga MX after Doha.", inversion=True),
     ],
     final="Palmeiras go into Saturday having won with less of the ball: 28 touches in the Toluca box and two goals from a single pass. Toluca showed the gap: 0 completed crosses and a turnover in their own build-up.",
@@ -366,7 +366,7 @@ MATCHES = {
         ("2nd half", "SUN", "Khulumani Ndamane puts Aubrey Modiba's free kick over the bar.", "A chance to lead from a set piece missed."),
         ("80", "SUN", "Santos dives to head Matuludi's cross.", "2-1, the winner."),
     ],
-    shots_note="Shot-by-shot locations were not in the match data we could read. The list below covers every goal and every chance named by FIFA, CAF and FotMob.",
+    shots_note="Shot-by-shot locations were not in the match data we could read. The list below covers every goal and every chance named in the match reports.",
     phases={
         "SUN": [
             ("In possession", "Teboho Mokoena completed 73 of 81 passes with 19 into the final third, and both goals came from wide deliveries.",
@@ -416,7 +416,7 @@ MATCHES = {
     ],
     xg_story="No xG was published. Big chances say Al-Ahli had the better openings, 4 to 1; shots on target say Sundowns tested the goalkeeper more, 6 to 3. The result followed the second measure.",
     discipline="34 fouls and 7 yellow cards, no red. Sundowns committed more fouls, 20 to 14, while holding 68% of the ball. Santos was booked a minute after his winner.",
-    var_count="1 reviewed decision: Al-Ahli penalty overturned for offside in the build-up (CAF)",
+    var_count="1 reviewed decision: Al-Ahli penalty overturned for offside in the build-up",
     counter=[
         dict(official="The headline: Santos won it.",
              counter="The system delivered the goals: Mokoena's and Matuludi's crosses, and Santos took his only 2 shots.",
@@ -433,7 +433,7 @@ MATCHES = {
               "4 big chances conceded in the first half; Toney created 2 of them"),
     next=[
         "Read our Palmeiras 2-1 Toluca result card on the desk for Sundowns' next opponent.",
-        "Watch both Santos headers on FIFA's highlights: the delivery is the pattern.",
+        "Watch both Santos headers in the analysis film: the delivery is the pattern.",
         "Book a briefing for the Sundowns pack before 12 December.",
     ],
 ),
@@ -444,7 +444,7 @@ CARDS = [
     dict(name="Ramón Sosa", team="PAL", role="Forward", facts=[
         "The 81st-minute winner against Toluca, low from outside the area after Andreas Pereira's pass.",
         "4 shots, 2 on target, in 88 minutes.",
-        "Also scored the winner in the 2026 Copa Libertadores final, 1-0 against Estudiantes (Buenos Aires Herald).",
+        "Also scored the winner in the 2026 Copa Libertadores final, 1-0 against Estudiantes.",
         "Based on 1 match; we update this as more matches come in."],
         next="Saturday v Mamelodi Sundowns: his runs behind a back four.",
         up="A goal from inside the box, or an assist, in the Challenger Cup.",
@@ -470,7 +470,7 @@ CARDS = [
         up="A start and the same forward passing over 90 minutes.",
         down="Only short spells off the bench."),
     dict(name="Franco Romero", team="TOL", role="Midfielder", facts=[
-        "FotMob's player of the match against Palmeiras.",
+        "Highest-rated player on the pitch against Palmeiras.",
         "Assist for Nicolás Castro's equaliser; 3 chances created and 57 of 61 passes completed.",
         "9 recoveries and 6 duels won.",
         "Based on 1 match; we update this as more matches come in."],
@@ -514,7 +514,7 @@ CARDS = [
     dict(name="Thabang Matuludi", team="SUN", role="Defender", facts=[
         "Assist for the winner: the cross Santos met with a diving header at 80 minutes.",
         "7 duels won and 44 of 54 passes completed in 85 minutes.",
-        "CAF reports the match as his debut."],
+        "The match was reported as his debut."],
         next="Doha: whether he starts, and his crossing when he does.",
         up="A second assist or a clean defensive game against a quick winger.",
         down="Losing his place when Sundowns need a more defensive full-back."),
@@ -686,7 +686,7 @@ TEAMS = {
     "PSG": dict(slug="psg", intro="UEFA's champions. Enter the tournament in the final on Wednesday 16 December at Ahmad Bin Ali Stadium, Al Rayyan."),
 }
 
-NEXT_PITCH = "Next review: the playing surface for each Doha venue, from FIFA's stadium information."
+NEXT_PITCH = "Next review: the playing surface for each Doha venue, from the official stadium information."
 ECOSYSTEM = {
     "SUN": [("League", "South Africa's top division; Sundowns qualified as CAF's champions."),
             ("Altitude", "Pretoria sits about 1,340 m above sea level; Jeddah and Doha are at sea level. Endurance numbers from Pretoria should not be read straight across to Doha."),

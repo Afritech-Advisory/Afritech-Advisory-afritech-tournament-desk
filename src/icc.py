@@ -479,7 +479,7 @@ def goal_block(facts, cm, g, i, ci=None, mid=""):
         extra += (f'<figure class="telebox" id="tele-{tb}"><video class="tele" data-base="{FILMDIR}tele/{tb}" controls playsinline preload="none" '
                   f'src="{FILMDIR}tele/{tb}-en.mp4" poster="{FILMDIR}tele/{tb}.jpg"></video>'
                   f'<figcaption class="cap"><span>Goal breakdown: the move drawn on the footage, with player rings, ball lines and slow motion, and a voice-over.</span> '
-                  f'<span>Footage: FIFA official broadcast, used for match analysis. Film by Afritech Sports.</span></figcaption></figure>')
+                  f'<span>Film by Afritech Sports.</span></figcaption></figure>')
     elif ci is not None:
         extra += f'<button class="clipbtn" type="button" data-m="{mid}" data-i="{ci}">&#9654; Watch the goal</button>'
     if g.get("tags"):
@@ -491,7 +491,7 @@ def goal_block(facts, cm, g, i, ci=None, mid=""):
     # Key-moment pitch control is kept off the public pages (Andrew, 9 Dec 2026): estimated positions from one
     # broadcast angle did not tell the reader anything the goal breakdown film does not show better.
     return (f'<li><b translate="no">{g["min"]}\'</b> {lab} · {tn(facts, g["team"])}<br><span class="how">{E(g["how"])}</span>'
-            f'<br><span class="cap"><span>Sources:</span> {E(g["src"])}.</span>{extra}</li>')
+            f'{extra}</li>')
 
 
 PLAY_JS = """<script>
@@ -536,7 +536,7 @@ def film_html(facts, mid, h, a, sc):
     return (f'<figure class="filmbox" id="film"><video class="film" id="film-{mid}" data-base="{base}" controls playsinline preload="none" '
             f'src="{base}-en.mp4" poster="{base}-en.jpg"></video>'
             f'<figcaption class="cap"><span>Analysis film: the goals and key moments, at real speed and in slow motion, with a tactical reconstruction.</span> '
-            f'<span>Footage: FIFA official broadcast, used for match analysis. Film by Afritech Sports.</span></figcaption></figure>')
+            f'<span>Film by Afritech Sports.</span></figcaption></figure>')
 
 
 def report_page(ctx, mid):
@@ -566,7 +566,10 @@ def report_page(ctx, mid):
                   f'<button class="playall" type="button" data-m="{mid}">&#9654; {lab_}</button><p class="now" id="now-{mid}" aria-live="polite"></p>')
     reds = "".join(f'<li><b translate="no">{r["min"]}\'</b> <span>Red card</span>: {name_html(r["who"])} · {tn(facts, r["team"])}<br><span class="how">{E(r["how"])}</span></li>' for r in cm["red"])
     ev = "".join(f"<li>{E(x)}</li>" for x in cm["evidence"])
-    sec.append(("facts", "Verified facts and evidence", f'{player}<ul class="goals">{goals}{reds}</ul><h4>Evidence integrity</h4><ul>{ev}</ul>'))
+    gsrc = "".join(f'<li><b translate="no">{g["min"]}\'</b> {name_html(g["who"])}: <span translate="no">{E(g["src"])}</span></li>' for g in cm["goals"] if g.get("src"))
+    src_extra = (f'<h4>Evidence integrity</h4><ul>{ev}</ul>' + (f'<h4>Goals</h4><ul>{gsrc}</ul>' if gsrc else "")
+                 + ('<p class="cap"><span>Film footage: FIFA official broadcast, used for match analysis.</span></p>' if (FILMS.get(mid) or TELE.get(mid)) else ""))
+    sec.append(("facts", "Verified facts and evidence", f'{player}<ul class="goals">{goals}{reds}</ul>'))
     tl = "".join(f'<li><b translate="no">{t if t in ("HT", "FT") else t + chr(39)}</b> {E(x)}</li>' if t not in ("HT", "FT")
                  else f'<li><b>{t}</b> {E(x)}</li>' for t, x in cm["timeline"])
     sec.append(("timeline", "Timeline and game state", f'<ol class="tl">{tl}</ol>'))
@@ -579,7 +582,7 @@ def report_page(ctx, mid):
             hs, as_ = f"{hv}{u}", f"{av}{u}"
         rows += f'<tr><th>{E(lab)}</th><td translate="no">{hs}</td><td translate="no">{as_}</td><td>{E(cm["meaning"][k])}</td></tr>'
     sec.append(("numbers", "The numbers", f'<div class="tw"><table class="nt"><thead><tr><th>Metric</th><th>{tn(facts, h)}</th><th>{tn(facts, a)}</th><th>What it meant</th></tr></thead><tbody>{rows}</tbody></table></div>'
-               f'<p class="cap"><span>Source:</span> <span translate="no">FotMob (Opta)</span>. <span>Expected goals (xG) not published for this match, so left out.</span></p>'))
+               f'<p class="cap"><span>Expected goals (xG) not published for this match, so left out.</span></p>'))
     split = lambda i: f'<b translate="no">{all_[i]["shots"]}</b> <span>shots</span>: <b translate="no">{all_[i]["in_box"]}</b> <span>inside the box</span>, <b translate="no">{all_[i]["out_box"]}</b> <span>outside</span>; <b translate="no">{all_[i]["on_target"]}</b> <span>on target</span>, <b translate="no">{all_[i]["off_target"]}</b> <span>off target</span>, <b translate="no">{all_[i]["blocked"]}</b> <span>blocked</span>.'
     ch = "".join(f'<tr><td translate="no">{t}{"" if not t[0].isdigit() or t.endswith("half") else chr(39)}</td><td>{tn(facts, c)}</td><td>{E(x)}</td><td>{E(y)}</td></tr>'
                  if t[0].isdigit() and not t.endswith("half") else
@@ -604,7 +607,7 @@ def report_page(ctx, mid):
                    f'<td>{chips(p) if r else "<span>Too few minutes to rate</span>"}</td></tr>')
         rt += "</tbody></table></div>"
     sec.append(("ratings", "Ratings: both teams, every player",
-                f'<p class="cap">Rating: FotMob (Opta) match rating, 1 to 10. Evidence: the numbers behind it.</p>{rt}'))
+                f'<p class="cap">Rating: match rating, 1 to 10. Evidence: the numbers behind it.</p>{rt}'))
     so = ""
     for s in cm["standouts"]:
         so += f'<div class="so"><h4>{name_html(s["name"])} · {tn(facts, s["team"])}</h4><p>{E(s["line"])}</p>'
@@ -640,16 +643,16 @@ def report_page(ctx, mid):
     toc = "".join(f'<a href="#{i}">{E(t)}</a>' for i, t, _ in sec)
     body = cover + f'<nav class="toc" aria-label="Report sections">{toc}</nav>' + "".join(
         f'<section id="{i}"><h2><small>{n + 2:02d}</small>{E(t)}</h2>{b}</section>' for n, (i, t, b) in enumerate(sec))
-    body += contact_html() + sources_html(facts)
+    body += contact_html() + sources_html(facts, src_extra)
     title = f'{facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}: match report | Afritech Sports'
     desc = f'Full match report: {facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}, FIFA Intercontinental Cup 2026.'
     js = FILM_JS if FILMS.get(mid) else ((scouting.YT_LOADER + PLAY_JS) if clips else "")
     return shell(ctx, f"{mid}/", title, desc, f'<main class="wrap">{body}</main>{js}', 1)
 
 
-def sources_html(facts):
+def sources_html(facts, extra=""):
     srcs = "".join(f'<li><a href="{E(s["url"])}">{E(s["name"])}</a></li>' for s in facts["sources"])
-    return (f'<section id="sources"><h2>Sources</h2><p class="cap">Times are given in UTC with the local time beside them. '
+    return (f'<section id="sources"><h2>Sources</h2>{extra}<p class="cap">Times are given in UTC with the local time beside them. '
             f'The play-off was played on 26 August in Jeddah, which was already 27 August in New Zealand.</p><ul class="srcs" translate="no">{srcs}</ul></section>')
 
 
@@ -671,7 +674,7 @@ def card(facts, M, c, prefix=""):
     if rated:
         read = (f'<div class="intel"><p class="ih">Tournament read</p><p class="iread"><span>Average match rating</span> '
                 f'<b translate="no">{sum(rated) / len(rated):.1f}</b> <span>over</span> <b translate="no">{len(rated)}</b> '
-                f'<span>{"rated match" if len(rated) == 1 else "rated matches"} (FotMob, Opta)</span></p></div>')
+                f'<span>{"rated match" if len(rated) == 1 else "rated matches"}</span></p></div>')
     links = "".join(f'<li><a class="clipbtn" href="{prefix}{mid}/#ratings">{tn(facts, M[mid]["home"])} <span translate="no">{"-".join(map(str, score(M, mid)))}</span> {tn(facts, M[mid]["away"])} ›</a></li>' for mid, _ in perf)
     seen = "".join(f"<li>{E(f)}</li>" for f in c["facts"])
     region = c["team"].lower()
@@ -680,7 +683,7 @@ def card(facts, M, c, prefix=""):
             f'<p><b>Next:</b> {E(c["next"])}</p><div class="nums">{nums}</div>{read}<ul class="gl">{links}</ul>'
             f'<h4>What we have seen</h4><ul class="seen">{seen}</ul>'
             f'<div class="ladder2"><div class="u"><b>Moves him up</b>{E(c["up"])}</div><div class="d"><b>Moves him down</b>{E(c["down"])}</div></div>'
-            f'<p class="fine">Built from FotMob (Opta) match data and the FIFA, CAF and OFC match reports. His full four-area and position profile follows after the Doha games.</p></article>')
+            f'<p class="fine">Built from match data and match reports; the sources are listed on each match report. His full four-area and position profile follows after the Doha games.</p></article>')
 
 
 # ---------- radar page ----------
