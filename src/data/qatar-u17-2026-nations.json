@@ -1351,13 +1351,14 @@
     {
      "id": "esp-sen",
      "date": "Thursday 10 December",
-     "time": "16:30",
+     "time": "16:00",
      "home": "Spain",
      "away": "Senegal",
-     "venue": "Aspire Zone",
+     "venue": "Aspire Zone, Pitch 7",
      "stage": "Semi-final",
      "score": "0-0",
      "pens": "4-2",
+     "video": "https://www.youtube.com/watch?v=4Q4eWpzt8Vo",
      "goals": [],
      "story": "Senegal held Spain to 0-0 for 90 minutes and played the last 18 with ten men after Ibrahima Dione was sent off after 72 minutes, following a VAR review. Assane Sarr came on in goal for Baba Camara in added time and at once kept out Roberto Tomás from close range. Spain scored all four of their penalties; Cheikh Thior and El Hadji Sow scored for Senegal, Guille Ponce saved from Emile Sadio and Jérome Albis hit the crossbar. Senegal play France for third place on Sunday 13 December.",
      "keyNumbers": [
@@ -1402,10 +1403,10 @@
     {
      "id": "sen-fra",
      "date": "Sunday 13 December",
-     "time": "",
+     "time": "15:30",
      "home": "Senegal",
      "away": "France",
-     "venue": "Venue to be confirmed",
+     "venue": "Aspire Zone, Pitch 2",
      "stage": "Third-place match",
      "watch": {
       "cues": [
