@@ -100,7 +100,8 @@ def still_in(nations, flag):
     for n in nations:
         played = [m for m in n.get("matches", []) if m.get("score")]
         last = played[-1] if played else None
-        alive = bool(last and last.get("stage") and _won(last, n["name"]))
+        # Still in while a match is left to play (a semi-final loser plays for third place), or after a knockout win.
+        alive = any(not m.get("score") for m in n.get("matches", [])) or bool(last and last.get("stage") and _won(last, n["name"]))
         rows.append((alive, n))
     rows.sort(key=lambda r: not r[0])
     total, live = len(rows), sum(1 for a, _ in rows if a)
