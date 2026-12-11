@@ -7,14 +7,22 @@ effort only on what needs eyes (timing goals, checking key frames).
 What it checks, with no AI involved:
   1. Gaps: every finished African match without a FIFA video link, goal
      timings (s, t, e), key frames, or key moments for a goalless match.
-  2. Data errors: timings out of order, clips running into the next goal,
+  2. Fixture record (added 11 Dec 2026 after an outside QA found a wrong
+     semifinal kickoff, a bronze fixture left "to be confirmed" and a
+     finished match with no highlights link): ERROR for a finished match
+     with no FIFA video link two days after it was played, and for a
+     fixture within three days with no kick-off time or no pitch/stadium;
+     warning for a finished match with no pitch/stadium on record.
+     Kick-off, pitch and score are still checked against FIFA's match
+     report by the run that writes them (CLAUDE.md, "Fixture record").
+  3. Data errors: timings out of order, clips running into the next goal,
      clips too short or too long, goal count not matching the score,
      key frame files listed but missing, broken video links.
-  3. The Afritech_Video folder (with --video-dir): which highlight files are
+  4. The Afritech_Video folder (with --video-dir): which highlight files are
      there, which gap each one fills, and which matches still need a
      download. Only video files in the top of the folder are read; working
      folders such as _desk_work and older QA packs are skipped.
-  4. Score changes (with --scoreboard, needs ffmpeg and tesseract): reads
+  5. Score changes (with --scoreboard, needs ffmpeg and tesseract): reads
      the broadcast score bar once a second and lists the times the score
      changes, so Claude only looks at a short window around each goal.
      Tested 5 Dec 2026 on 14 clipped matches: 48 of 49 goals placed; the finish
@@ -98,12 +106,57 @@ def total_goals(score: str) -> int | None:
     return int(m.group(1)) + int(m.group(2)) if m else None
 
 
+TODAY = None  # set by --today for tests; otherwise the clock (New York date is close enough)
+KICKOFF = re.compile(r"^\d{1,2}:\d{2}$")
+PLACE = re.compile(r"Pitch \d+|Stadium", re.I)
+
+
+def match_date(date: str, today: datetime) -> datetime | None:
+    m = re.search(r"(\d{1,2})\s+(November|December)", date or "")
+    if not m:
+        return None
+    return datetime(today.year, 11 if m.group(2) == "November" else 12, int(m.group(1)))
+
+
+def check_fixture(m: dict, today: datetime) -> tuple[list[str], list[str]]:
+    """Fixture record: kick-off, place and, once played, the highlights link."""
+    errs, warns = [], []
+    mid = m.get("id", "?")
+    when = match_date(m.get("date", ""), today)
+    days_to = (when.date() - today.date()).days if when else None
+    time_ok = bool(KICKOFF.match(m.get("time", "") or ""))
+    place_ok = bool(PLACE.search(m.get("venue", "") or "")) and "confirm" not in (m.get("venue", "") or "").lower()
+    if m.get("score"):
+        if not m.get("video") and days_to is not None and days_to <= -2:
+            errs.append(f"{mid}: finished {-days_to} days ago and still has no FIFA highlights link "
+                        "(find FIFA's official highlights, confirm with oEmbed, add \"video\")")
+        if not time_ok:
+            errs.append(f"{mid}: finished match has no kick-off time on record (use FIFA's match report)")
+        if not place_ok:
+            warns.append(f"{mid}: finished match has no pitch or stadium on record "
+                         f"(venue \"{m.get('venue', '')}\"; take it from FIFA's match report)")
+    elif days_to is not None and 0 <= days_to <= 3:
+        if not time_ok:
+            errs.append(f"{mid}: plays in {days_to} day(s) and has no kick-off time (take it from FIFA's match schedule)")
+        if not place_ok:
+            errs.append(f"{mid}: plays in {days_to} day(s) and the venue says \"{m.get('venue', '')}\" "
+                        "(take the pitch or stadium from FIFA's match schedule)")
+    return errs, warns
+
+
 def check_matches(data: dict) -> tuple[list[dict], list[str], list[str]]:
     """Return (per-match status, errors, warnings)."""
     rows, errors, warns = [], [], []
+    today = TODAY or datetime.now()
+    seen_fixture = set()
     for nation in data["nations"]:
         for order, m in enumerate(nation.get("matches", [])):
             mid, score = m.get("id", "?"), m.get("score")
+            if mid not in seen_fixture:  # an all-African match is listed twice; check it once
+                seen_fixture.add(mid)
+                errors_f, warns_f = check_fixture(m, today)
+                errors += errors_f
+                warns += warns_f
             if not score:
                 continue  # not played yet
             goals = m.get("goals") or []
@@ -249,7 +302,11 @@ def main() -> int:
                     help="score digits box on a 640x360 frame, WxH+X+Y (default %(default)s)")
     ap.add_argument("--max-matches", type=int, default=6, help="hard limit on matches per run")
     ap.add_argument("--out", type=Path, help="write the full report as JSON here")
+    ap.add_argument("--today", help="pretend today is YYYY-MM-DD (tests only)")
     a = ap.parse_args()
+    global TODAY
+    if a.today:
+        TODAY = datetime.strptime(a.today, "%Y-%m-%d")
 
     data = json.loads(NATIONS.read_text(encoding="utf-8"))
     rows, errors, warns = check_matches(data)
