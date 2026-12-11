@@ -1,5 +1,5 @@
 {
- "updated": "7 December 2026",
+ "updated": "10 December 2026",
  "highlightsNote": "Every goal plays as its own clip from the official highlights.",
  "nations": [
   {
@@ -1356,13 +1356,64 @@
      "away": "Senegal",
      "venue": "Aspire Zone",
      "stage": "Semi-final",
+     "score": "0-0",
+     "pens": "4-2",
+     "goals": [],
+     "story": "Senegal held Spain to 0-0 for 90 minutes and played the last 18 with ten men after Ibrahima Dione was sent off after 72 minutes, following a VAR review. Assane Sarr came on in goal for Baba Camara in added time and at once kept out Roberto Tomás from close range. Spain scored all four of their penalties; Cheikh Thior and El Hadji Sow scored for Senegal, Guille Ponce saved from Emile Sadio and Jérome Albis hit the crossbar. Senegal play France for third place on Sunday 13 December.",
+     "keyNumbers": [
+      [
+       "0",
+       "goals conceded by Senegal in 90 minutes against Spain"
+      ],
+      [
+       "18",
+       "minutes with ten men after the red card"
+      ],
+      [
+       "7",
+       "matches unbeaten in normal time for Senegal"
+      ]
+     ],
+     "analysis": [
+      {
+       "h": "Spain kept out for 90 minutes",
+       "p": "Spain pressed for most of the match, but Senegal's defence held for the full 90 minutes and the semi-final stayed goalless."
+      },
+      {
+       "h": "Ten men again",
+       "p": "Ibrahima Dione was sent off after 72 minutes following a VAR review: for the second knockout match in a row, Senegal finished a man short."
+      },
+      {
+       "h": "The goalkeeper change",
+       "p": "Assane Sarr, who saved the decisive penalty against Mali, came on in added time and kept out Roberto Tomás from close range straight away."
+      },
+      {
+       "h": "What it means",
+       "p": "Spain won the shoot-out 4-2 and meet Italy in the final. Senegal, beaten only on penalties, play France for third place on Sunday 13 December."
+      }
+     ],
+     "scout": "Follow Assane Sarr and Sega Mbodji in the third-place match against France on 13 December: Sarr's goalkeeping and Senegal's defence held Spain to 0-0 with ten men.",
+     "decisions": {
+      "scouts": "Assane Sarr came on for the final minutes and made a close-range save at once; Senegal's back line kept a clean sheet against Spain over 90 minutes.",
+      "coaches": "Senegal defended deep and stayed compact with ten men for the last 18 minutes, then changed goalkeeper for the shoot-out.",
+      "directors": "Senegal's best U-17 World Cup run: a first semi-final, unbeaten in normal time across seven matches, with a medal still to play for."
+     }
+    },
+    {
+     "id": "sen-fra",
+     "date": "Sunday 13 December",
+     "time": "",
+     "home": "Senegal",
+     "away": "France",
+     "venue": "Venue to be confirmed",
+     "stage": "Third-place match",
      "watch": {
       "cues": [
-       "Ten men, then a comeback: Senegal played almost 80 minutes with ten men against Mali, came back from 2-0 down and scored all six of their penalties in the shoot-out.",
-       "Spain have been taken to penalties too: 2-2 with Argentina in the quarter-final and a 4-3 shoot-out win, after 4-1 against Uzbekistan and 1-0 against the Republic of Ireland."
+       "Senegal held Spain to 0-0 for 90 minutes in the semi-final and finished with ten men, then lost the shoot-out 4-2.",
+       "France reached the semi-finals with three 1-0 wins in the knockout rounds, then lost 3-0 to Italy."
       ],
-      "pid": "sega-mbodji",
-      "why": "Seven goals in Qatar, including both against Mali: one a minute after the restart and the added-time equaliser from the penalty spot."
+      "pid": "assane-sarr",
+      "why": "Came on for the shoot-out against Mali and saved the decisive penalty, then kept out Roberto Tomás from close range against Spain."
      }
     }
    ]

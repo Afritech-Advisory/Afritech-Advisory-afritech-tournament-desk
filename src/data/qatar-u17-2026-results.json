@@ -1431,7 +1431,8 @@
     {
      "min": "73'",
      "team": "Italy",
-     "who": "Jacopo Landi"
+     "who": "Jacopo Landi",
+     "pid": "jacopo-landi"
     }
    ]
   },
@@ -1790,6 +1791,34 @@
      "team": "France",
      "who": "Noah Loufoundou",
      "pid": "noah-loufoundou"
+    }
+   ]
+  },
+  {
+   "id": "fra-ita",
+   "date": "10 Dec",
+   "stage": "Semi-final",
+   "home": "France",
+   "away": "Italy",
+   "score": "0-3",
+   "goals": [
+    {
+     "min": "24'",
+     "team": "Italy",
+     "who": "Federico Croci",
+     "pid": "federico-croci"
+    },
+    {
+     "min": "61'",
+     "team": "Italy",
+     "who": "Jacopo Landi",
+     "pid": "jacopo-landi"
+    },
+    {
+     "min": "80'",
+     "team": "Italy",
+     "who": "Jacopo Landi",
+     "pid": "jacopo-landi"
     }
    ]
   }

@@ -217,7 +217,8 @@ def page(n, all_nations, head, emblem, updated, scout=None):
     reports = "".join(match_report(m, name) for m in played) or \
         '<p class="fine">No match played yet. The report goes up here after the final whistle, with every goal and our read.</p>'
     nxt = "".join(f'<div class="fxd"><b>{team(m["home"], name)} v {team(m["away"], name)}</b>'
-                  f'<span class="num">{m["time"]} Doha</span><span>{m["date"]} · {H.escape(m["venue"])}</span></div>'
+                  + (f'<span class="num">{m["time"]} Doha</span>' if m.get("time") else '<span class="num">Kick-off time to be confirmed</span>')
+                  + f'<span>{m["date"]} · {H.escape(m["venue"])}</span></div>'
                   + watch_block(m, scout) for m in upcoming)
     # Campaign close card for a nation that is out (9 Dec 2026): written from the desk's own match reports.
     close = (f'<div class="w2w" id="close"><h3>Campaign close</h3><p>{H.escape(n["close"])}</p></div>') if n.get("close") and not upcoming else ""
