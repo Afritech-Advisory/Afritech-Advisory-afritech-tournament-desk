@@ -84,3 +84,17 @@ print("translations complete:", ", ".join(report))
 import subprocess as _sp
 if _sp.run([sys.executable, str(root / "tools/source_names_check.py"), str(root)]).returncode:
     sys.exit("Build stopped: a third-party name appears outside a Sources section.")
+# Script-string check (10 Dec 2026): a translated message that sits inside a quoted script string must not carry a
+# straight apostrophe ("n'est"), or the page's script stops and the clip player breaks. Use the curly ’ instead.
+import json as _json
+def _js_strings(d):
+    for k, v in d.items():
+        if isinstance(v, dict):
+            yield from _js_strings(v)
+        elif len(k) > 1 and k[0] == k[-1] == "'":
+            yield v
+_bad = [(l, v[:70]) for l in ("fr", "sw", "pt") for v in _js_strings(_json.loads((root / f"src/i18n/{l}.json").read_text()))
+        if "'" in v[1:-1]]
+if _bad:
+    sys.exit("Build stopped: straight apostrophe inside a script string: " + "; ".join(f"{l}: {v}" for l, v in _bad))
+print("script-string check passed")
