@@ -235,4 +235,12 @@ E = [
 ("Wed 9 Dec 2026", "Mer. 9 déc. 2026", "Jumatano 9 Des 2026", "Qua., 9 de dez. de 2026"),
 ("Sat 12 Dec 2026", "Sam. 12 déc. 2026", "Jumamosi 12 Des 2026", "Sáb., 12 de dez. de 2026"),
 ("Wed 16 Dec 2026", "Mer. 16 déc. 2026", "Jumatano 16 Des 2026", "Qua., 16 de dez. de 2026"),
+("The whole match for coaches: each moment plays first, then the analysis board, measured from the video, with a coaching point.",
+ "Tout le match pour les coachs : chaque action d'abord en vidéo, puis le tableau d'analyse mesuré sur la vidéo, avec un point de coaching.",
+ "Mechi nzima kwa makocha: kila tukio kwanza kwenye video, kisha ubao wa uchambuzi uliopimwa kutoka video, pamoja na somo kwa kocha.",
+ "O jogo inteiro para treinadores: cada lance primeiro no vídeo, depois o quadro de análise medido no vídeo, com um ponto de treino."),
+("Coach film: shot zones and match statistics from the FotMob match log and statistics, read 10 Dec 2026; positions measured from the official broadcast by Afritech Sports.",
+ "Film pour les coachs : zones de tir et statistiques du match tirées du journal de match et des statistiques FotMob, consultés le 10 déc. 2026 ; positions mesurées sur la diffusion officielle par Afritech Sports.",
+ "Filamu ya makocha: maeneo ya mashuti na takwimu za mechi kutoka kumbukumbu ya mechi na takwimu za FotMob, zilizosomwa 10 Des 2026; nafasi za wachezaji zimepimwa kutoka matangazo rasmi na Afritech Sports.",
+ "Filme para treinadores: zonas de finalização e estatísticas da partida do registro de jogo e das estatísticas do FotMob, consultados em 10 de dez. de 2026; posições medidas na transmissão oficial pela Afritech Sports."),
 ]

@@ -473,7 +473,9 @@ def goal_block(facts, cm, g, i, ci=None, mid=""):
     extra = ""
     fl = FILMS.get(mid)
     if fl and i < len(fl["goals"]):
-        extra += f'<button class="clipbtn" type="button" data-film="{mid}" data-t="{fl["goals"][i]}">&#9654; Watch the goal</button>'
+        # per-language goal starts (goals_by_lang), falling back to goals; FILM_JS picks data-t-<lang> on each language page
+        bl = "".join(f' data-t-{lg}="{ts[i]}"' for lg, ts in fl.get("goals_by_lang", {}).items() if i < len(ts))
+        extra += f'<button class="clipbtn" type="button" data-film="{mid}" data-t="{fl["goals"][i]}"{bl}>&#9654; Watch the goal</button>'
     tb = TELE.get(mid, {}).get(str(i))
     if tb:
         extra += (f'<figure class="telebox" id="tele-{tb}"><video class="tele" data-base="{FILMDIR}tele/{tb}" controls playsinline preload="none" '
@@ -522,7 +524,7 @@ document.querySelectorAll('video.tele').forEach(function(v){var b=v.getAttribute
  var t=document.createElement('track');t.kind='subtitles';t.srclang=lang;t.label={en:'English',fr:'Français',sw:'Kiswahili',pt:'Português'}[lang];t.src=b+'-'+lang+'.vtt';v.appendChild(t)});
 document.querySelectorAll('button.clipbtn[data-film]').forEach(function(b){b.addEventListener('click',function(){
  var v=document.getElementById('film-'+b.getAttribute('data-film'));v.scrollIntoView({behavior:'smooth',block:'center'});
- v.currentTime=+b.getAttribute('data-t');v.play()})});
+ v.currentTime=+(b.getAttribute('data-t-'+lang)||b.getAttribute('data-t'));v.play()})});
 })();
 </script>"""
 
@@ -533,7 +535,8 @@ def film_link(mid, pre):
 
 def film_html(facts, mid, h, a, sc):
     fl = FILMS[mid]; base = FILMDIR + mid
-    return (f'<figure class="filmbox" id="film"><video class="film" id="film-{mid}" data-base="{base}" controls playsinline preload="none" '
+    intro = f'<p class="filmintro"><span>{E(fl["intro"])}</span></p>' if fl.get("intro") else ""
+    return (intro + f'<figure class="filmbox" id="film"><video class="film" id="film-{mid}" data-base="{base}" controls playsinline preload="none" '
             f'src="{base}-en.mp4" poster="{base}-en.jpg"></video>'
             f'<figcaption class="cap"><span>Analysis film: the goals and key moments, at real speed and in slow motion, with a tactical reconstruction.</span> '
             f'<span>Film by Afritech Sports.</span></figcaption></figure>')
@@ -569,6 +572,7 @@ def report_page(ctx, mid):
     gsrc = "".join(f'<li><b translate="no">{g["min"]}\'</b> {name_html(g["who"])}: <span translate="no">{E(g["src"])}</span></li>' for g in cm["goals"] if g.get("src"))
     src_extra = (f'<h4>Evidence integrity</h4><ul>{ev}</ul>' + (f'<h4>Goals</h4><ul>{gsrc}</ul>' if gsrc else "")
                  + ('<p class="cap"><span>Film footage: FIFA official broadcast, used for match analysis.</span></p>' if (FILMS.get(mid) or TELE.get(mid)) else "")
+                 + (f'<p class="cap tr"><span>{E(FILMS[mid]["src"])}</span></p>' if FILMS.get(mid, {}).get("src") else "")
                  + ('<p class="cap"><span>Film reconstructions: the expected threat (xT) grid by Karun Singh (2018).</span></p>' if FILMS.get(mid) else ""))
     sec.append(("facts", "Verified facts and evidence", f'{player}<ul class="goals">{goals}{reds}</ul>'))
     tl = "".join(f'<li><b translate="no">{t if t in ("HT", "FT") else t + chr(39)}</b> {E(x)}</li>' if t not in ("HT", "FT")
