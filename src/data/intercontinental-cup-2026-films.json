@@ -1,5 +1,5 @@
 {
- "note": "Afritech analysis films (9 Dec 2026). goals: seconds into the film where each goal's footage starts, in the order of the match report's goals. Footage: FIFA official broadcast, used for match analysis. tele: per-goal telestration films (goal index in the match report -> file base in films/tele/), one per language (-en/-fr/-sw/-pt), captions as .vtt. goals_by_lang / dur_by_lang: per-language goal starts and film lengths where the four language films differ in timing (icc.py uses goals_by_lang for each language page, falling back to goals). intro / src: a line shown above the film and a line added to Sources.",
+ "note": "Afritech analysis films (9 Dec 2026). goals: seconds into the film where each goal's footage starts, in the order of the match report's goals. Footage: FIFA official broadcast, used for match analysis. tele: per-goal telestration films (goal index in the match report -> file base in films/tele/), one per language (-en/-fr/-sw/-pt), captions as .vtt. goals_by_lang / dur_by_lang: per-language goal starts and film lengths where the four language films differ in timing (icc.py uses goals_by_lang for each language page, falling back to goals). intro / src: a line shown above the film and a line added to Sources. v: film version, added to the film and poster links (?v=) so browsers fetch a replaced film instead of a cached copy.",
  "films": {
   "ahl-auk": {
    "goals": [
@@ -51,7 +51,8 @@
     "sw": 386.24
    },
    "intro": "The whole match for coaches: each moment plays first, then the analysis board, measured from the video, with a coaching point.",
-   "src": "Coach film: shot zones and match statistics from the FotMob match log and statistics, read 10 Dec 2026; positions measured from the official broadcast by Afritech Sports."
+   "src": "Coach film: shot zones and match statistics from the FotMob match log and statistics, read 10 Dec 2026; positions measured from the official broadcast by Afritech Sports.",
+   "v": "4"
   }
  },
  "tele": {
