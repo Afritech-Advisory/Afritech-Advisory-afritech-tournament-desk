@@ -180,6 +180,8 @@ def build(root, pages):
             t = add_switch(t, rel, code)
             if code == "sw":
                 t = sw_label_first(t)
+            # Analysis films: each language page names its own film and poster in the HTML (the page script also sets them).
+            t = re.sub(r'<video class="film"[^>]*>', lambda m: re.sub(r'-en\.(mp4|jpg)', rf'-{code}.\1', m.group(0)), t)
             p = root / code / out
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(t)

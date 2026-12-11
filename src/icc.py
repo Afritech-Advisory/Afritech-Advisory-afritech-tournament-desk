@@ -519,7 +519,7 @@ FILM_JS = """<script>
 (function(){
 var lang=(document.documentElement.lang||'en').slice(0,2);if(['en','fr','sw','pt'].indexOf(lang)<0)lang='en';
 document.querySelectorAll('video.film').forEach(function(v){var b=v.getAttribute('data-base');
- v.poster=b+'-'+lang+'.jpg';v.src=b+'-'+lang+'.mp4'});
+ var q=v.getAttribute('data-q')||'';v.poster=b+'-'+lang+'.jpg'+q;v.src=b+'-'+lang+'.mp4'+q});
 document.querySelectorAll('video.tele').forEach(function(v){var b=v.getAttribute('data-base');v.src=b+'-'+lang+'.mp4';
  var t=document.createElement('track');t.kind='subtitles';t.srclang=lang;t.label={en:'English',fr:'Français',sw:'Kiswahili',pt:'Português'}[lang];t.src=b+'-'+lang+'.vtt';v.appendChild(t)});
 document.querySelectorAll('button.clipbtn[data-film]').forEach(function(b){b.addEventListener('click',function(){
@@ -535,9 +535,10 @@ def film_link(mid, pre):
 
 def film_html(facts, mid, h, a, sc):
     fl = FILMS[mid]; base = FILMDIR + mid
+    q = f'?v={fl["v"]}' if fl.get("v") else ""
     intro = f'<p class="filmintro"><span>{E(fl["intro"])}</span></p>' if fl.get("intro") else ""
-    return (intro + f'<figure class="filmbox" id="film"><video class="film" id="film-{mid}" data-base="{base}" controls playsinline preload="none" '
-            f'src="{base}-en.mp4" poster="{base}-en.jpg"></video>'
+    return (intro + f'<figure class="filmbox" id="film"><video class="film" id="film-{mid}" data-base="{base}" data-q="{q}" controls playsinline preload="none" '
+            f'src="{base}-en.mp4{q}" poster="{base}-en.jpg{q}"></video>'
             f'<figcaption class="cap"><span>Analysis film: the goals and key moments, at real speed and in slow motion, with a tactical reconstruction.</span> '
             f'<span>Film by Afritech Sports.</span></figcaption></figure>')
 
