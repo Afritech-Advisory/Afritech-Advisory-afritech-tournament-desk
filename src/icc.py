@@ -703,14 +703,14 @@ def radars_page(ctx):
         how = ("Named group of 10 or more: each slice is scaled from the group's 5th percentile (0) to its 95th percentile (100)."
                if named else "Group under 10: each slice is a 0-10 grade by rank within the group.")
         figs = "".join(f'<figure class="rad"><figcaption><b>{name_html(p["name"])}</b><span class="cap">{tn(facts, p["team"])} · '
-                       f'<a href="{mid}/#ratings">{tn(facts, M[mid]["home"])} <span translate="no">{"-".join(map(str, score(M, mid)))}</span> {tn(facts, M[mid]["away"])}</a> · '
+                       f'<a href="../{mid}/#ratings">{tn(facts, M[mid]["home"])} <span translate="no">{"-".join(map(str, score(M, mid)))}</span> {tn(facts, M[mid]["away"])}</a> · '
                        f'<span translate="no">{p["stats"]["minutes"]}\'</span></span></figcaption>{pizza_svg(s, axes, 100 if named else 10)}</figure>'
                        for mid, p, s in sc)
         out.append(f'<section id="{g.lower()}"><h2><small>Pool: <span translate="no">{len(rows)}</span></small>{E(GROUP_NAME[g])}</h2>'
                    f'<p class="cap">{E(how)} Pool: every performance of 45 minutes or more in the tournament so far. Values are per 90 minutes, except pass accuracy. The raw value is printed first, then the score.</p>'
                    f'<div class="rads">{figs}</div></section>')
     rows = team_rows(M)
-    coach = "".join(f'<div>{coach_radar(facts, M, mid)}<p class="cap"><a href="{mid}/#coaches">Coach decisions in the match report ›</a></p></div>' for mid in M)
+    coach = "".join(f'<div>{coach_radar(facts, M, mid)}<p class="cap"><a href="../{mid}/#coaches">Coach decisions in the match report ›</a></p></div>' for mid in M)
     body = (f'<section class="cover"><p class="eyebrow">FIFA Intercontinental Cup 2026</p><h1>Radars</h1>'
             f'<p>Position-group radars for every player with 45 minutes or more, ranked against the whole tournament pool, and a team-style radar for each coach. They grow after each Doha game.</p></section>'
             + "".join(out) + f'<section id="coaches"><h2><small>Pool: <span translate="no">{len(rows)}</span></small>Coaches: team-style radars</h2><div class="rads">{coach}</div></section>'
