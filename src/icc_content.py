@@ -319,7 +319,7 @@ MATCHES = {
     ],
     red=[],
     verdict="Sundowns won through delivery, not volume: two crosses, two headers, and a second half in which Al-Ahli did not take one shot inside the box.",
-    matters="Sundowns carry Africa to Doha. They meet Palmeiras, 2-1 winners over Toluca, on Saturday 12 December for a place in the final against Paris Saint-Germain.",
+    matters="Sundowns carried Africa to Doha, beat Palmeiras 5-4 on penalties on Saturday 12 December and play Paris Saint-Germain in the final on Wednesday 16 December.",
     evidence=[
         "Final score 2-1 confirmed by FIFA, CAF and FotMob (Opta).",
         "17 minutes: Nuno Santos, header, assisted by Teboho Mokoena's in-swinging cross (FIFA, CAF, FotMob).",
@@ -435,9 +435,9 @@ MATCHES = {
     decision=("Mamelodi Sundowns analysis staff", "Plan for low crosses from runs down the left, the route to Al-Ahli's equaliser", "Before Saturday 12 December 2026",
               "4 big chances conceded in the first half; Toney created 2 of them"),
     next=[
-        "Read our Palmeiras 2-1 Toluca result card on the desk for Sundowns' next opponent.",
+        "Read the Challenger Cup result card on the desk: Sundowns beat Palmeiras 5-4 on penalties.",
         "Watch both Santos headers in the analysis film: the delivery is the pattern.",
-        "Book a briefing for the Sundowns pack before 12 December.",
+        "Book a briefing for the Sundowns pack before the final on 16 December.",
     ],
 ),
 }
@@ -448,28 +448,32 @@ CARDS = [
         "The 81st-minute winner against Toluca, low from outside the area after Andreas Pereira's pass.",
         "4 shots, 2 on target, in 88 minutes.",
         "Also scored the winner in the 2026 Copa Libertadores final, 1-0 against Estudiantes.",
+        "Challenger Cup v Sundowns: a sixth-minute goal ruled out for offside in the build-up, and a second-half free kick saved by Ronwen Williams.",
         "Based on 1 match; we update this as more matches come in."],
-        next="Saturday v Mamelodi Sundowns: his runs behind a back four.",
-        up="A goal from inside the box, or an assist, in the Challenger Cup.",
+        next="Palmeiras' season after Doha: his runs behind a back line.",
+        up="A goal from inside the box, or an assist.",
         down="Few touches in the box when Palmeiras cannot play the early pass."),
     dict(name="José Manuel López", team="PAL", role="Forward", facts=[
         "Opened the scoring on 13 minutes, first time with his left foot from Gustavo Gómez's pass.",
         "7 duels won in 69 minutes.",
+        "Challenger Cup v Sundowns: Ronwen Williams saved his point-blank shot on 39 minutes.",
         "Based on 1 match; we update this as more matches come in."],
-        next="Saturday v Mamelodi Sundowns: whether he starts, and his finishing from passes in behind.",
+        next="Palmeiras' season after Doha: his finishing from passes in behind.",
         up="Another goal from a first-time finish.",
         down="Losing duels against a physical back line."),
     dict(name="Gustavo Gómez", team="PAL", role="Defender", facts=[
         "Assist for the first goal, the pass López finished first time.",
         "4 interceptions in the back three.",
+        "Challenger Cup v Sundowns: 120 minutes without conceding; his penalty in the shootout was saved by Ronwen Williams.",
         "Based on 1 match; we update this as more matches come in."],
-        next="Saturday v Mamelodi Sundowns: his defending of crosses, the route to both Sundowns goals against Al-Ahli.",
-        up="A clean sheet against a crossing side.",
+        next="Palmeiras' season after Doha: his defending of crosses.",
+        up="Clean sheets against crossing sides.",
         down="Goals conceded from wide deliveries."),
     dict(name="Andreas Pereira", team="PAL", role="Midfielder", facts=[
         "On at 1-1 on 69 minutes; made the pass for Sosa's winner 12 minutes later.",
+        "Challenger Cup v Sundowns: off the bench again, he set up both Palmeiras chances that hit the post.",
         "Based on 1 match; we update this as more matches come in."],
-        next="Saturday v Mamelodi Sundowns: whether he starts.",
+        next="Palmeiras' season after Doha: whether he starts.",
         up="A start and the same forward passing over 90 minutes.",
         down="Only short spells off the bench."),
     dict(name="Franco Romero", team="TOL", role="Midfielder", facts=[
@@ -524,14 +528,15 @@ CARDS = [
     dict(name="Ronwen Williams", team="SUN", role="Goalkeeper", facts=[
         "3 saves; Al-Ahli's equaliser rebounded in off him from Al-Buraikan's shot and counts as his own goal.",
         "40 of 43 passes completed: Sundowns build through him.",
-        "A penalty given for his challenge on Toney was overturned by VAR for offside in the build-up."],
-        next="Doha: where he pushes low shots after a save.",
+        "A penalty given for his challenge on Toney was overturned by VAR for offside in the build-up.",
+        "Challenger Cup v Palmeiras: 7 saves and a clean sheet over 120 minutes, then penalty saves from Gustavo Gómez and Felipe Anderson in the 5-4 shootout win."],
+        next="The final v Paris Saint-Germain on 16 December: his saves against Europe's champions.",
         up="Saves pushed wide of danger and a clean sheet.",
         down="Another rebound conceded in front of goal."),
     dict(name="Thapelo Morena", team="SUN", role="Defender", facts=[
         "5 interceptions, the most of any player in the match.",
         "2 shots, both blocked, and 28 of 34 passes completed."],
-        next="Doha: his reading of runs in behind.",
+        next="The final v Paris Saint-Germain on 16 December: his reading of runs in behind.",
         up="Interceptions turned into Sundowns attacks.",
         down="Beaten for pace by a direct winger."),
     dict(name="Tashreeq Matthews", team="SUN", role="Winger", facts=[
@@ -560,14 +565,15 @@ CARDS = [
         down="Lost aerial contests in his own box."),
     dict(name="Marcelo Allende", team="SUN", role="Midfielder", facts=[
         "65 of 69 passes completed with 10 into the final third.",
-        "1 chance created."],
-        next="Doha: his final pass when space is tight.",
+        "1 chance created.",
+        "Challenger Cup v Palmeiras: scored Sundowns' penalty in sudden death, before Ronwen Williams' winning save."],
+        next="The final v Paris Saint-Germain on 16 December: his final pass when space is tight.",
         up="Chances created, not only passes completed.",
         down="Safe passing that does not move the ball forward."),
     dict(name="Grant Kekana", team="SUN", role="Defender", facts=[
         "41 of 47 passes completed before he was replaced at 59 minutes."],
-        next="Doha: whether he keeps his place.",
-        up="A full 90 minutes in the Challenger Cup.",
+        next="The final v Paris Saint-Germain on 16 December: whether he starts.",
+        up="A full 90 minutes in the final.",
         down="Replaced again early."),
     dict(name="Eduard Spertsyan", team="AHL", role="Midfielder", facts=[
         "Against Auckland: 4 chances created, 5 of 7 dribbles completed, and the assist for the only goal.",
@@ -681,12 +687,12 @@ CLAIMS = [
 ]
 
 TEAMS = {
-    "SUN": dict(slug="sundowns", intro="CAF's champions. Beat Al-Ahli 2-1 in Pretoria to reach Doha, where they play the Challenger Cup on Saturday 12 December."),
+    "SUN": dict(slug="sundowns", intro="CAF's champions. Beat Al-Ahli 2-1 in Pretoria, then Palmeiras 5-4 on penalties in the Challenger Cup in Doha on Saturday 12 December. Play Paris Saint-Germain in the final on Wednesday 16 December."),
     "AHL": dict(slug="al-ahli", intro="The Asian champions. Beat Auckland FC 1-0 in Jeddah, then lost 2-1 to Mamelodi Sundowns in Pretoria."),
     "AUK": dict(slug="auckland", intro="Oceania's representative. Lost 1-0 to Al-Ahli in Jeddah in the first match of the tournament."),
     "TOL": dict(slug="toluca", intro="CONCACAF's champions. Lost 2-1 to Palmeiras in the Derby of the Americas on Wednesday 9 December in Doha."),
-    "PAL": dict(slug="palmeiras", intro="CONMEBOL's champions: won the 2026 Copa Libertadores final 1-0 against Estudiantes on 28 November. Beat Toluca 2-1 in Doha on Wednesday 9 December and play Mamelodi Sundowns in the Challenger Cup on Saturday 12 December."),
-    "PSG": dict(slug="psg", intro="UEFA's champions. Enter the tournament in the final on Wednesday 16 December at Ahmad Bin Ali Stadium, Al Rayyan."),
+    "PAL": dict(slug="palmeiras", intro="CONMEBOL's champions: won the 2026 Copa Libertadores final 1-0 against Estudiantes on 28 November. Beat Toluca 2-1 in Doha on Wednesday 9 December, then lost the Challenger Cup to Mamelodi Sundowns 5-4 on penalties on Saturday 12 December."),
+    "PSG": dict(slug="psg", intro="UEFA's champions. Enter the tournament in the final against Mamelodi Sundowns on Wednesday 16 December at Ahmad Bin Ali Stadium, Al Rayyan."),
 }
 
 NEXT_PITCH = "Next review: the playing surface for each Doha venue, from the official stadium information."

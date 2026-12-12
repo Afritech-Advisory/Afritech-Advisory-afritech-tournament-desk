@@ -769,19 +769,28 @@ def light_card(facts, fm, link="", cls="match"):
     gl = "".join(f'<li><b translate="no">{g["min"]}\'</b> {name_html(g["who"])}'
                  + (f' <span class="as">(<span>assist</span> {name_html(g["assist"])})</span>' if g.get("assist") else "")
                  + f'<br><span class="how">{E(g["how"])}</span></li>' for g in fm["goals"])
+    mo = "".join(f'<li><b translate="no">{m["min"]}\'</b> {name_html(m["who"])} <span class="cap">({tn(facts, m["team"])})</span>'
+                 f'<br><span class="how">{E(m["how"])}</span></li>' for m in fm.get("moments", []))
+    if mo:
+        gl += f'</ul><h4>Key moments</h4><ul class="goals">{mo}'
+    pens = ""
+    if fm.get("pens"):
+        w = h if fm["pens"][0] > fm["pens"][1] else a
+        pens = (f'<p class="pens"><b>{tn(facts, w)}</b> <span>win on penalties</span> '
+                f'<b translate="no">{max(fm["pens"])}-{min(fm["pens"])}</b></p>')
     kn = "".join(f'<div><b>{E(v)}</b><span>{E(k)}</span></div>' for k, v in fm["keys"])
     an = "".join(f"<li>{E(x)}</li>" for x in fm["analysis"])
     srcs = ", ".join(next(x["name"] for x in facts["sources"] if x["id"] == i) for i in fm["src"])
     return (f'<article class="{cls}" id="{fm["id"]}"><p class="meta"><span>{E(fm["stage"])}</span> · <span>{E(fm["date"])}</span> · <span translate="no">{E(fm["venue"])}</span></p>'
-            f'<h3 class="sc"><span>{club(facts, h, link)}</span> <b translate="no">{fm["score"][0]}-{fm["score"][1]}</b> <span>{club(facts, a, link)}</span></h3>'
+            f'<h3 class="sc"><span>{club(facts, h, link)}</span> <b translate="no">{fm["score"][0]}-{fm["score"][1]}</b> <span>{club(facts, a, link)}</span></h3>{pens}'
             f'<p>{E(fm["story"])}</p><ul class="goals">{gl}</ul><div class="kn">{kn}</div><ul>{an}</ul>'
             f'<p><b>{E(fm["scout"])}</b></p>'
             f'<p class="cap"><span>From the bench</span>: <span>{E(fm["bench"])}</span></p>'
             f'<p class="cap"><span>Discipline</span>: <span>{E(fm["discipline"])}</span> <span>Referee</span>: <span translate="no">{E(fm["ref"])}</span>. '
             f'<span>Coaches</span>: <span translate="no">{E(fm["coaches"][h])}</span> ({tn(facts, h)}, <span translate="no">{fm["shape"][h]}</span>), '
             f'<span translate="no">{E(fm["coaches"][a])}</span> ({tn(facts, a)}, <span translate="no">{fm["shape"][a]}</span>).</p>'
-            f'<p class="cap">Full match report, player ratings and position-group radars follow once the Opta player feed is in.</p>'
-            f'<p class="cap"><span>Sources</span>: <span translate="no">{E(srcs)}</span>.</p></article>')
+            f'<p class="cap">Full match report, player ratings and position-group radars follow once the player data is in.</p>'
+            f'<p class="src"><span>Sources</span>: <span translate="no">{E(srcs)}</span>.</p></article>')
 
 
 # ---------- main page ----------
