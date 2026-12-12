@@ -1,5 +1,5 @@
 {
- "updated": "9 Dec 2026",
+ "updated": "12 Dec 2026",
  "slug": "intercontinental-cup-2026",
  "sources": [
   {
@@ -96,6 +96,31 @@
    "id": "bahia3",
    "name": "Bahia Notícias, Palmeiras vence Toluca, 9 Dec 2026",
    "url": "https://www.bahianoticias.com.br/esportes/noticia/81332-com-gols-de-flaco-lopez-e-sosa-palmeiras-vence-toluca-e-avanca-de-fase-na-copa-intercontinental-da-fifa"
+  },
+  {
+   "id": "espn4",
+   "name": "ESPN match report, Palmeiras 0-0 Mamelodi Sundowns (Sundowns win 5-4 on penalties), 12 Dec 2026",
+   "url": "https://africa.espn.com/espn/story/_/id/50760100/palmeiras-vs-mamelodi-sundowns-fifa-intercontinental-cup-live-happens"
+  },
+  {
+   "id": "cbf4",
+   "name": "Brazilian Football Confederation (CBF) report via Yahoo Sports, 12 Dec 2026",
+   "url": "https://sports.yahoo.com/soccer/articles/palmeiras-lose-penalties-exit-intercontinental-195400954.html"
+  },
+  {
+   "id": "iol4",
+   "name": "IOL match report, 12 Dec 2026",
+   "url": "https://iol.co.za/sport/soccer/psl/2026-12-12-heroic-williams-sends-sundowns-past-palmeiras-on-penalties-to-set-up-psg-final/"
+  },
+  {
+   "id": "bday4",
+   "name": "BusinessDay match report, 12 Dec 2026",
+   "url": "https://www.businessday.co.za/sport/soccer/2026-12-12-sundowns-to-face-psg-after-historic-win-in-qatar/"
+  },
+  {
+   "id": "efe4",
+   "name": "EFE match sheet via UNANIMO Deportes (line-ups, substitutions, referee, cards, shootout), 12 Dec 2026",
+   "url": "https://unanimodeportes.com/deportes/futbol/copa-intercontinental/sundowns-palmeiras/"
   }
  ],
  "clubs": {
@@ -137,6 +162,101 @@
   }
  },
  "matches": [
+  {
+   "id": "pal-sun",
+   "stage": "FIFA Challenger Cup",
+   "date": "12 Dec 2026",
+   "home": "PAL",
+   "away": "SUN",
+   "score": [
+    0,
+    0
+   ],
+   "pens": [
+    4,
+    5
+   ],
+   "venue": "Jassim Bin Hamad Stadium, Doha",
+   "att": "Not published",
+   "ref": "Adham Makhadmeh (Jordan)",
+   "coaches": {
+    "PAL": "Abel Ferreira",
+    "SUN": "Miguel Cardoso"
+   },
+   "shape": {
+    "PAL": "3-4-2-1",
+    "SUN": "5-3-2"
+   },
+   "ht": "0-0",
+   "goals": [],
+   "moments": [
+    {
+     "min": "6",
+     "team": "PAL",
+     "who": "Ramón Sosa",
+     "how": "Sosa put the ball in the net, but the goal was ruled out: José Manuel López was offside in the build-up",
+     "src": "cbf4"
+    },
+    {
+     "min": "39",
+     "team": "SUN",
+     "who": "Ronwen Williams",
+     "how": "Point-blank save with his feet from José Manuel López after Jhon Arias' cutback",
+     "src": "espn4"
+    },
+    {
+     "min": "86",
+     "team": "PAL",
+     "who": "Agustín Giay",
+     "how": "Substitute Andreas Pereira carried the ball from his own half and played in Giay, who hit the post",
+     "src": "espn4"
+    },
+    {
+     "min": "105+",
+     "team": "PAL",
+     "who": "Carlos Miguel",
+     "how": "Two saves in the second half of extra time, from Themba Zwane and Iqraam Rayners",
+     "src": "cbf4"
+    },
+    {
+     "min": "114",
+     "team": "PAL",
+     "who": "Mauricio",
+     "how": "Andreas Pereira's low cross from the right, and Mauricio's shot hit the post",
+     "src": "cbf4"
+    }
+   ],
+   "story": "Mamelodi Sundowns beat Palmeiras 5-4 on penalties after 120 goalless minutes and play Paris Saint-Germain in the final on Wednesday 16 December. Ronwen Williams made seven saves in the match and saved penalties from Gustavo Gómez and Felipe Anderson. Carlos Miguel saved from Arthur Sales, so the shootout went to sudden death. Marcelo Allende scored, then Williams saved from Felipe Anderson.",
+   "keys": [
+    [
+     "Penalties, Sundowns",
+     "5-4"
+    ],
+    [
+     "Saves, Ronwen Williams",
+     "7"
+    ],
+    [
+     "Palmeiras shots off the woodwork",
+     "2"
+    ]
+   ],
+   "analysis": [
+    "Miguel Cardoso picked a back five with three centre-backs, Mothobi Mvala, Malibongwe Khoza and Khulumani Ndamane, and Sundowns kept a clean sheet for 120 minutes.",
+    "Palmeiras made the clearer chances. Ramón Sosa had a goal ruled out for offside, Agustín Giay and Mauricio hit the post, and Williams' seven saves kept the score level.",
+    "Sundowns are the first African club to reach the FIFA Intercontinental Cup final. They meet Paris Saint-Germain on Wednesday 16 December at Ahmad Bin Ali Stadium, Al Rayyan."
+   ],
+   "scout": "For clubs: Ronwen Williams, with seven saves and two penalty saves, Marcelo Allende, who scored the decisive penalty, and Khulumani Ndamane in the back three are the Sundowns players to follow into the final.",
+   "discipline": "Five yellow cards and no red: Murilo and Alexander Barboza for Palmeiras, Mothobi Mvala, Teboho Mokoena and Bathusi Aubaas for Sundowns.",
+   "bench": "Palmeiras substitute Andreas Pereira set up both chances that hit the post. Sundowns substitutes Themba Zwane and Iqraam Rayners forced the two extra-time saves from Carlos Miguel.",
+   "src": [
+    "espn4",
+    "cbf4",
+    "iol4",
+    "bday4",
+    "efe4"
+   ]
+  },
   {
    "id": "pal-tol",
    "stage": "FIFA Derby of the Americas",
@@ -345,18 +465,6 @@
  ],
  "fixtures": [
   {
-   "id": "sun-cc",
-   "name": "FIFA Challenger Cup",
-   "date": "Sat 12 Dec 2026",
-   "doha": "20:00",
-   "utc": "17:00",
-   "sast": "19:00",
-   "eat": "20:00",
-   "home": "SUN",
-   "away": "PAL",
-   "venue": "Jassim Bin Hamad Stadium, Doha"
-  },
-  {
    "id": "final",
    "name": "FIFA Intercontinental Cup final",
    "date": "Wed 16 Dec 2026",
@@ -365,7 +473,7 @@
    "sast": "18:00",
    "eat": "19:00",
    "home": "PSG",
-   "away": "W2",
+   "away": "SUN",
    "venue": "Ahmad Bin Ali Stadium, Al Rayyan"
   }
  ],
