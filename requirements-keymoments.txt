@@ -1,3 +1,3 @@
 # Afritech Sports key-moment layer, pinned to the reviewed commit of the shared package (BSD-3-Clause).
 # Needed only by the automatic pipeline that writes src/data/key-moments.json; the desk build itself does not import it.
-afritech-matchdata @ git+https://github.com/Afritech-Advisory/afritech-matchiq@90647ee487cb617797bf144b4ebac283f37b8de2
+afritech-matchdata @ git+https://github.com/Afritech-Advisory/afritech-matchiq@9ddd8d322cf2a6d94cca27c66709c0f06184262e
