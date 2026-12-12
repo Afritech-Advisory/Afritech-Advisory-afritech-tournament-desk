@@ -1,0 +1,5 @@
+{
+ "enabled": false,
+ "about": "Key moments from the automatic pipeline (afritech_matchdata, pinned in requirements-keymoments.txt). Each moment: id, match (desk match id), phase, team, player, pid, opponents_bypassed, cutback, checked_before_receiving, title, meta, read, facts, still (path to the drawn frame), v/s/e/mt (official video id and clip window). Positions are estimated automatically; nothing is placed or tagged by hand. Keep enabled false until Andrew turns it on after the U-17 desk's 14 Dec closing run and the Intercontinental Cup desk's 16 Dec run.",
+ "moments": []
+}

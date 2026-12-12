@@ -178,6 +178,7 @@ def build(root, fonts, emblem, flags):
   <li>After every matchday: match reports with decision lines, new and updated scout cards, redrawn radars.</li>
   <li>Every goal checked on the match video before its clip goes live.</li>
   <li>An automatic check runs on every matchday's results, clip timings and key frames before our review, so mistakes are caught before they reach your page.</li>
+  <li>Every key moment drawn as one frame with every visible player placed, estimated automatically from your match video, with a filter that finds the moment and plays its clip.</li>
   <li>All of it in four languages, and nothing provisional published.</li>
 </ol></section>
 

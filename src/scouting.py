@@ -9,6 +9,7 @@ Every player is under 18: club signal MONITOR, agent DEVELOP FIRST, no valuation
 grades until Andrew approves them in the private tracker."""
 import json, re, html as H
 import motion
+import keymoments
 
 CSS = """
 html[lang=sw] .nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}
@@ -373,7 +374,7 @@ def card(p, nations, here_slug=None):
     return (f'<article class="scard" id="{p["id"]}" data-region="{region}"><header><div class="sil">{SIL}</div><div><h3>{H.escape(p["name"])}{cap}</h3>'
             f'<p class="meta">{meta}</p></div></header>'
             f'<div class="sig"><span>Club: <b>MONITOR</b></span><span>Agent: <b>DEVELOP FIRST</b></span><span>Federation: <b>{p["fed"]}</b></span></div>'
-            f'<p><b>Next:</b> {H.escape(p["next"])}</p>{nums}{intel_html(p, t, goals, assists, nations)}'
+            f'<p><b>Next:</b> {H.escape(p["next"])}</p>{nums}{keymoments.card_chips(keymoments.KM, p["id"])}{intel_html(p, t, goals, assists, nations)}'
             f'{f"<ul class=gl>{chr(10).join(moments)}</ul>" if moments else ""}'
             f'<div class="cplayer" hidden></div>'
             f'<h4 style="margin:2px 0 0;font-family:var(--display);font-size:1.1rem">What we have seen</h4><ul class="seen">{seen}</ul>'
