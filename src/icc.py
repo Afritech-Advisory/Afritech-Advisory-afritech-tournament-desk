@@ -9,6 +9,7 @@ Brand for this desk (Andrew, 8 Dec 2026): navy #041448, blue #006CD2, Montserrat
 import base64, html, json, math
 import icc_content as C
 import scouting
+import keymoments
 
 E = html.escape
 SLUG = "intercontinental-cup-2026"
@@ -649,6 +650,9 @@ def report_page(ctx, mid):
     toc = "".join(f'<a href="#{i}">{E(t)}</a>' for i, t, _ in sec)
     body = cover + f'<nav class="toc" aria-label="Report sections">{toc}</nav>' + "".join(
         f'<section id="{i}"><h2><small>{n + 2:02d}</small>{E(t)}</h2>{b}</section>' for n, (i, t, b) in enumerate(sec))
+    kms = keymoments.strip(keymoments.KM, mid)
+    if kms:
+        body += f'<section id="key-moments">{kms}</section>' + keymoments.finder(keymoments.KM, [mid])
     body += contact_html() + sources_html(facts, src_extra)
     title = f'{facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}: match report | Afritech Sports'
     desc = f'Full match report: {facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}, FIFA Intercontinental Cup 2026.'

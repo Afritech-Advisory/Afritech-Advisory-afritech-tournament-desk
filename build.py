@@ -40,6 +40,9 @@ for out, html in icc.build(root, flags, emblem).items():
     built[out] = sitebar.inject(html, "desk", "desk")
 for out, html in commission.build(root, fonts, emblem, flags).items():
     built[out] = sitebar.inject(html, "desk", "desk")
+# Key moments (12 Dec 2026): CSS and script only on pages that carry key-moment cards (off until enabled)
+import keymoments
+built = {k: keymoments.assets(v) for k, v in built.items()}
 # Match motion cards (Andrew, 29 Nov 2026): score and key numbers count up once, goals-by-half bars fill.
 import motion
 built = {k: (v.replace("</style>", motion.CSS + "</style>", 1).replace("</body>", motion.JS + "</body>", 1) if 'class="mo-sc"' in v else v) for k, v in built.items()}

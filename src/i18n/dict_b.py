@@ -1268,8 +1268,24 @@ E = [
 ('FIFA official squad lists and match schedule, Qatar 2026.', 'Listes officielles des effectifs et calendrier des matchs de la FIFA, Qatar 2026.', 'Orodha rasmi za vikosi na ratiba ya mechi za FIFA, Qatar 2026.', 'Listas oficiais de convocados e calendário de jogos da FIFA, Catar 2026.'),
 ('The news and federation sources behind the tournament preview are listed on the main desk page.', 'Les sources de presse et des fédérations derrière la présentation du tournoi figurent sur la page principale du desk.', 'Vyanzo vya habari na vya mashirikisho vilivyotumika kwenye utangulizi wa mashindano vimeorodheshwa kwenye ukurasa mkuu wa dawati.', 'As fontes de imprensa e das federações por trás da apresentação do torneio estão listadas na página principal da central.'),
 ('Tournament numbers: FIFA match reports and FIFA official highlights (FIFA YouTube channel).', 'Chiffres du tournoi : comptes rendus de match de la FIFA et résumés officiels de la FIFA (chaîne YouTube de la FIFA).', 'Takwimu za mashindano: ripoti za mechi za FIFA na muhtasari rasmi wa FIFA (chaneli ya YouTube ya FIFA).', 'Números do torneio: relatórios de jogo da FIFA e melhores momentos oficiais da FIFA (canal da FIFA no YouTube).'),
+# Key moments, drawn (key-moment layer, 12 Dec 2026). Wording matches the MatchIQ "Find the moment" section.
+('Key moments, drawn', 'Moments clés, dessinés', 'Matukio muhimu, yamechorwa', 'Lances principais, desenhados'),
+('Find the moment', 'Trouver le moment', 'Tafuta tukio', 'Encontre o lance'),
+('Pick a chip and only the key moments that match stay on the page; each one plays its clip in place.', "Choisissez un filtre : seuls les moments clés qui y correspondent restent sur la page, et chacun lance son clip sur place.", 'Chagua kichujio na matukio muhimu yanayolingana pekee yatabaki kwenye ukurasa; kila moja linacheza klipu yake hapo hapo.', 'Escolha um filtro e só os lances-chave que combinam ficam na página; cada um toca o próprio clipe ali mesmo.'),
+('Opponents bypassed', 'Adversaires éliminés', 'Wapinzani waliopitwa', 'Adversários superados'),
+('Checked before receiving', 'A regardé avant de recevoir', 'Aliangalia kabla ya kupokea', 'Olhou antes de receber'),
+('Checked before receiving:', 'A regardé avant de recevoir :', 'Aliangalia kabla ya kupokea:', 'Olhou antes de receber:'),
+('seen', 'vu', 'imeonekana', 'visto'),
+('Lines broken:', 'Lignes franchies :', 'Mistari iliyovunjwa:', 'Linhas quebradas:'),
+('opponents bypassed (estimated automatically from video)', 'adversaires éliminés (estimation automatique à partir de la vidéo)', 'wapinzani waliopitwa (makadirio ya kiotomatiki kutoka video)', 'adversários superados (estimativa automática a partir do vídeo)'),
+('Estimated automatically from match video by Afritech Sports', 'Estimé automatiquement à partir de la vidéo du match par Afritech Sports', 'Imekadiriwa kiotomatiki kutoka video ya mechi na Afritech Sports', 'Estimado automaticamente a partir do vídeo da partida pela Afritech Sports'),
+('Yes', 'Oui', 'Ndiyo', 'Sim'),
+('Build-up', 'Construction', 'Ujenzi wa shambulizi', 'Construção'),
+('Progression', 'Progression', 'Kusonga mbele', 'Progressão'),
+('Final third', 'Dernier tiers', 'Theluthi ya mwisho', 'Terço final'),
+('Finish', 'Finition', 'Umaliziaji', 'Finalização'),
+('Every key moment drawn as one frame with every visible player placed, estimated automatically from your match video, with a filter that finds the moment and plays its clip.', "Chaque moment clé dessiné en une seule image avec chaque joueur visible placé, estimé automatiquement à partir de la vidéo de vos matchs, avec un filtre qui retrouve le moment et lance son clip.", 'Kila tukio muhimu linachorwa kama picha moja yenye kila mchezaji anayeonekana mahali pake, makadirio ya kiotomatiki kutoka video ya mechi zako, pamoja na kichujio kinachopata tukio na kucheza klipu yake.', 'Cada lance-chave desenhado em um só quadro com cada jogador visível posicionado, estimado automaticamente a partir do vídeo dos seus jogos, com um filtro que encontra o lance e toca o clipe.'),
 ]
-
 JS = [
 ("'The match video plays on its official site only. Here are the key frames, or watch the goal there and come straight back.'", "'La vidéo du match n’est diffusée que sur son site officiel. Voici les images clés, ou regardez le but là-bas et revenez directement ici.'", "'Video ya mechi inaonyeshwa kwenye tovuti yake rasmi pekee. Hizi hapa picha muhimu, au tazama bao huko kisha urudi hapa moja kwa moja.'", "'O vídeo do jogo só passa no site oficial. Aqui estão as imagens-chave, ou veja o gol lá e volte direto para cá.'"),
 ("'The match video plays on its official site only. Watch the official highlights in a new tab, then come straight back.'", "'La vidéo du match n’est diffusée que sur son site officiel. Regardez le résumé officiel dans un nouvel onglet, puis revenez directement ici.'", "'Video ya mechi inaonyeshwa kwenye tovuti yake rasmi pekee. Tazama muhtasari rasmi katika kichupo kipya, kisha urudi hapa moja kwa moja.'", "'O vídeo da partida só passa no site oficial. Assista aos melhores momentos oficiais em uma nova aba e depois volte direto para cá.'"),

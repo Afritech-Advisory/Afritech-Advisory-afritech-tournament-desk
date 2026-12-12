@@ -4,6 +4,7 @@ Data: src/data/qatar-u17-2026-nations.json. Styles come from the main desk page 
 import json
 import motion, html as H
 import scouting
+import keymoments
 FULL = {}
 
 BASE = "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/qatar-u17-2026/"
@@ -185,6 +186,7 @@ def match_report(m, nation):
             f'{pens_line(m)}<p>{H.escape(m["story"])}</p>'
             f'{f"<div class=kn>{kn}</div>" if kn else ""}{motion.halves(m)}{motion.replay()}'
             + (f'<h3>{head}</h3>{player}{tl}<ul class="goals">{"".join(goals)}</ul>' if items else player)
+            + keymoments.strip(keymoments.KM, mid)
             + f'{f"<h3>Our analysis</h3>{dec}<div class=an>{an}</div>" if an or dec else ""}'
             f'<p class="scout"><b>For clubs</b>{H.escape(m["scout"])}</p>'
             + (f'<p class="fine" style="margin:0">Clips play from the official highlights; the source is listed under Sources.</p>' if m.get("video") else '<p class="fine" style="margin:0">Goal clips are added once the official highlights are checked on video.</p>') + '</article>')
@@ -285,7 +287,7 @@ def page(n, all_nations, head, emblem, updated, scout=None):
   <div class="s-head"><p class="eyebrow">Africa's ten</p><h2>The other nations</h2></div>
   <div class="others">{others}</div>
 </section>
-<section class="s" id="sources"><details class="src"><summary>Sources</summary><ol><li class="tr">FIFA official highlights (FIFA YouTube channel): goal clips and key frames, used for match analysis.</li><li class="tr">FIFA match centre and match reports: scores, scorers, line-ups, Player of the Match and match logs.</li><li class="tr">FIFA official squad lists and match schedule, Qatar 2026.</li><li class="tr">The news and federation sources behind the tournament preview are listed on the main desk page.</li></ol></details></section>
+{keymoments.finder(keymoments.KM, [m["id"] for m in played])}<section class="s" id="sources"><details class="src"><summary>Sources</summary><ol><li class="tr">FIFA official highlights (FIFA YouTube channel): goal clips and key frames, used for match analysis.</li><li class="tr">FIFA match centre and match reports: scores, scorers, line-ups, Player of the Match and match logs.</li><li class="tr">FIFA official squad lists and match schedule, Qatar 2026.</li><li class="tr">The news and federation sources behind the tournament preview are listed on the main desk page.</li></ol></details></section>
 </main>
 <footer><div class="wrap">Independent coverage by Afritech. Not affiliated with or endorsed by FIFA.<br>Produced by Afritech Sports Technology and Innovation Group Limited · Updated {updated}<br><a href="../../commission/">Commission a tournament desk</a></div></footer>
 {scouting.YT_LOADER}
