@@ -6,7 +6,7 @@ src/data/intercontinental-cup-2026-players.json (built by tools/icc_fotmob.py) o
 src/data/intercontinental-cup-2026.json; the written analysis is src/icc_content.py. reconcile() stops the build on
 any mismatch between the players' numbers, the team totals, the goals and the numbers written in the analysis.
 Brand for this desk (Andrew, 8 Dec 2026): navy #041448, blue #006CD2, Montserrat only."""
-import base64, html, json, math
+import base64, html, json, math, re
 import icc_content as C
 import scouting
 import keymoments
@@ -762,6 +762,14 @@ def fixture_card(facts, f, link=""):
 
 
 # ---------- result cards for matches whose Opta player feed is not in yet ----------
+def ref_html(ref):
+    """Referee name stays as written; the country in brackets is translated."""
+    m = re.match(r"^(.*) \((.*)\)$", ref)
+    if not m:
+        return f'<span translate="no">{E(ref)}</span>'
+    return f'<span translate="no">{E(m.group(1))}</span> (<span>{E(m.group(2))}</span>)'
+
+
 def light_card(facts, fm, link="", cls="match"):
     """A finished match from the facts file alone (published reports and team stats). The full report, ratings and
     radars follow once the FotMob (Opta) player feed is in src/data/intercontinental-cup-2026-players.json."""
@@ -785,9 +793,9 @@ def light_card(facts, fm, link="", cls="match"):
             f'<h3 class="sc"><span>{club(facts, h, link)}</span> <b translate="no">{fm["score"][0]}-{fm["score"][1]}</b> <span>{club(facts, a, link)}</span></h3>{pens}'
             f'<p>{E(fm["story"])}</p><ul class="goals">{gl}</ul><div class="kn">{kn}</div><ul>{an}</ul>'
             f'<p><b>{E(fm["scout"])}</b></p>'
-            f'<p class="cap"><span>From the bench</span>: <span>{E(fm["bench"])}</span></p>'
-            f'<p class="cap"><span>Discipline</span>: <span>{E(fm["discipline"])}</span> <span>Referee</span>: <span translate="no">{E(fm["ref"])}</span>. '
-            f'<span>Coaches</span>: <span translate="no">{E(fm["coaches"][h])}</span> ({tn(facts, h)}, <span translate="no">{fm["shape"][h]}</span>), '
+            f'<p class="cap"><span>From the bench:</span> <span>{E(fm["bench"])}</span></p>'
+            f'<p class="cap"><span>Discipline:</span> <span>{E(fm["discipline"])}</span> <span>Referee:</span> {ref_html(fm["ref"])}. '
+            f'<span>Coaches:</span> <span translate="no">{E(fm["coaches"][h])}</span> ({tn(facts, h)}, <span translate="no">{fm["shape"][h]}</span>), '
             f'<span translate="no">{E(fm["coaches"][a])}</span> ({tn(facts, a)}, <span translate="no">{fm["shape"][a]}</span>).</p>'
             f'<p class="cap">Full match report, player ratings and position-group radars follow once the player data is in.</p>'
             f'<p class="src"><span>Sources</span>: <span translate="no">{E(srcs)}</span>.</p></article>')
