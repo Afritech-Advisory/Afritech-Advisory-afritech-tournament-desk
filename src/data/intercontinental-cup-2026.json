@@ -121,6 +121,16 @@
    "id": "efe4",
    "name": "EFE match sheet via UNANIMO Deportes (line-ups, substitutions, referee, cards, shootout), 12 Dec 2026",
    "url": "https://unanimodeportes.com/deportes/futbol/copa-intercontinental/sundowns-palmeiras/"
+  },
+  {
+   "id": "espn5",
+   "name": "ESPN match centre, Palmeiras 0-0 Mamelodi Sundowns team statistics and shootout, read 13 Dec 2026",
+   "url": "https://africa.espn.com/football/match/_/gameId/401931575"
+  },
+  {
+   "id": "fotmob4",
+   "name": "FotMob (Opta), Palmeiras v Mamelodi Sundowns line-ups, events and Player of the Match, read 13 Dec 2026",
+   "url": "https://www.fotmob.com/matches/mamelodi-sundowns-fc-vs-palmeiras/1tbrwl#6834177"
   }
  ],
  "clubs": {
@@ -185,7 +195,7 @@
    },
    "shape": {
     "PAL": "3-4-2-1",
-    "SUN": "5-3-2"
+    "SUN": "5-4-1"
    },
    "ht": "0-0",
    "goals": [],
@@ -254,8 +264,45 @@
     "cbf4",
     "iol4",
     "bday4",
-    "efe4"
-   ]
+    "efe4",
+    "espn5",
+    "fotmob4"
+   ],
+   "team": {
+    "src": [
+     "espn5"
+    ],
+    "PAL": {
+     "possession": 52,
+     "shots": 26,
+     "on_target": 7,
+     "passes": [
+      592,
+      710
+     ],
+     "corners": 8,
+     "offsides": 7,
+     "tackles": 12,
+     "clearances": 6,
+     "saves": 6,
+     "fouls": 17
+    },
+    "SUN": {
+     "possession": 48,
+     "shots": 15,
+     "on_target": 6,
+     "passes": [
+      571,
+      673
+     ],
+     "corners": 7,
+     "offsides": 1,
+     "tackles": 14,
+     "clearances": 58,
+     "saves": 7,
+     "fouls": 14
+    }
+   }
   },
   {
    "id": "pal-tol",

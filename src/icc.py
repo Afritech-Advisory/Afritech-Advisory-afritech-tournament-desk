@@ -797,8 +797,84 @@ def light_card(facts, fm, link="", cls="match"):
             f'<p class="cap"><span>Discipline:</span> <span>{E(fm["discipline"])}</span> <span>Referee:</span> {ref_html(fm["ref"])}. '
             f'<span>Coaches:</span> <span translate="no">{E(fm["coaches"][h])}</span> ({tn(facts, h)}, <span translate="no">{fm["shape"][h]}</span>), '
             f'<span translate="no">{E(fm["coaches"][a])}</span> ({tn(facts, a)}, <span translate="no">{fm["shape"][a]}</span>).</p>'
-            f'<p class="cap">Full match report, player ratings and position-group radars follow once the player data is in.</p>'
+            + (f'<p class="cap">Player ratings, position-group radars and the pass map follow once the per-player data is in.</p>'
+               f'<p><a class="btn primary" href="{link}{fm["id"]}/">Full match report ›</a></p>' if fm["id"] in C.TEAM_REPORTS else
+               f'<p class="cap">Full match report, player ratings and position-group radars follow once the player data is in.</p>')
+            + 
             f'<p class="src"><span>Sources</span>: <span translate="no">{E(srcs)}</span>.</p></article>')
+
+
+# ---------- team-level report: the match is in the facts file, the per-player feed is not in yet ----------
+TEAM_ROWS = [("possession", "Possession", "%"), ("shots", "Shots", ""), ("on_target", "Shots on target", ""),
+             ("passes", "Accurate passes", "pair"), ("corners", "Corners", ""), ("offsides", "Offsides", ""),
+             ("tackles", "Tackles", ""), ("clearances", "Clearances", ""), ("saves", "Saves", ""), ("fouls", "Fouls", "")]
+
+
+def team_report_page(ctx, mid):
+    facts = ctx["facts"]; fm = next(x for x in facts["matches"] if x["id"] == mid); tr = C.TEAM_REPORTS[mid]
+    h, a = fm["home"], fm["away"]; sc = fm["score"]
+    hp = lambda c: f'{club(facts, c, "../")}'
+    pens = ""
+    if fm.get("pens"):
+        w = h if fm["pens"][0] > fm["pens"][1] else a
+        pens = f'<p class="pens"><b>{tn(facts, w)}</b> <span>win on penalties</span> <b translate="no">{max(fm["pens"])}-{min(fm["pens"])}</b></p>'
+    cover = (f'<section class="cover"><div class="brand2"><img src="{ctx["emblem"]}" alt="Afritech Sports logo"><span>Afritech Sports · <span>Match report</span></span></div>'
+             f'<p class="eyebrow">FIFA Intercontinental Cup 2026 · <span>{E(fm["stage"])}</span></p>'
+             f'<h1 class="big"><span>{hp(h)}</span> <b translate="no">{sc[0]}-{sc[1]}</b> <span>{hp(a)}</span></h1>{pens}'
+             f'<p class="meta"><span>{E(fm["date"])}</span> · <span translate="no">{E(fm["venue"])}</span> · <span>Attendance</span> <span>{E(fm["att"])}</span> · '
+             f'<span>Half-time</span> <span translate="no">{fm["ht"]}</span></p>'
+             f'<p class="meta"><span>Kick-off</span>: <span>{E(tr["kickoff"])}</span> · <span>Shapes</span>: {tn(facts, h)} <span translate="no">{fm["shape"][h]}</span>, {tn(facts, a)} <span translate="no">{fm["shape"][a]}</span> · '
+             f'<span>Player of the match</span>: {name_html(tr["potm"])}</p>'
+             f'<p class="cap">Team report. Player ratings, position-group radars and the pass map follow in the next update, once the per-player data is in.</p></section>')
+    sec = []
+    sec.append(("verdict", "Executive verdict", f'<p class="verdict">{E(tr["verdict"])}</p><p><b>Why it matters.</b> {E(tr["matters"])}</p>'))
+    mo = "".join(f'<li><b translate="no">{m["min"]}\'</b> {name_html(m["who"])} · {tn(facts, m["team"])}<br><span class="how">{E(m["how"])}</span></li>' for m in fm["moments"])
+    sec.append(("facts", "Verified facts and key moments", f'<ul class="goals">{mo}</ul>'))
+    tl = "".join(f'<li><b>{t}</b> {E(x)}</li>' if t in ("HT", "FT") else f'<li><b translate="no">{t}\'</b> {E(x)}</li>' for t, x in tr["timeline"])
+    sec.append(("timeline", "Timeline and game state", f'<ol class="tl">{tl}</ol>'))
+    T = fm["team"]; rows = ""
+    for k, lab, u in TEAM_ROWS:
+        hv, av = T[h][k], T[a][k]
+        hs, as_ = (f"{hv[0]}/{hv[1]}", f"{av[0]}/{av[1]}") if u == "pair" else (f"{hv}{u}", f"{av}{u}")
+        rows += f'<tr><th>{E(lab)}</th><td translate="no">{hs}</td><td translate="no">{as_}</td><td>{E(tr["meaning"][k])}</td></tr>'
+    sec.append(("numbers", "The numbers", f'<p class="verdict">{E(tr["meaning"]["clearances"])}</p>'
+               f'<div class="tw"><table class="nt"><thead><tr><th>Metric</th><th>{tn(facts, h)}</th><th>{tn(facts, a)}</th><th>What it meant</th></tr></thead><tbody>{rows}</tbody></table></div>'
+               f'<p class="cap"><span>Expected goals (xG) not published for this match, so left out.</span></p>'))
+    ph = ""
+    for code in (h, a):
+        ph += f'<h4>{tn(facts, code)}</h4><div class="tw"><table class="nt ph"><thead><tr><th>Phase</th><th>What works</th><th>Where it breaks down</th></tr></thead><tbody>'
+        ph += "".join(f'<tr><th>{E(p_)}</th><td>{E(w)}</td><td>{E(b)}</td></tr>' for p_, w, b in tr["phases"][code])
+        ph += "</tbody></table></div>"
+    sec.append(("phases", "Phase diagnosis", ph))
+    res = lambda r: '<span class="ok">Scored</span>' if r == "goal" else '<span class="no">Saved</span>'
+    so = "".join(f'<tr><td translate="no">{i + 1}</td><td>{name_html(ph_)} {res(pr)}</td><td>{name_html(sh)} {res(sr)}</td></tr>'
+                 for i, (ph_, pr, sh, sr) in enumerate(tr["shootout"]))
+    sec.append(("shootout", "The penalty shootout, kick by kick",
+                f'<p class="verdict">{E(tr["shootout_note"])}</p><div class="tw"><table class="nt"><thead><tr><th>Round</th><th>{tn(facts, h)}</th><th>{tn(facts, a)}</th></tr></thead><tbody>{so}</tbody></table></div>'))
+    co = "".join(f'<tr><td>{tn(facts, c)}</td><td translate="no">{mn}\'</td><td><b>{E(kind)}</b></td><td>{E(what)}</td><td>{E(cf)}</td></tr>' for c, mn, kind, what, cf in tr["coach"])
+    sec.append(("coaches", "Coach decisions",
+                f'<p class="cap"><span>Coaches:</span> <span translate="no">{E(fm["coaches"][h])}</span> ({tn(facts, h)}), <span translate="no">{E(fm["coaches"][a])}</span> ({tn(facts, a)}).</p>'
+                f'<div class="tw"><table class="nt"><thead><tr><th>Team</th><th>Minute</th><th>Type</th><th>Decision</th><th>What it led to</th></tr></thead><tbody>{co}</tbody></table></div>'))
+    mm = "".join(f"<li>{E(x)}</li>" for x in tr["moments"])
+    sec.append(("moments", "Critical moments and the chances story", f'<ul>{mm}</ul><p>{E(tr["chances_story"])}</p>'))
+    sec.append(("discipline", "Discipline and referee", f'<p>{E(tr["discipline"])}</p><p><span>Referee:</span> {ref_html(fm["ref"])}.</p>'))
+    cr = "".join(f'<div class="cr{" inv" if c["inversion"] else ""}"><p class="eyebrow">{"Inversion" if c["inversion"] else "Counter-read"}</p>'
+                 f'<p><b>The official story.</b> {E(c["official"])}</p><p><b>Our read.</b> {E(c["counter"])}</p><p><b>If this is right.</b> {E(c["ifright"])}</p></div>'
+                 for c in tr["counter"])
+    sec.append(("counter", "Counter-reads", cr))
+    owner, dec, date, evd = tr["decision"]
+    nx = "".join(f"<li>{E(x)}</li>" for x in tr["next"])
+    sec.append(("decision", "Verdict and decision",
+                f'<p class="verdict">{E(tr["final"])}</p><dl class="dc"><dt>Owner</dt><dd>{E(owner)}</dd><dt>Decision</dt><dd>{E(dec)}</dd>'
+                f'<dt>Date</dt><dd>{E(date)}</dd><dt>Evidence</dt><dd>{E(evd)}</dd></dl><h4>Three next steps</h4><ol>{nx}</ol>'))
+    toc = "".join(f'<a href="#{i}">{E(t)}</a>' for i, t, _ in sec)
+    body = cover + f'<nav class="toc" aria-label="Report sections">{toc}</nav>' + "".join(
+        f'<section id="{i}"><h2><small>{n + 2:02d}</small>{E(t)}</h2>{b}</section>' for n, (i, t, b) in enumerate(sec))
+    ev = "".join(f"<li>{E(x)}</li>" for x in tr["evidence"])
+    body += contact_html() + sources_html(facts, f'<h4>Evidence integrity</h4><ul>{ev}</ul>')
+    title = f'{facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}: match report | Afritech Sports'
+    desc = f'Match report: {facts["clubs"][h]["name"]} {sc[0]}-{sc[1]} {facts["clubs"][a]["name"]}, FIFA Intercontinental Cup 2026.'
+    return shell(ctx, f"{mid}/", title, desc, f'<main class="wrap">{body}</main>', 1)
 
 
 # ---------- main page ----------
@@ -848,6 +924,9 @@ def build(root, flags, emblem, desk="https://afritech-advisory.github.io/Afritec
     out = {f"{SLUG}/index.html": main_page(ctx), f"{SLUG}/radars/index.html": radars_page(ctx)}
     for mid in M:
         out[f"{SLUG}/{mid}/index.html"] = report_page(ctx, mid)
+    for mid in C.TEAM_REPORTS:
+        if mid not in M:
+            out[f"{SLUG}/{mid}/index.html"] = team_report_page(ctx, mid)
     for code, t in C.TEAMS.items():
         out[f"{SLUG}/{t['slug']}/index.html"] = team_page(ctx, code)
     return out
