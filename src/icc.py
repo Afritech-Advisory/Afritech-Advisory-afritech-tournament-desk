@@ -341,6 +341,22 @@ def score_at(cm, code, home, minute):
     return (h, a) if code == home else (a, h)
 
 
+def pens_html(facts, mid):
+    """The shootout winner line, from the facts file, for a match decided on penalties."""
+    fm = next((x for x in facts["matches"] if x["id"] == mid), None)
+    if not fm or not fm.get("pens"):
+        return ""
+    w = fm["home"] if fm["pens"][0] > fm["pens"][1] else fm["away"]
+    return f'<p class="pens"><b>{tn(facts, w)}</b> <span>win on penalties</span> <b translate="no">{max(fm["pens"])}-{min(fm["pens"])}</b></p>'
+
+
+def shootout_html(facts, h, a, rounds, note):
+    res = lambda r: '<span class="ok">Scored</span>' if r == "goal" else '<span class="no">Saved</span>'
+    so = "".join(f'<tr><td translate="no">{i + 1}</td><td>{name_html(ph_)} {res(pr)}</td><td>{name_html(sh)} {res(sr)}</td></tr>'
+                 for i, (ph_, pr, sh, sr) in enumerate(rounds))
+    return (f'<p class="verdict">{E(note)}</p><div class="tw"><table class="nt"><thead><tr><th>Round</th><th>{tn(facts, h)}</th><th>{tn(facts, a)}</th></tr></thead><tbody>{so}</tbody></table></div>')
+
+
 def sub_cards(facts, M, mid, link_prefix=""):
     m = M[mid]; cm = C.MATCHES[mid]; ids = {p["id"]: p for p in m["players"]}
     out = []
@@ -351,12 +367,18 @@ def sub_cards(facts, M, mid, link_prefix=""):
         rep = ids.get(p["replaced"])
         f, a = score_at(cm, p["team"], m["home"], on)
         fin = score(M, mid); fin = fin if p["team"] == m["home"] else fin[::-1]
+        fm = next((x for x in facts["matches"] if x["id"] == mid), {})
+        pw = None
+        if fm.get("pens") and fin[0] == fin[1]:
+            pw = (fm["pens"][0] > fm["pens"][1]) == (p["team"] == fm["home"])
         if s.get("goals"):
             read = "Changed the score: a goal."
         elif s.get("assists"):
             read = "Changed the score: an assist."
         elif (s.get("minutes") or 0) <= 2:
             read = "Came on in stoppage time: too short to judge."
+        elif pw is not None and f == a:
+            read = "Came on with the score level; his side won on penalties." if pw else "Came on with the score level; his side lost on penalties."
         elif f > a and fin[0] > fin[1]:
             read = "Helped protect the lead to the final whistle."
         elif f == a and fin[0] > fin[1]:
@@ -551,7 +573,7 @@ def report_page(ctx, mid):
     hp = lambda c: f'{club(facts, c, "../")}'
     cover = (f'<section class="cover"><div class="brand2"><img src="{ctx["emblem"]}" alt="Afritech Sports logo"><span>Afritech Sports · <span>Match report</span></span></div>'
              f'<p class="eyebrow">FIFA Intercontinental Cup 2026 · <span>{E(cm["stage"])}</span></p>'
-             f'<h1 class="big"><span>{hp(h)}</span> <b translate="no">{sc[0]}-{sc[1]}</b> <span>{hp(a)}</span></h1>'
+             f'<h1 class="big"><span>{hp(h)}</span> <b translate="no">{sc[0]}-{sc[1]}</b> <span>{hp(a)}</span></h1>{pens_html(facts, mid)}'
              f'<p class="meta"><span>{E(cm["date"])}</span> · <span translate="no">{E(cm["venue"])}</span> · <span>Attendance</span> <span{' translate="no"' if cm["att"][:1].isdigit() else ""}>{E(cm["att"])}</span> · '
              f'<span>Half-time</span> <span translate="no">{cm["ht"]}</span></p>'
              f'<p class="meta"><span>Kick-off</span>: <span>{E(cm["kickoff"])}</span> · <span>Shapes</span>: {tn(facts, h)} <span translate="no">{m["formation"][h]}</span>, {tn(facts, a)} <span translate="no">{m["formation"][a]}</span> · '
@@ -576,6 +598,9 @@ def report_page(ctx, mid):
                  + ('<p class="cap"><span>Film footage: FIFA official broadcast, used for match analysis.</span></p>' if (FILMS.get(mid) or TELE.get(mid)) else "")
                  + (f'<p class="cap tr"><span>{E(FILMS[mid]["src"])}</span></p>' if FILMS.get(mid, {}).get("src") else "")
                  + ('<p class="cap"><span>Film reconstructions: the expected threat (xT) grid by Karun Singh (2018).</span></p>' if FILMS.get(mid) else ""))
+    fmx = next((x for x in facts["matches"] if x["id"] == mid), {})
+    if not cm["goals"] and fmx.get("moments"):  # a goalless match: the key moments from the facts file stand in for the goals
+        goals = "".join(f'<li><b translate="no">{x["min"]}\'</b> {name_html(x["who"])} · {tn(facts, x["team"])}<br><span class="how">{E(x["how"])}</span></li>' for x in fmx["moments"])
     sec.append(("facts", "Verified facts and evidence", f'{player}<ul class="goals">{goals}{reds}</ul>'))
     tl = "".join(f'<li><b translate="no">{t if t in ("HT", "FT") else t + chr(39)}</b> {E(x)}</li>' if t not in ("HT", "FT")
                  else f'<li><b>{t}</b> {E(x)}</li>' for t, x in cm["timeline"])
@@ -588,7 +613,8 @@ def report_page(ctx, mid):
         else:
             hs, as_ = f"{hv}{u}", f"{av}{u}"
         rows += f'<tr><th>{E(lab)}</th><td translate="no">{hs}</td><td translate="no">{as_}</td><td>{E(cm["meaning"][k])}</td></tr>'
-    sec.append(("numbers", "The numbers", f'<div class="tw"><table class="nt"><thead><tr><th>Metric</th><th>{tn(facts, h)}</th><th>{tn(facts, a)}</th><th>What it meant</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    nv = f'<p class="verdict">{E(cm["numbers_verdict"])}</p>' if cm.get("numbers_verdict") else ""
+    sec.append(("numbers", "The numbers", f'{nv}<div class="tw"><table class="nt"><thead><tr><th>Metric</th><th>{tn(facts, h)}</th><th>{tn(facts, a)}</th><th>What it meant</th></tr></thead><tbody>{rows}</tbody></table></div>'
                f'<p class="cap"><span>Expected goals (xG) not published for this match, so left out.</span></p>'))
     split = lambda i: f'<b translate="no">{all_[i]["shots"]}</b> <span>shots</span>: <b translate="no">{all_[i]["in_box"]}</b> <span>inside the box</span>, <b translate="no">{all_[i]["out_box"]}</b> <span>outside</span>; <b translate="no">{all_[i]["on_target"]}</b> <span>on target</span>, <b translate="no">{all_[i]["off_target"]}</b> <span>off target</span>, <b translate="no">{all_[i]["blocked"]}</b> <span>blocked</span>.'
     ch = "".join(f'<tr><td translate="no">{t}{"" if not t[0].isdigit() or t.endswith("half") else chr(39)}</td><td>{tn(facts, c)}</td><td>{E(x)}</td><td>{E(y)}</td></tr>'
@@ -603,6 +629,8 @@ def report_page(ctx, mid):
         ph += "".join(f'<tr><th>{E(p)}</th><td>{E(w)}</td><td>{E(b)}</td></tr>' for p, w, b in cm["phases"][code])
         ph += "</tbody></table></div>"
     sec.append(("phases", "Phase diagnosis", ph))
+    if cm.get("shootout"):
+        sec.append(("shootout", "The penalty shootout, kick by kick", shootout_html(facts, h, a, cm["shootout"], cm["shootout_note"])))
     rt = ""
     for code in (h, a):
         ps = sorted((p for p in m["players"] if p["team"] == code), key=lambda p: (not p["started"], p.get("on") or 0))
@@ -732,7 +760,7 @@ def team_page(ctx, code):
     res = "".join(light_card(facts, fm, "../", "fx") for fm in facts["matches"] if fm["id"] not in M and code in (fm["home"], fm["away"]))
     for mid in played:
         m = M[mid]; sc = score(M, mid); cm = C.MATCHES[mid]
-        res += (f'<div class="fx"><p class="eyebrow">{E(cm["stage"])} · <span>{E(cm["date"])}</span></p><h3>{club(facts, m["home"], "../")} <b translate="no">{sc[0]}-{sc[1]}</b> {club(facts, m["away"], "../")}</h3>'
+        res += (f'<div class="fx"><p class="eyebrow">{E(cm["stage"])} · <span>{E(cm["date"])}</span></p><h3>{club(facts, m["home"], "../")} <b translate="no">{sc[0]}-{sc[1]}</b> {club(facts, m["away"], "../")}</h3>{pens_html(facts, mid)}'
                 f'<p>{E(cm["verdict"])}</p><p><span>Coach</span>: <span translate="no">{E(cm["coaches"][code])}</span></p>'
                 f'<p><a class="btn primary" href="../{mid}/">Full match report ›</a>{film_link(mid, "../")}</p></div>')
     fx = "".join(fixture_card(facts, f, "../") for f in facts["fixtures"] if code in (f["home"], f["away"]))
@@ -846,11 +874,7 @@ def team_report_page(ctx, mid):
         ph += "".join(f'<tr><th>{E(p_)}</th><td>{E(w)}</td><td>{E(b)}</td></tr>' for p_, w, b in tr["phases"][code])
         ph += "</tbody></table></div>"
     sec.append(("phases", "Phase diagnosis", ph))
-    res = lambda r: '<span class="ok">Scored</span>' if r == "goal" else '<span class="no">Saved</span>'
-    so = "".join(f'<tr><td translate="no">{i + 1}</td><td>{name_html(ph_)} {res(pr)}</td><td>{name_html(sh)} {res(sr)}</td></tr>'
-                 for i, (ph_, pr, sh, sr) in enumerate(tr["shootout"]))
-    sec.append(("shootout", "The penalty shootout, kick by kick",
-                f'<p class="verdict">{E(tr["shootout_note"])}</p><div class="tw"><table class="nt"><thead><tr><th>Round</th><th>{tn(facts, h)}</th><th>{tn(facts, a)}</th></tr></thead><tbody>{so}</tbody></table></div>'))
+    sec.append(("shootout", "The penalty shootout, kick by kick", shootout_html(facts, h, a, tr["shootout"], tr["shootout_note"])))
     co = "".join(f'<tr><td>{tn(facts, c)}</td><td translate="no">{mn}\'</td><td><b>{E(kind)}</b></td><td>{E(what)}</td><td>{E(cf)}</td></tr>' for c, mn, kind, what, cf in tr["coach"])
     sec.append(("coaches", "Coach decisions",
                 f'<p class="cap"><span>Coaches:</span> <span translate="no">{E(fm["coaches"][h])}</span> ({tn(facts, h)}), <span translate="no">{E(fm["coaches"][a])}</span> ({tn(facts, a)}).</p>'
@@ -881,7 +905,7 @@ def team_report_page(ctx, mid):
 def main_page(ctx):
     facts, M = ctx["facts"], ctx["M"]
     res = "".join(light_card(facts, fm) for fm in facts["matches"] if fm["id"] not in M)
-    for mid in ("pal-tol", "sun-ahl", "ahl-auk"):
+    for mid in ("pal-sun", "pal-tol", "sun-ahl", "ahl-auk"):
         m = M[mid]; sc = score(M, mid); cm = C.MATCHES[mid]; t = m["team"]["all"]
         sc_line = "".join(f'<li><b translate="no">{g["min"]}\'</b> {name_html(g["who"])}'
                           + (' <span>(own goal)</span>' if g["og"] else (f' <span class="as">(<span>assist</span> {name_html(g["assist"])})</span>' if g.get("assist") else ""))
@@ -892,8 +916,8 @@ def main_page(ctx):
                  (f'{t[0]["box_touches"]} to {t[1]["box_touches"]}', "Touches in the opposition box")]
         kn = "".join(f'<div><b translate="no">{v}</b><span>{E(l)}</span></div>' for v, l in tiles)
         res += (f'<article class="match"><p class="meta"><span>{E(cm["stage"])}</span> · <span>{E(cm["date"])}</span></p>'
-                f'<h3 class="sc"><span>{club(facts, m["home"], "")}</span> <b translate="no">{sc[0]}-{sc[1]}</b> <span>{club(facts, m["away"], "")}</span></h3>'
-                f'<p>{E(cm["verdict"])}</p><ul class="goals">{sc_line}</ul><div class="kn">{kn}</div>'
+                f'<h3 class="sc"><span>{club(facts, m["home"], "")}</span> <b translate="no">{sc[0]}-{sc[1]}</b> <span>{club(facts, m["away"], "")}</span></h3>{pens_html(facts, mid)}'
+                f'<p>{E(cm["verdict"])}</p>{f'<ul class="goals">{sc_line}</ul>' if sc_line else ""}<div class="kn">{kn}</div>'
                 f'<p><a class="btn primary" href="{mid}/">Full match report ›</a>{film_link(mid, "")}</p></article>')
     cards = "".join(card(facts, M, c) for c in C.CARDS)
     teams = "".join(f'<a class="tm" href="{C.TEAMS[c]["slug"]}/">{club(facts, c)}<span class="cap">{E(facts["clubs"][c]["conf"])}</span></a>' for c in ("SUN", "AHL", "AUK", "TOL", "PAL", "PSG"))

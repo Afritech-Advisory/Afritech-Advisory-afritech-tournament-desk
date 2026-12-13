@@ -1,5 +1,5 @@
 {
- "source": "FotMob match centre (Opta data), read 9 Dec 2026",
+ "source": "FotMob match centre (Opta data), read 9 and 13 Dec 2026",
  "matches": [
   {
    "id": "ahl-auk",
@@ -5953,6 +5953,2230 @@
       "fouled": null
      },
      "group": "WING"
+    }
+   ]
+  },
+  {
+   "id": "pal-sun",
+   "fotmob": "6834177",
+   "utc": "2026-12-12T17:00:00.000Z",
+   "home": "PAL",
+   "away": "SUN",
+   "formation": {
+    "PAL": "3-4-2-1",
+    "SUN": "5-4-1"
+   },
+   "team": {
+    "all": [
+     {
+      "possession": 52,
+      "shots": 26,
+      "on_target": 7,
+      "box_touches": 60,
+      "big_chances": 6,
+      "big_missed": 6,
+      "acc_passes": [
+       593,
+       709
+      ],
+      "yellow": 2,
+      "corners": 8,
+      "off_target": 13,
+      "blocked": 6,
+      "woodwork": 2,
+      "in_box": 18,
+      "out_box": 8,
+      "passes_total": 709,
+      "own_half": 254,
+      "opp_half": 339,
+      "long_balls": [
+       59,
+       96
+      ],
+      "crosses": [
+       12,
+       37
+      ],
+      "offsides": 7,
+      "tackles": 19,
+      "interceptions": 21,
+      "blocks": 2,
+      "clearances": 7,
+      "saves": 6,
+      "duels_won": 65,
+      "ground_duels": [
+       38,
+       83
+      ],
+      "aerials": [
+       27,
+       45
+      ],
+      "dribbles": [
+       6,
+       17
+      ],
+      "red": 0,
+      "fouls": 17
+     },
+     {
+      "possession": 48,
+      "shots": 15,
+      "on_target": 6,
+      "box_touches": 14,
+      "big_chances": 0,
+      "big_missed": 0,
+      "acc_passes": [
+       580,
+       677
+      ],
+      "yellow": 3,
+      "corners": 7,
+      "off_target": 7,
+      "blocked": 2,
+      "woodwork": 0,
+      "in_box": 7,
+      "out_box": 8,
+      "passes_total": 677,
+      "own_half": 310,
+      "opp_half": 270,
+      "long_balls": [
+       43,
+       80
+      ],
+      "crosses": [
+       4,
+       11
+      ],
+      "offsides": 1,
+      "tackles": 23,
+      "interceptions": 18,
+      "blocks": 6,
+      "clearances": 59,
+      "saves": 7,
+      "duels_won": 63,
+      "ground_duels": [
+       45,
+       83
+      ],
+      "aerials": [
+       18,
+       45
+      ],
+      "dribbles": [
+       6,
+       17
+      ],
+      "red": 0,
+      "fouls": 14
+     }
+    ],
+    "h1": [
+     {
+      "possession": 57,
+      "shots": 11,
+      "on_target": 2,
+      "box_touches": 19,
+      "big_chances": 1,
+      "big_missed": 1,
+      "acc_passes": [
+       225,
+       266
+      ],
+      "yellow": 1,
+      "corners": 5,
+      "off_target": 5,
+      "blocked": 4,
+      "woodwork": 0,
+      "in_box": 6,
+      "out_box": 5,
+      "passes_total": 266,
+      "own_half": 120,
+      "opp_half": 105,
+      "long_balls": [
+       21,
+       35
+      ],
+      "crosses": [
+       5,
+       12
+      ],
+      "offsides": 2,
+      "tackles": 9,
+      "interceptions": 6,
+      "blocks": 2,
+      "clearances": 3,
+      "saves": 3,
+      "duels_won": 25,
+      "ground_duels": [
+       16,
+       32
+      ],
+      "aerials": [
+       9,
+       13
+      ],
+      "dribbles": [
+       1,
+       5
+      ],
+      "red": 0,
+      "fouls": 5
+     },
+     {
+      "possession": 43,
+      "shots": 7,
+      "on_target": 3,
+      "box_touches": 8,
+      "big_chances": 0,
+      "big_missed": 0,
+      "acc_passes": [
+       175,
+       203
+      ],
+      "yellow": 1,
+      "corners": 4,
+      "off_target": 2,
+      "blocked": 2,
+      "woodwork": 0,
+      "in_box": 5,
+      "out_box": 2,
+      "passes_total": 203,
+      "own_half": 94,
+      "opp_half": 81,
+      "long_balls": [
+       15,
+       28
+      ],
+      "crosses": [
+       4,
+       8
+      ],
+      "offsides": 0,
+      "tackles": 9,
+      "interceptions": 8,
+      "blocks": 4,
+      "clearances": 16,
+      "saves": 2,
+      "duels_won": 20,
+      "ground_duels": [
+       16,
+       32
+      ],
+      "aerials": [
+       4,
+       13
+      ],
+      "dribbles": [
+       2,
+       7
+      ],
+      "red": 0,
+      "fouls": 6
+     }
+    ],
+    "h2": [
+     {
+      "possession": 54,
+      "shots": 10,
+      "on_target": 3,
+      "box_touches": 25,
+      "big_chances": 4,
+      "big_missed": 4,
+      "acc_passes": [
+       236,
+       278
+      ],
+      "yellow": 1,
+      "corners": 1,
+      "off_target": 5,
+      "blocked": 2,
+      "woodwork": 1,
+      "in_box": 7,
+      "out_box": 3,
+      "passes_total": 278,
+      "own_half": 84,
+      "opp_half": 152,
+      "long_balls": [
+       25,
+       38
+      ],
+      "crosses": [
+       3,
+       17
+      ],
+      "offsides": 3,
+      "tackles": 2,
+      "interceptions": 10,
+      "blocks": 0,
+      "clearances": 2,
+      "saves": 1,
+      "duels_won": 23,
+      "ground_duels": [
+       10,
+       25
+      ],
+      "aerials": [
+       13,
+       22
+      ],
+      "dribbles": [
+       4,
+       5
+      ],
+      "red": 0,
+      "fouls": 7
+     },
+     {
+      "possession": 46,
+      "shots": 3,
+      "on_target": 1,
+      "box_touches": 2,
+      "big_chances": 0,
+      "big_missed": 0,
+      "acc_passes": [
+       208,
+       252
+      ],
+      "yellow": 1,
+      "corners": 1,
+      "off_target": 2,
+      "blocked": 0,
+      "woodwork": 0,
+      "in_box": 0,
+      "out_box": 3,
+      "passes_total": 252,
+      "own_half": 104,
+      "opp_half": 104,
+      "long_balls": [
+       19,
+       35
+      ],
+      "crosses": [
+       0,
+       3
+      ],
+      "offsides": 1,
+      "tackles": 6,
+      "interceptions": 6,
+      "blocks": 2,
+      "clearances": 28,
+      "saves": 3,
+      "duels_won": 24,
+      "ground_duels": [
+       15,
+       25
+      ],
+      "aerials": [
+       9,
+       22
+      ],
+      "dribbles": [
+       3,
+       5
+      ],
+      "red": 0,
+      "fouls": 5
+     }
+    ]
+   },
+   "players": [
+    {
+     "id": 1043826,
+     "name": "Carlos Miguel",
+     "team": "PAL",
+     "shirt": "1",
+     "age": 28,
+     "country": "Brazil",
+     "started": true,
+     "slot": 11,
+     "usual": 0,
+     "potm": false,
+     "group": "GK",
+     "stats": {
+      "rating": 8.72,
+      "minutes": 120,
+      "passes": [
+       21,
+       27
+      ],
+      "long_balls": [
+       4,
+       10
+      ],
+      "final_third": 2,
+      "touches": 38,
+      "tackles": 0,
+      "interceptions": 0,
+      "clearances": 1,
+      "recoveries": 7,
+      "fouls": 0,
+      "fouled": null,
+      "saves": 6,
+      "saves_box": 5,
+      "conceded": 0,
+      "diving_saves": 2,
+      "punches": 0,
+      "high_claims": 0,
+      "sweeper": 1,
+      "throws": 4
+     }
+    },
+    {
+     "id": 657969,
+     "name": "Alexander Barboza",
+     "team": "PAL",
+     "shirt": "2",
+     "age": 31,
+     "country": "Argentina",
+     "started": true,
+     "slot": 33,
+     "usual": 1,
+     "potm": false,
+     "group": "DEF",
+     "stats": {
+      "rating": 8.08,
+      "minutes": 120,
+      "goals": 0,
+      "assists": 0,
+      "chances": 0,
+      "passes": [
+       64,
+       78
+      ],
+      "long_balls": [
+       11,
+       18
+      ],
+      "final_third": 19,
+      "touches": 93,
+      "box_touches": 1,
+      "dribbles": [
+       1,
+       1
+      ],
+      "dispossessed": 0,
+      "tackles": 5,
+      "interceptions": 4,
+      "clearances": 1,
+      "blocks": 0,
+      "recoveries": 6,
+      "dribbled_past": 1,
+      "duels_won": 13,
+      "duels_lost": 5,
+      "aerials_won": [
+       6,
+       6
+      ],
+      "ground_duels": [
+       7,
+       12
+      ],
+      "fouls": 4,
+      "fouled": 1
+     }
+    },
+    {
+     "id": 274392,
+     "name": "Gustavo Gómez",
+     "team": "PAL",
+     "shirt": "15",
+     "age": 33,
+     "country": "Paraguay",
+     "started": true,
+     "slot": 35,
+     "usual": 1,
+     "potm": false,
+     "group": "DEF",
+     "stats": {
+      "rating": 6.78,
+      "minutes": 120,
+      "goals": 0,
+      "assists": 0,
+      "shots": 3,
+      "on_target": 0,
+      "off_target": 3,
+      "chances": 0,
+      "passes": [
+       48,
+       58
+      ],
+      "long_balls": [
+       8,
+       11
+      ],
+      "crosses": [
+       0,
+       1
+      ],
+      "final_third": 4,
+      "touches": 68,
+      "box_touches": 7,
+      "dispossessed": 0,
+      "tackles": 1,
+      "interceptions": 1,
+      "clearances": 1,
+      "blocks": 0,
+      "recoveries": 2,
+      "dribbled_past": 0,
+      "duels_won": 5,
+      "duels_lost": 5,
+      "aerials_won": [
+       4,
+       9
+      ],
+      "ground_duels": [
+       1,
+       1
+      ],
+      "fouls": 0,
+      "fouled": null
+     }
+    },
+    {
+     "id": 851514,
+     "name": "Murilo Cerqueira",
+     "team": "PAL",
+     "shirt": "26",
+     "age": 29,
+     "country": "Brazil",
+     "started": true,
+     "slot": 37,
+     "usual": 1,
+     "potm": false,
+     "group": "DEF",
+     "off": 76,
+     "stats": {
+      "rating": 6.99,
+      "minutes": 76,
+      "goals": 0,
+      "assists": 0,
+      "chances": 0,
+      "passes": [
+       49,
+       54
+      ],
+      "long_balls": [
+       4,
+       6
+      ],
+      "crosses": [
+       0,
+       2
+      ],
+      "final_third": 10,
+      "touches": 67,
+      "box_touches": 0,
+      "dispossessed": 1,
+      "tackles": 0,
+      "interceptions": 3,
+      "clearances": 0,
+      "blocks": 2,
+      "recoveries": 5,
+      "dribbled_past": 0,
+      "duels_won": 2,
+      "duels_lost": 4,
+      "aerials_won": [
+       2,
+       3
+      ],
+      "ground_duels": [
+       0,
+       3
+      ],
+      "fouls": 2,
+      "fouled": null
+     }
+    },
+    {
+     "id": 1358345,
+     "name": "Agustín Giay",
+     "team": "PAL",
+     "shirt": "4",
+     "age": 22,
+     "country": "Argentina",
+     "started": true,
+     "slot": 62,
+     "usual": 1,
+     "potm": false,
+     "group": "DEF",
+     "off": 106,
+     "stats": {
+      "rating": 7.12,
+      "minutes": 105,
+      "goals": 0,
+      "assists": 0,
+      "shots": 3,
+      "on_target": 0,
+      "off_target": 2,
+      "blocked_shots": 1,
+      "chances": 1,
+      "passes": [
+       44,
+       53
+      ],
+      "big_missed": 1,
+      "long_balls": [
+       3,
+       5
+      ],
+      "crosses": [
+       0,
+       4
+      ],
+      "final_third": 3,
+      "touches": 90,
+      "box_touches": 8,
+      "dribbles": [
+       0,
+       1
+      ],
+      "dispossessed": 2,
+      "tackles": 2,
+      "interceptions": 2,
+      "clearances": 1,
+      "blocks": 0,
+      "recoveries": 5,
+      "dribbled_past": 2,
+      "duels_won": 4,
+      "duels_lost": 9,
+      "aerials_won": [
+       1,
+       4
+      ],
+      "ground_duels": [
+       3,
+       9
+      ],
+      "fouls": 2,
+      "fouled": 1
+     }
+    },
+    {
+     "id": 634868,
+     "name": "Marlon Freitas",
+     "team": "PAL",
+     "shirt": "17",
+     "age": 31,
+     "country": "Brazil",
+     "started": true,
+     "slot": 64,
+     "usual": 2,
+     "potm": false,
+     "group": "MID",
+     "stats": {
+      "rating": 7.78,
+      "minutes": 120,
+      "goals": 0,
+      "assists": 0,
+      "chances": 1,
+      "passes": [
+       86,
+       95
+      ],
+      "long_balls": [
+       6,
+       11
+      ],
+      "crosses": [
+       0,
+       1
+      ],
+      "final_third": 23,
+      "touches": 106,
+      "box_touches": 0,
+      "dispossessed": 0,
+      "tackles": 3,
+      "interceptions": 2,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 8,
+      "dribbled_past": 0,
+      "duels_won": 3,
+      "duels_lost": 1,
+      "aerials_won": [
+       0,
+       1
+      ],
+      "ground_duels": [
+       3,
+       3
+      ],
+      "fouls": 0,
+      "fouled": null
+     }
+    },
+    {
+     "id": 452269,
+     "name": "Lucas Evangelista",
+     "team": "PAL",
+     "shirt": "30",
+     "age": 31,
+     "country": "Brazil",
+     "started": true,
+     "slot": 66,
+     "usual": 2,
+     "potm": false,
+     "group": "MID",
+     "off": 66,
+     "stats": {
+      "rating": 7.2,
+      "minutes": 67,
+      "goals": 0,
+      "assists": 0,
+      "shots": 1,
+      "on_target": 0,
+      "off_target": 1,
+      "chances": 3,
+      "passes": [
+       38,
+       43
+      ],
+      "long_balls": [
+       1,
+       2
+      ],
+      "crosses": [
+       1,
+       2
+      ],
+      "final_third": 2,
+      "touches": 50,
+      "box_touches": 3,
+      "dribbles": [
+       0,
+       1
+      ],
+      "dispossessed": 0,
+      "tackles": 0,
+      "interceptions": 0,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 7,
+      "dribbled_past": 0,
+      "duels_won": 2,
+      "duels_lost": 2,
+      "aerials_won": [
+       1,
+       1
+      ],
+      "ground_duels": [
+       1,
+       3
+      ],
+      "fouls": 1,
+      "fouled": 1
+     }
+    },
+    {
+     "id": 1787794,
+     "name": "Arthur Gabriel",
+     "team": "PAL",
+     "shirt": "56",
+     "age": 21,
+     "country": "Brazil",
+     "started": true,
+     "slot": 68,
+     "usual": 1,
+     "potm": false,
+     "group": "DEF",
+     "stats": {
+      "rating": 7.88,
+      "minutes": 120,
+      "goals": 0,
+      "assists": 0,
+      "chances": 2,
+      "big_chances_created": 1,
+      "passes": [
+       53,
+       64
+      ],
+      "long_balls": [
+       5,
+       9
+      ],
+      "crosses": [
+       3,
+       5
+      ],
+      "final_third": 10,
+      "touches": 94,
+      "box_touches": 1,
+      "dispossessed": 0,
+      "offsides": 1,
+      "tackles": 2,
+      "interceptions": 4,
+      "clearances": 3,
+      "blocks": 0,
+      "recoveries": 4,
+      "dribbled_past": 2,
+      "duels_won": 4,
+      "duels_lost": 3,
+      "aerials_won": [
+       1,
+       1
+      ],
+      "ground_duels": [
+       3,
+       6
+      ],
+      "fouls": 1,
+      "fouled": 1
+     }
+    },
+    {
+     "id": 1216079,
+     "name": "José López",
+     "team": "PAL",
+     "shirt": "42",
+     "age": 26,
+     "country": "Argentina",
+     "started": true,
+     "slot": 84,
+     "usual": 3,
+     "potm": false,
+     "group": "MID",
+     "off": 76,
+     "stats": {
+      "rating": 6.75,
+      "minutes": 76,
+      "goals": 0,
+      "assists": 0,
+      "shots": 6,
+      "on_target": 2,
+      "off_target": 2,
+      "blocked_shots": 2,
+      "chances": 1,
+      "passes": [
+       22,
+       31
+      ],
+      "big_missed": 2,
+      "long_balls": [
+       0,
+       1
+      ],
+      "crosses": [
+       0,
+       2
+      ],
+      "final_third": 2,
+      "touches": 56,
+      "box_touches": 9,
+      "dribbles": [
+       1,
+       4
+      ],
+      "dispossessed": 3,
+      "offsides": 1,
+      "tackles": 1,
+      "interceptions": 0,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 4,
+      "dribbled_past": 0,
+      "duels_won": 4,
+      "duels_lost": 8,
+      "aerials_won": [
+       1,
+       1
+      ],
+      "ground_duels": [
+       3,
+       11
+      ],
+      "fouls": 2,
+      "fouled": 1
+     }
+    },
+    {
+     "id": 1023030,
+     "name": "Jhon Arias",
+     "team": "PAL",
+     "shirt": "11",
+     "age": 29,
+     "country": "Colombia",
+     "started": true,
+     "slot": 86,
+     "usual": 2,
+     "potm": false,
+     "group": "MID",
+     "off": 106,
+     "stats": {
+      "rating": 8.27,
+      "minutes": 105,
+      "goals": 0,
+      "assists": 0,
+      "shots": 1,
+      "on_target": 0,
+      "off_target": 1,
+      "chances": 7,
+      "big_chances_created": 1,
+      "passes": [
+       54,
+       67
+      ],
+      "long_balls": [
+       5,
+       7
+      ],
+      "crosses": [
+       4,
+       10
+      ],
+      "final_third": 10,
+      "touches": 92,
+      "box_touches": 7,
+      "dribbles": [
+       2,
+       2
+      ],
+      "dispossessed": 1,
+      "offsides": 2,
+      "tackles": 0,
+      "interceptions": 1,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 9,
+      "dribbled_past": 1,
+      "duels_won": 6,
+      "duels_lost": 2,
+      "aerials_won": [
+       2,
+       2
+      ],
+      "ground_duels": [
+       4,
+       6
+      ],
+      "fouls": 0,
+      "fouled": 2
+     }
+    },
+    {
+     "id": 1132960,
+     "name": "Ramón Sosa",
+     "team": "PAL",
+     "shirt": "19",
+     "age": 27,
+     "country": "Paraguay",
+     "started": true,
+     "slot": 105,
+     "usual": 3,
+     "potm": false,
+     "group": "ST",
+     "off": 66,
+     "stats": {
+      "rating": 6.5,
+      "minutes": 67,
+      "goals": 0,
+      "assists": 0,
+      "shots": 4,
+      "on_target": 1,
+      "off_target": 1,
+      "blocked_shots": 2,
+      "chances": 2,
+      "big_chances_created": 1,
+      "passes": [
+       12,
+       14
+      ],
+      "long_balls": [
+       1,
+       1
+      ],
+      "crosses": [
+       0,
+       1
+      ],
+      "final_third": 2,
+      "touches": 24,
+      "box_touches": 5,
+      "dispossessed": 2,
+      "offsides": 1,
+      "tackles": 0,
+      "interceptions": 0,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 1,
+      "dribbled_past": 0,
+      "duels_won": 4,
+      "duels_lost": 3,
+      "aerials_won": [
+       3,
+       4
+      ],
+      "ground_duels": [
+       1,
+       3
+      ],
+      "fouls": 0,
+      "fouled": 1
+     }
+    },
+    {
+     "id": 575779,
+     "name": "Andreas Pereira",
+     "team": "PAL",
+     "shirt": "8",
+     "age": 30,
+     "country": "Brazil",
+     "started": false,
+     "slot": null,
+     "usual": 2,
+     "potm": false,
+     "on": 66,
+     "replaced": 452269,
+     "on_added": 0,
+     "stats": {
+      "rating": 7.48,
+      "minutes": 53,
+      "goals": 0,
+      "assists": 0,
+      "shots": 2,
+      "on_target": 1,
+      "off_target": 1,
+      "chances": 3,
+      "big_chances_created": 2,
+      "passes": [
+       27,
+       35
+      ],
+      "long_balls": [
+       2,
+       3
+      ],
+      "crosses": [
+       2,
+       3
+      ],
+      "final_third": 8,
+      "touches": 43,
+      "box_touches": 4,
+      "dispossessed": 0,
+      "tackles": 1,
+      "interceptions": 0,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 5,
+      "dribbled_past": 0,
+      "duels_won": 4,
+      "aerials_won": [
+       2,
+       2
+      ],
+      "ground_duels": [
+       2,
+       2
+      ],
+      "fouls": 0,
+      "fouled": 1
+     },
+     "group": "MID"
+    },
+    {
+     "id": 1059490,
+     "name": "Mauricio",
+     "team": "PAL",
+     "shirt": "18",
+     "age": 25,
+     "country": "Paraguay",
+     "started": false,
+     "slot": null,
+     "usual": 2,
+     "potm": false,
+     "on": 66,
+     "replaced": 1132960,
+     "on_added": 0,
+     "stats": {
+      "rating": 6.97,
+      "minutes": 53,
+      "goals": 0,
+      "assists": 0,
+      "shots": 3,
+      "on_target": 1,
+      "off_target": 1,
+      "blocked_shots": 1,
+      "chances": 1,
+      "big_chances_created": 1,
+      "passes": [
+       26,
+       28
+      ],
+      "big_missed": 1,
+      "long_balls": [
+       1,
+       1
+      ],
+      "crosses": [
+       0,
+       2
+      ],
+      "final_third": 6,
+      "touches": 38,
+      "box_touches": 5,
+      "dribbles": [
+       0,
+       1
+      ],
+      "dispossessed": 0,
+      "offsides": 1,
+      "tackles": 1,
+      "interceptions": 1,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 3,
+      "dribbled_past": 0,
+      "duels_won": 3,
+      "duels_lost": 5,
+      "aerials_won": [
+       0,
+       2
+      ],
+      "ground_duels": [
+       3,
+       6
+      ],
+      "fouls": 2,
+      "fouled": 2
+     },
+     "group": "MID"
+    },
+    {
+     "id": 1043908,
+     "name": "Bruno Fuchs",
+     "team": "PAL",
+     "shirt": "3",
+     "age": 27,
+     "country": "Brazil",
+     "started": false,
+     "slot": null,
+     "usual": 1,
+     "potm": false,
+     "on": 76,
+     "replaced": 851514,
+     "on_added": 0,
+     "stats": {
+      "rating": 6.72,
+      "minutes": 44,
+      "goals": 0,
+      "assists": 0,
+      "chances": 0,
+      "passes": [
+       33,
+       40
+      ],
+      "long_balls": [
+       8,
+       11
+      ],
+      "crosses": [
+       1,
+       1
+      ],
+      "final_third": 11,
+      "touches": 51,
+      "box_touches": 0,
+      "dispossessed": 1,
+      "offsides": 1,
+      "tackles": 3,
+      "interceptions": 2,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 2,
+      "dribbled_past": 0,
+      "duels_won": 6,
+      "duels_lost": 2,
+      "aerials_won": [
+       2,
+       3
+      ],
+      "ground_duels": [
+       4,
+       5
+      ],
+      "fouls": 0,
+      "fouled": 1
+     },
+     "group": "DEF"
+    },
+    {
+     "id": 1339347,
+     "name": "Vitor Roque",
+     "team": "PAL",
+     "shirt": "9",
+     "age": 21,
+     "country": "Brazil",
+     "started": false,
+     "slot": null,
+     "usual": 3,
+     "potm": false,
+     "on": 76,
+     "replaced": 1216079,
+     "on_added": 0,
+     "stats": {
+      "rating": 6.34,
+      "minutes": 44,
+      "goals": 0,
+      "assists": 0,
+      "shots": 3,
+      "on_target": 2,
+      "off_target": 1,
+      "chances": 2,
+      "passes": [
+       7,
+       9
+      ],
+      "big_missed": 2,
+      "crosses": [
+       1,
+       2
+      ],
+      "touches": 24,
+      "box_touches": 5,
+      "dribbles": [
+       2,
+       6
+      ],
+      "dispossessed": 1,
+      "tackles": 0,
+      "interceptions": 0,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 0,
+      "dribbled_past": 0,
+      "duels_won": 4,
+      "duels_lost": 10,
+      "aerials_won": [
+       2,
+       5
+      ],
+      "ground_duels": [
+       2,
+       9
+      ],
+      "fouls": 2,
+      "fouled": null
+     },
+     "group": "WING"
+    },
+    {
+     "id": 1043763,
+     "name": "Khellven",
+     "team": "PAL",
+     "shirt": "12",
+     "age": 25,
+     "country": "Brazil",
+     "started": false,
+     "slot": null,
+     "usual": 1,
+     "potm": false,
+     "on": 106,
+     "replaced": 1358345,
+     "on_added": 0,
+     "stats": {
+      "rating": 5.82,
+      "minutes": 15,
+      "goals": 0,
+      "assists": 0,
+      "chances": 0,
+      "passes": [
+       3,
+       7
+      ],
+      "touches": 8,
+      "box_touches": 2,
+      "dispossessed": 0,
+      "tackles": 0,
+      "interceptions": 0,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 0,
+      "dribbled_past": 0,
+      "duels_won": 1,
+      "duels_lost": 1,
+      "aerials_won": [
+       0,
+       0
+      ],
+      "ground_duels": [
+       1,
+       2
+      ],
+      "fouls": 1,
+      "fouled": 1
+     },
+     "group": "DEF"
+    },
+    {
+     "id": 230190,
+     "name": "Felipe Anderson",
+     "team": "PAL",
+     "shirt": "7",
+     "age": 33,
+     "country": "Brazil",
+     "started": false,
+     "slot": null,
+     "usual": 3,
+     "potm": false,
+     "on": 106,
+     "replaced": 1023030,
+     "on_added": 0,
+     "stats": {
+      "rating": 5.84,
+      "minutes": 15,
+      "goals": 0,
+      "assists": 0,
+      "chances": 0,
+      "passes": [
+       6,
+       6
+      ],
+      "crosses": [
+       0,
+       1
+      ],
+      "touches": 11,
+      "box_touches": 3,
+      "dribbles": [
+       0,
+       1
+      ],
+      "dispossessed": 1,
+      "tackles": 0,
+      "interceptions": 1,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 0,
+      "dribbled_past": 0,
+      "duels_lost": 3,
+      "aerials_won": [
+       0,
+       1
+      ],
+      "ground_duels": [
+       0,
+       2
+      ],
+      "fouls": 0,
+      "fouled": null
+     },
+     "group": "WING"
+    },
+    {
+     "id": 253991,
+     "name": "Ronwen Williams",
+     "team": "SUN",
+     "shirt": "30",
+     "age": 34,
+     "country": "South Africa",
+     "started": true,
+     "slot": 11,
+     "usual": 0,
+     "potm": true,
+     "group": "GK",
+     "stats": {
+      "rating": 9.08,
+      "minutes": 120,
+      "passes": [
+       30,
+       47
+      ],
+      "long_balls": [
+       17,
+       34
+      ],
+      "final_third": 7,
+      "touches": 60,
+      "tackles": 0,
+      "interceptions": 0,
+      "clearances": 1,
+      "recoveries": 12,
+      "duels_won": 1,
+      "aerials_won": [
+       1,
+       1
+      ],
+      "fouls": 0,
+      "fouled": null,
+      "saves": 7,
+      "saves_box": 4,
+      "conceded": 0,
+      "diving_saves": 3,
+      "punches": 1,
+      "high_claims": 1,
+      "sweeper": 0,
+      "throws": 4
+     }
+    },
+    {
+     "id": 1680970,
+     "name": "Malibongwe Khoza",
+     "team": "SUN",
+     "shirt": "42",
+     "age": 22,
+     "country": "South Africa",
+     "started": true,
+     "slot": 33,
+     "usual": 1,
+     "potm": false,
+     "group": "DEF",
+     "stats": {
+      "rating": 7.38,
+      "minutes": 120,
+      "goals": 0,
+      "assists": 0,
+      "chances": 0,
+      "passes": [
+       61,
+       67
+      ],
+      "long_balls": [
+       5,
+       9
+      ],
+      "final_third": 2,
+      "touches": 87,
+      "box_touches": 0,
+      "dispossessed": 0,
+      "tackles": 0,
+      "interceptions": 2,
+      "clearances": 11,
+      "blocks": 1,
+      "recoveries": 3,
+      "dribbled_past": 0,
+      "duels_won": 2,
+      "duels_lost": 2,
+      "aerials_won": [
+       1,
+       3
+      ],
+      "ground_duels": [
+       1,
+       1
+      ],
+      "fouls": 0,
+      "fouled": 1
+     }
+    },
+    {
+     "id": 753455,
+     "name": "Mothobi Mvala",
+     "team": "SUN",
+     "shirt": "40",
+     "age": 32,
+     "country": "South Africa",
+     "started": true,
+     "slot": 35,
+     "usual": 1,
+     "potm": false,
+     "group": "DEF",
+     "stats": {
+      "rating": 7.75,
+      "minutes": 120,
+      "goals": 0,
+      "assists": 0,
+      "chances": 0,
+      "passes": [
+       46,
+       53
+      ],
+      "long_balls": [
+       3,
+       8
+      ],
+      "final_third": 4,
+      "touches": 74,
+      "box_touches": 0,
+      "dispossessed": 0,
+      "tackles": 3,
+      "interceptions": 1,
+      "clearances": 15,
+      "blocks": 0,
+      "recoveries": 2,
+      "dribbled_past": 1,
+      "duels_won": 8,
+      "duels_lost": 4,
+      "aerials_won": [
+       5,
+       7
+      ],
+      "ground_duels": [
+       3,
+       5
+      ],
+      "fouls": 1,
+      "fouled": null
+     }
+    },
+    {
+     "id": 1680696,
+     "name": "Khulumani Ndamane",
+     "team": "SUN",
+     "shirt": "3",
+     "age": 22,
+     "country": "South Africa",
+     "started": true,
+     "slot": 37,
+     "usual": 1,
+     "potm": false,
+     "group": "DEF",
+     "off": 99,
+     "stats": {
+      "rating": 7.96,
+      "minutes": 99,
+      "goals": 0,
+      "assists": 0,
+      "shots": 1,
+      "on_target": 1,
+      "off_target": 0,
+      "chances": 0,
+      "passes": [
+       32,
+       39
+      ],
+      "long_balls": [
+       2,
+       7
+      ],
+      "final_third": 6,
+      "touches": 66,
+      "box_touches": 1,
+      "dispossessed": 0,
+      "tackles": 5,
+      "interceptions": 4,
+      "clearances": 8,
+      "blocks": 4,
+      "recoveries": 2,
+      "dribbled_past": 0,
+      "duels_won": 6,
+      "duels_lost": 4,
+      "aerials_won": [
+       1,
+       4
+      ],
+      "ground_duels": [
+       5,
+       6
+      ],
+      "fouls": 1,
+      "fouled": null
+     }
+    },
+    {
+     "id": 1579341,
+     "name": "Thabang Matuludi",
+     "team": "SUN",
+     "shirt": "22",
+     "age": 27,
+     "country": "South Africa",
+     "started": true,
+     "slot": 51,
+     "usual": 1,
+     "potm": false,
+     "group": "DEF",
+     "off": 90,
+     "stats": {
+      "rating": 7.47,
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "shots": 2,
+      "on_target": 1,
+      "off_target": 1,
+      "chances": 3,
+      "passes": [
+       21,
+       33
+      ],
+      "long_balls": [
+       0,
+       2
+      ],
+      "crosses": [
+       0,
+       3
+      ],
+      "final_third": 3,
+      "touches": 61,
+      "box_touches": 3,
+      "dribbles": [
+       1,
+       5
+      ],
+      "dispossessed": 0,
+      "tackles": 1,
+      "interceptions": 3,
+      "clearances": 3,
+      "blocks": 0,
+      "recoveries": 3,
+      "dribbled_past": 1,
+      "duels_won": 5,
+      "duels_lost": 8,
+      "aerials_won": [
+       3,
+       6
+      ],
+      "ground_duels": [
+       2,
+       7
+      ],
+      "fouls": 0,
+      "fouled": null
+     }
+    },
+    {
+     "id": 616179,
+     "name": "Aubrey Maphosa Modiba",
+     "team": "SUN",
+     "shirt": "6",
+     "age": 31,
+     "country": "South Africa",
+     "started": true,
+     "slot": 59,
+     "usual": 1,
+     "potm": false,
+     "group": "DEF",
+     "off": 62,
+     "stats": {
+      "rating": 6.93,
+      "minutes": 62,
+      "goals": 0,
+      "assists": 0,
+      "chances": 2,
+      "passes": [
+       23,
+       27
+      ],
+      "crosses": [
+       2,
+       3
+      ],
+      "final_third": 2,
+      "touches": 45,
+      "box_touches": 1,
+      "dispossessed": 0,
+      "tackles": 1,
+      "interceptions": 0,
+      "clearances": 2,
+      "blocks": 0,
+      "recoveries": 1,
+      "dribbled_past": 1,
+      "duels_won": 2,
+      "duels_lost": 2,
+      "aerials_won": [
+       1,
+       1
+      ],
+      "ground_duels": [
+       1,
+       3
+      ],
+      "fouls": 1,
+      "fouled": 1
+     }
+    },
+    {
+     "id": 563065,
+     "name": "Percy Tau",
+     "team": "SUN",
+     "shirt": "7",
+     "age": 32,
+     "country": "South Africa",
+     "started": true,
+     "slot": 72,
+     "usual": 3,
+     "potm": false,
+     "group": "WING",
+     "off": 62,
+     "stats": {
+      "rating": 6.41,
+      "minutes": 62,
+      "goals": 0,
+      "assists": 0,
+      "shots": 1,
+      "on_target": 1,
+      "off_target": 0,
+      "chances": 0,
+      "passes": [
+       13,
+       13
+      ],
+      "touches": 23,
+      "box_touches": 2,
+      "dribbles": [
+       1,
+       2
+      ],
+      "dispossessed": 1,
+      "tackles": 1,
+      "interceptions": 0,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 2,
+      "dribbled_past": 0,
+      "duels_won": 4,
+      "duels_lost": 5,
+      "aerials_won": [
+       0,
+       1
+      ],
+      "ground_duels": [
+       4,
+       8
+      ],
+      "fouls": 2,
+      "fouled": 2
+     }
+    },
+    {
+     "id": 688299,
+     "name": "Marcelo Allende",
+     "team": "SUN",
+     "shirt": "11",
+     "age": 27,
+     "country": "Chile",
+     "started": true,
+     "slot": 74,
+     "usual": 2,
+     "potm": false,
+     "group": "MID",
+     "stats": {
+      "rating": 7.65,
+      "minutes": 120,
+      "goals": 0,
+      "assists": 0,
+      "shots": 2,
+      "on_target": 0,
+      "off_target": 1,
+      "blocked_shots": 1,
+      "chances": 0,
+      "passes": [
+       96,
+       100
+      ],
+      "long_balls": [
+       7,
+       8
+      ],
+      "final_third": 8,
+      "touches": 120,
+      "box_touches": 1,
+      "dribbles": [
+       1,
+       1
+      ],
+      "dispossessed": 2,
+      "tackles": 1,
+      "interceptions": 0,
+      "clearances": 2,
+      "blocks": 1,
+      "recoveries": 13,
+      "dribbled_past": 1,
+      "duels_won": 7,
+      "duels_lost": 5,
+      "aerials_won": [
+       1,
+       2
+      ],
+      "ground_duels": [
+       6,
+       10
+      ],
+      "fouls": 1,
+      "fouled": 4
+     }
+    },
+    {
+     "id": 873765,
+     "name": "Bathusi Aubaas",
+     "team": "SUN",
+     "shirt": "15",
+     "age": 31,
+     "country": "South Africa",
+     "started": true,
+     "slot": 76,
+     "usual": 2,
+     "potm": false,
+     "group": "MID",
+     "stats": {
+      "rating": 6.72,
+      "minutes": 120,
+      "goals": 0,
+      "assists": 0,
+      "shots": 1,
+      "on_target": 0,
+      "off_target": 1,
+      "chances": 1,
+      "passes": [
+       66,
+       75
+      ],
+      "long_balls": [
+       2,
+       3
+      ],
+      "final_third": 6,
+      "touches": 91,
+      "box_touches": 0,
+      "dispossessed": 2,
+      "tackles": 3,
+      "interceptions": 1,
+      "clearances": 4,
+      "blocks": 0,
+      "recoveries": 4,
+      "dribbled_past": 1,
+      "duels_won": 4,
+      "duels_lost": 8,
+      "aerials_won": [
+       0,
+       2
+      ],
+      "ground_duels": [
+       4,
+       10
+      ],
+      "fouls": 3,
+      "fouled": 1
+     }
+    },
+    {
+     "id": 1260840,
+     "name": "Antonio Van Wyk",
+     "team": "SUN",
+     "shirt": "29",
+     "age": 24,
+     "country": "South Africa",
+     "started": true,
+     "slot": 78,
+     "usual": 3,
+     "potm": false,
+     "group": "WING",
+     "off": 62,
+     "stats": {
+      "rating": 6.28,
+      "minutes": 62,
+      "goals": 0,
+      "assists": 0,
+      "shots": 1,
+      "on_target": 0,
+      "off_target": 0,
+      "blocked_shots": 1,
+      "chances": 0,
+      "passes": [
+       14,
+       18
+      ],
+      "final_third": 1,
+      "touches": 31,
+      "box_touches": 1,
+      "dribbles": [
+       0,
+       1
+      ],
+      "dispossessed": 1,
+      "tackles": 1,
+      "interceptions": 0,
+      "clearances": 1,
+      "blocks": 0,
+      "recoveries": 1,
+      "dribbled_past": 0,
+      "duels_won": 6,
+      "duels_lost": 5,
+      "aerials_won": [
+       2,
+       5
+      ],
+      "ground_duels": [
+       4,
+       6
+      ],
+      "fouls": 0,
+      "fouled": 3
+     }
+    },
+    {
+     "id": 848361,
+     "name": "Teboho Mokoena",
+     "team": "SUN",
+     "shirt": "4",
+     "age": 29,
+     "country": "South Africa",
+     "started": true,
+     "slot": 115,
+     "usual": 2,
+     "potm": false,
+     "group": "ST",
+     "off": 99,
+     "stats": {
+      "rating": 7.63,
+      "minutes": 99,
+      "goals": 0,
+      "assists": 0,
+      "shots": 3,
+      "on_target": 1,
+      "off_target": 2,
+      "chances": 1,
+      "passes": [
+       58,
+       65
+      ],
+      "long_balls": [
+       5,
+       6
+      ],
+      "crosses": [
+       2,
+       5
+      ],
+      "final_third": 8,
+      "touches": 86,
+      "box_touches": 0,
+      "dribbles": [
+       1,
+       1
+      ],
+      "dispossessed": 1,
+      "tackles": 3,
+      "interceptions": 3,
+      "clearances": 2,
+      "blocks": 0,
+      "recoveries": 5,
+      "dribbled_past": 1,
+      "duels_won": 4,
+      "duels_lost": 6,
+      "aerials_won": [
+       0,
+       2
+      ],
+      "ground_duels": [
+       4,
+       8
+      ],
+      "fouls": 2,
+      "fouled": null
+     }
+    },
+    {
+     "id": 942884,
+     "name": "Divine Lunga",
+     "team": "SUN",
+     "shirt": "5",
+     "age": 31,
+     "country": "Zimbabwe",
+     "started": false,
+     "slot": null,
+     "usual": 1,
+     "potm": false,
+     "on": 62,
+     "replaced": 616179,
+     "on_added": 0,
+     "stats": {
+      "rating": 6.95,
+      "minutes": 58,
+      "goals": 0,
+      "assists": 0,
+      "chances": 0,
+      "passes": [
+       30,
+       37
+      ],
+      "long_balls": [
+       0,
+       1
+      ],
+      "final_third": 3,
+      "touches": 55,
+      "box_touches": 1,
+      "dribbles": [
+       0,
+       1
+      ],
+      "dispossessed": 0,
+      "tackles": 0,
+      "interceptions": 2,
+      "clearances": 6,
+      "blocks": 0,
+      "recoveries": 4,
+      "dribbled_past": 0,
+      "duels_won": 3,
+      "duels_lost": 2,
+      "aerials_won": [
+       1,
+       1
+      ],
+      "ground_duels": [
+       2,
+       4
+      ],
+      "fouls": 1,
+      "fouled": 2
+     },
+     "group": "DEF"
+    },
+    {
+     "id": 1282075,
+     "name": "Arthur Sales",
+     "team": "SUN",
+     "shirt": "9",
+     "age": 24,
+     "country": "Brazil",
+     "started": false,
+     "slot": null,
+     "usual": 3,
+     "potm": false,
+     "on": 62,
+     "replaced": 1260840,
+     "on_added": 0,
+     "stats": {
+      "rating": 6.74,
+      "minutes": 58,
+      "goals": 0,
+      "assists": 0,
+      "chances": 1,
+      "passes": [
+       28,
+       35
+      ],
+      "final_third": 2,
+      "touches": 50,
+      "box_touches": 1,
+      "dribbles": [
+       1,
+       3
+      ],
+      "dispossessed": 0,
+      "tackles": 2,
+      "interceptions": 0,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 2,
+      "dribbled_past": 0,
+      "duels_won": 6,
+      "duels_lost": 7,
+      "aerials_won": [
+       2,
+       7
+      ],
+      "ground_duels": [
+       4,
+       6
+      ],
+      "fouls": 0,
+      "fouled": 1
+     },
+     "group": "WING"
+    },
+    {
+     "id": 1076668,
+     "name": "Iqraam Rayners",
+     "team": "SUN",
+     "shirt": "13",
+     "age": 30,
+     "country": "South Africa",
+     "started": false,
+     "slot": null,
+     "usual": 3,
+     "potm": false,
+     "on": 62,
+     "replaced": 563065,
+     "on_added": 0,
+     "stats": {
+      "rating": 6.59,
+      "minutes": 58,
+      "goals": 0,
+      "assists": 0,
+      "shots": 3,
+      "on_target": 1,
+      "off_target": 2,
+      "chances": 1,
+      "passes": [
+       17,
+       20
+      ],
+      "long_balls": [
+       1,
+       1
+      ],
+      "final_third": 1,
+      "touches": 29,
+      "box_touches": 2,
+      "dribbles": [
+       0,
+       1
+      ],
+      "dispossessed": 0,
+      "offsides": 1,
+      "tackles": 0,
+      "interceptions": 0,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 3,
+      "dribbled_past": 0,
+      "duels_won": 1,
+      "duels_lost": 2,
+      "aerials_won": [
+       0,
+       1
+      ],
+      "ground_duels": [
+       1,
+       2
+      ],
+      "fouls": 1,
+      "fouled": 1
+     },
+     "group": "WING"
+    },
+    {
+     "id": 563012,
+     "name": "Thapelo Morena",
+     "team": "SUN",
+     "shirt": "27",
+     "age": 33,
+     "country": "South Africa",
+     "started": false,
+     "slot": null,
+     "usual": 1,
+     "potm": false,
+     "on": 90,
+     "replaced": 1579341,
+     "on_added": 0,
+     "stats": {
+      "rating": 6.87,
+      "minutes": 30,
+      "goals": 0,
+      "assists": 0,
+      "chances": 1,
+      "passes": [
+       15,
+       16
+      ],
+      "touches": 26,
+      "box_touches": 0,
+      "dispossessed": 0,
+      "tackles": 1,
+      "interceptions": 2,
+      "clearances": 3,
+      "blocks": 0,
+      "recoveries": 1,
+      "dribbled_past": 0,
+      "duels_won": 2,
+      "aerials_won": [
+       0,
+       0
+      ],
+      "ground_duels": [
+       2,
+       2
+      ],
+      "fouls": 0,
+      "fouled": 1
+     },
+     "group": "DEF"
+    },
+    {
+     "id": 253993,
+     "name": "Grant Kekana",
+     "team": "SUN",
+     "shirt": "20",
+     "age": 34,
+     "country": "South Africa",
+     "started": false,
+     "slot": null,
+     "usual": 1,
+     "potm": false,
+     "on": 99,
+     "replaced": 1680696,
+     "on_added": 0,
+     "stats": {
+      "rating": 5.99,
+      "minutes": 21,
+      "goals": 0,
+      "assists": 0,
+      "chances": 0,
+      "passes": [
+       7,
+       7
+      ],
+      "long_balls": [
+       1,
+       1
+      ],
+      "touches": 10,
+      "box_touches": 0,
+      "dispossessed": 0,
+      "tackles": 0,
+      "interceptions": 0,
+      "clearances": 1,
+      "blocks": 0,
+      "recoveries": 0,
+      "dribbled_past": 0,
+      "duels_lost": 1,
+      "aerials_won": [
+       0,
+       1
+      ],
+      "fouls": 0,
+      "fouled": null
+     },
+     "group": "DEF"
+    },
+    {
+     "id": 303609,
+     "name": "Themba Zwane",
+     "team": "SUN",
+     "shirt": "18",
+     "age": 37,
+     "country": "South Africa",
+     "started": false,
+     "slot": null,
+     "usual": 2,
+     "potm": false,
+     "on": 99,
+     "replaced": 848361,
+     "on_added": 0,
+     "stats": {
+      "rating": 6.54,
+      "minutes": 21,
+      "goals": 0,
+      "assists": 0,
+      "shots": 1,
+      "on_target": 1,
+      "off_target": 0,
+      "chances": 1,
+      "passes": [
+       23,
+       25
+      ],
+      "final_third": 4,
+      "touches": 33,
+      "box_touches": 1,
+      "dribbles": [
+       1,
+       2
+      ],
+      "dispossessed": 1,
+      "tackles": 1,
+      "interceptions": 0,
+      "clearances": 0,
+      "blocks": 0,
+      "recoveries": 2,
+      "dribbled_past": 0,
+      "duels_won": 2,
+      "duels_lost": 4,
+      "aerials_won": [
+       0,
+       1
+      ],
+      "ground_duels": [
+       2,
+       5
+      ],
+      "fouls": 1,
+      "fouled": null
+     },
+     "group": "MID"
     }
    ]
   }
