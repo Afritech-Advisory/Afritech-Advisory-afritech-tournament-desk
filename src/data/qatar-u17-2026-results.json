@@ -1821,6 +1821,41 @@
      "pid": "jacopo-landi"
     }
    ]
+  },
+  {
+   "id": "esp-ita",
+   "date": "13 Dec",
+   "stage": "Final",
+   "home": "Spain",
+   "away": "Italy",
+   "score": "1-3",
+   "goals": [
+    {
+     "min": "2'",
+     "team": "Italy",
+     "who": "Jacopo Landi",
+     "pid": "jacopo-landi"
+    },
+    {
+     "min": "6'",
+     "team": "Spain",
+     "who": "Ebrima Tunkara",
+     "pid": "ebrima-tunkara",
+     "type": "Penalty"
+    },
+    {
+     "min": "40'",
+     "team": "Italy",
+     "who": "Diego Perillo",
+     "pid": "diego-perillo"
+    },
+    {
+     "min": "88'",
+     "team": "Italy",
+     "who": "Tommaso Casagrande",
+     "pid": "tommaso-casagrande"
+    }
+   ]
   }
  ]
 }
