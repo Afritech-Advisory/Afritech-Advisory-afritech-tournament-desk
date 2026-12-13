@@ -836,7 +836,7 @@ function finish(st){stopPoll(st);st.done=true;try{st.p.pauseVideo()}catch(x){}
 function poll(st){stopPoll(st);st.t=setInterval(function(){try{var t=st.p.getCurrentTime(),o=st.o,end=o.e||st.p.getDuration()-0.4;
  if(end>o.s)st.bar.style.width=Math.min(100,Math.max(0,(t-o.s)/(end-o.s)*100))+'%';if(end&&t>=end-0.15)finish(st)}catch(x){}},200)}
 function fail(st){stopPoll(st);clearTimeout(st.w);clearTimeout(st.r);var o=st.o,f=o.fb;st.box.classList.add('afp-open');
- /* No goal timings yet (Andrew, 9 Dec 2026, Gatekeeper 1D): never show a dead "cannot be shown" screen for FIFA's
+ /* No goal timings yet: never show a dead "cannot be shown" screen for FIFA's
     highlights. Offer FIFA's full official highlights in a new tab instead, and bring the reader back here. */
  if(o.v&&!(o.e>o.s)){st.box.classList.add('afp-open');cover(st,T.hl,[['▶ '+T.hlb,function(){awayAll(st)},1]]);return}
  cover(st,o.v&&o.e>o.s?T.blk:T.err,[[T.retry,function(){st.quiet=0;window.afClip(st.box,st.o)}]]);
@@ -845,7 +845,7 @@ function fail(st){stopPoll(st);clearTimeout(st.w);clearTimeout(st.r);var o=st.o,
   var a=document.createElement('a');a.className='afp-wa';a.target='_blank';a.rel='noopener';a.textContent=T.req;
   a.href=WA+encodeURIComponent(T.ask+f.m+', '+f.g);a.addEventListener('click',function(ev){ev.stopPropagation()});
   if(h)c.insertAdjacentHTML('afterbegin',h);c.appendChild(a)}
- /* FIFA blocks its video inside other websites (Andrew, 23 Nov 2026, Gatekeeper 1D): open FIFA's own video at the
+ /* FIFA blocks its video inside other websites: open FIFA's own video at the
     goal in a new tab, close that tab by itself when the clip's end time is reached, and bring the reader back here. */
  if(o.v&&o.e>o.s){var fb=document.createElement('button');fb.type='button';fb.textContent='▶ '+T.fifa;
   fb.addEventListener('click',function(ev){ev.stopPropagation();away(st)});
