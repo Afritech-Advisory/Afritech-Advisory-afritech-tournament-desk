@@ -1281,7 +1281,15 @@
        "who": "Djigui Koïta",
        "type": "Free kick",
        "how": "Scored from a free kick two minutes after Senegal went down to ten men",
-       "pid": "djigui-koita"
+       "pid": "djigui-koita",
+       "s": 33,
+       "t": 35,
+       "e": 45,
+       "stills": [
+        "mli-sen-1-1.jpg",
+        "mli-sen-1-2.jpg",
+        "mli-sen-1-3.jpg"
+       ]
       },
       {
        "min": "40'",
@@ -1289,7 +1297,15 @@
        "who": "Issiaka Koné",
        "type": "Open play",
        "how": "Doubled Mali's lead five minutes before half-time",
-       "pid": "issiaka-kone"
+       "pid": "issiaka-kone",
+       "s": 46,
+       "t": 53,
+       "e": 57,
+       "stills": [
+        "mli-sen-2-1.jpg",
+        "mli-sen-2-2.jpg",
+        "mli-sen-2-3.jpg"
+       ]
       },
       {
        "min": "46'",
@@ -1297,7 +1313,15 @@
        "who": "Sega Mbodji",
        "type": "Open play",
        "how": "Pulled one back a minute after the restart",
-       "pid": "sega-mbodji"
+       "pid": "sega-mbodji",
+       "s": 60,
+       "t": 67,
+       "e": 72,
+       "stills": [
+        "mli-sen-3-1.jpg",
+        "mli-sen-3-2.jpg",
+        "mli-sen-3-3.jpg"
+       ]
       },
       {
        "min": "90+5'",
@@ -1305,7 +1329,15 @@
        "who": "Sega Mbodji",
        "type": "Penalty",
        "how": "Equalised from the penalty spot after a VAR review, five minutes into added time",
-       "pid": "sega-mbodji"
+       "pid": "sega-mbodji",
+       "s": 80,
+       "t": 89,
+       "e": 94,
+       "stills": [
+        "mli-sen-4-1.jpg",
+        "mli-sen-4-2.jpg",
+        "mli-sen-4-3.jpg"
+       ]
       }
      ],
      "story": "Senegal played almost 80 minutes with ten men after Cheikh Dieng was sent off after 11 minutes, following a VAR review. Mali led 2-0 at half-time through Djigui Koïta's free kick after 13 minutes and Issiaka Koné's goal after 40. Sega Mbodji pulled one back a minute after the restart and equalised from the penalty spot five minutes into added time. Senegal scored all six of their penalties: Assane Sarr saved Mali's sixth and Jérome Albis scored the winning kick. Senegal reach their first U-17 World Cup semi-final and meet Spain on Thursday 10 December.",
@@ -1398,7 +1430,61 @@
       "scouts": "Assane Sarr came on for the final minutes and made a close-range save at once; Senegal's back line kept a clean sheet against Spain over 90 minutes.",
       "coaches": "Senegal defended deep and stayed compact with ten men for the last 18 minutes, then changed goalkeeper for the shoot-out.",
       "directors": "Senegal's best U-17 World Cup run: a first semi-final, unbeaten in normal time across seven matches, with a medal still to play for."
-     }
+     },
+     "moments": [
+      {
+       "min": "58'",
+       "team": "Spain",
+       "who": "Baba Camara",
+       "how": "Spain get in behind the Senegal defence; Baba Camara goes to ground and the chance comes to nothing",
+       "s": 27,
+       "e": 32,
+       "stills": [
+        "esp-sen-1-1.jpg",
+        "esp-sen-1-2.jpg",
+        "esp-sen-1-3.jpg"
+       ]
+      },
+      {
+       "min": "72'",
+       "team": "Senegal",
+       "who": "Ibrahima Dione",
+       "how": "Sent off after a video review: Senegal play the last 18 minutes with ten men",
+       "s": 33,
+       "e": 49,
+       "stills": [
+        "esp-sen-2-1.jpg",
+        "esp-sen-2-2.jpg",
+        "esp-sen-2-3.jpg"
+       ]
+      },
+      {
+       "min": "75'",
+       "team": "Spain",
+       "who": "Baba Camara",
+       "how": "Spain's number 3 works his way into the box; Baba Camara and the Senegal defence smother the chance",
+       "s": 59,
+       "e": 67,
+       "stills": [
+        "esp-sen-3-1.jpg",
+        "esp-sen-3-2.jpg",
+        "esp-sen-3-3.jpg"
+       ]
+      },
+      {
+       "min": "90+5'",
+       "team": "Spain",
+       "who": "Senegal's defence",
+       "how": "Two scrambles in the Senegal box in added time; neither goes in, and the semi-final goes to penalties",
+       "s": 82,
+       "e": 92,
+       "stills": [
+        "esp-sen-4-1.jpg",
+        "esp-sen-4-2.jpg",
+        "esp-sen-4-3.jpg"
+       ]
+      }
+     ]
     },
     {
      "id": "sen-fra",
@@ -1409,6 +1495,7 @@
      "venue": "Aspire Zone, Pitch 2",
      "stage": "Third-place match",
      "score": "1-0",
+     "video": "https://www.youtube.com/watch?v=EjgtXoKEvKs",
      "goals": [
       {
        "min": "50'",
@@ -1416,7 +1503,15 @@
        "who": "Sega Mbodji",
        "type": "Open play",
        "how": "Placed shot past the goalkeeper",
-       "pid": "sega-mbodji"
+       "pid": "sega-mbodji",
+       "s": 37,
+       "t": 46,
+       "e": 59,
+       "stills": [
+        "sen-fra-1-1.jpg",
+        "sen-fra-1-2.jpg",
+        "sen-fra-1-3.jpg"
+       ]
       }
      ],
      "story": "Sega Mbodji scored the only goal after 50 minutes, his eighth of the tournament, and Senegal beat France 1-0 to win the third-place match. France's substitute Loan Merrifield hit the crossbar with a left-footed shot, and Pape Gueye put a Senegal penalty over the bar in added time. It is Senegal's first medal at a U-17 World Cup and their best finish.",
@@ -1452,7 +1547,7 @@
        "p": "Senegal finish third, their best U-17 World Cup and their first medal at this level: eight matches without a defeat in normal time and five clean sheets."
       }
      ],
-     "scout": "Follow Sega Mbodji, eight goals in eight matches and the winner for bronze, and the Senegal defence that kept five clean sheets.",
+     "scout": "Follow Sega Mbodji, Player of the Match against France, eight goals in eight matches and the winner for bronze, and the Senegal defence that kept five clean sheets.",
      "decisions": {
       "scouts": "Sega Mbodji finished the tournament with eight goals in eight matches, the winner against France included.",
       "coaches": "Senegal protected a one-goal lead for 40 minutes against France, through a crossbar and a missed penalty of their own.",
@@ -1943,7 +2038,15 @@
        "who": "Djigui Koïta",
        "type": "Free kick",
        "how": "Scored from a free kick two minutes after Senegal went down to ten men",
-       "pid": "djigui-koita"
+       "pid": "djigui-koita",
+       "s": 33,
+       "t": 35,
+       "e": 45,
+       "stills": [
+        "mli-sen-1-1.jpg",
+        "mli-sen-1-2.jpg",
+        "mli-sen-1-3.jpg"
+       ]
       },
       {
        "min": "40'",
@@ -1951,7 +2054,15 @@
        "who": "Issiaka Koné",
        "type": "Open play",
        "how": "Doubled Mali's lead five minutes before half-time",
-       "pid": "issiaka-kone"
+       "pid": "issiaka-kone",
+       "s": 46,
+       "t": 53,
+       "e": 57,
+       "stills": [
+        "mli-sen-2-1.jpg",
+        "mli-sen-2-2.jpg",
+        "mli-sen-2-3.jpg"
+       ]
       },
       {
        "min": "46'",
@@ -1959,7 +2070,15 @@
        "who": "Sega Mbodji",
        "type": "Open play",
        "how": "Pulled one back a minute after the restart",
-       "pid": "sega-mbodji"
+       "pid": "sega-mbodji",
+       "s": 60,
+       "t": 67,
+       "e": 72,
+       "stills": [
+        "mli-sen-3-1.jpg",
+        "mli-sen-3-2.jpg",
+        "mli-sen-3-3.jpg"
+       ]
       },
       {
        "min": "90+5'",
@@ -1967,7 +2086,15 @@
        "who": "Sega Mbodji",
        "type": "Penalty",
        "how": "Equalised from the penalty spot after a VAR review, five minutes into added time",
-       "pid": "sega-mbodji"
+       "pid": "sega-mbodji",
+       "s": 80,
+       "t": 89,
+       "e": 94,
+       "stills": [
+        "mli-sen-4-1.jpg",
+        "mli-sen-4-2.jpg",
+        "mli-sen-4-3.jpg"
+       ]
       }
      ],
      "story": "Senegal played almost 80 minutes with ten men after Cheikh Dieng was sent off after 11 minutes, following a VAR review. Mali led 2-0 at half-time through Djigui Koïta's free kick after 13 minutes and Issiaka Koné's goal after 40. Sega Mbodji pulled one back a minute after the restart and equalised from the penalty spot five minutes into added time. Senegal scored all six of their penalties: Assane Sarr saved Mali's sixth and Jérome Albis scored the winning kick. Senegal reach their first U-17 World Cup semi-final and meet Spain on Thursday 10 December.",
