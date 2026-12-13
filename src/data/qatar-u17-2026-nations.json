@@ -1,5 +1,5 @@
 {
- "updated": "10 December 2026",
+ "updated": "13 December 2026",
  "highlightsNote": "Every goal plays as its own clip from the official highlights.",
  "nations": [
   {
@@ -1408,13 +1408,55 @@
      "away": "France",
      "venue": "Aspire Zone, Pitch 2",
      "stage": "Third-place match",
-     "watch": {
-      "cues": [
-       "Senegal held Spain to 0-0 for 90 minutes in the semi-final and finished with ten men, then lost the shoot-out 4-2.",
-       "France reached the semi-finals with three 1-0 wins in the knockout rounds, then lost 3-0 to Italy."
+     "score": "1-0",
+     "goals": [
+      {
+       "min": "50'",
+       "team": "Senegal",
+       "who": "Sega Mbodji",
+       "type": "Open play",
+       "how": "Placed shot past the goalkeeper",
+       "pid": "sega-mbodji"
+      }
+     ],
+     "story": "Sega Mbodji scored the only goal after 50 minutes, his eighth of the tournament, and Senegal beat France 1-0 to win the third-place match. France's substitute Loan Merrifield hit the crossbar with a left-footed shot, and Pape Gueye put a Senegal penalty over the bar in added time. It is Senegal's first medal at a U-17 World Cup and their best finish.",
+     "keyNumbers": [
+      [
+       "1st",
+       "U-17 World Cup medal for Senegal"
       ],
-      "pid": "assane-sarr",
-      "why": "Came on for the shoot-out against Mali and saved the decisive penalty, then kept out Roberto Tomás from close range against Spain."
+      [
+       "8",
+       "goals for Sega Mbodji in eight matches"
+      ],
+      [
+       "5",
+       "clean sheets in eight matches"
+      ]
+     ],
+     "analysis": [
+      {
+       "h": "Mbodji settles it",
+       "p": "Sega Mbodji scored after 50 minutes: his eighth goal in eight matches, and the goal that won Senegal the bronze medal."
+      },
+      {
+       "h": "France hit the bar",
+       "p": "Loan Merrifield, on as a substitute, struck the crossbar with a left-footed shot, France's closest chance to draw level."
+      },
+      {
+       "h": "A penalty missed in added time",
+       "p": "Pape Gueye put a penalty over the bar in added time, so Senegal had to hold a one-goal lead to the end."
+      },
+      {
+       "h": "What it means",
+       "p": "Senegal finish third, their best U-17 World Cup and their first medal at this level: eight matches without a defeat in normal time and five clean sheets."
+      }
+     ],
+     "scout": "Follow Sega Mbodji, eight goals in eight matches and the winner for bronze, and the Senegal defence that kept five clean sheets.",
+     "decisions": {
+      "scouts": "Sega Mbodji finished the tournament with eight goals in eight matches, the winner against France included.",
+      "coaches": "Senegal protected a one-goal lead for 40 minutes against France, through a crossbar and a missed penalty of their own.",
+      "directors": "Senegal's first U-17 World Cup medal: third place, eight matches without a defeat in normal time and five clean sheets."
      }
     }
    ]
