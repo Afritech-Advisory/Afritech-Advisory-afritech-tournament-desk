@@ -911,10 +911,11 @@ def main_page(ctx):
                           + (' <span>(own goal)</span>' if g["og"] else (f' <span class="as">(<span>assist</span> {name_html(g["assist"])})</span>' if g.get("assist") else ""))
                           + "</li>" for g in cm["goals"])
         acc = lambda i: f'{t[i]["acc_passes"][0]}'
-        tiles = [(f'{t[0]["possession"]}%', "Possession, " + facts["clubs"][m["home"]]["name"]),
-                 (f'{t[0]["on_target"]} to {t[1]["on_target"]}', "Shots on target"),
-                 (f'{t[0]["box_touches"]} to {t[1]["box_touches"]}', "Touches in the opposition box")]
-        kn = "".join(f'<div><b translate="no">{v}</b><span>{E(l)}</span></div>' for v, l in tiles)
+        vs = lambda a, b: f'<span translate="no">{a}</span> <span>to</span> <span translate="no">{b}</span>'  # "to" is translated
+        tiles = [(f'<span translate="no">{t[0]["possession"]}%</span>', "Possession, " + facts["clubs"][m["home"]]["name"]),
+                 (vs(t[0]["on_target"], t[1]["on_target"]), "Shots on target"),
+                 (vs(t[0]["box_touches"], t[1]["box_touches"]), "Touches in the opposition box")]
+        kn = "".join(f'<div><b>{v}</b><span>{E(l)}</span></div>' for v, l in tiles)
         res += (f'<article class="match"><p class="meta"><span>{E(cm["stage"])}</span> · <span>{E(cm["date"])}</span></p>'
                 f'<h3 class="sc"><span>{club(facts, m["home"], "")}</span> <b translate="no">{sc[0]}-{sc[1]}</b> <span>{club(facts, m["away"], "")}</span></h3>{pens_html(facts, mid)}'
                 f'<p>{E(cm["verdict"])}</p>{f'<ul class="goals">{sc_line}</ul>' if sc_line else ""}<div class="kn">{kn}</div>'
