@@ -283,4 +283,9 @@ E = [
 ('· Phone: +254 723 859 787', '· Téléphone : +254 723 859 787', '· Simu: +254 723 859 787', '· Telefone: +254 723 859 787'),
 ('African nations still in the tournament', 'Nations africaines encore en course', 'Mataifa ya Afrika bado yako mashindanoni', 'Seleções africanas ainda na disputa'),
 ('Africa started with 10 of the 48 places.', "L'Afrique a commencé avec 10 des 48 places.", 'Afrika ilianza na nafasi 10 kati ya 48.', 'A África começou com 10 das 48 vagas.'),
+('Every result, from the final back to the group stage', 'Tous les résultats, de la finale à la phase de groupes', 'Matokeo yote, kuanzia fainali hadi hatua ya makundi', 'Todos os resultados, da final à fase de grupos'),
+('Each round shows the African matches first, with the goals and the numbers that tell each match, then the other results. Tap an African match for the goal clips and our full analysis.', "Chaque tour présente d'abord les matchs africains, avec les buts et les chiffres qui racontent chaque rencontre, puis les autres résultats. Touchez un match africain pour voir les vidéos des buts et notre analyse complète.", 'Kila hatua inaonyesha kwanza mechi za Afrika, pamoja na mabao na takwimu zinazoelezea kila mechi, kisha matokeo mengine. Gusa mechi ya Afrika kuona video za mabao na uchambuzi wetu kamili.', 'Cada fase mostra primeiro os jogos africanos, com os gols e os números que contam cada partida, e depois os outros resultados. Toque em um jogo africano para ver os vídeos dos gols e nossa análise completa.'),
+('Quarter-finals', 'Quarts de finale', 'Robo fainali', 'Quartas de final'),
+('Semi-finals', 'Demi-finales', 'Nusu fainali', 'Semifinais'),
+('Third-place match', 'Match pour la troisième place', 'Mechi ya kuwania nafasi ya tatu', 'Disputa do terceiro lugar'),
 ]
