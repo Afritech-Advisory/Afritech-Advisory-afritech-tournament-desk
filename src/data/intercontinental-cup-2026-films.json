@@ -56,7 +56,13 @@
   },
   "pal-sun": {
    "goals": [],
-   "dur": 242.7
+   "dur": 242.7,
+   "dur_by_lang": {
+    "en": 242.72,
+    "fr": 252.73,
+    "pt": 263.74,
+    "sw": 270.7
+   }
   }
  },
  "tele": {
@@ -78,8 +84,7 @@
   "films": [
    "ahl-auk",
    "pal-tol",
-   "sun-ahl",
-   "pal-sun"
+   "sun-ahl"
   ],
   "tele": [
    "ahl-auk",
