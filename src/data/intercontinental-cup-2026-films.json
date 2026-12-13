@@ -53,6 +53,10 @@
    "intro": "The whole match for coaches: each moment plays first, then the analysis board, measured from the video, with a coaching point.",
    "src": "Coach film: shot zones and match statistics from the FotMob match log and statistics, read 10 Dec 2026; positions measured from the official broadcast by Afritech Sports.",
    "v": "4"
+  },
+  "pal-sun": {
+   "goals": [],
+   "dur": 236.6
   }
  },
  "tele": {
@@ -74,7 +78,8 @@
   "films": [
    "ahl-auk",
    "pal-tol",
-   "sun-ahl"
+   "sun-ahl",
+   "pal-sun"
   ],
   "tele": [
    "ahl-auk",
