@@ -1,6 +1,6 @@
 """Turn FotMob match-details files (Opta data) into the Intercontinental Cup desk's player and team table.
 
-Usage: python3 tools/icc_fotmob.py <fotmob json for ahl-auk> <fotmob json for sun-ahl> <fotmob json for pal-tol>
+Usage: python3 tools/icc_fotmob.py <fotmob json for ahl-auk> <fotmob json for sun-ahl> <fotmob json for pal-tol> <fotmob json for pal-sun>
 Writes src/data/intercontinental-cup-2026-players.json. The raw FotMob files are kept in Afritech Sports'
 private repository (internal/tournament-desk/intercontinental-cup-2026/data/), never in this public one.
 Nothing is estimated: a stat the feed does not carry stays absent. FotMob does not publish xG or a shot map
@@ -9,7 +9,7 @@ import json, pathlib, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 IDS = {"ahl-auk": {"Al Ahli": "AHL", "Auckland FC": "AUK"}, "sun-ahl": {"Mamelodi Sundowns FC": "SUN", "Mamelodi Sundowns": "SUN", "Al Ahli": "AHL"},
-       "pal-tol": {"Palmeiras": "PAL", "Toluca": "TOL"}}
+       "pal-tol": {"Palmeiras": "PAL", "Toluca": "TOL"}, "pal-sun": {"Palmeiras": "PAL", "Mamelodi Sundowns FC": "SUN", "Mamelodi Sundowns": "SUN"}}
 # Opta line-up slots: wide slots are wingers, centre-forward slots are strikers.
 WIDE = {72, 78, 82, 88, 83, 87, 103, 107}
 FWD = {104, 105, 106, 115}
@@ -123,7 +123,7 @@ def match(path, mid):
 
 
 if __name__ == "__main__":
-    out = {"source": "FotMob match centre (Opta data), read 9 Dec 2026", "matches": [match(sys.argv[1], "ahl-auk"), match(sys.argv[2], "sun-ahl"), match(sys.argv[3], "pal-tol")]}
+    out = {"source": "FotMob match centre (Opta data), read 9 and 13 Dec 2026", "matches": [match(sys.argv[1], "ahl-auk"), match(sys.argv[2], "sun-ahl"), match(sys.argv[3], "pal-tol"), match(sys.argv[4], "pal-sun")]}
     f = root / "src/data/intercontinental-cup-2026-players.json"
     f.write_text(json.dumps(out, ensure_ascii=False, indent=1))
     for m in out["matches"]:
