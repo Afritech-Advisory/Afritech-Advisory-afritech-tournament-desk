@@ -25,6 +25,12 @@ In his words: "I will not post anything on LinkedIn if the desk is not ready ...
 - **Nothing new goes live until he has seen it:** new desk content, films included, waits in a pull request that Andrew reviews and merges himself.
 - **Film sound follows the team (13 Dec 2026):** use the voices and music he has already chosen and don't ask again. For a South African team (Mamelodi Sundowns), the English voice is South African English (en-ZA-LukeNeural) and the music is the Sundowns bed already in Drive (music-sun-ahl.mp3); no new music. FR Henri, SW Rafiki, PT Antonio as approved. Voices and music come from Drive (voice-samples folder and the match music beds), never newly picked.
 
+## Professional standard, no shortcuts (Andrew, 13 Dec 2026, applies to every Afritech repo)
+In his words: "we're running a professional outfit here and not a unit in the hood so the standards that have been set and systems that we have developed cannot be ignored, sidestepped or can hallucinations etc be allowed out ... if Claude can't make it then ask Gemini or ChatGPT to do it and send it rather than doing a 3/10 pdf carousel for my LinkedIn pages."
+- **Standards and systems are followed, never sidestepped:** every rule, skill, template and check already set applies in full. If one can't be met, stop and say so; don't ship around it.
+- **No hallucinations go out:** every fact, number, name and claim comes from a checked source. Anything unconfirmed stays out.
+- **Below standard never ships:** if Claude can't make a deliverable to the set standard (for example a LinkedIn PDF carousel to Andrew's template), the work goes to Gemini or ChatGPT and their result is sent instead of a weak one. This lifts the 24 Nov 2026 "ChatGPT is no longer part of the desk" rule for such hand-offs only.
+
 ## The desk's other working rules are private
 Run cadence, tracker stamps, approval alerts, automatic catch-up, the tag standard and the nightly tag check are kept in Afritech Sports' private files: `internal/tournament-desk/CLAUDE.md` in the private repository `Afritech-Advisory/afritech-matchiq-clients` (moved 16 Nov 2026). The scheduled runs carry them in their own instructions. In a session Andrew starts himself, attach that private repository and read the file before any desk work.
 
