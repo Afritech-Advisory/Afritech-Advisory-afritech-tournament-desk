@@ -941,8 +941,9 @@ def build(root, flags, emblem, desk="https://afritech-advisory.github.io/Afritec
     VIDEO.clear(); VIDEO.update(json.loads((root / "src/data/intercontinental-cup-2026-video.json").read_text()))
     fp = root / "src/data/intercontinental-cup-2026-films.json"
     fd = json.loads(fp.read_text()) if fp.exists() else {}
-    FILMS.clear(); FILMS.update(fd.get("films", {}))
-    TELE.clear(); TELE.update(fd.get("tele", {}))
+    hold = fd.get("hold", {})   # films Andrew has not watched yet stay off the desk
+    FILMS.clear(); FILMS.update({k: v for k, v in fd.get("films", {}).items() if k not in hold.get("films", [])})
+    TELE.clear(); TELE.update({k: v for k, v in fd.get("tele", {}).items() if k not in hold.get("tele", [])})
     tpl = (root / "src/icc.html").read_text().replace("{{FLAGS}}", flags)
     ctx = dict(facts=facts, M=M, emblem=emblem, fonts=fonts(root), DESK=desk, tpl=tpl,
                main=(root / "src/icc_main.html").read_text())

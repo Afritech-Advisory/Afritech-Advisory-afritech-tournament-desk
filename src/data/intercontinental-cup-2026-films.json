@@ -68,5 +68,18 @@
    "1": "pal-tol-g2",
    "2": "pal-tol-g3"
   }
+ },
+ "hold": {
+  "note": "Andrew, 13 Dec 2026: films stay off the desk until he has watched them. Listed matches' analysis films and goal films are not shown; the files stay in films/. To release a match, remove it from this list and rebuild.",
+  "films": [
+   "ahl-auk",
+   "pal-tol",
+   "sun-ahl"
+  ],
+  "tele": [
+   "ahl-auk",
+   "pal-tol",
+   "sun-ahl"
+  ]
  }
 }

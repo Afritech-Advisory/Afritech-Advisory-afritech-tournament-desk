@@ -140,7 +140,7 @@ MATCHES = {
     decision=("Recruitment staff following Saudi Pro League wide players", "Add Saleh Abu Al-Shamat to the watchlist (Club: MONITOR)", "9 December 2026",
               "Goal at 63 minutes, a minute after coming on; 13 of 14 passes and 2 interceptions in 28 minutes"),
     next=[
-        "Watch Spertsyan's run and pass at 63 minutes in the analysis film: the move that beats a deep block.",
+        "Watch Spertsyan's run and pass at 63 minutes: the move that beats a deep block.",
         "Track Abu Al-Shamat's minutes in the Saudi Pro League: impact from the bench needs a larger sample.",
         "Send us the recording of a match in your competition and we will report it to this standard.",
     ],
@@ -436,7 +436,7 @@ MATCHES = {
               "4 big chances conceded in the first half; Toney created 2 of them"),
     next=[
         "Read the Challenger Cup result card on the desk: Sundowns beat Palmeiras 5-4 on penalties.",
-        "Watch both Santos headers in the analysis film: the delivery is the pattern.",
+        "Watch both Santos headers: the delivery is the pattern.",
         "Book a briefing for the Sundowns pack before the final on 16 December.",
     ],
 ),
