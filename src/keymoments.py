@@ -8,6 +8,10 @@ package (requirements-keymoments.txt). Nothing here asks a person to place a pla
 * Each page with moments gets "Find the moment": chips for phase, player, team, opponents bypassed,
   cutback available and checked before receiving. Every word is page text, so the four-language build
   translates it; the chips filter cards already on the page.
+* Above the chips, "Ask your match": the saved questions of the pinned package (copied into
+  src/data/saved-questions.json by tools/sync_saved_questions.py). Pressing one filters the cards and shows
+  "How we read your question". A question shows only when a moment on the page answers it. Questions that
+  say "we" get a team switch ("Ask for") with the two teams on the page. No free-text box.
 * Scout cards get "Lines broken" and "Checked before receiving" chips only when the player has frames.
   No frames, no chip: a number is never shown as zero for lack of video.
 
@@ -20,6 +24,7 @@ import json
 import pathlib
 
 DATA = "src/data/key-moments.json"
+SAVED = "src/data/saved-questions.json"
 LABEL = "Estimated automatically from match video by Afritech Sports"
 
 
@@ -31,12 +36,83 @@ def load(root):
     return km
 
 
+def load_saved(root):
+    p = root / SAVED
+    return json.loads(p.read_text(encoding="utf-8"))["questions"] if p.exists() else []
+
+
+def matches(m, spec, us=None):
+    """Python twin of the page script's filter (and of afritech_matchdata.ask.spec_filter_reference)."""
+    low = lambda k: m.get(k).lower() if isinstance(m.get(k), str) else m.get(k)
+    t = spec.get("team")
+    if spec.get("actions") and m.get("action") not in spec["actions"]:
+        return False
+    if t == "us" and m.get("team") != us:
+        return False
+    if t == "them" and (m.get("team") is None or m.get("team") == us):
+        return False
+    if t not in (None, "us", "them") and m.get("team") != t:
+        return False
+    if spec.get("phase") and low("phase") != spec["phase"].lower():
+        return False
+    for k in ("zone", "control_state", "directness"):
+        if spec.get(k) and low(k) != spec[k]:
+            return False
+    if spec.get("group_by") in ("directness", "control_state") and not m.get(spec["group_by"]):
+        return False
+    if spec.get("min_bypassed") is not None and not (m.get("opponents_bypassed") is not None and m["opponents_bypassed"] >= spec["min_bypassed"]):
+        return False
+    if spec.get("min_defenders_bypassed") is not None and not (
+            m.get("defenders_bypassed") is not None and m["defenders_bypassed"] >= spec["min_defenders_bypassed"]):
+        return False
+    if spec.get("midfield_line_broken") and not m.get("midfield_line_broken"):
+        return False
+    if spec.get("cutback") and m.get("cutback") not in spec["cutback"]:
+        return False
+    if spec.get("checked") and m.get("checked_before_receiving") not in spec["checked"]:
+        return False
+    if spec.get("goal_start") and not m.get("goal_start"):
+        return False
+    return True
+
+
+def ask_block(ms, saved):
+    """Saved-question buttons for the moments on one page ('' when none answers anything)."""
+    teams = sorted({m["team"] for m in ms if m.get("team")})
+    shown = []
+    for q in saved:
+        for_teams = [t for t in teams if any(matches(m, q["spec"], t) for m in ms)] if q["us"] else \
+            ([None] if any(matches(m, q["spec"]) for m in ms) else [])
+        if for_teams:
+            shown.append((q, for_teams))
+    if not shown:
+        return ""
+    us_teams = sorted({t for q, ft in shown if q["us"] for t in ft})
+    switch = ""
+    if us_teams:
+        switch = ('<div class="km-row km-asks-for"><span class="km-lab">Ask for</span>' + "".join(
+            f'<button class="chip" type="button" data-us="{H.escape(t)}" aria-pressed="{"true" if i == 0 else "false"}">'
+            f'<span translate="no">{H.escape(t)}</span></button>' for i, t in enumerate(us_teams)) + "</div>")
+    btns = "".join(
+        f'<button class="km-ask" type="button" aria-pressed="false" data-q="{H.escape(q["id"])}" '
+        f'data-spec="{H.escape(json.dumps(q["spec"]))}" data-teams="{H.escape(json.dumps(ft))}">{H.escape(q["question"])}</button>'
+        for q, ft in shown)
+    reads = "".join(f'<span class="km-rl" data-q="{H.escape(q["id"])}" hidden>{H.escape(q["read"])}</span>' for q, _ in shown)
+    return (f'<div class="km-asks"><p class="km-lab">Ask your match</p>{switch}<div class="km-ask-list">{btns}</div>'
+            f'<div class="km-howread" hidden><p class="km-lab">How we read your question</p>'
+            f'<p><b class="km-rt" translate="no"></b>{reads}</p></div></div>')
+
+
 def on(km):
     return bool(km.get("enabled")) and bool(km.get("moments"))
 
 
 def for_match(km, mid):
     return [m for m in km["moments"] if m.get("match") == mid] if on(km) else []
+
+
+READS = ("action", "team", "phase", "zone", "control_state", "directness", "opponents_bypassed", "defenders_bypassed",
+         "midfield_line_broken", "cutback", "checked_before_receiving", "goal_start")
 
 
 def _card(m):
@@ -48,7 +124,8 @@ def _card(m):
                f'data-mt="{H.escape(m.get("mt", ""))}" data-g="{H.escape(m.get("title", ""))}">&#9654; Watch the moment</button>')
     return (f'<article class="km-card" data-phase="{H.escape(m.get("phase") or "")}" data-team="{H.escape(m.get("team") or "")}" '
             f'data-player="{H.escape(m.get("player") or "")}" data-nb="{"" if nb is None else int(nb)}" '
-            f'data-cut="{H.escape(m.get("cutback") or "")}" data-chk="{H.escape(m.get("checked_before_receiving") or "")}">'
+            f'data-cut="{H.escape(m.get("cutback") or "")}" data-chk="{H.escape(m.get("checked_before_receiving") or "")}" '
+            f'data-m="{H.escape(json.dumps({k: m.get(k) for k in READS}))}">'
             f'<img alt="" loading="lazy" src="{H.escape(m["still"])}">'
             f'<div class="km-body"><p class="km-meta">{H.escape(m.get("meta", ""))}</p><h4>{H.escape(m.get("title", ""))}</h4>'
             f'<p class="km-read">{H.escape(m["read"])}</p><div class="km-facts">{facts}</div>{btn}'
@@ -82,7 +159,8 @@ def finder(km, mids):
             + (_chips("cut", "Cutback available", ["yes"], lambda v: "Yes") if any(m.get("cutback") in ("available", "taken") for m in ms) else "")
             + (_chips("chk", "Checked before receiving", ["yes"], lambda v: "Yes") if any(m.get("checked_before_receiving") == "yes" for m in ms) else ""))
     return (f'<section class="s km-find" id="find-the-moment"><div class="s-head"><p class="eyebrow">Key moments</p><h2>Find the moment</h2>'
-            f'<p>Pick a chip and only the key moments that match stay on the page; each one plays its clip in place.</p></div>{rows}'
+            f'<p>Pick a chip and only the key moments that match stay on the page; each one plays its clip in place.</p></div>'
+            f'{ask_block(ms, SAVED_Q)}{rows}'
             f'<p class="km-count" aria-live="polite"></p></section>')
 
 
@@ -123,18 +201,54 @@ CSS = """
 .km-find button.chip{font-weight:700;font-size:15px;border:2px solid #006CD2;background:#EEF1F7;color:#0059AD;border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
 .km-find button.chip[aria-pressed=true]{background:#006CD2;color:#fff}
 .km-count{font-weight:700}
+.km-asks{margin:6px 0 14px}
+.km-ask-list{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.km-ask{font-family:inherit;font-weight:700;font-size:16px;text-align:left;border:2px solid #1B2C55;background:#EEF1F7;color:#1B2C55;border-radius:12px;padding:11px 14px;min-height:44px;cursor:pointer}
+.km-ask[aria-pressed=true]{background:#1B2C55;color:#fff}
+.km-asks-for button.chip{border-color:#16843D;color:#106A30}
+.km-asks-for button.chip[aria-pressed=true]{background:#16843D;color:#fff}
+.km-howread{background:#EAF4EE;border-left:4px solid #16843D;border-radius:10px;padding:10px 14px;margin:8px 0}
+.km-howread .km-lab{color:#106A30}
+.km-howread p{margin:2px 0;font-size:17px}
+.km-rt:not(:empty)::after{content:" · "}
 @media(max-width:600px){.km-lab{min-width:100%}.km-strip{grid-template-columns:1fr}}
 """
 
 JS = """<script>
 (function(){
 var f=document.getElementById('find-the-moment'),st={};
+var ask={q:null,spec:null,us:null};
+function fits(m,s,us){if(s.actions&&s.actions.indexOf(m.action)<0)return false;var t=s.team;
+ if(t==='us'&&m.team!==us)return false;if(t==='them'&&(m.team==null||m.team===us))return false;
+ if(t&&t!=='us'&&t!=='them'&&m.team!==t)return false;
+ if(s.phase&&String(m.phase||'').toLowerCase()!==s.phase.toLowerCase())return false;
+ var ks=['zone','control_state','directness'];for(var i=0;i<ks.length;i++){if(s[ks[i]]&&m[ks[i]]!==s[ks[i]])return false;}
+ if((s.group_by==='directness'||s.group_by==='control_state')&&!m[s.group_by])return false;
+ if(s.min_bypassed!=null&&!(m.opponents_bypassed!=null&&m.opponents_bypassed>=s.min_bypassed))return false;
+ if(s.min_defenders_bypassed!=null&&!(m.defenders_bypassed!=null&&m.defenders_bypassed>=s.min_defenders_bypassed))return false;
+ if(s.midfield_line_broken&&!m.midfield_line_broken)return false;
+ if(s.cutback&&s.cutback.indexOf(m.cutback)<0)return false;
+ if(s.checked&&s.checked.indexOf(m.checked_before_receiving)<0)return false;
+ if(s.goal_start&&!m.goal_start)return false;return true;}
 function draw(){var n=0;document.querySelectorAll('.km-card').forEach(function(c){var d=c.dataset,ok=true;
+ if(ask.spec){ok=fits(JSON.parse(d.m||'{}'),ask.spec,ask.us);c.hidden=!ok;if(ok)n++;return;}
  if(st.phase&&d.phase!==st.phase)ok=false;if(st.team&&d.team!==st.team)ok=false;if(st.player&&d.player!==st.player)ok=false;
  if(st.nb&&!(d.nb!==''&&+d.nb>=+st.nb))ok=false;if(st.cut&&d.cut!=='available'&&d.cut!=='taken')ok=false;if(st.chk&&d.chk!=='yes')ok=false;
  c.hidden=!ok;if(ok)n++;});
  if(f){var c=f.querySelector('.km-count');c.textContent='';var b=document.createElement('b');b.textContent=n;c.appendChild(b);}}
-if(f)f.querySelectorAll('button.chip').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.k,on=b.getAttribute('aria-pressed')==='true';
+function clearAsk(){ask.q=ask.spec=null;if(!f)return;f.querySelectorAll('.km-ask').forEach(function(o){o.setAttribute('aria-pressed','false')});
+ var h=f.querySelector('.km-howread');if(h)h.hidden=true;}
+function showAsk(){var h=f.querySelector('.km-howread');if(!h)return;h.hidden=!ask.q;
+ f.querySelectorAll('.km-rl').forEach(function(r){r.hidden=r.dataset.q!==ask.q});
+ h.querySelector('.km-rt').textContent=(ask.spec&&ask.spec.team==='us')?ask.us:'';}
+if(f){var sw=f.querySelectorAll('.km-asks-for button.chip');sw.forEach(function(b){if(b.getAttribute('aria-pressed')==='true')ask.us=b.dataset.us;
+ b.addEventListener('click',function(){sw.forEach(function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');ask.us=b.dataset.us;showAsk();draw();});});
+ f.querySelectorAll('.km-ask').forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')==='true';clearAsk();
+  if(!on){ask.q=b.dataset.q;ask.spec=JSON.parse(b.dataset.spec);var ts=JSON.parse(b.dataset.teams);
+   if(ask.spec.team==='us'&&ts.indexOf(ask.us)<0&&ts.length){ask.us=ts[0];sw.forEach(function(o){o.setAttribute('aria-pressed',o.dataset.us===ask.us?'true':'false')});}
+   b.setAttribute('aria-pressed','true');st={};f.querySelectorAll('button.chip[data-k]').forEach(function(o){o.setAttribute('aria-pressed','false')});}
+  showAsk();draw();});});}
+if(f)f.querySelectorAll('button.chip[data-k]').forEach(function(b){b.addEventListener('click',function(){clearAsk();var k=b.dataset.k,on=b.getAttribute('aria-pressed')==='true';
  f.querySelectorAll('button.chip[data-k="'+k+'"]').forEach(function(o){o.setAttribute('aria-pressed','false')});
  st[k]=on?null:b.dataset.v;if(!on)b.setAttribute('aria-pressed','true');draw();});});
 document.querySelectorAll('button.km-play').forEach(function(b){b.addEventListener('click',function(){
@@ -145,6 +259,7 @@ draw();})();
 
 
 KM = load(pathlib.Path(__file__).resolve().parent.parent)
+SAVED_Q = load_saved(pathlib.Path(__file__).resolve().parent.parent)
 
 
 def assets(html):
