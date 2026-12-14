@@ -90,3 +90,11 @@ Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14
 6. A one-off task can repeat finished work: it checks for its own branch or PR first.
 7. Close cleanly: no open PRs or running tasks left without an owner. At the U-17 close, two video catch-up tasks and a recurring daily QA were still enabled with no end date: give every desk task an end date or a switch-off step when it is created.
 8. A close report is QA'd by an independent agent against the repo, the API and the logs before it is filed: on 14 Dec it caught overclaims (every match, every team, in-desk playback) that a client could have disproved.
+
+## Refresh the Juniori desk (1. HNL Juniori, added 14 Dec 2026)
+Run only when Andrew says so (Gatekeeper 4D): no scheduled or automatic checks.
+1. Collect from the federation's match centre (competition 114526424): the `detaljno/` page (table, fixtures, scorers, cards, apps) and every new match report. Fetch through a normal browser fetch (TinyFish `fetch_content` worked on 14 Dec 2026); never get around Cloudflare or any other block. Write clubs.json, table.json, matches.json and fixtures.json in the same shape as the first collection (the first collection's parsers and REPORT.md are the reference; keep the minutes rule "event at minute X = X-1 minutes", as the federation counts).
+2. Optional: refresh club_sites.json from the clubs' own sites (U19 squad positions, staff, official channels). Mark a page from an older season `stale: true`; it is then not used.
+3. `python3 tools/juniori_import.py <collection folder> --as-of YYYY-MM-DD` writes `src/data/hnl-juniori-2026-27.json`.
+4. `python3 build.py`. It stops if the counted table differs from the published one, if a match's goals do not add up to its score, or if Croatian wording is missing (add it to `src/i18n/juniori_hr.py`).
+5. Phone check at 390 px of the home, leaders and two club pages in English and Croatian, then one PR for Andrew to merge. Note any value the source still does not publish (assists, saves, formations, half-time scores).
