@@ -21,6 +21,11 @@ def entries():
     out = []
     for q in ask.saved_questions():
         spec = q["spec"]
+        # the desk's moments carry the back five only (defenders_bypassed), so its filters cannot answer a
+        # saved question about a back three or back four: stop here rather than answer it wrongly
+        if spec.get("back_line") not in (None, 5):
+            raise SystemExit(f"saved question {q['id']} asks about a back {spec['back_line']}: the desk carries "
+                             "the back five only; add back_three/back_four to src/keymoments.py first")
         out.append({"id": q["id"], "question": q["question"], "spec": spec,
                     "read": ask.read_line({k: v for k, v in spec.items() if k != "team"}),
                     "us": spec.get("team") == "us"})

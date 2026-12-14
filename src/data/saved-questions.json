@@ -29,7 +29,8 @@
    "question": "When did their back five get bypassed?",
    "spec": {
     "team": "us",
-    "min_defenders_bypassed": 3
+    "min_defenders_bypassed": 3,
+    "back_line": 5
    },
    "read": "Moments that took out 3 or more of the opponents' back five (their five deepest outfield players).",
    "us": true
