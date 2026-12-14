@@ -39,7 +39,7 @@ jobs:
       - name: Get the last published tables
         run: |
           if git ls-remote --exit-code --heads origin "$DATA_BRANCH" >/dev/null; then
-            git fetch --depth 1 origin "$DATA_BRANCH"
+            git fetch --depth 1 origin "+refs/heads/$DATA_BRANCH:refs/remotes/origin/$DATA_BRANCH"
             git worktree add -B "$DATA_BRANCH" data "origin/$DATA_BRANCH"
           else
             git worktree add --orphan -b "$DATA_BRANCH" data
@@ -53,13 +53,16 @@ jobs:
 
       - name: Install open-source tools
         run: |
-          pip install -r league-tables/requirements.txt
-          python -m playwright install --with-deps chromium
+          mkdir -p logs
+          set -o pipefail
+          { pip install -r league-tables/requirements.txt && python -m playwright install --with-deps chromium; } 2>&1 | tail -40 | tee logs/install.log
 
       - name: Fixed scrapers
         env:
           FORCE: ${{ github.event_name == 'pull_request' && 'ferwafa' || inputs.force_fallback || '' }}
-        run: python league-tables/pull_tables.py --out out --previous data --force-fallback "$FORCE"
+        run: |
+          set -o pipefail
+          python league-tables/pull_tables.py --out out --previous data --force-fallback "$FORCE" 2>&1 | tee logs/fixed.log
 
       - name: Is the AI fallback needed?
         id: ai
@@ -76,17 +79,19 @@ jobs:
       - name: Start the local model (Ollama)
         if: steps.ai.outputs.needed == 'true'
         run: |
-          curl -fsSL https://ollama.com/install.sh | sh
+          set -o pipefail
+          { curl -fsSL https://ollama.com/install.sh | sh; } 2>&1 | tail -20 | tee logs/ollama-install.log
           sudo systemctl stop ollama 2>/dev/null || true
-          (OLLAMA_CONTEXT_LENGTH=32768 OLLAMA_MODELS="$HOME/.ollama/models" nohup ollama serve > ollama.log 2>&1 &)
+          (OLLAMA_CONTEXT_LENGTH=32768 OLLAMA_MODELS="$HOME/.ollama/models" nohup ollama serve > logs/ollama-serve.log 2>&1 &)
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/api/version && break; sleep 2; done
-          OLLAMA_MODELS="$HOME/.ollama/models" ollama pull "$FALLBACK_MODEL"
+          OLLAMA_MODELS="$HOME/.ollama/models" ollama pull "$FALLBACK_MODEL" 2>&1 | tail -5 | tee logs/ollama-pull.log
 
       - name: AI agent fallback
         if: steps.ai.outputs.needed == 'true'
         run: |
-          python league-tables/ai_fallback.py --sites-file out/needs_fallback.txt --out out/ai_results.json
-          python league-tables/pull_tables.py --out out --previous data --fallback-results out/ai_results.json
+          set -o pipefail
+          python league-tables/ai_fallback.py --sites-file out/needs_fallback.txt --out out/ai_results.json 2>&1 | tail -200 | tee logs/ai.log
+          python league-tables/pull_tables.py --out out --previous data --fallback-results out/ai_results.json 2>&1 | tee -a logs/ai.log
 
       - name: Publish to the data branch
         run: |
@@ -100,9 +105,21 @@ jobs:
           git add -A
           if git commit -m "League tables $(date -u +%Y-%m-%dT%H:%MZ)"; then git push origin "HEAD:$DATA_BRANCH"; else echo "No change"; fi
 
+      - name: Keep this run's logs (league-tables-logs branch)
+        if: always()
+        run: |
+          mkdir -p logs && cp -r out logs/out 2>/dev/null || true
+          git worktree add --orphan -b league-tables-logs-tmp runlogs 2>/dev/null || mkdir -p runlogs
+          cp -r logs/* runlogs/ 2>/dev/null || true
+          cd runlogs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Run ${{ github.run_id }} logs" && git push -f origin HEAD:league-tables-logs || true
+
       - name: Summary (fails the run if a table is stale)
         if: always()
         run: |
+          [ -f out/status.json ] || { echo "No status file: an earlier step failed (see the league-tables-logs branch)"; exit 1; }
           python - <<'PY'
           import json, os
           st = json.load(open("out/status.json"))
