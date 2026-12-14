@@ -148,6 +148,14 @@ async def run_fixed(keys):
                 results[key] = dict(rows=[], errors=[f"scraper error: {type(exc).__name__}: {exc}"[:300]], warnings=[], method="fixed scraper")
             if results[key]["errors"]:
                 try:
+                    title = await page.title()
+                    body = await page.locator("body").inner_text(timeout=5000)
+                    if "Cloudflare" in title or "you have been blocked" in body:
+                        results[key]["blocked"] = True
+                        results[key]["errors"] = ["BLOCKED: the site's Cloudflare security refuses GitHub's servers (page 'Sorry, you have been blocked')"]
+                except Exception:  # noqa: BLE001
+                    pass
+                try:
                     dbg = Path("logs/debug"); dbg.mkdir(parents=True, exist_ok=True)
                     await page.screenshot(path=str(dbg / f"{key}.png"), full_page=True)
                     (dbg / f"{key}.html").write_text(await page.content(), encoding="utf-8")
@@ -174,7 +182,9 @@ def write_outputs(out, previous, results, pulled_at):
             state, table_time = "OK", pulled_at
         else:
             state, table_time = "FAILED - table not updated", ""
-            if prev_path and prev_path.exists():
+            if res and res.get("blocked"):
+                state = "BLOCKED by the site for cloud servers - table not updated"
+            if prev_path and prev_path.exists() and not (res and res.get("blocked")):
                 path.write_bytes(prev_path.read_bytes())
                 with prev_path.open(encoding="utf-8") as fh:
                     first = next(csv.DictReader(fh), None)
@@ -238,7 +248,7 @@ def main():
         (out).mkdir(parents=True, exist_ok=True)
         (out / "fixed_results.json").write_text(json.dumps(results, indent=2, ensure_ascii=False))
         forced = [k for k in args.force_fallback.split(",") if k]
-        need = sorted({k for k, r in results.items() if r["errors"]} | set(forced))
+        need = sorted({k for k, r in results.items() if r["errors"] and not r.get("blocked")} | set(forced))
         (out / "needs_fallback.txt").write_text("\n".join(need))
         for key, res in results.items():
             print(f"[fixed] {key}: {len(res['rows'])} rows, errors={res['errors']}, warnings={len(res['warnings'])}")

@@ -44,6 +44,48 @@ class Table(BaseModel):
     rows: list[Row]
 
 
+async def extract_from_text(key, model, base_url):
+    """First try: load the page with Playwright, hand its visible text to the local model, ask for the table as JSON."""
+    import httpx
+    from playwright.async_api import async_playwright
+    from pull_tables import UA, goto
+
+    site = SITES[key]
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch(headless=True)
+        page = await (await browser.new_context(user_agent=UA, locale="en-GB")).new_page()
+        await goto(page, site["url"])
+        await page.wait_for_timeout(8000)
+        for name in ("Decline", "Not now", "Odbijam"):
+            try:
+                b = page.get_by_role("button", name=name, exact=True)
+                if await b.count() and await b.first.is_visible():
+                    await b.first.click(timeout=3000)
+            except Exception:  # noqa: BLE001
+                pass
+        text = (await page.locator("body").inner_text())[:14000]
+        await browser.close()
+    schema = Table.model_json_schema()
+    prompt = (
+        f"Below is the visible text of a football federation web page. {site['agent_hint']}\n"
+        "Return the league table as JSON with every club from first to last place, copying numbers exactly. "
+        "Do not guess or fill any value. If there is no league table in the text, set found to false.\n\n" + text
+    )
+    start = time.time()
+    async with httpx.AsyncClient(timeout=1500) as client:
+        r = await client.post(base_url.replace("/v1", "") + "/api/chat", json={
+            "model": model, "stream": False, "format": schema,
+            "options": {"temperature": 0, "num_ctx": 16384},
+            "messages": [{"role": "user", "content": prompt}],
+        })
+        r.raise_for_status()
+        data = Table.model_validate_json(r.json()["message"]["content"])
+    rows = [row.model_dump() for row in data.rows] if data.found else []
+    errors, warnings = check_table(rows, site)
+    return dict(rows=rows, errors=errors, warnings=warnings,
+                method=f"AI fallback: page text read by local model ({model}, {round(time.time() - start)}s)")
+
+
 async def run_one(key, model, base_url):
     site = SITES[key]
     domain = site["url"].split("/")[2]
@@ -69,10 +111,17 @@ async def main_async(keys, model, base_url):
     out = {}
     for key in keys:
         try:
-            out[key] = await run_one(key, model, base_url)
+            out[key] = await extract_from_text(key, model, base_url)
         except Exception as exc:  # noqa: BLE001
-            out[key] = dict(rows=[], errors=[f"agent error: {type(exc).__name__}: {exc}"[:300]], warnings=[], method=f"AI agent fallback ({model})")
-        print(f"[ai] {key}: {len(out[key]['rows'])} rows, errors={out[key]['errors']}")
+            out[key] = dict(rows=[], errors=[f"text read error: {type(exc).__name__}: {exc}"[:300]], warnings=[], method=f"AI fallback: page text ({model})")
+        print(f"[ai text] {key}: {len(out[key]['rows'])} rows, errors={out[key]['errors']}")
+        if out[key]["errors"]:
+            # Second try: let the browser agent find and read the table (e.g. if the page moved).
+            try:
+                out[key] = await run_one(key, model, base_url)
+            except Exception as exc:  # noqa: BLE001
+                out[key] = dict(rows=[], errors=[f"agent error: {type(exc).__name__}: {exc}"[:300]], warnings=[], method=f"AI agent fallback ({model})")
+            print(f"[ai agent] {key}: {len(out[key]['rows'])} rows, errors={out[key]['errors']}")
     return out
 
 

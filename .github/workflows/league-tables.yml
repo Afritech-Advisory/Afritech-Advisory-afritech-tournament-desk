@@ -59,7 +59,7 @@ jobs:
 
       - name: Fixed scrapers
         env:
-          FORCE: ${{ github.event_name == 'pull_request' && 'ferwafa' || inputs.force_fallback || '' }}
+          FORCE: ${{ github.event_name == 'pull_request' && 'ferwafa,fkf' || inputs.force_fallback || '' }}
         run: |
           set -o pipefail
           python league-tables/pull_tables.py --out out --previous data --force-fallback "$FORCE" 2>&1 | tee logs/fixed.log
@@ -127,6 +127,6 @@ jobs:
           lines += [f"| {s['federation']} | {s['state']} | {s['method']} | {s['clubs']} | {s['errors']} |" for s in st]
           open(os.environ["GITHUB_STEP_SUMMARY"], "a").write("\n".join(lines) + "\n")
           print("\n".join(lines))
-          bad = [s["site"] for s in st if s["state"] != "OK"]
+          bad = [s["site"] for s in st if s["state"].startswith(("FAILED", "STALE"))]
           raise SystemExit(f"Not updated: {bad}" if bad else 0)
           PY
