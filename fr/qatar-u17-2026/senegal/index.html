@@ -192,6 +192,8 @@ section.s{padding-block:52px 8px}
 .phases b{font-family:var(--display);font-size:1.2rem;line-height:1.1}
 .phases .now{background:color-mix(in srgb,var(--orange) 12%,var(--card))}
 .phases .now .eyebrow{color:var(--orange-text)}
+.phases .done{background:#EAF4EE}.phases .done .fine:last-child{color:#106A30;font-weight:700}
+@media (prefers-color-scheme:dark){.phases .done{background:var(--card)}.phases .done .fine:last-child{color:#7FD39B}}
 .groups{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
 .g{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.92rem;line-height:1.45}
 .g b{font-family:var(--display);font-size:1.05rem;display:block;margin-bottom:2px}
@@ -442,7 +444,7 @@ html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.ch
 <section class="hero" id="top"><div class="wrap" style="grid-template-columns:1fr">
 <div>
 <p class="crumb"><a href="../">Les dix sélections africaines au Qatar</a> › Sénégal</p>
-<p class="eyebrow">Coupe du monde U-17 de la FIFA, Qatar 2026 · Groupe F · Mis à jour le 13 décembre 2026</p>
+<p class="eyebrow">Coupe du monde U-17 de la FIFA, Qatar 2026 · Groupe F · Mis à jour le 14 décembre 2026</p>
 <h1><i aria-label="Drapeau : Sénégal" class="fl fl-sn" role="img"></i>Sénégal : match après match.</h1>
 <p class="lead">8 matchs disputés : 5 victoires, 2 nuls et 1 défaite. Lisez notre analyse de ce que chaque match apprend aux clubs, agents et fédérations ; chaque but devient un extrait vidéo dès qu'il est vérifié.</p>
 <div class="btns"><a class="btn primary" href="mailto:andrewrukidi@gmail.com?subject=Senegal%20U-17%20World%20Cup%20briefing">Réserver un échange sur le Sénégal</a><a class="btn ghost" href="#results">Voir les résultats</a></div>
@@ -457,7 +459,7 @@ html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.ch
 </section>
 <section class="s" id="next">
 <div class="s-head"><p class="eyebrow">À venir</p><h2>Prochains matchs du Sénégal</h2></div>
-<div class="next"><p class="fine">Phase de groupes terminée. Le programme de la phase finale suit sur la page principale du desk.</p></div>
+<div class="next"><div class="w2w" id="close"><h3>Bilan du parcours</h3><p>Fin de parcours pour le Sénégal après 8 matchs : 5 victoires, 2 nuls, 1 défaite, 17 buts marqués et 4 encaissés. Troisième place, avec une victoire 1-0 sur la France dans le match pour la troisième place : sa première médaille en Coupe du monde U-17. Meilleur buteur : Sega Mbodji (8 buts). Ses joueurs restent à suivre dans nos fiches ci-dessous.</p></div></div>
 </section>
 <section class="s" id="players">
 <div class="s-head"><p class="eyebrow">Fiches d'observation des joueurs</p><h2>Qui les clubs doivent suivre</h2>
@@ -491,7 +493,7 @@ html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.ch
 </section>
 <section class="s" id="sources"><details class="src"><summary>Sources</summary><ol><li class="tr">Résumés officiels de la FIFA (chaîne YouTube de la FIFA) : extraits des buts et images clés, utilisés pour l’analyse des matchs.</li><li class="tr">Centre des matchs et comptes rendus de la FIFA : scores, buteurs, compositions, joueur du match et relevés de match.</li><li class="tr">Listes officielles des effectifs et calendrier des matchs de la FIFA, Qatar 2026.</li><li class="tr">Les sources de presse et des fédérations derrière la présentation du tournoi figurent sur la page principale du desk.</li></ol></details></section>
 </main>
-<footer><div class="wrap">Couverture indépendante par Afritech. Ni affiliée ni approuvée par la FIFA.<br/>Produit par Afritech Sports Technology and Innovation Group Limited · Mis à jour le 13 décembre 2026<br/><a href="../../commission/">Commander un desk de tournoi</a></div></footer>
+<footer><div class="wrap">Couverture indépendante par Afritech. Ni affiliée ni approuvée par la FIFA.<br/>Produit par Afritech Sports Technology and Innovation Group Limited · Mis à jour le 14 décembre 2026<br/><a href="../../commission/">Commander un desk de tournoi</a></div></footer>
 <script>
 window.afYT=function(cb,fail){if(window.YT&&YT.Player)return cb();(window.__ytq=window.__ytq||[]).push(cb);if(window.__ytl)return;window.__ytl=1;
 var prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){if(prev)prev();var q=window.__ytq||[];window.__ytq=[];q.forEach(function(f){f()})};

@@ -192,6 +192,8 @@ section.s{padding-block:52px 8px}
 .phases b{font-family:var(--display);font-size:1.2rem;line-height:1.1}
 .phases .now{background:color-mix(in srgb,var(--orange) 12%,var(--card))}
 .phases .now .eyebrow{color:var(--orange-text)}
+.phases .done{background:#EAF4EE}.phases .done .fine:last-child{color:#106A30;font-weight:700}
+@media (prefers-color-scheme:dark){.phases .done{background:var(--card)}.phases .done .fine:last-child{color:#7FD39B}}
 .groups{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
 .g{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.92rem;line-height:1.45}
 .g b{font-family:var(--display);font-size:1.05rem;display:block;margin-bottom:2px}
@@ -442,7 +444,7 @@ html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.ch
 <section class="hero" id="top"><div class="wrap" style="grid-template-columns:1fr">
 <div>
 <p class="crumb"><a href="../">As dez seleções africanas no Catar</a> › Senegal</p>
-<p class="eyebrow">Copa do Mundo Sub-17 da FIFA, Catar 2026 · Grupo F · Atualizado em 13 de dezembro de 2026</p>
+<p class="eyebrow">Copa do Mundo Sub-17 da FIFA, Catar 2026 · Grupo F · Atualizado em 14 de dezembro de 2026</p>
 <h1><i aria-label="Bandeira: Senegal" class="fl fl-sn" role="img"></i>Senegal, jogo a jogo.</h1>
 <p class="lead">8 jogos disputados: 5 vitórias, 2 empates e 1 derrota. Leia nossa análise do que cada partida mostra a clubes, agentes e federações; cada gol ganha seu próprio clipe assim que é conferido no vídeo.</p>
 <div class="btns"><a class="btn primary" href="mailto:andrewrukidi@gmail.com?subject=Senegal%20U-17%20World%20Cup%20briefing">Agende um briefing sobre o Senegal</a><a class="btn ghost" href="#results">Ver os resultados</a></div>
@@ -457,7 +459,7 @@ html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.ch
 </section>
 <section class="s" id="next">
 <div class="s-head"><p class="eyebrow">Próximos</p><h2>Próximos jogos do Senegal</h2></div>
-<div class="next"><p class="fine">Fase de grupos encerrada. Os jogos do mata-mata saem na página principal do desk.</p></div>
+<div class="next"><div class="w2w" id="close"><h3>Balanço da campanha</h3><p>Fim da campanha do Senegal depois de 8 jogos: 5 vitórias, 2 empates, 1 derrota, 17 gols marcados e 4 sofridos. Terceiro lugar, com vitória por 1 a 0 sobre a França na disputa do terceiro lugar: a primeira medalha do país em Copa do Mundo Sub-17. Artilheiro: Sega Mbodji, com 8 gols. Os jogadores seguem nos nossos relatórios de observação abaixo.</p></div></div>
 </section>
 <section class="s" id="players">
 <div class="s-head"><p class="eyebrow">Relatórios de observação</p><h2>Quem os clubes devem acompanhar</h2>
@@ -491,7 +493,7 @@ html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.ch
 </section>
 <section class="s" id="sources"><details class="src"><summary>Fontes</summary><ol><li class="tr">Melhores momentos oficiais da FIFA (canal da FIFA no YouTube): clipes dos gols e imagens-chave, usados para a análise dos jogos.</li><li class="tr">Central de jogos e relatórios de jogo da FIFA: placares, autores dos gols, escalações, melhor em campo e registros das partidas.</li><li class="tr">Listas oficiais de convocados e calendário de jogos da FIFA, Catar 2026.</li><li class="tr">As fontes de imprensa e das federações por trás da apresentação do torneio estão listadas na página principal da central.</li></ol></details></section>
 </main>
-<footer><div class="wrap">Cobertura independente da Afritech. Sem vínculo ou aval da FIFA.<br/>Produzido pela Afritech Sports Technology and Innovation Group Limited · Atualizado em 13 de dezembro de 2026<br/><a href="../../commission/">Contrate uma central do torneio</a></div></footer>
+<footer><div class="wrap">Cobertura independente da Afritech. Sem vínculo ou aval da FIFA.<br/>Produzido pela Afritech Sports Technology and Innovation Group Limited · Atualizado em 14 de dezembro de 2026<br/><a href="../../commission/">Contrate uma central do torneio</a></div></footer>
 <script>
 window.afYT=function(cb,fail){if(window.YT&&YT.Player)return cb();(window.__ytq=window.__ytq||[]).push(cb);if(window.__ytl)return;window.__ytl=1;
 var prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){if(prev)prev();var q=window.__ytq||[];window.__ytq=[];q.forEach(function(f){f()})};

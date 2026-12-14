@@ -191,6 +191,8 @@ section.s{padding-block:52px 8px}
 .phases b{font-family:var(--display);font-size:1.2rem;line-height:1.1}
 .phases .now{background:color-mix(in srgb,var(--orange) 12%,var(--card))}
 .phases .now .eyebrow{color:var(--orange-text)}
+.phases .done{background:#EAF4EE}.phases .done .fine:last-child{color:#106A30;font-weight:700}
+@media (prefers-color-scheme:dark){.phases .done{background:var(--card)}.phases .done .fine:last-child{color:#7FD39B}}
 .groups{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
 .g{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.92rem;line-height:1.45}
 .g b{font-family:var(--display);font-size:1.05rem;display:block;margin-bottom:2px}

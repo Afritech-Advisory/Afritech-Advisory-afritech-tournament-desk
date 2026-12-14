@@ -191,6 +191,8 @@ section.s{padding-block:52px 8px}
 .phases b{font-family:var(--display);font-size:1.2rem;line-height:1.1}
 .phases .now{background:color-mix(in srgb,var(--orange) 12%,var(--card))}
 .phases .now .eyebrow{color:var(--orange-text)}
+.phases .done{background:#EAF4EE}.phases .done .fine:last-child{color:#106A30;font-weight:700}
+@media (prefers-color-scheme:dark){.phases .done{background:var(--card)}.phases .done .fine:last-child{color:#7FD39B}}
 .groups{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
 .g{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.92rem;line-height:1.45}
 .g b{font-family:var(--display);font-size:1.05rem;display:block;margin-bottom:2px}
@@ -441,7 +443,7 @@ html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.ch
 <section class="hero" id="top"><div class="wrap" style="grid-template-columns:1fr">
   <div>
     <p class="crumb"><a href="../">Africa's ten in Qatar</a> › Côte d&#x27;Ivoire</p>
-    <p class="eyebrow">FIFA U-17 World Cup Qatar 2026 · Group E · Updated 13 December 2026</p>
+    <p class="eyebrow">FIFA U-17 World Cup Qatar 2026 · Group E · Updated 14 December 2026</p>
     <h1><i class="fl fl-ci" role="img" aria-label="Côte d&#x27;Ivoire flag"></i>Côte d&#x27;Ivoire: match by match.</h1>
     <p class="lead">4 played: 2 won, 0 drawn, 2 lost. Read our analysis of what each match tells clubs, agents and federations; each goal plays as its own clip once checked on video.</p>
     <div class="btns"><a class="btn primary" href="mailto:andrewrukidi@gmail.com?subject=Côte%20d%27Ivoire%20U-17%20World%20Cup%20briefing">Book a briefing on Côte d&#x27;Ivoire</a><a class="btn ghost" href="#results">See the results</a></div>
@@ -479,7 +481,7 @@ html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.ch
 </section>
 <section class="s" id="sources"><details class="src"><summary>Sources</summary><ol><li class="tr">FIFA official highlights (FIFA YouTube channel): goal clips and key frames, used for match analysis.</li><li class="tr">FIFA match centre and match reports: scores, scorers, line-ups, Player of the Match and match logs.</li><li class="tr">FIFA official squad lists and match schedule, Qatar 2026.</li><li class="tr">The news and federation sources behind the tournament preview are listed on the main desk page.</li></ol></details></section>
 </main>
-<footer><div class="wrap">Independent coverage by Afritech. Not affiliated with or endorsed by FIFA.<br>Produced by Afritech Sports Technology and Innovation Group Limited · Updated 13 December 2026<br><a href="../../commission/">Commission a tournament desk</a></div></footer>
+<footer><div class="wrap">Independent coverage by Afritech. Not affiliated with or endorsed by FIFA.<br>Produced by Afritech Sports Technology and Innovation Group Limited · Updated 14 December 2026<br><a href="../../commission/">Commission a tournament desk</a></div></footer>
 <script>
 window.afYT=function(cb,fail){if(window.YT&&YT.Player)return cb();(window.__ytq=window.__ytq||[]).push(cb);if(window.__ytl)return;window.__ytl=1;
 var prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){if(prev)prev();var q=window.__ytq||[];window.__ytq=[];q.forEach(function(f){f()})};

@@ -27,8 +27,13 @@ for src, (out, extra) in pages.items():
         html = html.replace('<p class="note">All players on this board are under 18.',
                             '<h3 style="margin-top:22px">Goal involvements so far</h3>' + scouting.peer_svg(nd, sd) + '<p class="note">All players on this board are under 18.', 1)
         html = html.replace("{{RESULTS}}", scouting.results_html(nd, nations.flag))
-        import motion as _mo
-        html = html.replace("{{STILLIN}}", _mo.still_in(nd["nations"], nations.flag)).replace("</style>", _mo.STILL_CSS + "</style>", 1)
+        import motion as _mo, closing
+        # Closing summary (Andrew, 11 and 13 Dec 2026): once the final is played, "Africa at Qatar 2026" follows the
+        # results and the hero counter shows Africa's best finish instead of the nations still in.
+        done = closing.final(nd) is not None
+        html = html.replace("{{AFRICA2026}}", closing.summary_html(nd, sd, nations.flag) if done else "").replace("</style>", closing.CSS + "</style>", 1)
+        still = closing.still_done(nd, nations.flag) if done else _mo.still_in(nd["nations"], nations.flag)
+        html = html.replace("{{STILLIN}}", still).replace("</style>", _mo.STILL_CSS + closing.STILL_DONE_CSS + "</style>", 1)
         html = html.replace("</style>", scouting.CSS + scouting.RESULTS_CSS + "</style>", 1)
         html = html.replace("</body>", scouting.YT_LOADER + scouting.CARD_JS + "</body>", 1)
     built[out] = sitebar.inject(html, "desk", "desk")
