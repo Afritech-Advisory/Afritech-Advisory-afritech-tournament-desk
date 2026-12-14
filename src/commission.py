@@ -142,7 +142,8 @@ def build(root, fonts, emblem, flags):
 
 <main class="wrap">
 <section class="s" id="proof"><div class="s-head"><p class="eyebrow">The live proof</p><h2>This desk, at the FIFA U-17 World Cup Qatar 2026</h2>
-<p>The numbers above are counted from this desk when the page is built, the same way your desk would be. Few tournaments, at any level, give their players coverage like this. Yours can.</p></div></section>
+<p>The numbers above are counted from this desk when the page is built, the same way your desk would be. Few tournaments, at any level, give their players coverage like this. Yours can.</p>
+<p><a href="../hnl-juniori/">A league desk too: see the 1. HNL Juniori desk, Croatia's under-19 league counted from the official match reports ›</a></p></div></section>
 
 <section class="s" id="get"><div class="s-head"><p class="eyebrow">What you get</p><h2>A live desk for your tournament</h2></div>
 <div class="gets">

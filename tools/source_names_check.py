@@ -12,7 +12,8 @@ import pathlib, re, sys
 
 NAMES = ["FIFA", "Opta", "Wyscout", "FotMob", "Sofascore", "SofaScore", "Transfermarkt", "StatsBomb",
          "ESPN", "YouTube", "Hudl", "InStat", "WhoScored", "FBref", "Understat", "Associated Press",
-         "Reuters", "BBC", "Bahia Notícias", "Friends of Football", "Buenos Aires Herald", "QNA"]
+         "Reuters", "BBC", "Bahia Notícias", "Friends of Football", "Buenos Aires Herald", "QNA",
+         "Semafor", "HNS", "Hrvatski nogometni savez", "MAXSport", "tportal", "Sportske novosti", "24sata", "Germanijak"]
 
 # Names that may appear anywhere because they are titles, rules or the disclaimer, not sources.
 ALLOWED = [
