@@ -16,7 +16,7 @@ Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14
 2. Final scores only. A match still live, or not reported as finished by two sources, waits for the next run.
 3. Fixture record: kick-off (local time), pitch or stadium and score come only from the official match report (finished match) or official match schedule (fixture). Never a preview, feed or pre-tournament schedule. The official goal minute is the record.
 4. Video: clips play the official highlights inside the desk through the shared player; never re-upload match video except Afritech analysis films Andrew has approved. If the rights holder blocks embedding, show three key frames per goal with the self-closing "Watch the goal" tab.
-5. Readers stay on the desk: no outside links except WhatsApp, Afritech Sports' and Andrew's LinkedIn, and Afritech Sports' own sites. The build turns other links into plain text.
+5. Readers stay on the desk: no outside links except WhatsApp, Afritech Sports' and Andrew's LinkedIn, Afritech Sports' own sites and the self-closing "Watch the goal" button. The build turns other links into plain text.
 6. Third parties (data providers, broadcasters, news sites, YouTube) are named only in a page's Sources section; the build checks it.
 7. Languages: every desk ships in all agreed languages from launch (U-17: English, French, Kiswahili, Brazilian Portuguese). The build stops on a missing translation; one wording per term across desks.
 8. Writing: Commonwealth English, Four Sentences on the first screen, stranger test, no hype words, no em dashes, sales-first customer voice, no internal language on public pages.
@@ -88,4 +88,5 @@ Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14
 4. A schedule is not the record (three fixture faults found by an outside QA on 11 Dec).
 5. Checking only the change misses what the reader sees: the final's missing clips, results order and closing tense were all visible on the whole page.
 6. A one-off task can repeat finished work: it checks for its own branch or PR first.
-7. Close cleanly: no open PRs or running tasks left without an owner.
+7. Close cleanly: no open PRs or running tasks left without an owner. At the U-17 close, two video catch-up tasks and a recurring daily QA were still enabled with no end date: give every desk task an end date or a switch-off step when it is created.
+8. A close report is QA'd by an independent agent against the repo, the API and the logs before it is filed: on 14 Dec it caught overclaims (every match, every team, in-desk playback) that a client could have disproved.
