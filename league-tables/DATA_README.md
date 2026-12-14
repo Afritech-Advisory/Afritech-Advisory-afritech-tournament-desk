@@ -1,0 +1,14 @@
+# League tables data (written by a robot, do not edit)
+
+Updated once a day by `.github/workflows/league-tables.yml` on `main`.
+
+| File | What it holds |
+|---|---|
+| `hns.csv` | HNS Semafor, SuperSport HNL (Croatia, men's top flight) |
+| `fkf.csv` | Football Kenya Federation, SportPesa League (men's top flight) |
+| `ferwafa.csv` | FERWAFA, women's first division (the table on ferwafa.rw) |
+| `all_tables.csv` | All three in one list |
+| `status.csv` / `status.json` | Whether each table is fresh, how it was pulled and any check that failed |
+
+Every row carries the page it came from (`source_url`) and when it was read (`pulled_at_utc`).
+A table that fails its checks is never guessed: the last good copy stays and `status` says STALE.
