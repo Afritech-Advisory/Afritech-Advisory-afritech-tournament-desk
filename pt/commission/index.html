@@ -414,6 +414,40 @@ html[lang=sw] .nums div{display:flex;flex-direction:column-reverse;justify-conte
 @media (max-width:760px){.shots{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.proof b{font-size:2rem}}
 
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:12px;padding:14px;display:grid;gap:2px}
+.kpis b{font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--teal)}
+.kpis span{color:var(--muted);font-size:1rem}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.chart .plot{width:100%;height:420px}
+.chart .cap{color:var(--muted);font-size:.95rem;margin:6px 4px 0}
+.st-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table.st{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums}
+.st th,.st td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.st th:first-child,.st td:first-child,.st th:nth-child(2),.st td:nth-child(2){text-align:left}
+.st thead th{background:#E4EAF3;font-size:.85rem;position:sticky;top:0}
+.st thead button{all:unset;cursor:pointer;font:inherit;font-weight:700;color:var(--fg)}
+.st thead button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.st th[aria-sort] button::after{content:" ↕";color:var(--muted)}
+.st th[aria-sort=ascending] button::after{content:" ↑";color:var(--teal)}
+.st th[aria-sort=descending] button::after{content:" ↓";color:var(--teal)}
+.st td:first-child{position:sticky;left:0;background:var(--card);font-weight:600}
+.st tr.af td:first-child{box-shadow:inset 4px 0 0 #16843D}
+.st .fl{display:inline-block;width:22px;height:16px;border-radius:2px;background-size:cover;background-position:center;vertical-align:-2px;margin-right:6px}
+.st .gd-p{color:#106A30}.st .gd-n{color:#B42318}
+.chart-lbl{display:none}
+.st-offer{background:var(--navy);color:var(--on-navy);border-radius:14px;padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:26px}
+.st-offer p{margin:0;max-width:60ch;color:#DCE5F0}.st-offer b{display:block;font-family:var(--display);font-size:1.5rem;color:#fff}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.chart .plot{height:520px}}
+@media (max-width:420px){.kpis b{font-size:2rem}}
+
+.periods{display:grid;gap:8px;padding:6px 4px}
+.periods .mo-row{display:grid;grid-template-columns:64px 1fr 40px;align-items:center;gap:10px}
+.periods .mo-row span{color:var(--muted);font-variant-numeric:tabular-nums}
+.periods .mo-row i{display:block;height:18px;border-radius:4px;background:#16843D}
+.periods .mo-row b{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 .mo-bars{margin:14px 0 6px;padding:12px 14px;background:#E4EAF3;border-radius:12px}
 .mo-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;font-size:13px;color:#1B2C55}
 .mo-t b{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#106A30}
@@ -486,11 +520,17 @@ html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.ch
 <p class="lead">Organiza um torneio de futebol? Base ou profissional, masculino ou feminino, uma copa municipal ou uma competição internacional, nós cobrimos: todos os resultados, vídeos dos gols, relatórios de jogo com linhas de decisão, relatórios de observação de cada destaque e radares animados, em quatro idiomas, atualizados a cada rodada. Seus jogadores são vistos pelos clubes, olheiros e federações que decidem o próximo passo deles.</p>
 <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a class="btn primary" href="https://wa.me/qr/JU7PO5B5ADCOI1" rel="noopener" target="_blank">Agende um briefing pelo WhatsApp</a><a class="btn ghost" href="../qatar-u17-2026/">Ver a central ao vivo</a><a class="btn ghost" href="https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/app/#/t/u16-league-2026">Veja a demonstração do app</a></p>
 </div>
-<div aria-label="Esta central hoje" class="proof"><div><b>103</b><span>jogos analisados com placar final</span></div><div><b>44</b><span>Relatórios dos jogos africanos com linhas de decisão</span></div><div><b>142</b><span>relatórios de observação no quadro</span></div><div><b>121</b><span>radares de jogadores tirados dos relatórios de jogo</span></div><div><b>152</b><span>gols e lances-chave conferidos em vídeo</span></div><div><b>4</b><span>idiomas em cada página</span></div></div>
+<div aria-label="Esta central hoje" class="proof"><div><b>104</b><span>jogos analisados com placar final</span></div><div><b>44</b><span>Relatórios dos jogos africanos com linhas de decisão</span></div><div><b>142</b><span>relatórios de observação no quadro</span></div><div><b>121</b><span>radares de jogadores tirados dos relatórios de jogo</span></div><div><b>152</b><span>gols e lances-chave conferidos em vídeo</span></div><div><b>4</b><span>idiomas em cada página</span></div></div>
 </div></section>
 <main class="wrap">
 <section class="s" id="proof"><div class="s-head"><p class="eyebrow">A prova ao vivo</p><h2>Esta central, na Copa do Mundo Sub-17 da FIFA Catar 2026</h2>
 <p>Os números acima são contados a partir desta central quando a página é gerada, do mesmo jeito que seria na sua. Poucos torneios, em qualquer nível, dão aos jogadores uma cobertura assim. O seu pode dar.</p></div></section>
+<section class="s" id="stats"><div class="s-head"><p class="eyebrow">Cada seleção em números</p><h2>Uma tabela para o torneio inteiro</h2>
+<p>Construída ao vivo durante toda a Copa do Mundo Sub-17: cada seleção e cada jogo, em uma tabela que se ordena sozinha.</p></div>
+<div class="kpis"><div><b>104</b><span>jogos, todos com relatório</span></div><div><b>48</b><span>seleções em uma tabela</span></div><div><b>356</b><span>gols, cada um com seu minuto</span></div><div><b>142</b><span>relatórios de observação no quadro</span></div></div>
+<div style="margin-top:14px"><div class="st-wrap"><table class="st"><caption class="sr-only">As 10 primeiras seleções, na ordem da classificação final</caption><thead><tr><th scope="col">Equipe</th><th scope="col">Finalização</th><th scope="col">Jogos</th><th scope="col">Vitórias</th><th scope="col">Empates</th><th scope="col">Derrotas</th><th scope="col">Gols marcados</th><th scope="col">Gols sofridos</th><th scope="col">Saldo de gols</th><th scope="col">Gols no primeiro tempo</th><th scope="col">Gols no segundo tempo</th><th scope="col">Sem sofrer gol</th><th scope="col">Relatórios de observação</th></tr></thead><tbody><tr data-ga="3" data-gf="22" data-o="0"><th data-v="Italy" scope="row"><i aria-label="Bandeira: Itália" class="fl fl-it" role="img"></i>Itália</th><td data-v="1">Campeão</td><td data-v="8">8</td><td data-v="7">7</td><td data-v="1">1</td><td data-v="0">0</td><td data-v="22">22</td><td data-v="3">3</td><td data-v="19"><span class="gd-p">+19</span></td><td data-v="15">15</td><td data-v="7">7</td><td data-v="5">5</td><td data-v="8">8</td></tr><tr data-ga="6" data-gf="30" data-o="1"><th data-v="Spain" scope="row"><i aria-label="Bandeira: Espanha" class="fl fl-es" role="img"></i>Espanha</th><td data-v="2">Vice-campeão</td><td data-v="8">8</td><td data-v="5">5</td><td data-v="2">2</td><td data-v="1">1</td><td data-v="30">30</td><td data-v="6">6</td><td data-v="24"><span class="gd-p">+24</span></td><td data-v="17">17</td><td data-v="13">13</td><td data-v="5">5</td><td data-v="9">9</td></tr><tr class="af" data-ga="4" data-gf="17" data-o="2"><th data-v="Senegal" scope="row"><i aria-label="Bandeira: Senegal" class="fl fl-sn" role="img"></i>Senegal</th><td data-v="3">Terceiro lugar</td><td data-v="8">8</td><td data-v="4">4</td><td data-v="4">4</td><td data-v="0">0</td><td data-v="17">17</td><td data-v="4">4</td><td data-v="13"><span class="gd-p">+13</span></td><td data-v="8">8</td><td data-v="9">9</td><td data-v="5">5</td><td data-v="10">10</td></tr><tr data-ga="6" data-gf="9" data-o="3"><th data-v="France" scope="row"><i aria-label="Bandeira: França" class="fl fl-fr" role="img"></i>França</th><td data-v="4">Quarto lugar</td><td data-v="8">8</td><td data-v="5">5</td><td data-v="0">0</td><td data-v="3">3</td><td data-v="9">9</td><td data-v="6">6</td><td data-v="3"><span class="gd-p">+3</span></td><td data-v="4">4</td><td data-v="5">5</td><td data-v="4">4</td><td data-v="3">3</td></tr><tr data-ga="1" data-gf="13" data-o="4"><th data-v="Brazil" scope="row"><i aria-label="Bandeira: Brasil" class="fl fl-br" role="img"></i>Brasil</th><td data-v="6">Quartas de final</td><td data-v="6">6</td><td data-v="5">5</td><td data-v="1">1</td><td data-v="0">0</td><td data-v="13">13</td><td data-v="1">1</td><td data-v="12"><span class="gd-p">+12</span></td><td data-v="2">2</td><td data-v="11">11</td><td data-v="5">5</td><td data-v="6">6</td></tr><tr class="af" data-ga="4" data-gf="15" data-o="5"><th data-v="Mali" scope="row"><i aria-label="Bandeira: Mali" class="fl fl-ml" role="img"></i>Mali</th><td data-v="6">Quartas de final</td><td data-v="6">6</td><td data-v="5">5</td><td data-v="1">1</td><td data-v="0">0</td><td data-v="15">15</td><td data-v="4">4</td><td data-v="11"><span class="gd-p">+11</span></td><td data-v="9">9</td><td data-v="6">6</td><td data-v="3">3</td><td data-v="8">8</td></tr><tr data-ga="11" data-gf="15" data-o="6"><th data-v="Argentina" scope="row"><i aria-label="Bandeira: Argentina" class="fl fl-ar" role="img"></i>Argentina</th><td data-v="6">Quartas de final</td><td data-v="6">6</td><td data-v="3">3</td><td data-v="2">2</td><td data-v="1">1</td><td data-v="15">15</td><td data-v="11">11</td><td data-v="4"><span class="gd-p">+4</span></td><td data-v="5">5</td><td data-v="10">10</td><td data-v="0">0</td><td data-v="4">4</td></tr><tr data-ga="5" data-gf="13" data-o="7"><th data-v="Japan" scope="row"><i aria-label="Bandeira: Japão" class="fl fl-jp" role="img"></i>Japão</th><td data-v="6">Quartas de final</td><td data-v="6">6</td><td data-v="3">3</td><td data-v="0">0</td><td data-v="3">3</td><td data-v="13">13</td><td data-v="5">5</td><td data-v="8"><span class="gd-p">+8</span></td><td data-v="7">7</td><td data-v="6">6</td><td data-v="2">2</td><td data-v="3">3</td></tr><tr data-ga="3" data-gf="8" data-o="8"><th data-v="Serbia" scope="row"><i aria-label="Bandeira: Sérvia" class="fl fl-rs" role="img"></i>Sérvia</th><td data-v="7">Oitavas de final</td><td data-v="5">5</td><td data-v="4">4</td><td data-v="0">0</td><td data-v="1">1</td><td data-v="8">8</td><td data-v="3">3</td><td data-v="5"><span class="gd-p">+5</span></td><td data-v="4">4</td><td data-v="4">4</td><td data-v="3">3</td><td data-v="4">4</td></tr><tr data-ga="5" data-gf="9" data-o="9"><th data-v="Greece" scope="row"><i aria-label="Bandeira: Grécia" class="fl fl-gr" role="img"></i>Grécia</th><td data-v="7">Oitavas de final</td><td data-v="5">5</td><td data-v="3">3</td><td data-v="1">1</td><td data-v="1">1</td><td data-v="9">9</td><td data-v="5">5</td><td data-v="4"><span class="gd-p">+4</span></td><td data-v="1">1</td><td data-v="8">8</td><td data-v="0">0</td><td data-v="3">3</td></tr></tbody></table></div></div>
+<p style="margin-top:12px"><a class="btn primary" href="../qatar-u17-2026/stats/">Ver as 48 seleções</a></p>
+</section>
 <section class="s" id="get"><div class="s-head"><p class="eyebrow">O que você recebe</p><h2>Uma central ao vivo para o seu torneio</h2></div>
 <div class="gets">
 <div><h3>Todos os resultados, a cada rodada</h3><p>Placares finais, autores dos gols e os números que contam cada jogo, para todas as seleções do torneio.</p></div>

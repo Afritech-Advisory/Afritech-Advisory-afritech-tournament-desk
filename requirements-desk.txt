@@ -1,0 +1,4 @@
+# Desk build (build.py). duckdb runs the statistics queries in src/queries/ (pinned 14 Dec 2026).
+# The build installs this version itself if it is missing.
+beautifulsoup4
+duckdb==2.0.1
