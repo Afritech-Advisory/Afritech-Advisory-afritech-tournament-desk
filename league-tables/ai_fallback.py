@@ -53,7 +53,7 @@ async def run_one(key, model, base_url):
         "Do not guess, round or fill any value. If you cannot find the table, set found to false and return no rows. "
         "Do not sign in, accept terms, or leave the site."
     )
-    browser = Browser("chromium", headless=True, captcha_solver=False, allowed_domains=[domain, "*." + ".".join(domain.split(".")[-2:])])
+    browser = Browser("chromium", headless=True, allowed_domains=[domain, "*." + ".".join(domain.split(".")[-2:])])
     llm = ChatOpenAI(model, base_url=base_url, api_key="ollama", temperature=0)
     agent = Agent(task, llm=llm, browser=browser, output_model_schema=Table, judge=False)
     start = time.time()

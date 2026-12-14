@@ -41,14 +41,30 @@ async def dismiss(page, names):
             pass
 
 
+async def goto(page, url, tries=3):
+    """Federation sites can be slow from abroad: retry before giving up."""
+    last = None
+    for attempt in range(1, tries + 1):
+        try:
+            await page.goto(url, wait_until="domcontentloaded", timeout=90000)
+            return
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            print(f"[goto] {url} attempt {attempt} failed: {type(exc).__name__}")
+            await page.wait_for_timeout(10000 * attempt)
+    raise last
+
+
 async def scrape_hns(page, site):
-    await page.goto(site["url"], wait_until="domcontentloaded", timeout=60000)
+    await goto(page, site["url"])
     await dismiss(page, ["Odbijam"])
-    section = page.locator("h2", has_text=re.compile(r"^\s*Ljestvica\s*$")).first.locator("xpath=..")
-    await section.wait_for(timeout=30000)
-    items = section.locator("li:has(a[href*='/klubovi/'])")
+    heading = "//h2[normalize-space()='Ljestvica']"
+    await page.locator("xpath=" + heading).first.wait_for(state="attached", timeout=45000)
+    items = page.locator(f"xpath={heading}/following::li[.//a[contains(@href,'/klubovi/')]]")
     rows = []
-    for i in range(await items.count()):
+    for i in range(min(await items.count(), 60)):
+        if len(rows) >= site["expected_teams"]:
+            break
         li = items.nth(i)
         if not await li.is_visible():
             continue
@@ -73,7 +89,7 @@ async def scrape_hns(page, site):
 
 
 async def scrape_fkf(page, site):
-    await page.goto(site["url"], wait_until="domcontentloaded", timeout=60000)
+    await goto(page, site["url"])
     table = page.locator("table").filter(has=page.locator("caption", has_text=re.compile("overall", re.I))).first
     await table.locator("tbody tr").first.wait_for(timeout=45000)
     await dismiss(page, ["Decline", "Not now"])
@@ -94,7 +110,7 @@ async def scrape_fkf(page, site):
 
 
 async def scrape_ferwafa(page, site):
-    await page.goto(site["url"], wait_until="domcontentloaded", timeout=60000)
+    await goto(page, site["url"])
     table = page.locator("table").filter(has=page.locator("th", has_text=re.compile(r"^\s*Pts\s*$"))).first
     await table.wait_for(timeout=30000)
     heading = await table.evaluate(
@@ -130,8 +146,14 @@ async def run_fixed(keys):
                 results[key] = dict(rows=rows, errors=errors, warnings=warnings, method="fixed scraper")
             except Exception as exc:  # noqa: BLE001
                 results[key] = dict(rows=[], errors=[f"scraper error: {type(exc).__name__}: {exc}"[:300]], warnings=[], method="fixed scraper")
-            finally:
-                await ctx.close()
+            if results[key]["errors"]:
+                try:
+                    dbg = Path("logs/debug"); dbg.mkdir(parents=True, exist_ok=True)
+                    await page.screenshot(path=str(dbg / f"{key}.png"), full_page=True)
+                    (dbg / f"{key}.html").write_text(await page.content(), encoding="utf-8")
+                except Exception:  # noqa: BLE001
+                    pass
+            await ctx.close()
     return results
 
 
