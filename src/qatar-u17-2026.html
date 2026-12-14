@@ -138,6 +138,8 @@ section.s{padding-block:52px 8px}
 .phases b{font-family:var(--display);font-size:1.2rem;line-height:1.1}
 .phases .now{background:color-mix(in srgb,var(--orange) 12%,var(--card))}
 .phases .now .eyebrow{color:var(--orange-text)}
+.phases .done{background:#EAF4EE}.phases .done .fine:last-child{color:#106A30;font-weight:700}
+@media (prefers-color-scheme:dark){.phases .done{background:var(--card)}.phases .done .fine:last-child{color:#7FD39B}}
 .groups{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
 .g{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.92rem;line-height:1.45}
 .g b{font-family:var(--display);font-size:1.05rem;display:block;margin-bottom:2px}
@@ -212,12 +214,12 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 28px;
 <body>
 <header class="bar"><div class="wrap">
   <a class="brand" href="../"><img src="{{EMBLEM}}" alt="Afritech Sports emblem" width="36" height="39">Tournament Desk</a>
-  <nav aria-label="Sections"><a href="#results">Results</a><a href="#brief">Brief</a><a href="#players">Players</a><a href="radars/">Radars</a><a href="#nations">Nations</a><a href="#matches">Match centre</a><a href="#approach">Approach</a><a href="../commission/">Commission a desk</a><a class="cta" href="#contact">Book a briefing</a></nav>
+  <nav aria-label="Sections"><a href="#results">Results</a><a href="#africa-2026">Africa 2026</a><a href="#brief">Brief</a><a href="#players">Players</a><a href="radars/">Radars</a><a href="#nations">Nations</a><a href="#matches">Match centre</a><a href="#approach">Approach</a><a href="../commission/">Commission a desk</a><a class="cta" href="#contact">Book a briefing</a></nav>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
   <div>
-    <p class="eyebrow">FIFA U-17 World Cup Qatar 2026 · Updated 13 December 2026</p>
+    <p class="eyebrow">FIFA U-17 World Cup Qatar 2026 · Updated 14 December 2026</p>
     <h1>Africa's ten in Qatar. <em>Seen first.</em></h1>
     <p class="lead">Ten African nations, 30 group matches and one venue complex in Doha. Afritech covers every African squad from the opening match on 19 November to the final on 13 December, so clubs, agents and federations see the players who matter early, with a clear recommendation on each.</p>
     <div class="btns"><a class="btn primary" href="mailto:andrewrukidi@gmail.com?subject=U-17%20World%20Cup%20briefing">Book a briefing</a><a class="btn ghost" href="#results">See the results</a><a class="btn ghost" href="#players">See the players to watch</a></div>
@@ -238,6 +240,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 28px;
 
 <main class="wrap">
 {{RESULTS}}
+
+{{AFRICA2026}}
 
 <section class="s" id="brief">
   <div class="s-head"><p class="eyebrow">Executive brief</p><h2>What this tournament means for you</h2>
@@ -344,7 +348,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 28px;
     <div><span class="eyebrow">19 to 27 Nov</span><b>Group stage</b></div>
     <div><span class="eyebrow">30 Nov to 1 Dec</span><b>Round of 32</b></div>
     <div><span class="eyebrow">3 to 10 Dec</span><b>Round of 16 to semi-finals</b></div>
-    <div class="now"><span class="eyebrow">13 Dec</span><b>Final</b><span class="fine" style="margin:0">Ahmad bin Ali Stadium, 19:00</span><span class="fine" style="margin:0">Now</span></div>
+    <div class="done"><span class="eyebrow">13 Dec</span><b>Final</b><span class="fine" style="margin:0">Ahmad bin Ali Stadium, 19:00</span><span class="fine" style="margin:0">&#10003; Played</span></div>
   </div>
   <h3 class="fxh">Africa's 30 group matches, Doha time</h3>
   <div class="fx" aria-label="African group matches by day">
@@ -422,8 +426,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 28px;
 </section>
 
 <section class="s" id="contact">
-  <div class="s-head"><p class="eyebrow">Next steps</p><h2>Talk to us during the group stage</h2>
-  <p>The group stage runs to 27 November and the round of 32 starts on 30 November. Briefings are scheduled in the order requests arrive.</p></div>
+  <div class="s-head"><p class="eyebrow">Next steps</p><h2>Talk to us about Africa's players</h2>
+  <p>The tournament is over; the follow-up starts now. Briefings are scheduled in the order requests arrive.</p></div>
   <div class="ladder">
     <div class="step"><h3>Book a call</h3><p>Tell us which squads, roles and age groups matter to you.</p></div>
     <div class="step"><h3>Request the private pack</h3><p>Receive the full dossier on any player on the board.</p></div>
@@ -480,7 +484,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 28px;
 </section>
 </main>
 
-<footer><div class="wrap">Independent coverage by Afritech. Not affiliated with or endorsed by FIFA.<br>Produced by Afritech Sports Technology and Innovation Group Limited · Built from public sources up to 13 December 2026 · Updated 13 December 2026<br><a href="../commission/">Commission a tournament desk</a></div></footer>
+<footer><div class="wrap">Independent coverage by Afritech. Not affiliated with or endorsed by FIFA.<br>Produced by Afritech Sports Technology and Innovation Group Limited · Built from public sources up to 14 December 2026 · Updated 14 December 2026<br><a href="../commission/">Commission a tournament desk</a></div></footer>
 <script>
 document.querySelectorAll('.copy').forEach(function(b){b.hidden=false;b.addEventListener('click',function(){var t=b.getAttribute('data-copy');var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){var r=document.createRange();r.selectNodeContents(document.getElementById('em'));var s=getSelection();s.removeAllRanges();s.addRange(r)})}})});
 </script>
