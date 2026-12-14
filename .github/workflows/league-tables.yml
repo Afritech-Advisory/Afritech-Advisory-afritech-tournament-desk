@@ -59,7 +59,7 @@ jobs:
 
       - name: Fixed scrapers
         env:
-          FORCE: ${{ github.event_name == 'pull_request' && 'ferwafa,fkf' || inputs.force_fallback || '' }}
+          FORCE: ${{ github.event_name == 'pull_request' && 'fkf' || inputs.force_fallback || '' }}
         run: |
           set -o pipefail
           python league-tables/pull_tables.py --out out --previous data --force-fallback "$FORCE" 2>&1 | tee logs/fixed.log

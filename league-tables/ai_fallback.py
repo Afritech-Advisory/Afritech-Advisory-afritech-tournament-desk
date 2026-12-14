@@ -63,7 +63,8 @@ async def extract_from_text(key, model, base_url):
                     await b.first.click(timeout=3000)
             except Exception:  # noqa: BLE001
                 pass
-        text = (await page.locator("body").inner_text())[:14000]
+        area = page.locator("main") if await page.locator("main").count() else page.locator("body")
+        text = (await area.first.inner_text())[:20000]
         await browser.close()
     schema = Table.model_json_schema()
     prompt = (

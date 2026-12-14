@@ -14,6 +14,10 @@ def check_table(rows, site):
     if any(not t for t in teams) or len(set(teams)) != n:
         errors.append("empty or repeated club name")
     has_wdl = "w" in site["columns"]
+    needed = [col for col in site["columns"] if col != "team"]
+    missing = [f"pos {r.get('pos')} {r.get('team')}" for r in rows if any(r.get(col) is None for col in needed)]
+    if missing:
+        return errors + [f"missing numbers for {', '.join(missing[:3])}"], warnings
     for r in rows:
         tag = f"pos {r['pos']} {r['team']}"
         if r["gf"] - r["ga"] != r["gd"]:
