@@ -1,11 +1,1 @@
-{
-  "ferwafa": {
-    "method": "AI agent fallback (qwen2.5:7b)",
-    "agent_rows": 0,
-    "rows_identical_to_fixed": 0,
-    "fixed_rows": 12,
-    "agent_check_errors": [
-      "agent error: ValueError: Browser('chromium') does not take captcha_solver=: only Browser() (a cloud browser) has a captcha solver to turn off"
-    ]
-  }
-}
+{}
