@@ -13,7 +13,7 @@ import keymoments
 
 CSS = """
 html[lang=sw] .nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}
-.scard .clipbtn,.gl .clipbtn{white-space:normal;max-width:100%;min-height:44px;text-align:left;overflow-wrap:anywhere}
+.scard .clipbtn,.gl .clipbtn,.rc.fin .clipbtn{white-space:normal;max-width:100%;min-height:44px;text-align:left;overflow-wrap:anywhere}
 .scard{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;scroll-margin-top:70px;align-content:start}
 .scard header{display:flex;gap:12px;align-items:center}
 .scard .sil{width:52px;height:52px;flex:none;border-radius:50%;background:var(--soft);display:grid;place-items:center}
@@ -34,11 +34,12 @@ html[lang=sw] .nums div{display:flex;flex-direction:column-reverse;justify-conte
 .ladder2 div{border-radius:8px;padding:8px 10px;border:1px solid var(--line)}
 .ladder2 .u{border-left:4px solid var(--teal)} .ladder2 .d{border-left:4px solid var(--rose)}
 .ladder2 b{display:block;font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:.85rem}
-.scard .clipbtn{font:700 .88rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:6px 12px;cursor:pointer;white-space:normal;max-width:100%;overflow-wrap:anywhere;text-decoration:none;display:inline-block}
+.scard .clipbtn,.rc.fin .clipbtn{font:700 .88rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:6px 12px;cursor:pointer;white-space:normal;max-width:100%;overflow-wrap:anywhere;text-decoration:none;display:inline-block}
 .gl{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
 .gl .tm{font:600 .78rem var(--mono);color:var(--muted);align-self:center}
 .cplayer{position:relative;aspect-ratio:16/9;background:#0E1B3F;border-radius:10px;overflow:hidden}
 .cplayer iframe,.cplayer>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rc.fin .cplayer{margin:4px 0 10px}.rc.fin .rg .clipbtn{margin-top:4px}
 .cplayer[hidden],.scard[hidden],.bfilter[hidden]{display:none}
 .peer{width:100%;height:auto;display:block;max-width:640px}
 .scards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
@@ -178,7 +179,7 @@ window.afClip=function(box,o){
 CARD_JS = """<script>
 (function(){
 document.querySelectorAll('button.cclip').forEach(function(b){b.addEventListener('click',function(){
- var card=b.closest('.scard'),box=card.querySelector('.cplayer');box.hidden=false;
+ var card=b.closest('.scard,.rc.fin'),box=card.querySelector('.cplayer');box.hidden=false;
  card.querySelectorAll('button.cclip').forEach(function(x){x.classList.toggle('on',x===b)});
  window.afClip(box,{v:b.getAttribute('data-v'),s:+b.getAttribute('data-s'),e:+b.getAttribute('data-e'),fb:{m:b.getAttribute('data-mt')||'',g:b.getAttribute('data-g')||'',st:JSON.parse(b.getAttribute('data-st')||'[]')}});
 })});
@@ -492,10 +493,18 @@ def results_html(nations, flag):
                 f'<a class="btn primary" href="{n["slug"]}/#{m["id"]}">Match report, goal clips and analysis &rsaquo;</a></article>')
 
     def final_card(m):  # a final with no African side: scorers from the results file, no report link
-        goals = "".join(f'<li><span class="m">{g["min"]}</span><span>{H.escape(g["who"])}{(" <i>Own goal</i>" if g.get("type") == "Own goal" else "")} ({H.escape(g["team"])})</span></li>' for g in m.get("goals", []))
+        # Goal clips from the official highlights play in the card's own box, like the scout cards (Andrew, 14 Dec 2026)
+        v = vid(m["video"]) if m.get("video") else ""
+        def clip(g):
+            if not v or g.get("s") is None:
+                return ""
+            return (f' <button class="clipbtn cclip" type="button" data-v="{v}" data-s="{g["s"]}" data-e="{g["e"]}" data-mt="{H.escape(match_title(m))}"'
+                    f' data-g="{H.escape(g["min"] + " " + g["who"])}" data-st="{H.escape(json.dumps(stills(g)))}">&#9654; Watch the goal</button>')
+        goals = "".join(f'<li><span class="m">{g["min"]}</span><span>{H.escape(g["who"])}{(" <i>Own goal</i>" if g.get("type") == "Own goal" else "")} ({H.escape(g["team"])}){clip(g)}</span></li>' for g in m.get("goals", []))
+        box = '<div class="cplayer" hidden></div>' if v and any(g.get("s") is not None for g in m.get("goals", [])) else ""
         return (f'<article class="rc fin"><p class="when">{H.escape(m["date"])} · {stage(m, m.get("group"))}</p>'
                 f'<p class="sc2"><span>{H.escape(m["home"])}</span>{motion.score(m["score"])}<span class="r">{H.escape(m["away"])}</span></p>{nations_mod.pens_line(m)}'
-                f'{f"<ul class=rg>{goals}</ul>" if goals else ""}</article>')
+                f'{box}{f"<ul class=rg>{goals}</ul>" if goals else ""}</article>')
 
     def other_li(m):
         return (f'<li><span>{H.escape(m["home"])}</span> <b>{m["score"]}</b> <span>{H.escape(m["away"])}</span> <i>{stage(m, m.get("group"))}</i>'
