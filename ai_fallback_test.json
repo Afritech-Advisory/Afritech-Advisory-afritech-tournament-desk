@@ -1,13 +1,6 @@
 {
-  "ferwafa": {
-    "method": "AI fallback: page text read by local model (qwen2.5:7b, 228s)",
-    "agent_rows": 12,
-    "rows_identical_to_fixed": 12,
-    "fixed_rows": 12,
-    "agent_check_errors": []
-  },
   "fkf": {
-    "method": "AI agent fallback (qwen2.5:7b, 813s)",
+    "method": "AI agent fallback (qwen2.5:7b, 431s)",
     "agent_rows": 0,
     "rows_identical_to_fixed": 0,
     "fixed_rows": 18,
