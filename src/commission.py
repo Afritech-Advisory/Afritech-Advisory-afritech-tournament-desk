@@ -179,6 +179,7 @@ def build(root, fonts, emblem, flags):
   <li>Every goal checked on the match video before its clip goes live.</li>
   <li>An automatic check runs on every matchday's results, clip timings and key frames before our review, so mistakes are caught before they reach your page.</li>
   <li>Every key moment of every match drawn as one frame, with each visible player placed, and a filter that finds it and plays the clip, estimated automatically from your match video.</li>
+  <li>Ask your match a question in plain words, see how we read it, and watch the clips that answer it.</li>
   <li>All of it in four languages, and nothing provisional published.</li>
 </ol></section>
 

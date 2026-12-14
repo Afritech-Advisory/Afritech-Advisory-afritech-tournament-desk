@@ -1,0 +1,103 @@
+{
+ "about": "Saved questions for Ask your match, copied from the pinned afritech_matchdata package by tools/sync_saved_questions.py. Do not edit by hand.",
+ "questions": [
+  {
+   "id": "bypass-3",
+   "question": "Which passes took out 3 or more of their players?",
+   "spec": {
+    "actions": [
+     "pass"
+    ],
+    "team": "us",
+    "min_bypassed": 3
+   },
+   "read": "Passes that took out 3 or more opponents.",
+   "us": true
+  },
+  {
+   "id": "midfield-line",
+   "question": "Where did we break their midfield line?",
+   "spec": {
+    "team": "us",
+    "midfield_line_broken": true
+   },
+   "read": "Moments that broke the opponents' midfield line.",
+   "us": true
+  },
+  {
+   "id": "back-five",
+   "question": "When did their back five get bypassed?",
+   "spec": {
+    "team": "us",
+    "min_defenders_bypassed": 3,
+    "back_line": 5
+   },
+   "read": "Moments that took out 3 or more of the opponents' back five (their five deepest outfield players).",
+   "us": true
+  },
+  {
+   "id": "build-up-pace",
+   "question": "Which of our build-ups were patient, and which were direct?",
+   "spec": {
+    "team": "us",
+    "phase": "build-up",
+    "group_by": "directness"
+   },
+   "read": "Moments, in the build-up phase, split into patient and direct.",
+   "us": true
+  },
+  {
+   "id": "won-under-pressure",
+   "question": "When were we under pressure when we won the ball?",
+   "spec": {
+    "actions": [
+     "ball won"
+    ],
+    "team": "us",
+    "control_state": "under pressure"
+   },
+   "read": "Balls won with the player under pressure.",
+   "us": true
+  },
+  {
+   "id": "cutbacks",
+   "question": "Which cutbacks were available, and which did we take?",
+   "spec": {
+    "team": "us",
+    "cutback": [
+     "available",
+     "taken"
+    ],
+    "group_by": "cutback"
+   },
+   "read": "Moments, where a cutback was available or taken, split by whether it was taken.",
+   "us": true
+  },
+  {
+   "id": "shoulder-check",
+   "question": "Did our receivers check their shoulder before the ball came?",
+   "spec": {
+    "actions": [
+     "reception"
+    ],
+    "team": "us",
+    "checked": [
+     "yes",
+     "no"
+    ],
+    "group_by": "checked_before_receiving"
+   },
+   "read": "Receptions, where the receiver's head check before the ball could be read, split into checked and not checked.",
+   "us": true
+  },
+  {
+   "id": "goal-starts",
+   "question": "How did each goal start?",
+   "spec": {
+    "goal_start": true
+   },
+   "read": "Moments that started a move ending in a goal.",
+   "us": false
+  }
+ ]
+}
