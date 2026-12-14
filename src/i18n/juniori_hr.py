@@ -120,12 +120,13 @@ HR = {
 
     # radars and cards
     "Season profile": "Profil sezone",
+    "Started": "Prva postava",
     "Goals/90": "Golovi/90",
     "Goal share": "Udio golova",
     "Cards/90": "Kartoni/90",
     "Conceded/90": "Primljeno/90",
-    "Minutes and starts: share of the club's matches. Goal share: share of the club's goals. Clean sheets: per full match in goal.":
-        "Minute i početni sastav: udio u utakmicama kluba. Udio golova: udio u golovima kluba. Bez primljenog gola: po cijeloj utakmici u vratima.",
+    "Minutes and started: share of the club's matches. Goal share: share of the club's goals. Clean sheets: per full match in goal.":
+        "Minute i prva postava: udio u utakmicama kluba. Udio golova: udio u golovima kluba. Bez primljenog gola: po cijeloj utakmici u vratima.",
     "goalkeepers": "vratara",
     "outfield players": "igrača u polju",
     "Percentile against the {n} {grp} with {m}+ minutes. Dashed line: the middle of the group.":

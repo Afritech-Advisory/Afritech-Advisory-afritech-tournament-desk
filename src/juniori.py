@@ -179,10 +179,10 @@ def radar_axes(p, C):
     gf = sum(C[c]["gf"] for c in p["clubs"]) or 1
     per90 = lambda x: 90 * x / p["min"] if p["min"] else 0
     if p["gk"]:
-        return [("Minutes", p["min"] / (90 * cm), False), ("Starts", p["starts"] / cm, False),
+        return [("Minutes", p["min"] / (90 * cm), False), ("Started", p["starts"] / cm, False),
                 ("Clean sheets", p["cs"] / p["full_gk"] if p["full_gk"] else 0, False),
                 ("Conceded/90", 90 * p["conceded"] / p["gk_min"] if p["gk_min"] else 0, True)]
-    return [("Minutes", p["min"] / (90 * cm), False), ("Starts", p["starts"] / cm, False),
+    return [("Minutes", p["min"] / (90 * cm), False), ("Started", p["starts"] / cm, False),
             ("Goals/90", per90(p["goals"]), False), ("Goal share", p["goals"] / gf, False),
             ("Cards/90", per90(p["yellow"] + 2 * p["red"]), True)]
 
@@ -209,7 +209,7 @@ def radar_svg(p, P, C, t):
         anchor = "middle" if abs(x - cx) < 8 else ("start" if x > cx else "end")
         labs += f'<text x="{x:.0f}" y="{y + 4:.0f}" text-anchor="{anchor}">{E(t(lab))} <tspan>{s}</tspan></text>'
     grp = t("goalkeepers") if p["gk"] else t("outfield players")
-    cap = t("Minutes and starts: share of the club's matches. Goal share: share of the club's goals. Clean sheets: per full match in goal.") + " " + t("Percentile against the {n} {grp} with {m}+ minutes. Dashed line: the middle of the group.", n=len(pool), grp=grp, m=POOL_MIN)
+    cap = t("Minutes and started: share of the club's matches. Goal share: share of the club's goals. Clean sheets: per full match in goal.") + " " + t("Percentile against the {n} {grp} with {m}+ minutes. Dashed line: the middle of the group.", n=len(pool), grp=grp, m=POOL_MIN)
     return (f'<figure class="rad"><svg viewBox="-60 0 420 262" role="img" aria-label="{E(t("Season profile"))}: {E(p["name"])}">'
             f'{rings}{spokes}{mid}{shape}{labs}</svg><figcaption>{E(cap)}</figcaption></figure>')
 
@@ -224,7 +224,7 @@ CSS = """
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
 .btn.primary{background:var(--green);color:#fff}.btn.ghost{background:#1B2C55;color:#fff}
 nav.sec{position:sticky;top:0;z-index:20;background:var(--navy);overflow-x:auto;white-space:nowrap}nav.sec a{color:#EEF1F7;display:inline-block;padding:12px 12px;font-weight:700;font-size:15px;text-decoration:none}
-section.s{padding:26px 0;border-bottom:1px solid var(--line)}h2{font-size:1.5rem;margin:0 0 6px}h3{font-size:1.15rem;margin:18px 0 6px}
+section.s{scroll-margin-top:48px;padding:26px 0;border-bottom:1px solid var(--line)}h2{font-size:1.5rem;margin:0 0 6px}h3{font-size:1.15rem;margin:18px 0 6px}
 .note{font-size:16px;color:var(--muted)}.lab{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gt)}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table{border-collapse:collapse;width:100%;font-size:16px;background:var(--card);border-radius:10px;overflow:hidden}
 th,td{padding:8px 9px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{background:var(--navy);color:#fff;font-size:13px;letter-spacing:.5px}
@@ -247,7 +247,7 @@ details.rd{background:var(--card);border-radius:12px;margin:8px 0;padding:4px 14
 .form .W{background:#16843D}.form .D{background:#5A6785}.form .L{background:#B91C1C}
 .contact{background:var(--deep);color:#EEF1F7;border-radius:14px;padding:18px;margin:22px 0}.contact a{color:#7FD39B}
 #sources ul{font-size:16px}#sources li{margin:4px 0}.src-ref{word-break:break-all}
-@media (max-width:640px){.hero h1{font-size:1.6rem}th,td{padding:7px 6px}.kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.opt{display:none}.hero h1{font-size:1.6rem}th,td{padding:7px 6px}.kpis{grid-template-columns:1fr 1fr}}
 """
 
 
@@ -505,9 +505,9 @@ def club(ctx, D, P, C, K, t, cid, pos):
     for p in sorted(squad, key=lambda p: (-p["min"], p["name"])):
         groups["GK" if p["gk"] else pos.get(p["id"], "")].append(p)
     have_pos = any(groups[k] for k in ("DEF", "MID", "FWD"))
-    sq_head = "".join(f'<th{" class=l" if x == "Player" else ""}>{E(t(x))}</th>' for x in ("Player", "Shirt", "Apps", "Starts", "Minutes", "Goals", "Yellow", "Red"))
+    sq_head = "".join(f'<th{" class=l" if x == "Player" else " class=opt" if x in ("Shirt", "Starts") else ""}>{E(t(x))}</th>' for x in ("Player", "Shirt", "Apps", "Starts", "Minutes", "Goals", "Yellow", "Red"))
     def sq(rows):
-        return "".join(f'<tr><td class="l">{E(p["name"])}{"" if len(p["clubs"]) == 1 else " *"}</td><td>{", ".join(str(s) for s in sorted(p["shirts"])) or "-"}</td><td>{p["apps"]}</td><td>{p["starts"]}</td>'
+        return "".join(f'<tr><td class="l">{E(p["name"])}{"" if len(p["clubs"]) == 1 else " *"}</td><td class="opt">{", ".join(str(s) for s in sorted(p["shirts"])) or "-"}</td><td>{p["apps"]}</td><td class="opt">{p["starts"]}</td>'
                        f'<td>{minutes(p)}</td><td>{p["goals"]}</td><td>{p["yellow"]}</td><td>{p["red"]}</td></tr>' for p in rows)
     squad_html = ""
     for k, lab in (("GK", "Goalkeepers"), ("DEF", "Defenders"), ("MID", "Midfielders"), ("FWD", "Forwards"), ("", "Outfield players" if not have_pos else "Position not listed by the club")):
