@@ -414,6 +414,40 @@ html[lang=sw] .nums div{display:flex;flex-direction:column-reverse;justify-conte
 @media (max-width:760px){.shots{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.proof b{font-size:2rem}}
 
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:12px;padding:14px;display:grid;gap:2px}
+.kpis b{font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--teal)}
+.kpis span{color:var(--muted);font-size:1rem}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.chart .plot{width:100%;height:420px}
+.chart .cap{color:var(--muted);font-size:.95rem;margin:6px 4px 0}
+.st-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table.st{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums}
+.st th,.st td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.st th:first-child,.st td:first-child,.st th:nth-child(2),.st td:nth-child(2){text-align:left}
+.st thead th{background:#E4EAF3;font-size:.85rem;position:sticky;top:0}
+.st thead button{all:unset;cursor:pointer;font:inherit;font-weight:700;color:var(--fg)}
+.st thead button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.st th[aria-sort] button::after{content:" ↕";color:var(--muted)}
+.st th[aria-sort=ascending] button::after{content:" ↑";color:var(--teal)}
+.st th[aria-sort=descending] button::after{content:" ↓";color:var(--teal)}
+.st td:first-child{position:sticky;left:0;background:var(--card);font-weight:600}
+.st tr.af td:first-child{box-shadow:inset 4px 0 0 #16843D}
+.st .fl{display:inline-block;width:22px;height:16px;border-radius:2px;background-size:cover;background-position:center;vertical-align:-2px;margin-right:6px}
+.st .gd-p{color:#106A30}.st .gd-n{color:#B42318}
+.chart-lbl{display:none}
+.st-offer{background:var(--navy);color:var(--on-navy);border-radius:14px;padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:26px}
+.st-offer p{margin:0;max-width:60ch;color:#DCE5F0}.st-offer b{display:block;font-family:var(--display);font-size:1.5rem;color:#fff}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.chart .plot{height:520px}}
+@media (max-width:420px){.kpis b{font-size:2rem}}
+
+.periods{display:grid;gap:8px;padding:6px 4px}
+.periods .mo-row{display:grid;grid-template-columns:64px 1fr 40px;align-items:center;gap:10px}
+.periods .mo-row span{color:var(--muted);font-variant-numeric:tabular-nums}
+.periods .mo-row i{display:block;height:18px;border-radius:4px;background:#16843D}
+.periods .mo-row b{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 .mo-bars{margin:14px 0 6px;padding:12px 14px;background:#E4EAF3;border-radius:12px}
 .mo-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;font-size:13px;color:#1B2C55}
 .mo-t b{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#106A30}
@@ -486,11 +520,17 @@ html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.ch
 <p class="lead">Unaandaa mashindano ya soka? Vijana au wakubwa, wanaume au wanawake, kombe la kaunti au mashindano ya kimataifa, tunayaripoti: kila matokeo, klipu za mabao, ripoti za mechi zenye mistari ya maamuzi, kadi ya mchezaji kwa kila nyota na rada zinazochorwa kwa mwendo, kwa lugha nne, zikisasishwa kila siku ya mechi. Wachezaji wako wanaonekana na klabu, maskauti na mashirikisho wanaoamua hatua yao inayofuata.</p>
 <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a class="btn primary" href="https://wa.me/qr/JU7PO5B5ADCOI1" rel="noopener" target="_blank">Panga mazungumzo kupitia WhatsApp</a><a class="btn ghost" href="../qatar-u17-2026/">Tazama dawati la moja kwa moja</a><a class="btn ghost" href="https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/app/#/t/u16-league-2026">Tazama onyesho la programu</a></p>
 </div>
-<div aria-label="Dawati hili leo" class="proof"><div><span>Mechi zilizoripotiwa na matokeo ya mwisho:</span><b>103</b></div><div><span>Ripoti za mechi za Afrika zenye mistari ya maamuzi:</span><b>44</b></div><div><span>Kadi za wachezaji kwenye orodha:</span><b>142</b></div><div><span>Rada za wachezaji zilizochorwa kutoka ripoti za mechi:</span><b>121</b></div><div><span>Mabao na matukio muhimu yaliyokaguliwa kwenye video:</span><b>152</b></div><div><span>Lugha kwenye kila ukurasa:</span><b>4</b></div></div>
+<div aria-label="Dawati hili leo" class="proof"><div><span>Mechi zilizoripotiwa na matokeo ya mwisho:</span><b>104</b></div><div><span>Ripoti za mechi za Afrika zenye mistari ya maamuzi:</span><b>44</b></div><div><span>Kadi za wachezaji kwenye orodha:</span><b>142</b></div><div><span>Rada za wachezaji zilizochorwa kutoka ripoti za mechi:</span><b>121</b></div><div><span>Mabao na matukio muhimu yaliyokaguliwa kwenye video:</span><b>152</b></div><div><span>Lugha kwenye kila ukurasa:</span><b>4</b></div></div>
 </div></section>
 <main class="wrap">
 <section class="s" id="proof"><div class="s-head"><p class="eyebrow">Ushahidi hai</p><h2>Dawati hili, katika FIFA U-17 World Cup Qatar 2026</h2>
 <p>Takwimu zilizo hapo juu zinahesabiwa kutoka dawati hili ukurasa unapojengwa, kwa njia ile ile dawati lako lingefanya. Mashindano machache, katika ngazi yoyote, huwapa wachezaji wake uangalizi kama huu. Yako yanaweza.</p></div></section>
+<section class="s" id="stats"><div class="s-head"><p class="eyebrow">Kila timu kwa takwimu</p><h2>Jedwali moja kwa mashindano yote</h2>
+<p>Limejengwa moja kwa moja katika Kombe zima la Dunia U-17: kila timu na kila mechi, kwenye jedwali moja linalojipanga lenyewe.</p></div>
+<div class="kpis"><div><span>Mechi, kila moja na ripoti yake:</span><b>104</b></div><div><span>Timu kwenye jedwali moja:</span><b>48</b></div><div><span>Mabao, kila moja na dakika yake:</span><b>356</b></div><div><span>Kadi za wachezaji kwenye orodha:</span><b>142</b></div></div>
+<div style="margin-top:14px"><div class="st-wrap"><table class="st"><caption class="sr-only">Timu 10 za juu, kwa mpangilio wa nafasi walizomaliza</caption><thead><tr><th scope="col">Timu</th><th scope="col">Umaliziaji</th><th scope="col">Mechi</th><th scope="col">Kushinda</th><th scope="col">Sare</th><th scope="col">Kufungwa</th><th scope="col">Mabao ya kufunga</th><th scope="col">Mabao ya kufungwa</th><th scope="col">Tofauti ya mabao</th><th scope="col">Mabao ya kipindi cha kwanza</th><th scope="col">Mabao ya kipindi cha pili</th><th scope="col">Kutoruhusu bao</th><th scope="col">Ripoti fupi za ufuatiliaji wa wachezaji</th></tr></thead><tbody><tr data-ga="3" data-gf="22" data-o="0"><th data-v="Italy" scope="row"><i aria-label="Bendera ya Italia" class="fl fl-it" role="img"></i>Italia</th><td data-v="1">Mabingwa</td><td data-v="8">8</td><td data-v="7">7</td><td data-v="1">1</td><td data-v="0">0</td><td data-v="22">22</td><td data-v="3">3</td><td data-v="19"><span class="gd-p">+19</span></td><td data-v="15">15</td><td data-v="7">7</td><td data-v="5">5</td><td data-v="8">8</td></tr><tr data-ga="6" data-gf="30" data-o="1"><th data-v="Spain" scope="row"><i aria-label="Bendera ya Hispania" class="fl fl-es" role="img"></i>Hispania</th><td data-v="2">Washindi wa pili</td><td data-v="8">8</td><td data-v="5">5</td><td data-v="2">2</td><td data-v="1">1</td><td data-v="30">30</td><td data-v="6">6</td><td data-v="24"><span class="gd-p">+24</span></td><td data-v="17">17</td><td data-v="13">13</td><td data-v="5">5</td><td data-v="9">9</td></tr><tr class="af" data-ga="4" data-gf="17" data-o="2"><th data-v="Senegal" scope="row"><i aria-label="Bendera ya Senegal" class="fl fl-sn" role="img"></i>Senegal</th><td data-v="3">Nafasi ya tatu</td><td data-v="8">8</td><td data-v="4">4</td><td data-v="4">4</td><td data-v="0">0</td><td data-v="17">17</td><td data-v="4">4</td><td data-v="13"><span class="gd-p">+13</span></td><td data-v="8">8</td><td data-v="9">9</td><td data-v="5">5</td><td data-v="10">10</td></tr><tr data-ga="6" data-gf="9" data-o="3"><th data-v="France" scope="row"><i aria-label="Bendera ya Ufaransa" class="fl fl-fr" role="img"></i>Ufaransa</th><td data-v="4">Nafasi ya nne</td><td data-v="8">8</td><td data-v="5">5</td><td data-v="0">0</td><td data-v="3">3</td><td data-v="9">9</td><td data-v="6">6</td><td data-v="3"><span class="gd-p">+3</span></td><td data-v="4">4</td><td data-v="5">5</td><td data-v="4">4</td><td data-v="3">3</td></tr><tr data-ga="1" data-gf="13" data-o="4"><th data-v="Brazil" scope="row"><i aria-label="Bendera ya Brazil" class="fl fl-br" role="img"></i>Brazil</th><td data-v="6">Robo fainali</td><td data-v="6">6</td><td data-v="5">5</td><td data-v="1">1</td><td data-v="0">0</td><td data-v="13">13</td><td data-v="1">1</td><td data-v="12"><span class="gd-p">+12</span></td><td data-v="2">2</td><td data-v="11">11</td><td data-v="5">5</td><td data-v="6">6</td></tr><tr class="af" data-ga="4" data-gf="15" data-o="5"><th data-v="Mali" scope="row"><i aria-label="Bendera ya Mali" class="fl fl-ml" role="img"></i>Mali</th><td data-v="6">Robo fainali</td><td data-v="6">6</td><td data-v="5">5</td><td data-v="1">1</td><td data-v="0">0</td><td data-v="15">15</td><td data-v="4">4</td><td data-v="11"><span class="gd-p">+11</span></td><td data-v="9">9</td><td data-v="6">6</td><td data-v="3">3</td><td data-v="8">8</td></tr><tr data-ga="11" data-gf="15" data-o="6"><th data-v="Argentina" scope="row"><i aria-label="Bendera ya Argentina" class="fl fl-ar" role="img"></i>Argentina</th><td data-v="6">Robo fainali</td><td data-v="6">6</td><td data-v="3">3</td><td data-v="2">2</td><td data-v="1">1</td><td data-v="15">15</td><td data-v="11">11</td><td data-v="4"><span class="gd-p">+4</span></td><td data-v="5">5</td><td data-v="10">10</td><td data-v="0">0</td><td data-v="4">4</td></tr><tr data-ga="5" data-gf="13" data-o="7"><th data-v="Japan" scope="row"><i aria-label="Bendera ya Japani" class="fl fl-jp" role="img"></i>Japani</th><td data-v="6">Robo fainali</td><td data-v="6">6</td><td data-v="3">3</td><td data-v="0">0</td><td data-v="3">3</td><td data-v="13">13</td><td data-v="5">5</td><td data-v="8"><span class="gd-p">+8</span></td><td data-v="7">7</td><td data-v="6">6</td><td data-v="2">2</td><td data-v="3">3</td></tr><tr data-ga="3" data-gf="8" data-o="8"><th data-v="Serbia" scope="row"><i aria-label="Bendera ya Serbia" class="fl fl-rs" role="img"></i>Serbia</th><td data-v="7">Hatua ya 16 bora</td><td data-v="5">5</td><td data-v="4">4</td><td data-v="0">0</td><td data-v="1">1</td><td data-v="8">8</td><td data-v="3">3</td><td data-v="5"><span class="gd-p">+5</span></td><td data-v="4">4</td><td data-v="4">4</td><td data-v="3">3</td><td data-v="4">4</td></tr><tr data-ga="5" data-gf="9" data-o="9"><th data-v="Greece" scope="row"><i aria-label="Bendera ya Ugiriki" class="fl fl-gr" role="img"></i>Ugiriki</th><td data-v="7">Hatua ya 16 bora</td><td data-v="5">5</td><td data-v="3">3</td><td data-v="1">1</td><td data-v="1">1</td><td data-v="9">9</td><td data-v="5">5</td><td data-v="4"><span class="gd-p">+4</span></td><td data-v="1">1</td><td data-v="8">8</td><td data-v="0">0</td><td data-v="3">3</td></tr></tbody></table></div></div>
+<p style="margin-top:12px"><a class="btn primary" href="../qatar-u17-2026/stats/">Tazama timu zote 48</a></p>
+</section>
 <section class="s" id="get"><div class="s-head"><p class="eyebrow">Unachopata</p><h2>Dawati la moja kwa moja kwa mashindano yako</h2></div>
 <div class="gets">
 <div><h3>Kila matokeo, kila siku ya mechi</h3><p>Matokeo ya mwisho, wafungaji na takwimu zinazoeleza kila mechi, kwa kila timu katika mashindano.</p></div>

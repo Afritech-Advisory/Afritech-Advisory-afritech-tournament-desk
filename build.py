@@ -26,7 +26,7 @@ for src, (out, extra) in pages.items():
         html = html[:a] + scouting.board_html(nd, sd) + html[b:]
         html = html.replace('<p class="note">All players on this board are under 18.',
                             '<h3 style="margin-top:22px">Goal involvements so far</h3>' + scouting.peer_svg(nd, sd) + '<p class="note">All players on this board are under 18.', 1)
-        html = html.replace("{{RESULTS}}", scouting.results_html(nd, nations.flag))
+        html = html.replace("{{RESULTS}}", scouting.results_html(nd, nations.flag) + '<p style="margin-top:14px"><a class="btn primary" href="stats/">Every team in numbers</a></p>')
         import motion as _mo, closing
         # Closing summary (Andrew, 11 and 13 Dec 2026): once the final is played, "Africa at Qatar 2026" follows the
         # results and the hero counter shows Africa's best finish instead of the nations still in.
@@ -43,7 +43,14 @@ for out, html in pages_n.items():
 # FIFA Intercontinental Cup 2026 desk (Andrew, 8 Dec 2026)
 for out, html in icc.build(root, flags, emblem).items():
     built[out] = sitebar.inject(html, "desk", "desk")
+# Every team in numbers (Andrew, 13 Dec 2026, Gatekeeper 1D 2D): DuckDB over the match reports, inlined ECharts
+import stats
+stats_pages, stats_data = stats.build(root, fonts, emblem, flags)
+for out, html in stats_pages.items():
+    built[out] = sitebar.inject(html, "desk", "desk")
 for out, html in commission.build(root, fonts, emblem, flags).items():
+    html = html.replace('<section class="s" id="get">', stats.preview(*stats_data) + '\n<section class="s" id="get">', 1)
+    html = html.replace("</style>", stats.CSS + stats.PERIOD_CSS + "</style>", 1)
     built[out] = sitebar.inject(html, "desk", "desk")
 # Key moments (12 Dec 2026): CSS and script only on pages that carry key-moment cards (off until enabled)
 import keymoments
