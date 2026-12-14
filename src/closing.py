@@ -247,7 +247,7 @@ CSS = """
 .af-pts h3{margin:0 0 6px;font-size:1.1rem}.af-pts p{margin:0}
 .af-cta{margin-top:20px;display:grid;gap:10px;justify-items:start;background:#EAF4EE;border-radius:12px;padding:16px 18px}.af-cta p{margin:0}
 @media (prefers-color-scheme:dark){.af-more{color:#7FD39B}.af-big b,.af-kn b,.af-ol b{color:var(--orange-text)}.af-cta{background:var(--soft)}}
-@media (max-width:760px){#africa-2026 .af-lead{grid-template-columns:1fr}.af-kn{grid-template-columns:repeat(2,minmax(0,1fr))}.af-lists{grid-template-columns:1fr}.af-t{font-size:15px}.af-t th,.af-t td{padding:8px 3px}.af-t .fl{display:none}.af-t thead th,.af-t th[scope=row]{white-space:normal}.af-t thead th{font-size:12px;hyphens:auto}}
+@media (max-width:760px){#africa-2026 .af-lead{grid-template-columns:1fr}.af-kn{grid-template-columns:repeat(2,minmax(0,1fr))}.af-lists{grid-template-columns:1fr}.af-t{font-size:15px}.af-t th,.af-t td{padding:8px 2px}.af-t tr>:first-child{padding-left:8px}.af-t tr>:last-child{padding-right:10px}.af-t .fl{display:none}.af-t thead th,.af-t th[scope=row]{white-space:normal}.af-t thead th{font-size:12px;hyphens:auto}}
 """
 
 
