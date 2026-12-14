@@ -150,9 +150,11 @@ async def run_fixed(keys):
                 try:
                     title = await page.title()
                     body = await page.locator("body").inner_text(timeout=5000)
-                    if "Cloudflare" in title or "you have been blocked" in body:
+                    signs = ("you have been blocked", "Performing security verification", "verifies you are not a bot")
+                    if "Cloudflare" in title or "Just a moment" in title or any(x in body for x in signs):
+                        # A site's bot protection is its decision: report it, never try to get round it.
                         results[key]["blocked"] = True
-                        results[key]["errors"] = ["BLOCKED: the site's Cloudflare security refuses GitHub's servers (page 'Sorry, you have been blocked')"]
+                        results[key]["errors"] = ["BLOCKED: the site's Cloudflare bot protection stops GitHub's servers"]
                 except Exception:  # noqa: BLE001
                     pass
                 try:
