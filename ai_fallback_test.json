@@ -1,1 +1,11 @@
-{}
+{
+  "ferwafa": {
+    "method": "AI agent fallback (qwen2.5:7b, 357s)",
+    "agent_rows": 0,
+    "rows_identical_to_fixed": 0,
+    "fixed_rows": 12,
+    "agent_check_errors": [
+      "no rows"
+    ]
+  }
+}
