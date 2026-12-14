@@ -1,0 +1,4 @@
+# Open-source only. Fixed scrapers: Playwright (Apache-2.0).
+playwright==1.49.1
+# AI fallback: Browser Use (MIT) driving a local open-weight model through Ollama (MIT). No paid key.
+browser-use==1.0.6
