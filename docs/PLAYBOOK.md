@@ -1,0 +1,91 @@
+# Afritech Tournament Desk playbook
+
+_Same text as the afritech-tournament-desk-playbook skill (14 Dec 2026). Chat, Code and Duet run every desk from it; change it only with Andrew's approval, in both places._
+
+
+
+Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14 Dec 2026, 131 merged pull requests) and the FIFA Intercontinental Cup 2026 desk built on the same engine from 8 Dec 2026. Full record: "Afritech Tournament Desk, U-17 World Cup Qatar 2026: project report, lessons and playbook" (Claude Doc, 14 Dec 2026). The same playbook is in the desk repository at `docs/PLAYBOOK.md`; Chat, Code and Duet all work from it.
+
+## Who decides
+- Andrew Rukidi (Director of Advisory Services, Afritech Sports) answers the Gatekeeper questions and merges every pull request with new content. Claude merges only small fixes (typo, link, unchanged rebuild) and checks the live site after.
+- Gatekeeper questions come first on every new desk and every new feature: numbered "Gatekeeper N — topic", options A to D (D fullest), Claude's recommendation with a one-line reason, reply shorthand "1D 2D". A yes to "should I build X?" is not the Gatekeeper round.
+- After the gates, build in one continuous pass and deliver in one sweep.
+
+## Rules that hold on every desk
+1. Minors: if any player is under 18, every card says Club MONITOR and Agent DEVELOP FIRST; no valuation, no transfer language, no contact with players or families. Grades and pizzas go public only after Andrew approves them.
+2. Final scores only. A match still live, or not reported as finished by two sources, waits for the next run.
+3. Fixture record: kick-off (local time), pitch or stadium and score come only from the official match report (finished match) or official match schedule (fixture). Never a preview, feed or pre-tournament schedule. The official goal minute is the record.
+4. Video: clips play the official highlights inside the desk through the shared player; never re-upload match video except Afritech analysis films Andrew has approved. If the rights holder blocks embedding, show three key frames per goal with the self-closing "Watch the goal" tab.
+5. Readers stay on the desk: no outside links except WhatsApp, Afritech Sports' and Andrew's LinkedIn, and Afritech Sports' own sites. The build turns other links into plain text.
+6. Third parties (data providers, broadcasters, news sites, YouTube) are named only in a page's Sources section; the build checks it.
+7. Languages: every desk ships in all agreed languages from launch (U-17: English, French, Kiswahili, Brazilian Portuguese). The build stops on a missing translation; one wording per term across desks.
+8. Writing: Commonwealth English, Four Sentences on the first screen, stranger test, no hype words, no em dashes, sales-first customer voice, no internal language on public pages.
+9. Brand: Afritech navy #1B2C55 and green #16843D only; no plain white or black backgrounds; body text 17 px.
+10. No public prices; quotes only after a conversation (see afritech-tournament-desk-sales).
+11. Contact on every page: andrewrukidi@gmail.com and +254 723 859 787 (WhatsApp).
+12. Every card in a round gets the same treatment (scores, scorers, clips, key frames), the final and non-focus matches included.
+
+## Phase 0: Commission and gate (T-21 to T-14)
+- [ ] Gatekeeper round: tournament and edition, teams in focus, languages, reader, one action, video source and format, public or private desk, film standard, launch date.
+- [ ] Four Sentences for this desk's reader, in the buyer's words, passed by the stranger test.
+- [ ] Video condition confirmed: every match recorded and shared, or official highlights posted per match. Note where files will land (Andrew's Afritech_Video folder or a shared Drive folder).
+- [ ] Minors check and, for organiser desks, guardian consent route.
+- [ ] Drive folder: Afritech Sports Projects > <desk name>. Duet channel for the desk. Sync-log entry opened.
+
+## Phase 1: Build and test (T-14 to T-1)
+- [ ] Desk folder from the template in the desk repo: data files (nations or teams, results, scouting), page sources, translations, build, `tools/desk_precheck.py`, `tools/source_names_check.py`, brand and type-scale blocks. Branch from main, one PR.
+- [ ] Squads, coaches and fixtures with kick-off and pitch from the official schedule.
+- [ ] Embed test on one official highlights video in the clip player. If refused, key frames and the self-closing tab are on from the first match.
+- [ ] Dry run on one past match end to end: report, clips, key frames, scout card, all languages, phone check at 390 px.
+- [ ] Tools tested on a real match; any tool that cannot do its job is dropped before launch (ChatGPT could not play match video on the U-17 desk).
+- [ ] Scheduled tasks created, each with a stop date, a health line in its final message and a check that its own branch or PR does not already exist:
+  - Morning run (results, reports, cards; one PR)
+  - Video run (download official highlights with yt-dlp on Andrew's computer, pre-check, clips, key frames; one PR); steps in afritech-desk-video-catchup
+  - Evening run (late results, next fixtures, What to watch; one PR)
+  - Daily QA (open PRs and age, conflicts, task health, leaks, pre-check warnings, whole-page read)
+- [ ] Gate: Andrew merges the launch PR. Home-site News item.
+
+## Phase 2: Live coverage (every matchday)
+- [ ] Morning: confirm results (official match report + second source), match report per focus match (story, keyNumbers, analysis, scout line, decisions), results file for other matches, new and updated scout cards, Results first on the main page. One PR.
+- [ ] Video run: pre-check first, work only from its plan, one agent per match, hard limit 6 matches or 60 minutes; s/t/e and three key frames per goal; key moments for a goalless match. One PR and the QA pack.
+- [ ] Evening: late results and next fixtures (kick-off and pitch filled for the next three days).
+- [ ] Every matchday PR is flagged to Andrew with a merge-by time; a PR older than a day is reported in the daily QA. When the desk looks stale, check open PRs first.
+- [ ] After each merge: phone check of the changed pages in all languages.
+- [ ] Daily QA reports "Desk QA: all clear" or "<n> issues, <m> fixed", then leaks, faults, undone tasks with owners, run health and Andrew's numbered steps. A missed scheduled run is reported the same day with a push notification.
+
+## Phase 3: Knockouts
+- [ ] What to watch card on every focus knockout fixture before kick-off (two cues from the desk's own reports, one player with a scout card).
+- [ ] Campaign close card on a team's page the day it goes out (results, goals by half, what worked, where it broke down, players to follow).
+- [ ] Shoot-outs count as won or lost everywhere, through one outcome function.
+- [ ] Whole-page read at the end of each round, top to bottom on a phone, all languages.
+
+## Phase 4: Close (final day + 1)
+- [ ] Final and third-place match carry the same treatment as every other card (scorers, goal clips, key frames).
+- [ ] Closing summary computed from the data (records, stage reached, top scorers and assist providers, points for clubs, one action); hero, counters, dates and footer read as finished, in the past tense.
+- [ ] Every scheduled desk task switched off or ended by its date guard; one-off tasks that already did their work are switched off.
+- [ ] Every open PR merged, closed or handed to Andrew with a decision question.
+- [ ] Close pack: internal project report with lessons, client case study (no internal language, no prices), staff training guide; Claude Doc, PDF in the Drive project folder and a standalone HTML copy; QA'd by an independent agent before filing.
+- [ ] Memory, skills, the desk repo playbook and the sync log updated; Duet told by copy-paste prompt.
+
+## Data model (desk repo)
+- `src/data/<desk>-nations.json`: per team, `matches` with `id`, `date`, `time`, `venue`, `home`, `away`, `score`, `pens` (shoot-out), `stage`, `video` (official highlights URL), `goals` (`min`, `team`, `who`, `pid`, `apid`, `type`, `how`, `s`, `t`, `e`, `stills`), `moments` for a goalless match, `story`, `keyNumbers`, `analysis`, `scout`, `decisions`, `close`.
+- `src/data/<desk>-results.json`: other matches with `goals` (`pid`/`apid`); a match here may also carry `video` and goal `s`/`t`/`e`/`stills`, and its card then shows "Watch the goal" (since 14 Dec 2026).
+- `src/data/<desk>-scouting.json`: cards with `id`, `nation` or `country`/`code`/`flag`, `name`, `role`, `club`, `shirt`, `captain`, `age` (only if published), `facts`, `fed`, `next`, `up`, `down`. Numbers, clips and comparisons are computed, never typed.
+- Key frames: `<desk>/stills/<match id>-<goal no>-<1..3>.jpg`, 640 px wide.
+- Build: `python3 build.py` (must print translations complete, sources-only check passed, script-string check passed). Pre-check: `python3 tools/desk_precheck.py` (0 errors before any PR).
+- Pull requests: REST only, `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=main -F body=@file`; attach the repo with add_repo (access push) first.
+
+## Surfaces
+- Claude Code: builds features, pages and films; opens PRs. Desk builds go to Code with one structured prompt that carries every approval.
+- Claude Chat: QA, fixes, clip timing on Andrew's computer (device bridge), reports and plans.
+- Claude Duet: one channel per desk; posts and outreach only once the desk is ready (desk videos first, then the carousel).
+- Every surface logs desk work in the sync log and reads it before starting, so nothing is done twice.
+
+## Lessons from the U-17 desk (14 Dec 2026)
+1. Silent stops (21 to 22 Nov no updates; video task switched off on 11 Dec) are worse than loud failures: every run reports health; the daily QA lists every desk task.
+2. Work waiting on a person becomes the bottleneck: Claude downloads and times clips from day one (22 of 41 matches unclipped on 5 Dec until this changed).
+3. Standards set mid-tournament cost rebuilds: languages, brand, writing rules, sources-only and the fixture record go into the template before launch.
+4. A schedule is not the record (three fixture faults found by an outside QA on 11 Dec).
+5. Checking only the change misses what the reader sees: the final's missing clips, results order and closing tense were all visible on the whole page.
+6. A one-off task can repeat finished work: it checks for its own branch or PR first.
+7. Close cleanly: no open PRs or running tasks left without an owner.

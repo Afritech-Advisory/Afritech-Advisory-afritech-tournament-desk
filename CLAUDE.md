@@ -31,6 +31,11 @@ In his words: "we're running a professional outfit here and not a unit in the ho
 - **No hallucinations go out:** every fact, number, name and claim comes from a checked source. Anything unconfirmed stays out.
 - **Below standard never ships:** if Claude can't make a deliverable to the set standard (for example a LinkedIn PDF carousel to Andrew's template), the work goes to Gemini or ChatGPT and their result is sent instead of a weak one. This lifts the 24 Nov 2026 "ChatGPT is no longer part of the desk" rule for such hand-offs only.
 
+## Playbook for every desk (Andrew, 14 Dec 2026, Gatekeeper 4D)
+- Every new desk, and every phase of a running desk, follows `docs/PLAYBOOK.md` (the same text as the afritech-tournament-desk-playbook skill): Phase 0 commission and gate, Phase 1 build and test, Phase 2 matchday cycle, Phase 3 knockouts, Phase 4 close.
+- Lessons from the U-17 desk that are now rules: every scheduled run ends with a health line and first checks that its own branch or PR does not already exist; Claude downloads and times clips from day one; languages, brand, writing rules, sources-only and the fixture record are in place before launch; before a phase closes, read every page top to bottom on a phone in all languages and give every card in a round the same treatment (the final and non-focus matches included); a desk closes only when every open PR has an owner and every desk task is off.
+- Change the playbook only with Andrew's approval, in both places (this repo and the skill).
+
 ## The desk's other working rules are private
 Run cadence, tracker stamps, approval alerts, automatic catch-up, the tag standard and the nightly tag check are kept in Afritech Sports' private files: `internal/tournament-desk/CLAUDE.md` in the private repository `Afritech-Advisory/afritech-matchiq-clients` (moved 16 Nov 2026). The scheduled runs carry them in their own instructions. In a session Andrew starts himself, attach that private repository and read the file before any desk work.
 
