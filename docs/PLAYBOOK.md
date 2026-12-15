@@ -80,6 +80,7 @@ Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14
 - Claude Chat: QA, fixes, clip timing on Andrew's computer (device bridge), reports and plans.
 - Claude Duet: one channel per desk; posts and outreach only once the desk is ready (desk videos first, then the carousel).
 - Every surface logs desk work in the sync log and reads it before starting, so nothing is done twice.
+- Desk tour films (a narrated walkthrough of a live desk page for LinkedIn or a briefing): `tools/video-tour/` (README there). Only facts from the live page, test frames before the full render, and the GIF and end-card still always sent with the MP4. Worked example: the U-17 desk tour (Drive, Afritech Sports Projects > LinkedIn kits). Added 15 Dec 2026 with Andrew's approval (move plan, 4D).
 
 ## Lessons from the U-17 desk (14 Dec 2026)
 1. Silent stops (21 to 22 Nov no updates; video task switched off on 11 Dec) are worse than loud failures: every run reports health; the daily QA lists every desk task.
