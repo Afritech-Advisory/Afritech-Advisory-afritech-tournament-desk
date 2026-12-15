@@ -9,7 +9,7 @@ DESKS = [("icc", "Intercontinental Cup Desk", "https://afritech-advisory.github.
          ("desk", "U-17 Tournament Desk", "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"),
          ("cv", "CV Desk", "https://afritech-advisory.github.io/afritech-sports-cv-desk/")]
 CSS = """<style id="afs-bar-css">
-/* Afritech brand rule (29 Nov 2026): navy #1B2C55 + green #16843D only; never plain white or black backgrounds; dark = deep navy #0E1B3F; all text AA. Matches afritechsports.github.io (see its CLAUDE.md). */
+/* Afritech brand rule (3 Dec 2026, applied to the desk 14 Dec 2026 by src/brand7.py): navy #041448 + blue #006CD2, Montserrat only; never plain white or black backgrounds; all text AA. Matches afritechsports.github.io (see its CLAUDE.md). Full menu from 1200px, so the longer French and Portuguese labels never spill. */
 .afs-bar{background:#0E1B3F;color:#fff;font:600 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;position:relative;z-index:60}
 .afs-bar *{box-sizing:border-box}
 .afs-in{max-width:1240px;margin:0 auto;padding:0 14px;display:flex;align-items:center;gap:6px;min-height:52px}
@@ -31,8 +31,8 @@ CSS = """<style id="afs-bar-css">
 .afs-lab{color:#7FD39B;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;padding:12px 10px 4px;border-top:1px solid rgba(255,255,255,.12);margin-top:6px}
 .afs-mob{display:flex;align-items:center;margin-left:auto;gap:4px}
 .afs-mob .afs-list{left:auto;right:0}
-@media (min-width:960px){.afs-links{display:flex}.afs-mob{display:none}}
-@media (max-width:959px){.afs-bar a.afs-talk{white-space:normal;text-align:center;line-height:1.15;padding:8px 10px;max-width:58%}.afs-brand small{display:none}.afs-brand{margin-right:0;font-size:16px}.afs-in{padding:0 8px}}
+@media (min-width:1200px){.afs-links{display:flex}.afs-mob{display:none}}
+@media (max-width:1199px){.afs-bar a.afs-talk{white-space:normal;text-align:center;line-height:1.15;padding:8px 10px;max-width:58%}.afs-brand small{display:none}.afs-brand{margin-right:0;font-size:16px}.afs-in{padding:0 8px}}
 @media print{.afs-bar{display:none}}
 /* brand fixes v6 (29 Nov 2026): green highlight words on navy use the AA-safe soft green; buttons in one list share one width on phones; loss badges use an AA red */
 .hero h1 em,.hero h2 em{color:#7FD39B}

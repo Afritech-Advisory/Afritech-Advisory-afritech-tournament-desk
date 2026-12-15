@@ -118,16 +118,19 @@ context and judge it on what it says.
 - Priority buyers: clubs, academies and youth institutions at every level, especially elite youth showcases for players aiming at college soccer, MLS NEXT and MLS.
 - Market wording: "resume" for US readers, "CV" everywhere else.
 
-## Brand colours (Andrew, 29 Nov 2026)
-- Same rule as the home site (afritechsports.github.io, CLAUDE.md "Brand rules"): one main colour, Afritech navy #1B2C55, and one accent, Afritech green #16843D. No orange, teal, gold or blue accents.
-- Never plain white or plain black backgrounds. Light areas use tints (#EEF1F7 page, #E4EAF3 cards, #EAF4EE green band); dark areas use deep navy #0E1B3F.
-- Green text on light tints is #106A30; green text on navy is #7FD39B; button text on green is white. All text passes WCAG AA.
-- Chart series colours, the red error and loss state and the amber "to fill" markers on sample templates are kept for meaning.
-- The shared top bar (sitebar.py) carries a small "brand fixes v6" block that every page gets.
+## Brand colours (Andrew, 3 Dec 2026; whole desk re-skinned 14 Dec 2026, Gatekeeper 1D)
+- Same rule as the home site (afritechsports.github.io, CLAUDE.md "Brand rules"): one main colour, Afritech logo navy #041448, and one accent, Afritech blue #006CD2. No orange, teal, gold or green accents.
+- Never plain white or plain black backgrounds. Light areas use tints (#EEF1F7 page, #E4EAF3 cards, #E6F0FA blue band); dark areas use logo navy #041448, with surfaces on navy a soft white layer (about 6 to 10 %) or an outline.
+- Blue text on light tints is #0059AD; blue text on navy is #7DB8F2; never #006CD2 as text on navy. Button text on blue is white. All text passes WCAG AA in light and dark mode.
+- Chart series colours, the red error and loss state and the amber "to fill" markers on sample templates are kept for meaning. Small result badges use #004A91 (win) and #991B1B (loss) in light mode and #FCA5A5 for loss in dark mode, so they pass AA on their tinted backgrounds.
+- `src/brand7.py` applies the brand last to every built page (U-17 desk, nation pages, stats, radars, commission, Juniori desk and the shared bar): it maps the old palette and fonts to the new ones and adds the heading and contrast rules. New pages and desks are written in the new colours from the start; the pass stays as the safety net. The Intercontinental Cup desk and the tournament app were on this brand from 8 Dec 2026.
 
-## Type scale (Andrew, 29 Nov 2026, Gatekeeper 1D)
+## Type (Andrew, 3 Dec 2026; scale 29 Nov 2026, Gatekeeper 1D)
+- Montserrat only (self-hosted woff2 from app/assets, SIL OFL 1.1), inlined into every page. Never Barlow Condensed, Source Sans 3, IBM Plex Mono, Anton or any other family.
+- Titles in Montserrat 800, sentence case: h1 clamp(34px, 5.6vw, 64px); h2 clamp(26px, 3.6vw, 42px); h3 19 to 23px. Menu links in sentence case.
 - Same as the home site: body text 17px with 1.65 line height on every width; secondary notes and number-tile captions 16px; short labels (eyebrows, badges, source tags) 13px. Body text is never under 16px on a phone.
-- It lives in the "type scale v6" block of the shared bar CSS (sitebar.py), so every page gets it. On phones the three-across number tiles stack, one per row.
+- The body scale lives in the "type scale v6" block of the shared bar CSS (sitebar.py), so every page gets it. On phones the three-across number tiles stack, one per row. The shared bar shows its full menu from 1200px and the Menu button below that, so French and Portuguese labels never spill.
+- Check every layout change at 390, 768 and 1280 px (plus 1024 for the menus) in all four languages; Montserrat runs wider than the old condensed titles.
 
 ## Video run: pre-check first, hard limit, one agent per match (Andrew, 5 Dec 2026, Gatekeeper 1D 2D 3D 4D 5D)
 - Before looking at any video, run `python tools/desk_precheck.py --video-dir "C:\Users\andre\Afritech_Video" --scoreboard --max-matches 6 --out "C:\Users\andre\Afritech_Video\precheck.json"` and work only from its plan. It lists the gaps (video links, timings, key frames, key moments), checks the data (timings in order, no clip running into the next goal, clip length, goal count against the score, key frame files present), matches each gap to a file in the folder, and reads the score bar to find when each goal goes in.

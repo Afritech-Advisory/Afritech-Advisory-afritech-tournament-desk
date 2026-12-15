@@ -74,6 +74,10 @@ def _local(html):
         return f'<span class="src-ref">{m.group(2)}</span>'
     return _re.sub(r'<a\b[^>]*?href="(https?://[^"]+)"[^>]*>(.*?)</a>', sub, html, flags=_re.S)
 built = {k: _local(v) for k, v in built.items()}
+# Brand v7 on every desk page (Andrew, 14 Dec 2026, Gatekeeper 1D): navy #041448, blue #006CD2, Montserrat only.
+import brand7
+_MONT = icc.fonts(root)
+built = {k: brand7.apply(v, _MONT) for k, v in built.items()}
 # English pages plus French, Kiswahili and Brazilian Portuguese copies under /fr/, /sw/ and /pt/
 import runpy; runpy.run_path(str(root / 'src/i18n/make_json.py'))
 english, report = i18n.build(root, built)
@@ -88,6 +92,7 @@ import juniori
 juniori_pages = juniori.build(root, fonts, DESK)
 for out, html in juniori_pages.items():
     html = _local(sitebar.inject(html, "jun", "desk"))
+    html = brand7.apply(html, _MONT)
     html = html if ROBOTS in html else html.replace("</head>", ROBOTS + "</head>", 1)
     (root / out).parent.mkdir(parents=True, exist_ok=True)
     (root / out).write_text(html)
