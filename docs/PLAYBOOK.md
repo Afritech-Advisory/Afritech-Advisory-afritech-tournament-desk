@@ -79,6 +79,7 @@ Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14
 - Claude Code: builds features, pages and films; opens PRs. Desk builds go to Code with one structured prompt that carries every approval.
 - Claude Chat: QA, fixes, clip timing on Andrew's computer (device bridge), reports and plans.
 - Claude Duet: one channel per desk; posts and outreach only once the desk is ready (desk videos first, then the carousel).
+- Desk video tour: `tools/video-tour/` turns a live desk page into a narrated 1080x1350 walkthrough (README there; worked example: the U-17 desk tour in the Drive project folder). Made only once the desk is ready, and seen by Andrew before it goes on LinkedIn.
 - Every surface logs desk work in the sync log and reads it before starting, so nothing is done twice.
 
 ## Lessons from the U-17 desk (14 Dec 2026)
