@@ -1929,4 +1929,5 @@ E += [
 ('matches, every one reported', 'matchs, chacun avec son rapport', 'mechi, kila moja na ripoti yake', 'jogos, todos com relatório'),
 ('teams on one table', 'équipes dans un seul tableau', 'timu kwenye jedwali moja', 'seleções em uma tabela'),
 ('© Afritech Sports Technology and Innovation Group Limited.', '© Afritech Sports Technology and Innovation Group Limited.', '© Afritech Sports Technology and Innovation Group Limited.', '© Afritech Sports Technology and Innovation Group Limited.'),
+("His club season in Croatia's under-19 league, on our 1. HNL Juniori desk ›", "Sa saison en club dans le championnat croate des moins de 19 ans, sur notre desk 1. HNL Juniori ›", "Msimu wake wa klabu katika ligi ya Croatia ya chini ya miaka 19, kwenye desk yetu ya 1. HNL Juniori ›", "A temporada dele no clube, no campeonato croata sub-19, no nosso desk 1. HNL Juniori ›"),
 ]

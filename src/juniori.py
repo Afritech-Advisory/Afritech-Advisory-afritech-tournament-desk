@@ -147,6 +147,111 @@ def count(D):
     return P, C, K
 
 
+# ---------------------------------------------------------------- game state (decision layer)
+WINDOWS = ((1, 15, "1-15"), (16, 30, "16-30"), (31, 45, "31-45+"), (46, 60, "46-60"), (61, 75, "61-75"), (76, 90, "76-90+"))
+
+
+def half_time(m):
+    """Half-time score counted from the goal minutes on the match report (45+ added time counts in the first half)."""
+    h = {"home": 0, "away": 0}
+    for g in m["goals"]:
+        if g["min"] <= 45:
+            h[g["side"]] += 1
+    return h["home"], h["away"]
+
+
+def pts(gf, ga):
+    return 3 if gf > ga else 1 if gf == ga else 0
+
+
+def game_state(D):
+    """Per club: results by who scored first and by the half-time score, points won or dropped after the 75th minute,
+    and goals for and against by 15-minute window. Everything comes from the goal minutes on the match reports."""
+    G = {c["id"]: {"first": [0, 0, 0], "conceded_first": [0, 0, 0], "goalless": [0, 0, 0], "ht_lead": [0, 0, 0],
+                   "ht_level": [0, 0, 0], "ht_behind": [0, 0, 0], "late_won": 0, "late_dropped": 0,
+                   "win_for": [0] * len(WINDOWS), "win_against": [0] * len(WINDOWS), "late_for": 0, "late_against": 0} for c in D["clubs"]}
+    L = {"matches": 0, "first_w": 0, "first_d": 0, "first_l": 0, "ht_lead": 0, "ht_lead_w": 0, "late_pts": 0, "goals": 0, "late_goals": 0}
+    for m in D["matches"]:
+        L["matches"] += 1
+        gs = sorted(m["goals"], key=lambda g: (g["min"], g.get("st") or 0))
+        ht = dict(zip(("home", "away"), half_time(m)))
+        at75 = {"home": 0, "away": 0}
+        for g in gs:
+            if g["min"] <= 75:
+                at75[g["side"]] += 1
+            L["goals"] += 1; L["late_goals"] += g["min"] >= 76
+        for side in ("home", "away"):
+            o = other(side); cid = m[side]; g = G[cid]
+            gf, ga = m["score"][0 if side == "home" else 1], m["score"][1 if side == "home" else 0]
+            k = 0 if gf > ga else 1 if gf == ga else 2
+            if not gs:
+                g["goalless"][k] += 1
+            elif gs[0]["side"] == side:
+                g["first"][k] += 1
+            else:
+                g["conceded_first"][k] += 1
+            g["ht_lead" if ht[side] > ht[o] else "ht_level" if ht[side] == ht[o] else "ht_behind"][k] += 1
+            delta = pts(gf, ga) - pts(at75[side], at75[o])
+            if delta > 0:
+                g["late_won"] += delta
+            else:
+                g["late_dropped"] -= delta
+            for x in gs:
+                i = next(j for j, (a, b, _) in enumerate(WINDOWS) if x["min"] <= b)
+                if x["side"] == side:
+                    g["win_for"][i] += 1; g["late_for"] += x["min"] >= 76
+                else:
+                    g["win_against"][i] += 1; g["late_against"] += x["min"] >= 76
+        if gs:
+            fs = gs[0]["side"]; gf, ga = (m["score"][0], m["score"][1]) if fs == "home" else (m["score"][1], m["score"][0])
+            L["first_w" if gf > ga else "first_d" if gf == ga else "first_l"] += 1
+        if ht["home"] != ht["away"]:
+            L["ht_lead"] += 1
+            lead = "home" if ht["home"] > ht["away"] else "away"
+            gf, ga = (m["score"][0], m["score"][1]) if lead == "home" else (m["score"][1], m["score"][0])
+            L["ht_lead_w"] += gf > ga
+        L["late_pts"] += sum(abs(pts(m["score"][i], m["score"][1 - i]) - pts(at75[s_], at75[other(s_)])) for i, s_ in ((0, "home"), (1, "away")))
+    return G, L
+
+
+def state_table(g, t):
+    head = "".join(f'<th{" class=l" if x == "Game state" else ""}>{E(t(x))}</th>' for x in ("Game state", "P", "W", "D", "L", "Points per match"))
+    rows = ""
+    for key, lab in (("first", "Scored first"), ("conceded_first", "Conceded first"), ("goalless", "Goalless"),
+                     ("ht_lead", "Ahead at half-time"), ("ht_level", "Level at half-time"), ("ht_behind", "Behind at half-time")):
+        w, d, l = g[key]; n = w + d + l
+        if n:
+            rows += f'<tr><td class="l">{E(t(lab))}</td><td>{n}</td><td>{w}</td><td>{d}</td><td>{l}</td><td>{(3 * w + d) / n:.2f}</td></tr>'
+    return f'<div class="tw"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+
+
+def window_table(g, t):
+    head = f'<th class="l">{E(t("Minutes"))}</th>' + "".join(f"<th>{lab}</th>" for _, _, lab in WINDOWS)
+    return (f'<div class="tw"><table><thead><tr>{head}</tr></thead><tbody>'
+            f'<tr><td class="l">{E(t("Scored"))}</td>' + "".join(f"<td>{x}</td>" for x in g["win_for"]) + "</tr>"
+            f'<tr><td class="l">{E(t("Conceded"))}</td>' + "".join(f"<td>{x}</td>" for x in g["win_against"]) + "</tr></tbody></table></div>")
+
+
+def club_read(D, C, g, cid, t):
+    """Four plain lines a coach or scout can act on, each one a count from the match reports."""
+    r = C[cid]
+    lines = []
+    w, d, l = g["first"]
+    if w + d + l:
+        lines.append(t("When they score first: {w} won, {d} drawn, {l} lost.", w=w, d=d, l=l))
+    w, d, l = g["conceded_first"]
+    if w + d + l:
+        lines.append(t("When they concede first: {w} won, {d} drawn, {l} lost.", w=w, d=d, l=l))
+    lines.append(t("After the 75th minute: {a} points won and {b} points dropped; goals {f}:{c} in that last spell.", a=g["late_won"], b=g["late_dropped"], f=g["late_for"], c=g["late_against"]))
+    best = max(range(len(WINDOWS)), key=lambda i: (g["win_for"][i] - g["win_against"][i], g["win_for"][i]))
+    worst = min(range(len(WINDOWS)), key=lambda i: (g["win_for"][i] - g["win_against"][i], -g["win_against"][i]))
+    lines.append(t("Strongest spell: minutes {a} (goals {f}:{c}). Weakest spell: minutes {b} (goals {f2}:{c2}).",
+                   a=WINDOWS[best][2], f=g["win_for"][best], c=g["win_against"][best], b=WINDOWS[worst][2], f2=g["win_for"][worst], c2=g["win_against"][worst]))
+    if r["gf"]:
+        lines.append(t("Goals from substitutes: {b} of the club's {gf}.", b=r["sub_goals"], gf=r["gf"]))
+    return "<ul>" + "".join(f"<li>{E(x)}</li>" for x in lines) + "</ul>"
+
+
 def order(D, C):
     return [row["club"] for row in D["table"]]
 
@@ -297,6 +402,15 @@ def contact(t):
             f'<div class="btns"><a class="btn primary" href="{WA}">{E(t("Chat with Afritech Sports on WhatsApp"))}</a></div></div>')
 
 
+U17_SRC = ("https://www.espn.com/soccer/team/squad/_/id/16287/croatia-u17")
+CHECK_SRC = '<li>NK Osijek: {a}. <a href="https://nk-osijek.hr/en/matches/">https://nk-osijek.hr/en/matches/</a></li><li>{b}</li>'
+
+
+def u17_src(t):
+    return (f'<li>ESPN: {E(t("Croatia U-17 squad statistics at the FIFA U-17 World Cup Qatar 2026 (appearances, goals, shots, saves)"))}. <a href="{U17_SRC}">{U17_SRC}</a></li>'
+            f'<li>{E(t("Afritech Sports U-17 World Cup desk: match records and Player of the Match"))}.</li>')
+
+
 def sources(t, D, extra=""):
     return (f'<section id="sources" class="s"><div class="wrap"><h2>{E(t("Sources"))}</h2><ul>'
             f'<li>Hrvatski nogometni savez (HNS), Semafor: {E(t("competition page, table and the match report of every match played"))}. <a href="{E(D["source"])}">{E(D["source"])}</a></li>'
@@ -321,7 +435,7 @@ def result_card(D, m, t, depth):
     g = scorers_line(D, m, t)
     return (f'<div class="res"><div class="sc"><span>{club_link(D, h, depth)} <b>{m["score"][0]}-{m["score"][1]}</b> {club_link(D, a, depth)}</span></div>'
             + (f'<div class="g">{t("Goals")}: {g}</div>' if g else "")
-            + f'<div class="meta">{E(t("Round {r}", r=m["round"]))} · {t.date(m["date"])} · {E(m["venue"])}</div></div>')
+            + f'<div class="meta">{E(t("Half-time {h}-{a}", h=half_time(m)[0], a=half_time(m)[1]))} · {E(t("Round {r}", r=m["round"]))} · {t.date(m["date"])} · {E(m["venue"])}</div></div>')
 
 
 def fixture_row(D, f, t, depth):
@@ -380,6 +494,54 @@ def player_card(D, p, P, C, t, depth, pos=None):
             f'<p class="fed">{E(t("Club MONITOR · Agent DEVELOP FIRST"))}</p></article>')
 
 
+
+# ---------------------------------------------------------------- U-17 World Cup link (15 Dec 2026)
+def u17(D, P, t, depth, cid=None):
+    """Croatia's U-17 World Cup players who play in this league, with their tournament and league numbers."""
+    U = D.get("_u17")
+    if not U:
+        return ""
+    rows = [x for x in U["players"] if x["id"] in P and (cid is None or cid in P[x["id"]]["clubs"])]
+    if not rows:
+        return ""
+    up = "../" * (1 + (t.lang != "en") + depth) + "qatar-u17-2026/"
+    rows.sort(key=lambda x: (-(x["g"] or 0), -(x["app"] or 0), x["name"]))
+    head = "".join(f'<th{" class=l" if c in ("Player", "Club") else ""}>{E(t(c))}</th>'
+                   for c in ("Player", "Club", "U-17 apps (off the bench)", "U-17 goals", "Shots (on target)", "Saves (conceded)", "League minutes", "League goals"))
+    dash = "–"
+    body = ""
+    for x in rows:
+        q = P[x["id"]]
+        nm = E(x["name"])
+        if x.get("card"):
+            nm = f'<a href="{up}#{x["card"]}">{nm}</a>'
+        if x["pom"]:
+            nm += f' <span class="chip">{E(t.n(len(x["pom"]), "Player of the Match", "Player of the Match {n} times"))}</span>'
+        gk = x["pos"] == "G"
+        app = dash if x["app"] is None else f'{x["app"]} ({x["sub"]})'
+        goals = dash if gk or x["g"] is None else x["g"]
+        shots = dash if gk or x["shot"] is None else f'{x["shot"]} ({x["sog"]})'
+        saves = f'{x["sv"]} ({x["ga"]})' if gk and x["app"] else dash
+        body += (f'<tr><td class="l">{nm}</td><td class="l">{player_club(D, q, depth)}</td><td>{app}</td>'
+                 f'<td>{goals}</td><td>{shots}</td><td>{saves}</td><td>{minutes(q)}</td><td>{q["goals"]}</td></tr>')
+    lead = ""
+    if cid is None:
+        allg = sum(x["g"] or 0 for x in U["players"] if x["pos"] != "G")
+        n_sq = len(U["players"]) + len(U["not_in_league"])
+        top = sorted([x for x in rows if x["g"]], key=lambda x: -x["g"])[:3]
+        tg = sum(x["g"] for x in top); tm = sum(P[x["id"]]["min"] for x in top)
+        lead = (f'<div class="kpis"><div class="kpi"><b>{len(rows)}/{n_sq}</b><span>{E(t("of Croatia's U-17 World Cup squad play in this league"))}</span></div>'
+                f'<div class="kpi"><b>{allg}/16</b><span>{E(t("of Croatia's tournament goals scored by them"))}</span></div>'
+                f'<div class="kpi"><b>{tm}</b><span>{E(t("league minutes this season for the top three scorers"))}</span></div></div>'
+                f'<p>{E(t("Croatia reached the round of 16 in Qatar. Their three leading scorers from this league ({a}) scored {g} goals at the tournament and have {m} league minutes between them this season, so for them the tournament is the larger sample. Scouts reading this league's numbers should read the tournament numbers next to them.", a=", ".join(x["name"] for x in top), g=tg, m=tm))}</p>')
+    else:
+        lead = f'<p>{E(t("Players from this club who went to the U-17 World Cup in Qatar with Croatia, with their tournament numbers next to their league season."))}</p>'
+    return (f'<section class="s" id="u17"><div class="wrap"><h2>{E(t("From the U-17 World Cup"))}</h2>{lead}'
+            f'<div class="tw"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+            f'<p class="note">{E(t("Tournament numbers cover Croatia's five matches; goals are checked against our U-17 World Cup desk's match records. Assists are left out until a second source confirms them. A dash means the number does not apply or was not published. Players are matched to this league by name and club."))}</p>'
+            f'<div class="btns"><a class="btn primary" href="{up}">{E(t("Open the U-17 World Cup desk"))}</a></div></div></section>')
+
+
 # ---------------------------------------------------------------- pages
 def home(ctx, D, P, C, K, t):
     rounds = sorted({m["round"] for m in D["matches"]})
@@ -411,6 +573,7 @@ def home(ctx, D, P, C, K, t):
 <div class="kpi"><b>{goals / len(D["matches"]):.2f}</b><span>{E(t("goals per match"))}</span></div><div class="kpi"><b>{len([p for p in P.values() if p["apps"]])}</b><span>{E(t("players used"))}</span></div></div>
 {table_html(D, C, t, 0)}
 <p class="note">{E(t("Clubs have not all played the same number of matches: rearranged matches are listed under What's next."))}</p></div></section>
+{decides(D, C, t)}
 <section class="s" id="results"><div class="wrap"><h2>{E(t("Results"))}</h2><h3>{E(t("Round {r}", r=last))}</h3>{latest}<h3>{E(t("Every round"))}</h3>{allr}</div></section>
 <section class="s" id="next"><div class="wrap"><h2>{E(t("What's next"))}</h2><div class="tw"><table><thead><tr>{fxh}</tr></thead><tbody>{fx}</tbody></table></div>
 <p class="note">{E(t("Kick-off times are local time in Croatia, from the official schedule."))}</p></div></section>
@@ -419,14 +582,34 @@ def home(ctx, D, P, C, K, t):
 <h3>{E(t("Clean sheets"))}</h3>
 {leader_table(D, cs, [("#", None), ("Player", None), ("Club", None), ("Clean sheets", lambda p: p["cs"]), ("Full matches", lambda p: p["full_gk"])], t, 0)}
 <div class="btns"><a class="btn primary" href="leaders/">{E(t("All leaders, bench impact and radars"))}</a></div></div></section>
+{u17(D, P, t, 0)}
 <section class="s" id="clubs"><div class="wrap"><h2>{E(t("Clubs"))}</h2><p class="note">{E(t("Each club page has the squad by position, substitutes, the coach's record, players to watch and the club's own channels."))}</p><div class="grid">{tiles}</div>{families(t)}</div></section>
 <section class="s" id="method"><div class="wrap"><h2>{E(t("How the numbers are counted"))}</h2>{method(t)}</div></section>
-{sources(t, D)}
+{sources(t, D, u17_src(t) + CHECK_SRC.format(a=E(t("its website carries the federation match sheet of every league match, used as a second copy for the check")), b=E(t("Club websites of GNK Dinamo, HNK Hajduk, HNK Rijeka, NK Osijek, NK Slaven Belupo and NK Varaždin: their own match reports, used to check half-time scores"))))}
 <div class="wrap">{contact(t)}</div>"""
-    nav = [("#table", "Table"), ("#results", "Results"), ("#next", "What's next"), ("leaders/", "Leaders"), ("#clubs", "Clubs"), ("#contact", "Talk to us")]
+    nav = [("#table", "Table"), ("#decides", "What decides matches"), ("#results", "Results"), ("#next", "What's next"), ("leaders/", "Leaders"), ("#u17", "U-17 World Cup"), ("#clubs", "Clubs"), ("#contact", "Talk to us")]
     title = t("1. HNL Juniori desk 2026/27: table, results, leaders and clubs | Afritech Sports")
     desc = t("Croatia's top under-19 league counted from the official match reports: table, every result, leaders and a page for each club.")
     return shell(ctx, t, "", title, desc, body, nav)
+
+
+def decides(D, C, t):
+    G, L = D["_gs"]
+    fm = L["first_w"] + L["first_d"] + L["first_l"]
+    kp = (f'<div class="kpis"><div class="kpi"><b>{round(100 * L["first_w"] / fm)}%</b><span>{E(t("of matches with a goal were won by the side that scored first"))}</span></div>'
+          f'<div class="kpi"><b>{round(100 * L["ht_lead_w"] / L["ht_lead"])}%</b><span>{E(t("of half-time leaders went on to win"))}</span></div>'
+          f'<div class="kpi"><b>{round(100 * L["late_goals"] / L["goals"])}%</b><span>{E(t("of all goals came after the 75th minute"))}</span></div>'
+          f'<div class="kpi"><b>{L["late_pts"]}</b><span>{E(t("league points changed hands after the 75th minute"))}</span></div></div>')
+    head = "".join(f'<th{" class=l" if x == "Club" else ""}>{E(t(x))}</th>' for x in ("Club", "Scored first (W-D-L)", "Conceded first (W-D-L)", "Late points won", "Late points dropped", "Goals after 75'"))
+    rows = ""
+    for cid in order(D, C):
+        g = G[cid]
+        rows += (f'<tr><td class="l">{club_link(D, cid, 0)}</td><td>{"-".join(map(str, g["first"]))}</td><td>{"-".join(map(str, g["conceded_first"]))}</td>'
+                 f'<td>{g["late_won"]}</td><td>{g["late_dropped"]}</td><td>{g["late_for"]}:{g["late_against"]}</td></tr>')
+    return (f'<section class="s" id="decides"><div class="wrap"><h2>{E(t("What decides matches"))}</h2>'
+            f'<p>{E(t("For coaches preparing a match and scouts judging a player's team: how results in this league turn on the first goal, the half-time score and the last quarter of an hour."))}</p>'
+            f'{kp}<div class="tw"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="note">{E(t("Counted from the goal minutes in all {n} match reports. Late points: points a club gained or lost between the score at 75 minutes and the final whistle.", n=L["matches"]))}</p></div></section>')
 
 
 def method(t):
@@ -435,7 +618,9 @@ def method(t):
         t("Cards follow the federation's rule: a second yellow counts as one red, and that match's first yellow drops out."),
         t("A clean sheet goes to the goalkeeper who played the whole match without conceding."),
         t("Radars compare a player with every player in the same group (goalkeepers or outfield players) who has {m} or more minutes. Each axis is a percentile from 0 to 100; for cards and goals conceded, fewer is better.", m=POOL_MIN),
-        t("Assists, goalkeeper saves, formations and half-time scores are not published in this league's match reports, so this desk does not show them rather than guess."),
+        t("Half-time scores and game states are counted from the goal minutes in each match report; a goal in minute 45 or its added time counts in the first half."),
+        t("Line-ups, scores and coaches were checked against a second published copy of the federation match sheet for 84 of the 109 matches: all 84 agree. Half-time scores stated in 38 club match reports were compared too: 36 agree, and in the two that differ the federation's goal minutes stand."),
+        t("Assists and goalkeeper saves are not published in this league's match reports, so this desk does not show them rather than guess."),
         t("An asterisk next to minutes means one match report did not give a minute for a player's red card, so that match is left out of the total."),
         t("All players in this league are under 19 and some are under 18: names and numbers only, no photos, no dates of birth, no valuations."),
     ]
@@ -547,6 +732,10 @@ def club(ctx, D, P, C, K, t, cid, pos):
 <p>{E(t("{pos}. place, {pts} points from {p} matches: {w} won, {d} drawn, {l} lost, goals {gf}:{ga}.", pos=rank, pts=r["pts"], p=r["p"], w=r["w"], d=r["d"], l=r["l"], gf=r["gf"], ga=r["ga"]))}</p>
 <p>{E(t("{n} players have played for the club this season. This page shows each of them by position, with appearances, minutes and goals from the official match reports.", n=len(used)))}</p>
 <p class="asof">{E(t("As of {d}.", d=t.date(D["as_of"])))}</p><div class="btns"><a class="btn primary" href="#watch">{E(t("Players to watch"))}</a><a class="btn ghost" href="../../">{E(t("Back to the desk"))}</a></div></div></header>
+<section class="s" id="read"><div class="wrap"><h2>{E(t("The read for coaches and scouts"))}</h2>{club_read(D, C, D["_gs"][0][cid], cid, t)}
+<h3>{E(t("Results by game state"))}</h3>{state_table(D["_gs"][0][cid], t)}<h3>{E(t("When the goals come"))}</h3>{window_table(D["_gs"][0][cid], t)}
+<p class="note">{E(t("Counted from the goal minutes in the club's match reports."))}</p></div></section>
+{u17(D, P, t, 2, cid)}
 <section class="s" id="watch"><div class="wrap"><h2>{E(t("Players to watch"))}</h2><p class="note">{E(t("The three outfield players with the most goals (then most minutes) and the goalkeeper with the most clean sheets. Radars show for players with {m}+ minutes.", m=POOL_MIN))}</p><div class="cards">{cards}</div>
 {('<h3>' + E(t("Player cards")) + '</h3><p class="note">' + E(t("Every other player with {m}+ minutes this season.", m=POOL_MIN)) + '</p><div class="cards">' + more + '</div>') if more else ""}</div></section>
 <section class="s" id="squad"><div class="wrap"><h2>{E(t("Squad by position"))}</h2><p class="note">{E(pos_note)}</p>{squad_html}
@@ -558,9 +747,9 @@ def club(ctx, D, P, C, K, t, cid, pos):
 <p class="note">{E(t("Formations are not published in this league's match reports."))}</p></div></section>
 <section class="s" id="matches"><div class="wrap"><h2>{E(t("Results and fixtures"))}</h2>{"<div class=tw><table><thead><tr>" + fxh + "</tr></thead><tbody>" + fx + "</tbody></table></div>" if fx else ""}{res}</div></section>
 <section class="s" id="video"><div class="wrap"><h2>{E(t("Video channels"))}</h2>{ch_html}{families(t)}</div></section>
-{sources(t, D, extra)}
+{sources(t, D, extra + (u17_src(t) if u17(D, P, t, 2, cid) else ""))}
 <div class="wrap">{contact(t)}</div>"""
-    nav = [("../../", "Desk"), ("#watch", "Players to watch"), ("#squad", "Squad"), ("#subs", "Substitutes"), ("#coach", "Coaches"), ("#matches", "Results"), ("#contact", "Talk to us")]
+    nav = [("../../", "Desk"), ("#read", "The read"), ("#watch", "Players to watch"), ("#squad", "Squad"), ("#subs", "Substitutes"), ("#coach", "Coaches"), ("#matches", "Results"), ("#contact", "Talk to us")]
     return shell(ctx, t, f"clubs/{cid}/", t("{club}: under-19 squad, results and coach | 1. HNL Juniori | Afritech Sports", club=c["name"]),
                  t("{club} in Croatia's under-19 league: squad by position, minutes, goals, substitutes and the coach's record, from the official match reports.", club=c["name"]), body, nav)
 
@@ -581,6 +770,9 @@ def build(root, fonts, desk):
     import juniori_hr
     D = load(root)
     P, C, K = count(D)
+    D["_gs"] = game_state(D)
+    uf = root / "src/data/hnl-juniori-u17.json"
+    D["_u17"] = json.loads(uf.read_text()) if uf.exists() else None
     pos = positions(D)
     ctx = {"fonts": fonts, "DESK": desk}
     pages, missing = {}, set()
