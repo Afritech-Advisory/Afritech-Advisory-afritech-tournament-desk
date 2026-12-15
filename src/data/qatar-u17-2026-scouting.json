@@ -937,7 +937,7 @@
   },
   {
    "role": "Midfielder",
-   "club": "",
+   "club": "GNK Dinamo",
    "shirt": "",
    "fed": "WATCHLIST",
    "id": "jona-benkotic",
@@ -951,7 +951,8 @@
    ],
    "next": "His tournament is over: follow his progress at club level from here.",
    "up": "Regular minutes for his club after the tournament.",
-   "down": "Few minutes for his club after the tournament."
+   "down": "Few minutes for his club after the tournament.",
+   "juniori": "dinamo"
   },
   {
    "role": "Forward",
@@ -1718,9 +1719,10 @@
    "up": "Regular minutes for his club after the tournament.",
    "down": "Few minutes for his club after the tournament.",
    "role": "Forward",
-   "club": "",
+   "club": "HNK Hajduk",
    "shirt": "",
-   "fed": "WATCHLIST"
+   "fed": "WATCHLIST",
+   "juniori": "hajduk"
   },
   {
    "id": "izak-jezic",
@@ -1735,9 +1737,10 @@
    "up": "Regular minutes for his club after the tournament.",
    "down": "Few minutes for his club after the tournament.",
    "role": "Centre back",
-   "club": "",
+   "club": "NK Osijek",
    "shirt": "",
-   "fed": "WATCHLIST"
+   "fed": "WATCHLIST",
+   "juniori": "osijek"
   },
   {
    "id": "wan-xiang",

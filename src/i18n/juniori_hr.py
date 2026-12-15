@@ -218,4 +218,103 @@ HR = {
     "competition page, table and the match report of every match played": "stranica natjecanja, tablica i zapisnik svake odigrane utakmice",
     "Numbers counted by Afritech Sports from those match reports.": "Brojke je iz tih zapisnika izbrojio Afritech Sports.",
     "Not affiliated with or endorsed by the clubs or the federation.": "Nije povezano s klubovima ni savezom niti ga oni podržavaju.",
+    # decision layer (15 Dec 2026)
+    'After the 75th minute: {a} points won and {b} points dropped; goals {f}:{c} in that last spell.':
+        'Nakon 75. minute: osvojeno bodova {a}, izgubljeno bodova {b}; golovi {f}:{c} u tom završnom dijelu.',
+    'Ahead at half-time':
+        'Vodstvo na poluvremenu',
+    "Assists and goalkeeper saves are not published in this league's match reports, so this desk does not show them rather than guess.":
+        'Asistencije i obrane vratara ne objavljuju se u zapisnicima ove lige, pa ih ovaj desk ne prikazuje umjesto da nagađa.',
+    'Behind at half-time':
+        'Zaostatak na poluvremenu',
+    'Conceded first':
+        'Prvi primili gol',
+    'Conceded first (W-D-L)':
+        'Prvi primili gol (P-N-I)',
+    'Counted from the goal minutes in all {n} match reports. Late points: points a club gained or lost between the score at 75 minutes and the final whistle.':
+        'Izbrojeno iz minuta golova u svih {n} zapisnika. Kasni bodovi: bodovi koje je klub dobio ili izgubio između rezultata u 75. minuti i završnog zvižduka.',
+    "Counted from the goal minutes in the club's match reports.":
+        'Izbrojeno iz minuta golova u zapisnicima utakmica kluba.',
+    "For coaches preparing a match and scouts judging a player's team: how results in this league turn on the first goal, the half-time score and the last quarter of an hour.":
+        'Za trenere koji pripremaju utakmicu i skaute koji procjenjuju igračevu momčad: kako se rezultati u ovoj ligi lome na prvom golu, rezultatu na poluvremenu i posljednjih petnaest minuta.',
+    'Game state':
+        'Stanje utakmice',
+    'Goalless':
+        'Bez golova',
+    "Goals after 75'":
+        "Golovi nakon 75'",
+    "Goals from substitutes: {b} of the club's {gf}.":
+        'Golovi s klupe: {b} od ukupno {gf} golova kluba.',
+    'Half-time scores and game states are counted from the goal minutes in each match report; a goal in minute 45 or its added time counts in the first half.':
+        'Rezultati na poluvremenu i stanja utakmice izbrojeni su iz minuta golova u svakom zapisniku; gol u 45. minuti ili njezinoj nadoknadi računa se u prvo poluvrijeme.',
+    'Half-time {h}-{a}':
+        'Poluvrijeme {h}:{a}',
+    'Late points dropped':
+        'Kasno izgubljeni bodovi',
+    'Late points won':
+        'Kasno osvojeni bodovi',
+    'Level at half-time':
+        'Neriješeno na poluvremenu',
+    'Points per match':
+        'Bodova po utakmici',
+    'Results by game state':
+        'Rezultati prema stanju utakmice',
+    'Scored':
+        'Postignuto',
+    'Scored first':
+        'Prvi zabili',
+    'Scored first (W-D-L)':
+        'Prvi zabili (P-N-I)',
+    'Strongest spell: minutes {a} (goals {f}:{c}). Weakest spell: minutes {b} (goals {f2}:{c2}).':
+        'Najjači dio utakmice: minute {a} (golovi {f}:{c}). Najslabiji dio: minute {b} (golovi {f2}:{c2}).',
+    'The read':
+        'Analiza',
+    'The read for coaches and scouts':
+        'Analiza za trenere i skaute',
+    'What decides matches':
+        'Što odlučuje utakmice',
+    'When the goals come':
+        'Kada padaju golovi',
+    'When they concede first: {w} won, {d} drawn, {l} lost.':
+        'Kada prvi prime gol: pobjeda {w}, neriješeno {d}, poraz {l}.',
+    'When they score first: {w} won, {d} drawn, {l} lost.':
+        'Kada prvi zabiju: pobjeda {w}, neriješeno {d}, poraz {l}.',
+    'league points changed hands after the 75th minute':
+        'ligaških bodova promijenilo je vlasnika nakon 75. minute',
+    'of all goals came after the 75th minute':
+        'svih golova palo je nakon 75. minute',
+    'of half-time leaders went on to win':
+        'momčadi koje su vodile na poluvremenu na kraju je pobijedilo',
+    'of matches with a goal were won by the side that scored first':
+        'utakmica s golom dobila je momčad koja je prva zabila',
+    # U-17 World Cup link (15 Dec 2026)
+    "From the U-17 World Cup": "S U-17 Svjetskog prvenstva",
+    "U-17 World Cup": "U-17 SP",
+    "League goals": "Golovi u ligi",
+    "League minutes": "Minute u ligi",
+    "Open the U-17 World Cup desk": "Otvori desk U-17 Svjetskog prvenstva",
+    "Player of the Match {n} times|hr": "Igrač utakmice|Igrač utakmice {n} puta|Igrač utakmice {n} puta",
+    "Saves (conceded)": "Obrane (primljeno)",
+    "Shots (on target)": "Udarci (u okvir)",
+    "U-17 apps (off the bench)": "U-17 nastupi (s klupe)",
+    "U-17 goals": "U-17 golovi",
+    "league minutes this season for the top three scorers": "minuta u ligi ove sezone za tri najbolja strijelca",
+    "of Croatia's U-17 World Cup squad play in this league": "igrača hrvatske momčadi s U-17 Svjetskog prvenstva igra u ovoj ligi",
+    "of Croatia's tournament goals scored by them": "golova Hrvatske na prvenstvu zabili su oni",
+    "Players from this club who went to the U-17 World Cup in Qatar with Croatia, with their tournament numbers next to their league season.":
+        "Igrači ovog kluba koji su s Hrvatskom igrali na U-17 Svjetskom prvenstvu u Kataru, s brojkama s prvenstva uz njihovu ligašku sezonu.",
+    "Croatia reached the round of 16 in Qatar. Their three leading scorers from this league ({a}) scored {g} goals at the tournament and have {m} league minutes between them this season, so for them the tournament is the larger sample. Scouts reading this league's numbers should read the tournament numbers next to them.":
+        "Hrvatska je u Kataru stigla do osmine finala. Njezina tri najbolja strijelca iz ove lige ({a}) zabila su {g} golova na prvenstvu, a ove sezone u ligi zajedno imaju {m} minuta, pa je za njih prvenstvo veći uzorak. Skauti koji čitaju brojke ove lige trebaju uz njih čitati i brojke s prvenstva.",
+    "Tournament numbers cover Croatia's five matches; goals are checked against our U-17 World Cup desk's match records. Assists are left out until a second source confirms them. A dash means the number does not apply or was not published. Players are matched to this league by name and club.":
+        "Brojke s prvenstva obuhvaćaju pet utakmica Hrvatske; golovi su provjereni prema zapisima utakmica na našem desku U-17 Svjetskog prvenstva. Asistencije su izostavljene dok ih ne potvrdi drugi izvor. Crtica znači da se broj ne odnosi na igrača ili nije objavljen. Igrači su povezani s ovom ligom po imenu i klubu.",
+    "Afritech Sports U-17 World Cup desk: match records and Player of the Match":
+        "Afritech Sports desk U-17 Svjetskog prvenstva: zapisi utakmica i igrači utakmice",
+    "Club websites of GNK Dinamo, HNK Hajduk, HNK Rijeka, NK Osijek, NK Slaven Belupo and NK Varaždin: their own match reports, used to check half-time scores":
+        "Mrežne stranice klubova GNK Dinamo, HNK Hajduk, HNK Rijeka, NK Osijek, NK Slaven Belupo i NK Varaždin: njihova izvješća s utakmica, korištena za provjeru rezultata na poluvremenu",
+    "Croatia U-17 squad statistics at the FIFA U-17 World Cup Qatar 2026 (appearances, goals, shots, saves)":
+        "statistika hrvatske U-17 momčadi na FIFA U-17 Svjetskom prvenstvu Katar 2026. (nastupi, golovi, udarci, obrane)",
+    "Line-ups, scores and coaches were checked against a second published copy of the federation match sheet for 84 of the 109 matches: all 84 agree. Half-time scores stated in 38 club match reports were compared too: 36 agree, and in the two that differ the federation's goal minutes stand.":
+        "Sastavi, rezultati i treneri provjereni su prema drugom objavljenom primjerku zapisnika saveza za 84 od 109 utakmica: svih 84 se slaže. Usporedili smo i rezultate na poluvremenu navedene u 38 klupskih izvješća: 36 se slaže, a u dva koja se razlikuju vrijede minute golova iz zapisnika saveza.",
+    "its website carries the federation match sheet of every league match, used as a second copy for the check":
+        "njegova mrežna stranica objavljuje zapisnik saveza za svaku utakmicu lige, korišten kao drugi primjerak za provjeru",
 }

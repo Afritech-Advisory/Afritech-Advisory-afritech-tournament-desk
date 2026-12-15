@@ -371,6 +371,9 @@ def card(p, nations, here_slug=None):
     page_link = ""
     if t["slug"] and here_slug is None:
         page_link = f'<p class="fine" style="margin:0"><a href="{t["slug"]}/">{H.escape(t["name"])}: match reports and all scout cards &rsaquo;</a></p>'
+    if p.get("juniori"):
+        page_link += (f'<p class="fine" style="margin:0"><a href="https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/hnl-juniori/clubs/{p["juniori"]}/#u17">'
+                      'His club season in Croatia\'s under-19 league, on our 1. HNL Juniori desk &rsaquo;</a></p>')
     region = "africa" if t["slug"] else "world"
     return (f'<article class="scard" id="{p["id"]}" data-region="{region}"><header><div class="sil">{SIL}</div><div><h3>{H.escape(p["name"])}{cap}</h3>'
             f'<p class="meta">{meta}</p></div></header>'
