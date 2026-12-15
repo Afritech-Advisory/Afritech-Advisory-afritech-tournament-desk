@@ -442,6 +442,11 @@ def method(t):
     return "<ul>" + "".join(f"<li>{E(x)}</li>" for x in items) + "</ul>"
 
 
+def covers(D, t):
+    rounds = max(m["round"] for m in D["matches"])
+    return f'<p class="note">{E(t("This table covers all {n} matches played so far, rounds 1 to {r}. Three matches from those rounds are still to be played, so Dinamo, Istra 1961, Rijeka and Trnje have fewer matches.", n=len(D["matches"]), r=rounds))}</p>'
+
+
 def leaders(ctx, D, P, C, K, t):
     top = plist(P, lambda p: (-p["goals"], p["min"]), 20, lambda p: p["goals"] > 0)
     cs = plist(P, lambda p: (-p["cs"], -p["full_gk"]), 15, lambda p: p["gk"] and p["full_gk"] > 0)
@@ -454,15 +459,19 @@ def leaders(ctx, D, P, C, K, t):
 <p>{E(t("Goals, clean sheets, minutes and the players who changed matches from the bench, counted from all {n} match reports.", n=len(D["matches"])))}</p>
 <p class="asof">{E(t("As of {d}.", d=t.date(D["as_of"])))}</p><div class="btns"><a class="btn ghost" href="../">{E(t("Back to the desk"))}</a></div></div></header>
 <section class="s" id="goals"><div class="wrap"><h2>{E(t("Goals"))}</h2>
-{leader_table(D, top, [("#", None), ("Player", None), ("Club", None), ("Goals", lambda p: p["goals"]), ("Penalties", lambda p: p["pens"]), ("Minutes", minutes), ("Minutes per goal", lambda p: round(p["min"] / p["goals"]))], t, 1)}</div></section>
+{leader_table(D, top, [("#", None), ("Player", None), ("Club", None), ("Goals", lambda p: p["goals"]), ("Penalties", lambda p: p["pens"]), ("Minutes", minutes), ("Minutes per goal", lambda p: round(p["min"] / p["goals"]))], t, 1)}
+{covers(D, t)}</div></section>
 <section class="s" id="keepers"><div class="wrap"><h2>{E(t("Clean sheets"))}</h2>
 {leader_table(D, cs, [("#", None), ("Player", None), ("Club", None), ("Clean sheets", lambda p: p["cs"]), ("Full matches", lambda p: p["full_gk"]), ("Conceded", lambda p: p["conceded"])], t, 1)}
+{covers(D, t)}
 <p class="empty">{E(t("Goalkeeper saves are not published in this league's match reports, so there is no saves table."))}</p></div></section>
 <section class="s" id="assists"><div class="wrap"><h2>{E(t("Assists"))}</h2><p class="empty">{E(t("Assists are not published in this league's match reports. This table fills when an official source publishes them."))}</p></div></section>
 <section class="s" id="bench"><div class="wrap"><h2>{E(t("Bench impact"))}</h2><p class="note">{E(t("Goals scored after coming on, then minutes played as a substitute."))}</p>
-{leader_table(D, bench, [("#", None), ("Player", None), ("Club", None), ("Off the bench", lambda p: p["sub_apps"]), ("Bench minutes", lambda p: p["bench_min"]), ("Goals off the bench", lambda p: p["bench_goals"])], t, 1)}</div></section>
+{leader_table(D, bench, [("#", None), ("Player", None), ("Club", None), ("Off the bench", lambda p: p["sub_apps"]), ("Bench minutes", lambda p: p["bench_min"]), ("Goals off the bench", lambda p: p["bench_goals"])], t, 1)}
+{covers(D, t)}</div></section>
 <section class="s" id="minutes"><div class="wrap"><h2>{E(t("Most minutes"))}</h2>
-{leader_table(D, mins, [("#", None), ("Player", None), ("Club", None), ("Appearances", lambda p: p["apps"]), ("Starts", lambda p: p["starts"]), ("Minutes", minutes)], t, 1)}</div></section>
+{leader_table(D, mins, [("#", None), ("Player", None), ("Club", None), ("Appearances", lambda p: p["apps"]), ("Starts", lambda p: p["starts"]), ("Minutes", minutes)], t, 1)}
+{covers(D, t)}</div></section>
 <section class="s" id="radars"><div class="wrap"><h2>{E(t("Radars"))}</h2><p class="note">{E(t("Top scorers and the goalkeepers with the most clean sheets who have {m} or more minutes. Every other player with {m}+ minutes has a card on their club page.", m=POOL_MIN))}</p>
 <h3>{E(t("Top scorers"))}</h3><div class="cards">{rad}</div><h3>{E(t("Goalkeepers"))}</h3><div class="cards">{radg}</div>{families(t)}</div></section>
 <section class="s" id="method"><div class="wrap"><h2>{E(t("How the numbers are counted"))}</h2>{method(t)}</div></section>
