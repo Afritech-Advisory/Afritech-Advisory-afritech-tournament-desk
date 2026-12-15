@@ -65,6 +65,9 @@ def load(root):
     # Match summaries only from a club's own official channel (Andrew, 15 Dec 2026, Gatekeeper 2D):
     # never uploads by fans or parents. Every refresh checks each club's official feed for new ones.
     D["_vid"] = {x["match"]: x for st in D.get("sites", []) for x in st.get("videos") or []}
+    af = root / "src/data/hnl-juniori-analyses.json"
+    A = json.loads(af.read_text()) if af.exists() else {"analyses": [], "profiles": {}}
+    D["_an"], D["_prof"] = A["analyses"], {int(k): v for k, v in A["profiles"].items()}
     return D
 
 
@@ -384,7 +387,7 @@ def shell(ctx, t, rel, title, desc, body, nav):
 <link rel="canonical" href="{canon}">{alts}
 <style>
 {ctx['fonts']}
-{CSS}
+{CSS}{AN_CSS}
 </style>
 </head>
 <body>
@@ -741,6 +744,49 @@ def leaders(ctx, D, P, C, K, t):
                  t("Top scorers, clean sheets, bench impact and player radars in Croatia's under-19 league, counted from the official match reports."), body, nav)
 
 
+
+# ---------------------------------------------------------------- MatchIQ video analyses (Andrew, 15 Dec 2026, 7D + Gatekeeper 1A)
+def analysis_section(D, P, t, cid):
+    """Afritech Sports' own MatchIQ films for a club: every analysis on the page of the club it was made for, and the
+    public match film on the opponent's page. Films play here; the full analysis opens on the MatchIQ library."""
+    mid = {m["id"]: m for m in D["matches"]}
+    items = [a for a in D.get("_an", []) if cid in (mid[a["match"]]["home"], mid[a["match"]]["away"])]
+    if not items:
+        return ""
+    def film(base, f, label):
+        src = base + (f["hr"] if t.lang == "hr" else f["en"])
+        return (f'<div class="anf {f["shape"]}"><video controls playsinline preload="none" poster="{E(base + f["poster"])}" aria-label="{E(label)}">'
+                f'<source src="{E(src)}" type="video/mp4"></video></div>')
+    out = ""
+    for a in sorted(items, key=lambda a: mid[a["match"]]["date"], reverse=True):
+        m = mid[a["match"]]; base = a["page"]
+        h, w = D["club"][m["home"]]["short"], D["club"][m["away"]]["short"]
+        title = f'{h} {m["score"][0]}-{m["score"][1]} {w}'
+        own = cid == a["for"]
+        mf = a["match_film"]
+        blk = (f'<article class="an"><h3>{E(title)}</h3><p class="note">{E(t("Round {r} · {d}", r=m["round"], d=t.date(m["date"])))}</p>'
+               f'<p>{E(t(a["summary"]))}</p><div class="anrow"><div><p class="anl">{E(t("Match film"))}</p>{film(base, mf, t("Match film") + ": " + title)}'
+               f'<p class="note">{E(t("Film language: {l}.", l=t(mf["langs"])))}</p></div>')
+        pf = a.get("player_film")
+        if own and pf:
+            pname = P[pf["pid"]]["name"] if pf["pid"] in P else ""
+            prof = D["_prof"].get(pf["pid"])
+            blk += (f'<div><p class="anl">{E(t("Player film: {name}", name=pname))}</p>{film(base, pf, t("Player film: {name}", name=pname))}'
+                    + (f'<p><a href="{E(prof)}">{E(t("{name}: match profile", name=pname))}</a></p>' if prof else "") + '</div>')
+        blk += (f'</div><div class="btns"><a class="btn primary" href="{E(base)}">{E(t("Open the full analysis"))}</a></div></article>')
+        out += blk
+    intro = (t("Afritech Sports has made MatchIQ video analyses of {n} of this club's matches, from the club's own match recordings. The films and the match numbers are public; the staff notes stay private.", n=len(items))
+             if all(a["for"] == cid for a in items) else
+             t("Afritech Sports made a MatchIQ video analysis of this club's match against NK Trnje, from NK Trnje's match recording. The public match film plays here."))
+    return (f'<section class="s" id="analysis"><div class="wrap"><h2>{E(t("Video analysis"))}</h2><p class="note">{E(intro)}</p>{out}</div></section>')
+
+
+AN_CSS = (".an{border:1px solid var(--line,#D6DEE8);border-radius:12px;padding:16px;margin:14px 0;background:var(--card,#E4EAF3)}"
+          ".an h3{margin:0 0 4px}.anrow{display:grid;gap:16px;margin:10px 0}@media(min-width:760px){.anrow{grid-template-columns:1fr 1fr}}"
+          ".anl{font-weight:700;margin:0 0 6px}.anf{background:#041448;border-radius:10px;overflow:hidden}.anf video{width:100%;height:100%;display:block;object-fit:contain;background:#041448}"
+          ".anf.wide{aspect-ratio:16/9}.anf.four{aspect-ratio:4/5;max-width:360px}")
+
+
 CHANNEL_NAMES = (("site", "Official website"), ("youtube", "YouTube"), ("facebook", "Facebook"), ("instagram", "Instagram"), ("club_tv", "Club TV"))
 
 
@@ -774,8 +820,11 @@ def club(ctx, D, P, C, K, t, cid, pos):
         groups["GK" if p["gk"] else pos.get(p["id"], "")].append(p)
     have_pos = any(groups[k] for k in ("DEF", "MID", "FWD"))
     sq_head = "".join(f'<th{" class=l" if x == "Player" else " class=opt" if x in ("Shirt", "Starts") else ""}>{E(t(x))}</th>' for x in ("Player", "Shirt", "Apps", "Starts", "Minutes", "Goals", "Yellow", "Red"))
+    def prof_link(p):
+        u = D["_prof"].get(p["id"])
+        return f' · <a href="{E(u)}">{E(t("match profile"))}</a>' if u else ""
     def sq(rows):
-        return "".join(f'<tr><td class="l">{E(p["name"])}{"" if len(p["clubs"]) == 1 else " *"}</td><td class="opt">{", ".join(str(s) for s in sorted(p["shirts"])) or "-"}</td><td>{p["apps"]}</td><td class="opt">{p["starts"]}</td>'
+        return "".join(f'<tr><td class="l">{E(p["name"])}{"" if len(p["clubs"]) == 1 else " *"}{prof_link(p)}</td><td class="opt">{", ".join(str(s) for s in sorted(p["shirts"])) or "-"}</td><td>{p["apps"]}</td><td class="opt">{p["starts"]}</td>'
                        f'<td>{minutes(p)}</td><td>{p["goals"]}</td><td>{p["yellow"]}</td><td>{p["red"]}</td></tr>' for p in rows)
     squad_html = ""
     for k, lab in (("GK", "Goalkeepers"), ("DEF", "Defenders"), ("MID", "Midfielders"), ("FWD", "Forwards"), ("", "Outfield players" if not have_pos else "Position not listed by the club")):
@@ -812,6 +861,7 @@ def club(ctx, D, P, C, K, t, cid, pos):
 <p>{E(t("{pos}. place, {pts} points from {p} matches: {w} won, {d} drawn, {l} lost, goals {gf}:{ga}.", pos=rank, pts=r["pts"], p=r["p"], w=r["w"], d=r["d"], l=r["l"], gf=r["gf"], ga=r["ga"]))}</p>
 <p>{E(t("{n} players have played for the club this season. This page shows each of them by position, with appearances, minutes and goals from the official match reports.", n=len(used)))}</p>
 <p class="asof">{E(t("As of {d}.", d=t.date(D["as_of"])))}</p><div class="btns"><a class="btn primary" href="#watch">{E(t("Players to watch"))}</a><a class="btn ghost" href="../../">{E(t("Back to the desk"))}</a></div></div></header>
+{analysis_section(D, P, t, cid)}
 <section class="s" id="read"><div class="wrap"><h2>{E(t("The read for coaches and scouts"))}</h2>{club_read(D, C, D["_gs"][0][cid], cid, t)}
 <h3>{E(t("Results by game state"))}</h3>{state_table(D["_gs"][0][cid], t)}<h3>{E(t("When the goals come"))}</h3>{window_table(D["_gs"][0][cid], t)}
 <p class="note">{E(t("Counted from the goal minutes in the club's match reports."))}</p></div></section>
@@ -829,7 +879,7 @@ def club(ctx, D, P, C, K, t, cid, pos):
 <section class="s" id="video"><div class="wrap"><h2>{E(t("Video channels"))}</h2>{ch_html}{families(t)}</div></section>
 {sources(t, D, extra + (u17_src(t) if u17(D, P, t, 2, cid) else ""))}
 <div class="wrap">{contact(t)}</div>"""
-    nav = [("../../", "Desk"), ("#read", "The read"), ("#watch", "Players to watch"), ("#squad", "Squad"), ("#subs", "Substitutes"), ("#coach", "Coaches"), ("#matches", "Results"), ("#contact", "Talk to us")]
+    nav = [("../../", "Desk")] + ([("#analysis", "Video analysis")] if analysis_section(D, P, t, cid) else []) + [("#read", "The read"), ("#watch", "Players to watch"), ("#squad", "Squad"), ("#subs", "Substitutes"), ("#coach", "Coaches"), ("#matches", "Results"), ("#contact", "Talk to us")]
     return shell(ctx, t, f"clubs/{cid}/", t("{club}: under-19 squad, results and coach | 1. HNL Juniori | Afritech Sports", club=c["name"]),
                  t("{club} in Croatia's under-19 league: squad by position, minutes, goals, substitutes and the coach's record, from the official match reports.", club=c["name"]), body, nav)
 

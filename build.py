@@ -66,10 +66,14 @@ built = {k: (v if ROBOTS in v else v.replace("</head>", ROBOTS + "</head>", 1)) 
 # Afritech's and Andrew's LinkedIn pages, and Afritech Sports' own sites (home site, Player CVs, this desk).
 import re as _re
 DESK = "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"
+# Afritech's own company-page posts shown under "From our LinkedIn" (Andrew, 15 Dec 2026, Gatekeeper 2C). Only these
+# exact posts stay clickable; add a post here only on Andrew's word.
+LINKEDIN_POSTS = tuple("https://www.linkedin.com/feed/update/urn:li:ugcPost:" + i + "/" for i in (
+    "7529004929907216384", "7534761499165274112", "7537111200720015360", "7536957153824407552"))
 def _local(html):
     def sub(m):
         u = m.group(1)
-        if u.startswith(("https://wa.me/", DESK, "https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited", "https://www.linkedin.com/in/andrew-r-b1b514", "https://afritech-advisory.github.io/", "https://afritechsports.github.io/")):
+        if u.startswith(("https://wa.me/", DESK, "https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited", "https://www.linkedin.com/in/andrew-r-b1b514", *LINKEDIN_POSTS, "https://afritech-advisory.github.io/", "https://afritechsports.github.io/")):
             return m.group(0)
         return f'<span class="src-ref">{m.group(2)}</span>'
     return _re.sub(r'<a\b[^>]*?href="(https?://[^"]+)"[^>]*>(.*?)</a>', sub, html, flags=_re.S)

@@ -363,4 +363,23 @@ HR = {
         "Sastavi, rezultati i treneri provjereni su prema drugom objavljenom primjerku zapisnika saveza za 84 od 109 utakmica: svih 84 se slaže. Usporedili smo i rezultate na poluvremenu navedene u 38 klupskih izvješća: 36 se slaže, a u dva koja se razlikuju vrijede minute golova iz zapisnika saveza.",
     "its website carries the federation match sheet of every league match, used as a second copy for the check":
         "njegova mrežna stranica objavljuje zapisnik saveza za svaku utakmicu lige, korišten kao drugi primjerak za provjeru",
+    # MatchIQ video analyses on the club pages (Andrew, 15 Dec 2026, 7D)
+    "Video analysis": "Video analiza",
+    "Round {r} · {d}": "{r}. kolo · {d}",
+    "Match film": "Film utakmice",
+    "Film language: {l}.": "Jezik filma: {l}.",
+    "English and Croatian": "engleski i hrvatski",
+    "Croatian with English subtitles": "hrvatski s engleskim titlovima",
+    "Player film: {name}": "Film o igraču: {name}",
+    "{name}: match profile": "{name}: profil igrača",
+    "Open the full analysis": "Otvori cijelu analizu",
+    "match profile": "profil igrača",
+    "Afritech Sports has made MatchIQ video analyses of {n} of this club's matches, from the club's own match recordings. The films and the match numbers are public; the staff notes stay private.":
+        "Afritech Sports izradio je MatchIQ video analize utakmica ovog kluba ({n}), iz klupskih snimki utakmica. Filmovi i brojke utakmica su javni; bilješke za stručni stožer ostaju privatne.",
+    "Afritech Sports made a MatchIQ video analysis of this club's match against NK Trnje, from NK Trnje's match recording. The public match film plays here.":
+        "Afritech Sports izradio je MatchIQ video analizu utakmice ovog kluba protiv NK Trnja, iz snimke utakmice NK Trnja. Ovdje se prikazuje javni film utakmice.",
+    "Osijek had more of the open play, 48 spells in the attacking third to Trnje's 41. Trnje won 2-0 with two set pieces in the first 35 minutes.":
+        "Osijek je imao više igre iz akcije, 48 ulazaka u napadačku trećinu prema 41 Trnja. Trnje je pobijedilo 2-0 s dva prekida u prvih 35 minuta.",
+    "Lokomotiva had 58 final-third entries to Trnje's 24 and scored first. Trnje won it with two second-half corners.":
+        "Lokomotiva je imala 58 ulazaka u zadnju trećinu prema 24 Trnja i povela je. Trnje je pobijedilo s dva udarca iz kuta u drugom poluvremenu.",
 }
