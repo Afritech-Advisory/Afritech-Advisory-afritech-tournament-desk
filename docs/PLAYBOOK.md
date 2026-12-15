@@ -20,7 +20,7 @@ Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14
 6. Third parties (data providers, broadcasters, news sites, YouTube) are named only in a page's Sources section; the build checks it.
 7. Languages: every desk ships in all agreed languages from launch (U-17: English, French, Kiswahili, Brazilian Portuguese). The build stops on a missing translation; one wording per term across desks.
 8. Writing: Commonwealth English, Four Sentences on the first screen, stranger test, no hype words, no em dashes, sales-first customer voice, no internal language on public pages.
-9. Brand: Afritech navy #1B2C55 and green #16843D only; no plain white or black backgrounds; body text 17 px.
+9. Brand (3 Dec 2026, same as the home site): Afritech logo navy #041448 and blue #006CD2 only (blue text #0059AD on light, #7DB8F2 on navy); Montserrat only, titles 800 in sentence case; no plain white or black backgrounds; body text 17 px; all text WCAG AA in light and dark mode. src/brand7.py applies it to every page at build time.
 10. No public prices; quotes only after a conversation (see afritech-tournament-desk-sales).
 11. Contact on every page: andrewrukidi@gmail.com and +254 723 859 787 (WhatsApp).
 12. Every card in a round gets the same treatment (scores, scorers, clips, key frames), the final and non-focus matches included.

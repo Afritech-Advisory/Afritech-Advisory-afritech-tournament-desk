@@ -27,8 +27,8 @@ LANGS = [("en", "English", "en"), ("fr", "Français", "fr"), ("sw", "Kiswahili",
 ATTRS = ("alt", "title", "aria-label", "placeholder")
 META = {("name", "description"), ("property", "og:title"), ("property", "og:description"), ("name", "twitter:title"), ("name", "twitter:description")}
 LETTER = re.compile(r"[A-Za-zÀ-ÿ]{2,}")
-SWITCH_CSS = """<style id="afs-lang-css">.afs-lang{background:#0E1B3F;font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;padding:6px 8px}
-.afs-lang a{color:#C9D6E6;text-decoration:none;padding:6px 8px;border-radius:6px;display:inline-block}.afs-lang a.on{background:#7FD39B;color:#0E1B3F}</style>"""
+SWITCH_CSS = """<style id="afs-lang-css">.afs-lang{background:#041448;font:600 13px/1 'Montserrat',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;padding:6px 8px}
+.afs-lang a{color:#C9D6E6;text-decoration:none;padding:6px 8px;border-radius:6px;display:inline-block}.afs-lang a.on{background:#7DB8F2;color:#041448}</style>"""
 
 
 def norm(s):
