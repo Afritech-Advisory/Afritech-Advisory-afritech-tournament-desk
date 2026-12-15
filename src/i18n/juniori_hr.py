@@ -305,14 +305,38 @@ HR = {
         "Igrači ovog kluba koji su s Hrvatskom igrali na U-17 Svjetskom prvenstvu u Kataru, s brojkama s prvenstva uz njihovu ligašku sezonu.",
     "Croatia reached the round of 16 in Qatar. Their three leading scorers from this league ({a}) scored {g} goals at the tournament and have {m} league minutes between them this season, so for them the tournament is the larger sample. Scouts reading this league's numbers should read the tournament numbers next to them.":
         "Hrvatska je u Kataru stigla do osmine finala. Njezina tri najbolja strijelca iz ove lige ({a}) zabila su {g} golova na prvenstvu, a ove sezone u ligi zajedno imaju {m} minuta, pa je za njih prvenstvo veći uzorak. Skauti koji čitaju brojke ove lige trebaju uz njih čitati i brojke s prvenstva.",
-    "Tournament numbers cover Croatia's five matches; goals are checked against our U-17 World Cup desk's match records. Assists are left out until a second source confirms them. A dash means the number does not apply or was not published. Players are matched to this league by name and club.":
-        "Brojke s prvenstva obuhvaćaju pet utakmica Hrvatske; golovi su provjereni prema zapisima utakmica na našem desku U-17 Svjetskog prvenstva. Asistencije su izostavljene dok ih ne potvrdi drugi izvor. Crtica znači da se broj ne odnosi na igrača ili nije objavljen. Igrači su povezani s ovom ligom po imenu i klubu.",
+    "Tournament numbers cover Croatia's five matches; goals are checked against our U-17 World Cup desk's match records. An assist counts only when a match report names it, so one more assist credited to Benkotić in the published statistics waits until a report confirms it. A dash means the number does not apply or was not published. Players are matched to this league by name and club.":
+        "Brojke s prvenstva obuhvaćaju pet utakmica Hrvatske; golovi su provjereni prema zapisima utakmica na našem desku U-17 Svjetskog prvenstva. Asistencija se računa samo kad je navodi izvješće s utakmice, pa još jedna asistencija koju objavljena statistika pripisuje Benkotiću čeka potvrdu izvješća. Crtica znači da se broj ne odnosi na igrača ili nije objavljen. Igrači su povezani s ovom ligom po imenu i klubu.",
+    "U-17 assists": "U-17 asistencije",
+    "Close it and come back": "Zatvori i vrati se",
+    "Continue": "Nastavi",
+    "Go to the results": "Na rezultate",
+    "Match summary videos: the club's official channel, {ch}, checked {d}; scores in each title agree with the federation's match report": "Video sažeci utakmica: službeni kanal kluba, {ch}, provjereno {d}; rezultat u naslovu svakog videa odgovara zapisniku saveza",
+    "Match videos come only from a club's own official channel, checked at every update; uploads by fans or parents are never used.": "Video snimke dolaze samo sa službenog kanala kluba, koji provjeravamo pri svakom ažuriranju; snimke koje objave navijači ili roditelji nikad se ne koriste.",
+    "Next goal": "Sljedeći gol",
+    "Pause or play the video": "Pauziraj ili pokreni video",
+    "Paused": "Pauzirano",
+    "Replay": "Ponovi",
+    "Sound off": "Isključi zvuk",
+    "Sound on": "Uključi zvuk",
+    "Tap to play": "Dodirni za reprodukciju",
+    "The club's match summary is open in a new tab. Close it when you are done and you come straight back here.": "Sažetak utakmice otvoren je u novoj kartici. Kad završiš, zatvori je i vraćaš se ovdje.",
+    "The club's official channel publishes summaries of its under-19 matches: {n} play on this page, on their result cards under Results.": "Službeni kanal kluba objavljuje sažetke utakmica juniora. Na ovoj stranici dostupno ih je {n}, uz rezultate tih utakmica u odjeljku Rezultati.",
+    "This video cannot be shown here right now.": "Ovaj video trenutačno se ne može prikazati ovdje.",
+    "This video plays on the club's official channel only. Watch it in a new tab, then come straight back.": "Ovaj video reproducira se samo na službenom kanalu kluba. Pogledaj ga u novoj kartici i odmah se vrati.",
+    "Try again": "Pokušaj ponovno",
+    "Video finished.": "Video je završio.",
+    "Watch the club's match summary": "Pogledaj klupski sažetak utakmice",
+    "Watch the match summary": "Pogledaj sažetak utakmice",
+    "Welcome back. Read the match details below.": "Dobro došli natrag. Detalji utakmice su ispod.",
+    "U-17 World Cup round-ups for matchday 5 and the round of 32 (Player of the Match, assists)": "pregledi 5. kola i šesnaestine finala U-17 Svjetskog prvenstva (igrač utakmice, asistencije)",
+    "Croatia U-17 match reports from the World Cup (goals and assists)": "izvješća s utakmica hrvatske U-17 reprezentacije na Svjetskom prvenstvu (golovi i asistencije)",
     "Afritech Sports U-17 World Cup desk: match records and Player of the Match":
         "Afritech Sports desk U-17 Svjetskog prvenstva: zapisi utakmica i igrači utakmice",
     "Club websites of GNK Dinamo, HNK Hajduk, HNK Rijeka, NK Osijek, NK Slaven Belupo and NK Varaždin: their own match reports, used to check half-time scores":
         "Mrežne stranice klubova GNK Dinamo, HNK Hajduk, HNK Rijeka, NK Osijek, NK Slaven Belupo i NK Varaždin: njihova izvješća s utakmica, korištena za provjeru rezultata na poluvremenu",
-    "Croatia U-17 squad statistics at the FIFA U-17 World Cup Qatar 2026 (appearances, goals, shots, saves)":
-        "statistika hrvatske U-17 momčadi na FIFA U-17 Svjetskom prvenstvu Katar 2026. (nastupi, golovi, udarci, obrane)",
+    "Croatia U-17 squad statistics at the FIFA U-17 World Cup Qatar 2026 (appearances, goals, assists, shots, saves)":
+        "statistika hrvatske U-17 momčadi na FIFA U-17 Svjetskom prvenstvu Katar 2026. (nastupi, golovi, asistencije, udarci, obrane)",
     "Line-ups, scores and coaches were checked against a second published copy of the federation match sheet for 84 of the 109 matches: all 84 agree. Half-time scores stated in 38 club match reports were compared too: 36 agree, and in the two that differ the federation's goal minutes stand.":
         "Sastavi, rezultati i treneri provjereni su prema drugom objavljenom primjerku zapisnika saveza za 84 od 109 utakmica: svih 84 se slaže. Usporedili smo i rezultate na poluvremenu navedene u 38 klupskih izvješća: 36 se slaže, a u dva koja se razlikuju vrijede minute golova iz zapisnika saveza.",
     "its website carries the federation match sheet of every league match, used as a second copy for the check":

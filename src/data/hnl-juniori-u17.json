@@ -8,7 +8,7 @@
   "cro-uru",
   "cro-arg"
  ],
- "_note": "Croatia's U-17 World Cup squad members who play in the 1. HNL Juniori, matched by name to the league's match reports (id = Semafor player id). Tournament numbers from the squad statistics page (source below); goals checked against the U-17 desk's own match records; Player of the Match from the U-17 desk. Assists are left out: only one source publishes them and it differs from the desk's verified record. Kelava was in the squad without an appearance. No dates of birth.",
+ "_note": "Croatia's U-17 World Cup squad members who play in the 1. HNL Juniori, matched by name to the league's match reports (id = Semafor player id). Tournament numbers from the squad statistics page (source below); goals checked against the U-17 desk's own match records; Player of the Match from the U-17 desk. Assists count only where a match report names the assist (HNS match reports, FIFA round-ups and the U-17 desk's records) and agrees with the squad statistics: Posavec 2 (tjk-cro 50', cro-uru 41'), Paunović 1 (tjk-cro 59'), Benkotić 1 (sen-cro 8'). The statistics page gives Benkotić a second assist that no match report names yet, so it is left out. Benkotić Player of the Match 3 times: sen-cro and cro-uru on the U-17 desk, tjk-cro in FIFA's matchday 5 round-up; FIFA's 29 Nov article quotes the coach on his three awards. Kelava was in the squad without an appearance. No dates of birth.",
  "source": "https://www.espn.com/soccer/team/squad/_/id/16287/croatia-u17",
  "checked": "2026-12-15",
  "not_in_league": [
@@ -36,7 +36,8 @@
    "sv": 9,
    "ga": 7,
    "card": null,
-   "pom": []
+   "pom": [],
+   "a": null
   },
   {
    "id": 424864,
@@ -54,7 +55,8 @@
    "sv": 0,
    "ga": 0,
    "card": null,
-   "pom": []
+   "pom": [],
+   "a": null
   },
   {
    "id": 416622,
@@ -72,7 +74,8 @@
    "sv": 0,
    "ga": 0,
    "card": null,
-   "pom": []
+   "pom": [],
+   "a": null
   },
   {
    "id": 425013,
@@ -90,7 +93,8 @@
    "sv": null,
    "ga": null,
    "card": null,
-   "pom": []
+   "pom": [],
+   "a": 2
   },
   {
    "id": 432691,
@@ -108,7 +112,8 @@
    "sv": null,
    "ga": null,
    "card": null,
-   "pom": []
+   "pom": [],
+   "a": 1
   },
   {
    "id": 414869,
@@ -126,7 +131,8 @@
    "sv": null,
    "ga": null,
    "card": null,
-   "pom": []
+   "pom": [],
+   "a": 0
   },
   {
    "id": 402896,
@@ -144,7 +150,8 @@
    "sv": null,
    "ga": null,
    "card": null,
-   "pom": []
+   "pom": [],
+   "a": 0
   },
   {
    "id": 403957,
@@ -162,7 +169,8 @@
    "sv": null,
    "ga": null,
    "card": "izak-jezic",
-   "pom": []
+   "pom": [],
+   "a": 0
   },
   {
    "id": 389968,
@@ -180,7 +188,8 @@
    "sv": null,
    "ga": null,
    "card": null,
-   "pom": []
+   "pom": [],
+   "a": null
   },
   {
    "id": 422067,
@@ -198,7 +207,8 @@
    "sv": null,
    "ga": null,
    "card": null,
-   "pom": []
+   "pom": [],
+   "a": 0
   },
   {
    "id": 391987,
@@ -218,8 +228,10 @@
    "card": "jona-benkotic",
    "pom": [
     "sen-cro",
+    "tjk-cro",
     "cro-uru"
-   ]
+   ],
+   "a": 1
   },
   {
    "id": 418898,
@@ -237,7 +249,8 @@
    "sv": null,
    "ga": null,
    "card": null,
-   "pom": []
+   "pom": [],
+   "a": 0
   },
   {
    "id": 397816,
@@ -255,7 +268,8 @@
    "sv": null,
    "ga": null,
    "card": null,
-   "pom": []
+   "pom": [],
+   "a": 0
   },
   {
    "id": 452959,
@@ -273,7 +287,8 @@
    "sv": null,
    "ga": null,
    "card": null,
-   "pom": []
+   "pom": [],
+   "a": 0
   },
   {
    "id": 425144,
@@ -291,7 +306,8 @@
    "sv": null,
    "ga": null,
    "card": null,
-   "pom": []
+   "pom": [],
+   "a": 0
   },
   {
    "id": 431720,
@@ -311,7 +327,14 @@
    "card": "toni-ruso",
    "pom": [
     "cro-cub"
-   ]
+   ],
+   "a": 0
   }
+ ],
+ "assist_sources": [
+  "https://hns.team/en/news/32105/croatia-impress-in-convincing-win-over-tajikistan",
+  "https://hns.team/en/news/32158/croatia-u-17-beat-uruguay-on-penalties-to-reach-world-cup-round-of-16",
+  "https://fifa.com/en/articles/round-of-32-day-one-round-up-doha",
+  "https://fifa.com/en/tournaments/mens/u17worldcup/qatar-2026/articles/matchday-5-round-up-doha"
  ]
 }
