@@ -7,6 +7,7 @@ multi-goal scorer, Player of the Match or decisive performer. One record per pla
 never typed by hand, so the main board, nation pages and peer comparison always agree.
 Every player is under 18: club signal MONITOR, agent DEVELOP FIRST, no valuation, and no published
 grades until Andrew approves them in the private tracker."""
+import urllib.parse
 import json, re, html as H
 import motion
 import keymoments
@@ -383,7 +384,7 @@ def card(p, nations, here_slug=None):
             f'<div class="cplayer" hidden></div>'
             f'<h4 style="margin:2px 0 0;font-family:var(--display);font-size:1.1rem">What we have seen</h4><ul class="seen">{seen}</ul>'
             f'<div class="ladder2"><div class="u"><b>Moves him up</b>{H.escape(p["up"])}</div><div class="d"><b>Moves him down</b>{H.escape(p["down"])}</div></div>'
-            f'<p class="fine" style="margin:0">Built from final match reports, official highlights and published sources, listed under Sources. His full four-area and position profile follows after his group matches.</p>{page_link}</article>')
+            f'<p class="fine" style="margin:0">Built from final match reports, official highlights and published sources, listed under Sources.</p><p class="fine" style="margin:0"><a href="https://wa.me/254723859787?text={urllib.parse.quote("Afritech Sports · " + p["name"])}">Full profile on request &rsaquo;</a></p>{page_link}</article>')
 
 
 def ranked(players, nations):
