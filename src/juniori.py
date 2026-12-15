@@ -424,6 +424,41 @@ def sources(t, D, extra=""):
             f'{extra}<li>{E(t("Numbers counted by Afritech Sports from those match reports."))} {E(t("Not affiliated with or endorsed by the clubs or the federation."))}</li></ul></div></section>')
 
 
+# Where published sources disagree with the federation match report, and what this desk shows (Andrew, 15 Dec 2026,
+# Gatekeeper 1D). Third-party names appear only here, inside Sources. Checked in the 15 Dec 2026 sweep.
+DISAGREE = [
+    (114653601, "A results list on SofaScore showed 1-0.",
+     "We show 1-1, as the federation match report and its second published copy (Udovičić 51', Jakovac 72')."),
+    (114653545, "A results list on SofaScore still showed this match as postponed.", "We show it as played, 2-1, from the federation match report."),
+    (114653581, "A results list on SofaScore still showed this match as postponed.", "We show it as played, 2-5, from the federation match report."),
+    (114653576, "Hajduk's website gives half-time as 0:0 but lists the only goal in the 3rd minute.", "We show 1-0 at half-time, from the federation's goal minute."),
+    (114653593, "Hajduk's website gives half-time as 1:0, but its own scorers make it 1:1 after 35 minutes, and it puts Echue's first goal at 7' (Dalmatinski portal: 10').",
+     "We show 1-1 at half-time and the first goal at 10', as the federation match report."),
+    (114653559, "Grulović's goal is at 15' on Rijeka's website and at 9' on Hajduk's website and Dalmatinski portal.", "We show 15', as the federation match report."),
+    (114653585, "The first goal is at 10' on Dalmatinski portal and at 17' on Hajduk's website, Sportnet, 24sata and Tportal.", "We show 17', as the federation match report."),
+    (114653555, "Hajduk's website and Dalmatinski portal call Paštar's 90+2 winner open play; Slaven Belupo's website calls it a second penalty.", "We show it as open play, as the federation match report."),
+    ("varazdin", "Varaždin's website names Igor Prahić as under-19 coach and Igor Kranjec as coach of its second junior side; the federation match sheets name Igor Kranjec in all 14 matches.",
+     "We name the coach on each match sheet."),
+    ("dinamo", "Dinamo's website and Bjelovar.live name Milan Badelj as under-19 head coach; the federation match sheets name Antonio Šišić in 10 of 11 matches and Milan Badelj in one.",
+     "We name the coach on each match sheet."),
+    ("mladost-zdralovi", "Bjelovar.live names Mario Kos as Mladost Ždralovi's under-19 coach; the federation match sheets name Krešimir Ganjto in all 14 matches.",
+     "We name the coach on each match sheet."),
+]
+
+
+def disagree_src(D, t):
+    M = {m["id"]: m for m in D["matches"]}
+    items = ""
+    for key, what, ours in DISAGREE:
+        if isinstance(key, int):
+            m = M[key]
+            lab = f'{E(t("Round {r}", r=m["round"]))}, {club_link(D, m["home"], 0)} {m["score"][0]}-{m["score"][1]} {club_link(D, m["away"], 0)}'
+        else:
+            lab = club_link(D, key, 0)
+        items += f'<li>{lab}: {E(t(what))} <b>{E(t(ours))}</b></li>'
+    return (f'<li id="disagree"><b>{E(t("Where sources disagree"))}</b>. {E(t("The federation match report is the record. Where another published source differs, we list it here with what this desk shows."))}<ul>{items}</ul></li>')
+
+
 def club_link(D, cid, depth, lang_prefix=""):
     return f'<a href="{"../" * depth}clubs/{cid}/">{E(D["club"][cid]["short"])}</a>'
 
@@ -622,7 +657,7 @@ def home(ctx, D, P, C, K, t):
 {u17(D, P, t, 0)}
 <section class="s" id="clubs"><div class="wrap"><h2>{E(t("Clubs"))}</h2><p class="note">{E(t("Each club page has the squad by position, substitutes, the coach's record, players to watch and the club's own channels."))}</p><div class="grid">{tiles}</div>{families(t)}</div></section>
 <section class="s" id="method"><div class="wrap"><h2>{E(t("How the numbers are counted"))}</h2>{method(t)}</div></section>
-{sources(t, D, u17_src(t) + CHECK_SRC.format(a=E(t("its website carries the federation match sheet of every league match, used as a second copy for the check")), b=E(t("Club websites of GNK Dinamo, HNK Hajduk, HNK Rijeka, NK Osijek, NK Slaven Belupo and NK Varaždin: their own match reports, used to check half-time scores"))))}
+{sources(t, D, disagree_src(D, t) + u17_src(t) + CHECK_SRC.format(a=E(t("its website carries the federation match sheet of every league match, used as a second copy for the check")), b=E(t("Club websites of GNK Dinamo, HNK Hajduk, HNK Rijeka, NK Osijek, NK Slaven Belupo and NK Varaždin: their own match reports, used to check half-time scores"))))}
 <div class="wrap">{contact(t)}</div>"""
     nav = [("#table", "Table"), ("#decides", "What decides matches"), ("#results", "Results"), ("#next", "What's next"), ("leaders/", "Leaders"), ("#u17", "U-17 World Cup"), ("#clubs", "Clubs"), ("#contact", "Talk to us")]
     title = t("1. HNL Juniori desk 2026/27: table, results, leaders and clubs | Afritech Sports")
@@ -657,6 +692,7 @@ def method(t):
         t("Radars compare a player with every player in the same group (goalkeepers or outfield players) who has {m} or more minutes. Each axis is a percentile from 0 to 100; for cards and goals conceded, fewer is better.", m=POOL_MIN),
         t("Half-time scores and game states are counted from the goal minutes in each match report; a goal in minute 45 or its added time counts in the first half."),
         t("Line-ups, scores and coaches were checked against a second published copy of the federation match sheet for 84 of the 109 matches: all 84 agree. Half-time scores stated in 38 club match reports were compared too: 36 agree, and in the two that differ the federation's goal minutes stand."),
+        t("Where another published source disagrees with the federation match report, the difference and what this desk shows are listed under Sources, in Where sources disagree."),
         t("Assists and goalkeeper saves are not published in this league's match reports, so this desk does not show them rather than guess."),
         t("An asterisk next to minutes means one match report did not give a minute for a player's red card, so that match is left out of the total."),
         t("Match videos come only from a club's own official channel, checked at every update; uploads by fans or parents are never used."),
