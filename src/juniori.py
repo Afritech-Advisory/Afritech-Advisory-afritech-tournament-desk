@@ -62,6 +62,9 @@ class T:
 def load(root):
     D = json.loads((root / "src/data/hnl-juniori-2026-27.json").read_text())
     D["club"] = {c["id"]: c for c in D["clubs"]}
+    # Match summaries only from a club's own official channel (Andrew, 15 Dec 2026, Gatekeeper 2D):
+    # never uploads by fans or parents. Every refresh checks each club's official feed for new ones.
+    D["_vid"] = {x["match"]: x for st in D.get("sites", []) for x in st.get("videos") or []}
     return D
 
 
@@ -336,6 +339,7 @@ th,td{padding:8px 9px;text-align:right;border-bottom:1px solid var(--line);white
 td.l,th.l{text-align:left}td.l a{font-weight:700;text-decoration:none}tr.top td{background:var(--band)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.tile{background:var(--card);border-radius:12px;padding:14px;text-decoration:none;color:var(--fg);display:block}
 .tile b{display:block;font-size:1.05rem}.tile span{font-size:16px;color:var(--muted)}
+.mv{margin-top:8px}.mclip{font:700 15px var(--body,system-ui);min-height:44px;padding:8px 16px;border-radius:22px;border:0;cursor:pointer;background:#006CD2;color:#fff}.mplayer{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden}
 .res{background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0}.res .sc{display:flex;justify-content:space-between;gap:8px;font-weight:700}
 .res .sc b{font-size:1.15rem;white-space:nowrap}.res .g{font-size:16px;color:var(--muted);margin-top:4px}.res .meta{font-size:13px;color:var(--muted)}
 details.rd{background:var(--card);border-radius:12px;margin:8px 0;padding:4px 14px}details.rd summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
@@ -387,6 +391,7 @@ def shell(ctx, t, rel, title, desc, body, nav):
 {lang_bar(rel, t.lang, base)}
 <nav class="sec" aria-label="{E(t('Sections'))}">{navh}</nav>
 {body}
+{video_js(t) if 'class="mclip"' in body else ""}
 </body>
 </html>"""
 
@@ -407,8 +412,10 @@ CHECK_SRC = '<li>NK Osijek: {a}. <a href="https://nk-osijek.hr/en/matches/">http
 
 
 def u17_src(t):
-    return (f'<li>ESPN: {E(t("Croatia U-17 squad statistics at the FIFA U-17 World Cup Qatar 2026 (appearances, goals, shots, saves)"))}. <a href="{U17_SRC}">{U17_SRC}</a></li>'
-            f'<li>{E(t("Afritech Sports U-17 World Cup desk: match records and Player of the Match"))}.</li>')
+    return (f'<li>ESPN: {E(t("Croatia U-17 squad statistics at the FIFA U-17 World Cup Qatar 2026 (appearances, goals, assists, shots, saves)"))}. <a href="{U17_SRC}">{U17_SRC}</a></li>'
+            f'<li>{E(t("Afritech Sports U-17 World Cup desk: match records and Player of the Match"))}.</li>'
+            f'<li>FIFA: {E(t("U-17 World Cup round-ups for matchday 5 and the round of 32 (Player of the Match, assists)"))}.</li>'
+            f'<li>HNS: {E(t("Croatia U-17 match reports from the World Cup (goals and assists)"))}. <a href="https://hns.team/en/m/u-17/">https://hns.team/en/m/u-17/</a></li>')
 
 
 def sources(t, D, extra=""):
@@ -435,7 +442,36 @@ def result_card(D, m, t, depth):
     g = scorers_line(D, m, t)
     return (f'<div class="res"><div class="sc"><span>{club_link(D, h, depth)} <b>{m["score"][0]}-{m["score"][1]}</b> {club_link(D, a, depth)}</span></div>'
             + (f'<div class="g">{t("Goals")}: {g}</div>' if g else "")
-            + f'<div class="meta">{E(t("Half-time {h}-{a}", h=half_time(m)[0], a=half_time(m)[1]))} · {E(t("Round {r}", r=m["round"]))} · {t.date(m["date"])} · {E(m["venue"])}</div></div>')
+            + f'<div class="meta">{E(t("Half-time {h}-{a}", h=half_time(m)[0], a=half_time(m)[1]))} · {E(t("Round {r}", r=m["round"]))} · {t.date(m["date"])} · {E(m["venue"])}</div>'
+            + match_video(D, m, t) + '</div>')
+
+
+def match_video(D, m, t):
+    x = D.get("_vid", {}).get(m["id"])
+    if not x:
+        return ""
+    return (f'<div class="mv"><button type="button" class="mclip" data-v="{E(x["v"])}">▶ {E(t("Watch the club's match summary"))}</button>'
+            f'<div class="mplayer" hidden></div></div>')
+
+
+VID_T = {"sound": "Sound on", "mute": "Sound off", "tap": "Tap to play", "paused": "Paused", "cont": "Continue", "replay": "Replay",
+         "next": "Next goal", "done": "Video finished.", "err": "This video cannot be shown here right now.", "retry": "Try again",
+         "pp": "Pause or play the video", "now": "Close it and come back",
+         "hl": "This video plays on the club's official channel only. Watch it in a new tab, then come straight back.",
+         "hlb": "Watch the match summary", "hla": "The club's match summary is open in a new tab. Close it when you are done and you come straight back here.",
+         "hlr": "Welcome back. Read the match details below."}
+
+
+def video_js(t):
+    """The site's shared clip player (scouting.YT_LOADER, window.afClip) with its messages in this page's language.
+    A layer over the video takes every tap, so nothing on the player itself can be pressed."""
+    from scouting import YT_LOADER
+    msgs = json.dumps({k: t(v) for k, v in VID_T.items()}, ensure_ascii=False)
+    js = re.sub(r"var T=\{.*?\};", lambda _: "var T=Object.assign(" + re.search(r"var T=(\{.*?\});", YT_LOADER).group(1) + "," + msgs + ");", YT_LOADER, count=1)
+    return js + """<script>
+document.querySelectorAll('button.mclip').forEach(function(b){b.addEventListener('click',function(){
+ var box=b.parentNode.querySelector('.mplayer');box.hidden=false;b.hidden=true;window.afClip(box,{v:b.getAttribute('data-v'),s:0,e:0})})});
+</script>"""
 
 
 def fixture_row(D, f, t, depth):
@@ -507,7 +543,7 @@ def u17(D, P, t, depth, cid=None):
     up = "../" * (1 + (t.lang != "en") + depth) + "qatar-u17-2026/"
     rows.sort(key=lambda x: (-(x["g"] or 0), -(x["app"] or 0), x["name"]))
     head = "".join(f'<th{" class=l" if c in ("Player", "Club") else ""}>{E(t(c))}</th>'
-                   for c in ("Player", "Club", "U-17 apps (off the bench)", "U-17 goals", "Shots (on target)", "Saves (conceded)", "League minutes", "League goals"))
+                   for c in ("Player", "Club", "U-17 apps (off the bench)", "U-17 goals", "U-17 assists", "Shots (on target)", "Saves (conceded)", "League minutes", "League goals"))
     dash = "–"
     body = ""
     for x in rows:
@@ -520,10 +556,11 @@ def u17(D, P, t, depth, cid=None):
         gk = x["pos"] == "G"
         app = dash if x["app"] is None else f'{x["app"]} ({x["sub"]})'
         goals = dash if gk or x["g"] is None else x["g"]
+        assists = dash if x.get("a") is None else x["a"]
         shots = dash if gk or x["shot"] is None else f'{x["shot"]} ({x["sog"]})'
         saves = f'{x["sv"]} ({x["ga"]})' if gk and x["app"] else dash
         body += (f'<tr><td class="l">{nm}</td><td class="l">{player_club(D, q, depth)}</td><td>{app}</td>'
-                 f'<td>{goals}</td><td>{shots}</td><td>{saves}</td><td>{minutes(q)}</td><td>{q["goals"]}</td></tr>')
+                 f'<td>{goals}</td><td>{assists}</td><td>{shots}</td><td>{saves}</td><td>{minutes(q)}</td><td>{q["goals"]}</td></tr>')
     lead = ""
     if cid is None:
         allg = sum(x["g"] or 0 for x in U["players"] if x["pos"] != "G")
@@ -538,7 +575,7 @@ def u17(D, P, t, depth, cid=None):
         lead = f'<p>{E(t("Players from this club who went to the U-17 World Cup in Qatar with Croatia, with their tournament numbers next to their league season."))}</p>'
     return (f'<section class="s" id="u17"><div class="wrap"><h2>{E(t("From the U-17 World Cup"))}</h2>{lead}'
             f'<div class="tw"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
-            f'<p class="note">{E(t("Tournament numbers cover Croatia's five matches; goals are checked against our U-17 World Cup desk's match records. Assists are left out until a second source confirms them. A dash means the number does not apply or was not published. Players are matched to this league by name and club."))}</p>'
+            f'<p class="note">{E(t("Tournament numbers cover Croatia's five matches; goals are checked against our U-17 World Cup desk's match records. An assist counts only when a match report names it, so one more assist credited to Benkotić in the published statistics waits until a report confirms it. A dash means the number does not apply or was not published. Players are matched to this league by name and club."))}</p>'
             f'<div class="btns"><a class="btn primary" href="{up}">{E(t("Open the U-17 World Cup desk"))}</a></div></div></section>')
 
 
@@ -622,6 +659,7 @@ def method(t):
         t("Line-ups, scores and coaches were checked against a second published copy of the federation match sheet for 84 of the 109 matches: all 84 agree. Half-time scores stated in 38 club match reports were compared too: 36 agree, and in the two that differ the federation's goal minutes stand."),
         t("Assists and goalkeeper saves are not published in this league's match reports, so this desk does not show them rather than guess."),
         t("An asterisk next to minutes means one match report did not give a minute for a player's red card, so that match is left out of the total."),
+        t("Match videos come only from a club's own official channel, checked at every update; uploads by fans or parents are never used."),
         t("All players in this league are under 19 and some are under 18: names and numbers only, no photos, no dates of birth, no valuations."),
     ]
     return "<ul>" + "".join(f"<li>{E(x)}</li>" for x in items) + "</ul>"
@@ -720,11 +758,17 @@ def club(ctx, D, P, C, K, t, cid, pos):
     if site.get("official_site"):
         chs = dict(chs, site=site["official_site"])
     ch_items = "".join(f'<li>{E(t(lab))}: <a href="{E(chs[k])}">{E(chs[k])}</a></li>' for k, lab in CHANNEL_NAMES if chs.get(k))
-    ch_html = (f'<p>{E(t("Match videos and news from the club come out on its own channels, listed in this page's Sources."))}</p>' if ch_items
+    nv = len(site.get("videos") or [])
+    ch_html = (f'<p>{E(t("Match videos and news from the club come out on its own channels, listed in this page's Sources."))}</p>'
+               + (f'<p>{E(t("The club's official channel publishes summaries of its under-19 matches: {n} play on this page, on their result cards under Results.", n=nv))} '
+                  f'<a href="#matches">{E(t("Go to the results"))}</a></p>' if nv else "") if ch_items
                else f'<p class="empty">{E(t("No official club channel could be confirmed yet."))}</p>')
     extra = ""
     if ch_items:
         extra += f'<li>{E(t("The club's official channels"))}:<ul>{ch_items}</ul></li>'
+    if nv:
+        extra += (f'<li>{E(t("Match summary videos: the club's official channel, {ch}, checked {d}; scores in each title agree with the federation's match report", ch=site["videos_checked"]["channel"], d=t.date(site["videos_checked"]["date"])))}.<ul>'
+                  + "".join(f'<li>{E(x["title"])}: https://www.youtube.com/watch?v={E(x["v"])}</li>' for x in site["videos"]) + '</ul></li>')
     if site.get("squad_page_url"):
         extra += f'<li>{E(t("Squad list and positions: the club's website"))}. <a href="{E(site["squad_page_url"])}">{E(site["squad_page_url"])}</a></li>'
     multi = any(len(p["clubs"]) > 1 for p in squad)
