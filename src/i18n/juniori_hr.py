@@ -184,6 +184,8 @@ HR = {
     "Coach": "Trener",
     "Matches named": "Naveden na utakmicama",
     "rounds {a} to {b}": "od {a}. do {b}. kola",
+    "This table covers all {n} matches played so far, rounds 1 to {r}. Three matches from those rounds are still to be played, so Dinamo, Istra 1961, Rijeka and Trnje have fewer matches.":
+        "Tablica obuhvaća svih {n} dosad odigranih utakmica, od 1. do {r}. kola. Tri utakmice iz tih kola još nisu odigrane, pa Dinamo, Istra 1961, Rijeka i Trnje imaju manje utakmica.",
     "Staff listed on the club's website:": "Stručni stožer naveden na stranici kluba:",
     "Head coach": "glavni trener",
     "Assistant coach": "pomoćni trener",
