@@ -18,9 +18,15 @@ sites = L("club_sites.json") if (src / "club_sites.json").exists() else []
 name2id = {c["name"]: c["id"] for c in clubs}
 
 
+# The federation's line-up position, in English or Croatian, mapped to the desk's four groups (Andrew, 15 Dec 2026:
+# "on the website that info is there"). A position the line-up does not give stays None; it is never guessed.
+POS = {"goalkeeper": "GK", "vratar": "GK", "defender": "DEF", "branič": "DEF", "branic": "DEF", "obrana": "DEF",
+       "midfielder": "MID", "vezni": "MID", "vezni red": "MID", "forward": "FWD", "napadač": "FWD", "napadac": "FWD", "napad": "FWD"}
+
+
 def pl(p):
     return {"id": p["semafor_id"], "name": p["name"], "shirt": p.get("shirt"), "start": p["starter"],
-            "gk": p.get("position") == "Goalkeeper", "cap": bool(p.get("captain")), "played": bool(p.get("played")),
+            "gk": p.get("position") == "Goalkeeper", "pos": POS.get((p.get("position") or "").strip().lower()), "cap": bool(p.get("captain")), "played": bool(p.get("played")),
             "on": p.get("sub_on_minute"), "off": p.get("sub_off_minute"), "min": p.get("minutes_semafor_convention")}
 
 

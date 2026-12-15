@@ -11,11 +11,11 @@ match reports). The build stops if the counted table differs from the published 
 score, or if a Croatian translation is missing (src/i18n/juniori_hr.py). A value the source does not publish is shown
 as not published, never as zero."""
 import html, json, math, re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 E = html.escape
 SLUG = "hnl-juniori"
-POOL_MIN = 630  # minutes (seven full matches, half the rounds so far) before a player gets a radar
+POOL_MIN = 270  # minutes (three full matches) before a player gets a radar (Andrew, 15 Dec 2026, Gatekeeper 2C)
 CONTACT_MAIL = "andrewrukidi@gmail.com"
 WA = "https://wa.me/qr/JU7PO5B5ADCOI1"
 MONTHS = {"en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]}
@@ -88,6 +88,12 @@ def count(D):
             tally[g["side"]] += 1  # "side" is the side the goal counts for (own goals included)
         if tally != sc:
             raise SystemExit(f"Juniori build stopped: goals in match {m['id']} do not add up to {m['score']}")
+        # decisive goals: the goals that levelled the match or put the scorer's side ahead
+        decisive, run = [], {"home": 0, "away": 0}
+        for y in sorted(m["goals"], key=lambda y: ((y["min"] or 0), y.get("st") or 0)):
+            run[y["side"]] += 1
+            if run[y["side"]] - run[other(y["side"])] in (0, 1):
+                decisive.append(y)
         for s in ("home", "away"):
             cid, gf, ga = m[s], sc[s], sc[other(s)]
             r = C[cid]
@@ -103,7 +109,8 @@ def count(D):
                 p = P.setdefault(x["id"], {"id": x["id"], "name": x["name"], "clubs": [], "gk": False, "shirts": set(), "squad": 0,
                                            "apps": 0, "starts": 0, "sub_apps": 0, "min": 0, "min_missing": 0, "goals": 0, "pens": 0,
                                            "yellow": 0, "red": 0, "bench_min": 0, "bench_goals": 0, "cs": 0, "full_gk": 0,
-                                           "conceded": 0, "gk_min": 0, "cap": 0, "log": []})
+                                           "conceded": 0, "gk_min": 0, "cap": 0, "log": [], "on_gf": 0, "on_ga": 0,
+                                           "full": 0, "full_cs": 0, "decisive": 0})
                 if cid not in p["clubs"]:
                     p["clubs"].append(cid)
                 p["gk"] |= x["gk"]
@@ -120,6 +127,16 @@ def count(D):
                     p["min"] += x["min"]
                     if not x["start"]:
                         p["bench_min"] += x["min"]
+                # on the pitch: from kick-off or the minute he came on, to full time or the minute he went off (the same
+                # convention as goals conceded by a goalkeeper)
+                on = 0 if x["start"] else (x["on"] or 0)
+                off = x["off"] if x["off"] is not None else 200
+                p["on_gf"] += sum(1 for y in m["goals"] if y["side"] == s and on <= (y["min"] or 0) <= off)
+                p["on_ga"] += sum(1 for y in m["goals"] if y["side"] == other(s) and on <= (y["min"] or 0) <= off)
+                if x["start"] and x["off"] is None:
+                    p["full"] += 1
+                    p["full_cs"] += ga == 0
+                p["decisive"] += sum(1 for y in decisive if y["pid"] == x["id"] and y["side"] == s and not y["og"])
                 g = [y for y in m["goals"] if y["pid"] == x["id"] and not y["og"]]
                 p["goals"] += len(g); p["pens"] += sum(y["pen"] for y in g)
                 if not x["start"]:
@@ -263,12 +280,20 @@ def order(D, C):
 
 
 def positions(D):
-    """Squad positions: goalkeepers from the match reports, outfield positions from the club's own squad list."""
-    pos = {}
-    for s in D.get("sites", []):
-        for x in s.get("players") or []:
-            if x.get("semafor_id") and x.get("position") in ("GK", "DEF", "MID", "FWD") and not s.get("stale"):
+    """Squad positions: the position on the federation's match line-ups (the one most often given), then the squad list
+    on the club's own website. Goalkeepers are marked on every line-up. A player with neither stays unplaced."""
+    votes = defaultdict(Counter)
+    for m in D["matches"]:
+        for s in ("home", "away"):
+            for x in m["lineups"][s]:
+                if x.get("pos") in ("GK", "DEF", "MID", "FWD"):
+                    votes[x["id"]][x["pos"]] += 1
+    pos = {pid: c.most_common(1)[0][0] for pid, c in votes.items()}
+    for st in D.get("sites", []):
+        for x in st.get("players") or []:
+            if x.get("semafor_id") and x["semafor_id"] not in pos and x.get("position") in ("GK", "DEF", "MID", "FWD") and not st.get("stale"):
                 pos[x["semafor_id"]] = x["position"]
+    D["_pos_src"] = {"lineups": len(votes), "sites": len(pos) - len(votes)}
     return pos
 
 
@@ -285,44 +310,72 @@ def pct(pool, key, v, low_is_good=False):
     return round(100 * (below + 0.5 * eq) / len(vals))
 
 
+GROUP_MIN = 10  # players in the pool before a position group is compared on its own
+GROUPS = (("GK", "Goalkeepers"), ("DEF", "Defenders"), ("MID", "Midfielders"), ("FWD", "Forwards"), ("OUT", "Outfield players compared together"))
+
+
 def radar_axes(p, C):
+    """Position-group axes (Andrew, 15 Dec 2026, Gatekeeper 1B): only numbers the official match sheet gives.
+    Each entry: (label, raw value, fewer is better, how to print the raw value)."""
     cm = sum(C[c]["p"] for c in p["clubs"]) or 1
     gf = sum(C[c]["gf"] for c in p["clubs"]) or 1
     per90 = lambda x: 90 * x / p["min"] if p["min"] else 0
-    if p["gk"]:
-        return [("Minutes", p["min"] / (90 * cm), False), ("Started", p["starts"] / cm, False),
-                ("Clean sheets", p["cs"] / p["full_gk"] if p["full_gk"] else 0, False),
-                ("Conceded/90", 90 * p["conceded"] / p["gk_min"] if p["gk_min"] else 0, True)]
-    return [("Minutes", p["min"] / (90 * cm), False), ("Started", p["starts"] / cm, False),
-            ("Goals/90", per90(p["goals"]), False), ("Goal share", p["goals"] / gf, False),
-            ("Cards/90", per90(p["yellow"] + 2 * p["red"]), True)]
+    share = lambda x: f"{round(100 * x)}%"
+    n90 = lambda x: f"{x:.2f}"
+    whole = lambda x: f"{x:.0f}"
+    mins = ("Minutes", p["min"] / (90 * cm), False, share)
+    start = ("Started", p["starts"] / cm, False, share)
+    cards = ("Cards/90", per90(p["yellow"] + 2 * p["red"]), True, n90)
+    g = p["rgrp"]
+    if g == "GK":
+        return [mins, start, ("Clean sheets", p["cs"] / p["full_gk"] if p["full_gk"] else 0, False, share),
+                ("Conceded/90", 90 * p["conceded"] / p["gk_min"] if p["gk_min"] else 0, True, n90), cards]
+    if g == "DEF":
+        return [mins, start, ("Conceded on the pitch/90", per90(p["on_ga"]), True, n90),
+                ("Clean sheets on the pitch", p["full_cs"] / p["full"] if p["full"] else 0, False, share), cards]
+    if g == "MID":
+        return [mins, start, ("Goal difference on the pitch/90", per90(p["on_gf"] - p["on_ga"]), False, n90),
+                ("Goals/90", per90(p["goals"]), False, n90), cards]
+    if g == "FWD":
+        return [mins, start, ("Goals/90", per90(p["goals"]), False, n90), ("Goal share", p["goals"] / gf, False, share),
+                ("Decisive goals", p["decisive"], False, whole), cards]
+    return [mins, start, ("Goals/90", per90(p["goals"]), False, n90), ("Goal share", p["goals"] / gf, False, share), cards]
 
 
-def pools(P):
-    ok = [p for p in P.values() if p["min"] >= POOL_MIN and not p["min_missing"]]
-    return [p for p in ok if p["gk"]], [p for p in ok if not p["gk"]]
+def in_pool(p):
+    return p["min"] >= POOL_MIN and not p["min_missing"]
+
+
+def pool_of(P, grp):
+    return [q for q in P.values() if q["rgrp"] == grp and in_pool(q)]
+
+
+def pizza_scores(p, P, C):
+    pool = pool_of(P, p["rgrp"])
+    axes = radar_axes(p, C)
+    return axes, [pct(pool, lambda q, i=i: radar_axes(q, C)[i][1], v, low) for i, (_, v, low, _) in enumerate(axes)], len(pool)
 
 
 def radar_svg(p, P, C, t):
-    gks, outs = pools(P)
-    pool = gks if p["gk"] else outs
-    axes = radar_axes(p, C)
-    scores = [pct(pool, lambda q, i=i: radar_axes(q, C)[i][1], v, low) for i, (_, v, low) in enumerate(axes)]
-    n, cx, cy, R = len(axes), 150, 128, 78
-    pt = lambda i, r: (cx + r * math.sin(2 * math.pi * i / n), cy - r * math.cos(2 * math.pi * i / n))
-    rings = "".join(f'<polygon points="{" ".join("%.1f,%.1f" % pt(i, R * f) for i in range(n))}" class="rg"/>' for f in (.25, .5, .75, 1))
-    spokes = "".join('<line x1="%d" y1="%d" x2="%.1f" y2="%.1f" class="rg"/>' % ((cx, cy) + pt(i, R)) for i in range(n))
-    mid = f'<polygon points="{" ".join("%.1f,%.1f" % pt(i, R * .5) for i in range(n))}" class="avg"/>'
-    shape = f'<polygon points="{" ".join("%.1f,%.1f" % pt(i, R * s / 100) for i, s in enumerate(scores))}" class="pl"/>'
-    labs = ""
-    for i, ((lab, _, _), s) in enumerate(zip(axes, scores)):
-        x, y = pt(i, R + 16)
-        anchor = "middle" if abs(x - cx) < 8 else ("start" if x > cx else "end")
-        labs += f'<text x="{x:.0f}" y="{y + 4:.0f}" text-anchor="{anchor}">{E(t(lab))} <tspan>{s}</tspan></text>'
-    grp = t("goalkeepers") if p["gk"] else t("outfield players")
-    cap = t("Minutes and started: share of the club's matches. Goal share: share of the club's goals. Clean sheets: per full match in goal.") + " " + t("Percentile against the {n} {grp} with {m}+ minutes. Dashed line: the middle of the group.", n=len(pool), grp=grp, m=POOL_MIN)
-    return (f'<figure class="rad"><svg viewBox="-60 0 420 262" role="img" aria-label="{E(t("Season profile"))}: {E(p["name"])}">'
-            f'{rings}{spokes}{mid}{shape}{labs}</svg><figcaption>{E(cap)}</figcaption></figure>')
+    """Pizza chart, the international desk's player chart: one numbered slice per axis, its length the percentile
+    against the same position group; the legend names each slice with the raw value and the percentile."""
+    axes, scores, n = pizza_scores(p, P, C)
+    size = 260; cx = cy = size / 2; R = size * 0.44; r0 = size * 0.07; k = len(axes)
+    out = [f'<circle cx="{cx}" cy="{cy}" r="{R:.1f}" class="pz-ring"/>', f'<circle cx="{cx}" cy="{cy}" r="{r0 + (R - r0) * 0.5:.1f}" class="pz-ref"/>']
+    for i, sc in enumerate(scores):
+        a0 = 2 * math.pi * i / k - math.pi / 2 + 0.03; a1 = 2 * math.pi * (i + 1) / k - math.pi / 2 - 0.03
+        rr = r0 + (R - r0) * max(sc, 2) / 100
+        q = lambda a, rad: (cx + rad * math.cos(a), cy + rad * math.sin(a))
+        x0, y0 = q(a0, r0); x1, y1 = q(a0, rr); x2, y2 = q(a1, rr); x3, y3 = q(a1, r0)
+        out.append(f'<path d="M{x0:.1f},{y0:.1f}L{x1:.1f},{y1:.1f}A{rr:.1f},{rr:.1f} 0 0 1 {x2:.1f},{y2:.1f}L{x3:.1f},{y3:.1f}A{r0:.1f},{r0:.1f} 0 0 0 {x0:.1f},{y0:.1f}z" class="pz pz{i % 4}"/>')
+        lx, ly = q((a0 + a1) / 2, R + 13)
+        out.append(f'<text x="{lx:.1f}" y="{ly + 5:.1f}" text-anchor="middle" class="pn">{i + 1}</text>')
+    leg = "".join(f'<li><b>{i + 1}</b> <span>{E(t(lab))}</span> <span class="lv">{E(show(v))} · {sc}</span></li>'
+                  for i, ((lab, v, _, show), sc) in enumerate(zip(axes, scores)))
+    grp = t({"GK": "goalkeepers", "DEF": "defenders", "MID": "midfielders", "FWD": "forwards", "OUT": "outfield players compared together"}[p["rgrp"]])
+    cap = t("Percentile against the {n} {grp} with {m}+ minutes: the raw value first, then the percentile. Dashed ring: the middle of the group. For cards and goals conceded, fewer scores higher.", n=n, grp=grp, m=POOL_MIN)
+    return (f'<figure class="rad"><svg viewBox="-24 -24 308 308" role="img" class="pizza" aria-label="{E(t("Season profile"))}: {E(p["name"])}">{"".join(out)}</svg>'
+            f'<ol class="leg">{leg}</ol><figcaption>{E(cap)}</figcaption></figure>')
 
 
 # ---------------------------------------------------------------- page parts
@@ -353,7 +406,9 @@ details.rd{background:var(--card);border-radius:12px;margin:8px 0;padding:4px 14
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:#fff0;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:16px}
 .rad{margin:6px 0 0}.rad svg{width:100%;max-width:420px;display:block;margin:0 auto}.rad .rg{fill:none;stroke:#B9C5D9;stroke-width:1}
 .rad .avg{fill:none;stroke:#1B2C55;stroke-width:1.2;stroke-dasharray:4 3}.rad .pl{fill:rgba(22,132,61,.28);stroke:#16843D;stroke-width:2}
-.rad text{font-size:14px;fill:#14203F;font-weight:600}.rad tspan{font-weight:800;fill:#106A30}.rad figcaption{font-size:13px;color:var(--muted);text-align:center}
+.rad text{font-size:14px;fill:#14203F;font-weight:600}.pizza{width:100%;max-width:300px}.pz-ring{fill:none;stroke:#C8D2E3}.pz-ref{fill:none;stroke:#3E4A66;stroke-dasharray:4 4}
+.pz0{fill:#006CD2}.pz1{fill:#0058AB}.pz2{fill:#3D8FE0}.pz3{fill:#041448}.pizza .pn{font:700 15px Montserrat,sans-serif;fill:#14203F}
+.leg{list-style:none;padding:0;margin:4px 0 6px;font-size:16px}.leg li{display:grid;grid-template-columns:1.6em 1fr auto;gap:4px;padding:2px 0}.leg b{color:#0059AD}.leg .lv{font-weight:700;white-space:nowrap}.rad tspan{font-weight:800;fill:#106A30}.rad figcaption{font-size:13px;color:var(--muted);text-align:center}
 .fam{background:var(--band);border-radius:12px;padding:14px;margin:18px 0}.empty{background:var(--card);border-radius:12px;padding:14px;color:var(--muted)}
 .form i{display:inline-block;width:26px;height:26px;line-height:26px;border-radius:6px;text-align:center;font-style:normal;font-weight:800;font-size:13px;margin-right:3px;color:#fff}
 .form .W{background:#16843D}.form .D{background:#5A6785}.form .L{background:#B91C1C}
@@ -553,7 +608,8 @@ def minutes(p):
 
 
 def player_card(D, p, P, C, t, depth, pos=None):
-    meta = [t({"GK": "Goalkeeper", "DEF": "Defender", "MID": "Midfielder", "FWD": "Forward"}[pos])] if pos else ([t("Goalkeeper")] if p["gk"] else [])
+    lab = {"GK": "Goalkeeper", "DEF": "Defender", "MID": "Midfielder", "FWD": "Forward"}.get(p["grp"])
+    meta = [t(lab)] if lab else []
     meta.append(" / ".join(D["club"][c]["short"] for c in p["clubs"]))
     if p["shirts"]:
         meta.append(t("shirt") + " " + ", ".join(str(s) for s in sorted(p["shirts"])))
@@ -562,7 +618,7 @@ def player_card(D, p, P, C, t, depth, pos=None):
         chips.append(t.n(p["cs"], "{n} clean sheet", "{n} clean sheets"))
     if p["sub_apps"]:
         chips.append(t("{n} off the bench", n=p["sub_apps"]))
-    rad = radar_svg(p, P, C, t) if p["min"] >= POOL_MIN and not p["min_missing"] else ""
+    rad = radar_svg(p, P, C, t) if in_pool(p) else ""
     return (f'<article class="card"><h4>{E(p["name"])}</h4><p class="meta">{" · ".join(E(x) for x in meta)}</p>'
             f'<div class="chips">{"".join(f"<span class=chip>{E(c)}</span>" for c in chips)}</div>{rad}'
             f'<p class="fed">{E(t("Club MONITOR · Agent DEVELOP FIRST"))}</p></article>')
@@ -656,13 +712,13 @@ def home(ctx, D, P, C, K, t):
 {leader_table(D, top, [("#", None), ("Player", None), ("Club", None), ("Goals", lambda p: p["goals"]), ("Minutes", minutes)], t, 0)}
 <h3>{E(t("Clean sheets"))}</h3>
 {leader_table(D, cs, [("#", None), ("Player", None), ("Club", None), ("Clean sheets", lambda p: p["cs"]), ("Full matches", lambda p: p["full_gk"])], t, 0)}
-<div class="btns"><a class="btn primary" href="leaders/">{E(t("All leaders, bench impact and radars"))}</a></div></div></section>
+<div class="btns"><a class="btn primary" href="leaders/">{E(t("All leaders, bench impact and radars"))}</a><a class="btn ghost" href="radars/">{E(t("Radars by position"))}</a></div></div></section>
 {u17(D, P, t, 0)}
 <section class="s" id="clubs"><div class="wrap"><h2>{E(t("Clubs"))}</h2><p class="note">{E(t("Each club page has the squad by position, substitutes, the coach's record, players to watch and the club's own channels."))}</p><div class="grid">{tiles}</div>{families(t)}</div></section>
 <section class="s" id="method"><div class="wrap"><h2>{E(t("How the numbers are counted"))}</h2>{method(t)}</div></section>
 {sources(t, D, disagree_src(D, t) + u17_src(t) + CHECK_SRC.format(a=E(t("its website carries the federation match sheet of every league match, used as a second copy for the check")), b=E(t("Club websites of GNK Dinamo, HNK Hajduk, HNK Rijeka, NK Osijek, NK Slaven Belupo and NK Varaždin: their own match reports, used to check half-time scores"))))}
 <div class="wrap">{contact(t)}</div>"""
-    nav = [("#table", "Table"), ("#decides", "What decides matches"), ("#results", "Results"), ("#next", "What's next"), ("leaders/", "Leaders"), ("#u17", "U-17 World Cup"), ("#clubs", "Clubs"), ("#contact", "Talk to us")]
+    nav = [("#table", "Table"), ("#decides", "What decides matches"), ("#results", "Results"), ("#next", "What's next"), ("leaders/", "Leaders"), ("radars/", "Radars"), ("#u17", "U-17 World Cup"), ("#clubs", "Clubs"), ("#contact", "Talk to us")]
     title = t("1. HNL Juniori desk 2026/27: table, results, leaders and clubs | Afritech Sports")
     desc = t("Croatia's top under-19 league counted from the official match reports: table, every result, leaders and a page for each club.")
     return shell(ctx, t, "", title, desc, body, nav)
@@ -692,7 +748,9 @@ def method(t):
         t("Minutes follow the federation's own count: a player who comes on or goes off in minute X is credited with X-1 minutes before it."),
         t("Cards follow the federation's rule: a second yellow counts as one red, and that match's first yellow drops out."),
         t("A clean sheet goes to the goalkeeper who played the whole match without conceding."),
-        t("Radars compare a player with every player in the same group (goalkeepers or outfield players) who has {m} or more minutes. Each axis is a percentile from 0 to 100; for cards and goals conceded, fewer is better.", m=POOL_MIN),
+        t("Radars compare a player with every player in the same position group who has {m} or more minutes: goalkeepers, defenders, midfielders, forwards, and outfield players whose position is not published. Each slice is a percentile from 0 to 100; for cards and goals conceded, fewer scores higher.", m=POOL_MIN),
+        t("Positions come from the federation's match line-ups, then from the squad list on the club's own website. A player with neither is not given a position."),
+        t("On the pitch means from kick-off, or the minute a player came on, to full time, or the minute he went off. A decisive goal is one that levelled the match or put the scorer's side ahead."),
         t("Half-time scores and game states are counted from the goal minutes in each match report; a goal in minute 45 or its added time counts in the first half."),
         t("Line-ups, scores and coaches were checked against a second published copy of the federation match sheet for 84 of the 109 matches: all 84 agree. Half-time scores stated in 38 club match reports were compared too: 36 agree, and in the two that differ the federation's goal minutes stand."),
         t("Where another published source disagrees with the federation match report, the difference and what this desk shows are listed under Sources, in Where sources disagree."),
@@ -714,9 +772,17 @@ def leaders(ctx, D, P, C, K, t):
     cs = plist(P, lambda p: (-p["cs"], -p["full_gk"]), 15, lambda p: p["gk"] and p["full_gk"] > 0)
     bench = plist(P, lambda p: (-p["bench_goals"], -p["bench_min"]), 15, lambda p: p["sub_apps"] > 0)
     mins = plist(P, lambda p: (-p["min"],), 15, lambda p: p["apps"] > 0)
-    rad = "".join(player_card(D, p, P, C, t, 1) for p in top[:9] if p["min"] >= POOL_MIN and not p["min_missing"])
-    gks = plist(P, lambda p: (-p["cs"], -p["min"]), 6, lambda p: p["gk"] and p["min"] >= POOL_MIN and not p["min_missing"])
-    radg = "".join(player_card(D, p, P, C, t, 1) for p in gks)
+    LEAD = {"GK": lambda p: (-p["cs"] / max(p["full_gk"], 1), -p["min"]), "DEF": lambda p: (90 * p["on_ga"] / p["min"], -p["min"]),
+            "MID": lambda p: (-(p["on_gf"] - p["on_ga"]) / p["min"], -p["min"]), "FWD": lambda p: (-p["goals"] / p["min"], -p["min"]),
+            "OUT": lambda p: (-p["goals"] / p["min"], -p["min"])}
+    LEAD_TXT = {"GK": "Best clean-sheet rate", "DEF": "Fewest goals conceded on the pitch per 90", "MID": "Best goal difference on the pitch per 90",
+                "FWD": "Most goals per 90", "OUT": "Most goals per 90"}
+    radp = ""
+    for g, lab in GROUPS:
+        pool = sorted(pool_of(P, g), key=LEAD[g])[:3]
+        if pool:
+            radp += (f'<h3>{E(t(lab))} <span class="note">({E(t(LEAD_TXT[g]))})</span></h3>'
+                     f'<div class="cards">{"".join(player_card(D, p, P, C, t, 1) for p in pool)}</div>')
     body = f"""<header class="hero"><div class="wrap"><p class="eb">{E(t("1. HNL Juniori · season 2026/27"))}</p><h1>{E(t("Leaders"))}</h1>
 <p>{E(t("Goals, clean sheets, minutes and the players who changed matches from the bench, counted from all {n} match reports.", n=len(D["matches"])))}</p>
 <p class="asof">{E(t("As of {d}.", d=t.date(D["as_of"])))}</p><div class="btns"><a class="btn ghost" href="../">{E(t("Back to the desk"))}</a></div></div></header>
@@ -734,15 +800,53 @@ def leaders(ctx, D, P, C, K, t):
 <section class="s" id="minutes"><div class="wrap"><h2>{E(t("Most minutes"))}</h2>
 {leader_table(D, mins, [("#", None), ("Player", None), ("Club", None), ("Appearances", lambda p: p["apps"]), ("Starts", lambda p: p["starts"]), ("Minutes", minutes)], t, 1)}
 {covers(D, t)}</div></section>
-<section class="s" id="radars"><div class="wrap"><h2>{E(t("Radars"))}</h2><p class="note">{E(t("Top scorers and the goalkeepers with the most clean sheets who have {m} or more minutes. Every other player with {m}+ minutes has a card on their club page.", m=POOL_MIN))}</p>
-<h3>{E(t("Top scorers"))}</h3><div class="cards">{rad}</div><h3>{E(t("Goalkeepers"))}</h3><div class="cards">{radg}</div>{families(t)}</div></section>
+<section class="s" id="radars"><div class="wrap"><h2>{E(t("Radars by position"))}</h2><p class="note">{E(t("The top three in each position group with {m} or more minutes, on the number that matters most for the position. Every player with {m}+ minutes is on the Radars page and on their club page.", m=POOL_MIN))}</p>
+{radp}<div class="btns"><a class="btn primary" href="../radars/">{E(t("All radars by position"))}</a></div>{families(t)}</div></section>
 <section class="s" id="method"><div class="wrap"><h2>{E(t("How the numbers are counted"))}</h2>{method(t)}</div></section>
 {sources(t, D)}
 <div class="wrap">{contact(t)}</div>"""
-    nav = [("../", "Desk"), ("#goals", "Goals"), ("#keepers", "Clean sheets"), ("#bench", "Bench impact"), ("#radars", "Radars"), ("#contact", "Talk to us")]
+    nav = [("../", "Desk"), ("#goals", "Goals"), ("#keepers", "Clean sheets"), ("#bench", "Bench impact"), ("#radars", "Radars"), ("../radars/", "Radars by position"), ("#contact", "Talk to us")]
     return shell(ctx, t, "leaders/", t("Leaders: 1. HNL Juniori 2026/27 | Afritech Sports"),
                  t("Top scorers, clean sheets, bench impact and player radars in Croatia's under-19 league, counted from the official match reports."), body, nav)
 
+
+
+def radars(ctx, D, P, C, K, t):
+    """Radars by position, laid out like the international desk's Radars page: one section per position group."""
+    secs, nav = "", [("../", "Desk"), ("../leaders/", "Leaders")]
+    total = 0
+    for g, lab in GROUPS:
+        pool = sorted(pool_of(P, g), key=lambda p: (-p["min"], p["name"]))
+        if not pool:
+            continue
+        total += len(pool)
+        secs += (f'<section class="s" id="{g.lower()}"><div class="wrap"><h2>{E(t(lab))} <span class="note">({len(pool)})</span></h2>'
+                 f'<p class="note">{E(t(GROUP_NOTE[g]))}</p><div class="cards">{"".join(player_card(D, p, P, C, t, 1) for p in pool)}</div></div></section>')
+        nav.append((f"#{g.lower()}", lab))
+    nav.append(("#contact", "Talk to us"))
+    placed = sum(1 for p in P.values() if p["grp"] in ("DEF", "MID", "FWD") and p["apps"])
+    body = f"""<header class="hero"><div class="wrap"><p class="eb">{E(t("1. HNL Juniori · season 2026/27"))}</p><h1>{E(t("Radars by position"))}</h1>
+<p>{E(t("For coaches and scouts comparing like with like: every player with {m} or more minutes, set against the other players in the same position, from the official match reports.", m=POOL_MIN))}</p>
+<p>{E(t("{n} players have a radar. Each slice is a percentile from 0 to 100 within the position group; the raw number sits beside it.", n=total))}</p>
+<p class="asof">{E(t("As of {d}.", d=t.date(D["as_of"])))}</p><div class="btns"><a class="btn primary" href="#gk">{E(t("Start with the goalkeepers"))}</a><a class="btn ghost" href="../">{E(t("Back to the desk"))}</a></div></div></header>
+<section class="s" id="how"><div class="wrap"><h2>{E(t("How to read the radars"))}</h2>
+<p>{E(t("The match reports give minutes, starts, goals, cards and the minute of every goal and substitution. They do not give tackles, passes or shots, so each position is read through what the reports do give: clean sheets and goals conceded for goalkeepers, goals conceded with the player on the pitch for defenders, goal difference with the player on the pitch for midfielders, and goals for forwards."))}</p>
+<p class="note">{E(t("Outfield positions are known for {n} of the outfield players who have played. A position group is compared on its own once it has 10 players with {m}+ minutes; until then its players are compared with the other outfield players.", n=placed, m=POOL_MIN))}</p></div></section>
+{secs}
+<section class="s" id="method"><div class="wrap"><h2>{E(t("How the numbers are counted"))}</h2>{method(t)}{families(t)}</div></section>
+{sources(t, D)}
+<div class="wrap">{contact(t)}</div>"""
+    return shell(ctx, t, "radars/", t("Radars by position: 1. HNL Juniori 2026/27 | Afritech Sports"),
+                 t("Goalkeeper, defender, midfielder and forward radars for every player with {m}+ minutes in Croatia's under-19 league, from the official match reports.", m=POOL_MIN), body, nav)
+
+
+GROUP_NOTE = {
+    "GK": "Minutes, starts, clean sheets per full match in goal, goals conceded per 90 and cards per 90.",
+    "DEF": "Minutes, starts, goals conceded per 90 with him on the pitch, clean sheets in the matches he played in full, and cards per 90.",
+    "MID": "Minutes, starts, the team's goal difference per 90 with him on the pitch, his goals per 90 and cards per 90.",
+    "FWD": "Minutes, starts, goals per 90, his share of the club's goals, decisive goals and cards per 90.",
+    "OUT": "Outfield players whose position is not published, or whose position group has fewer than 10 players to compare: minutes, starts, goals per 90, share of the club's goals and cards per 90. A published position shows on the card.",
+}
 
 
 # ---------------------------------------------------------------- MatchIQ video analyses (Andrew, 15 Dec 2026, 7D + Gatekeeper 1A)
@@ -904,6 +1008,13 @@ def build(root, fonts, desk):
     uf = root / "src/data/hnl-juniori-u17.json"
     D["_u17"] = json.loads(uf.read_text()) if uf.exists() else None
     pos = positions(D)
+    for p in P.values():
+        p["grp"] = "GK" if p["gk"] else pos.get(p["id"]) if pos.get(p["id"]) in ("DEF", "MID", "FWD") else "OUT"
+    # a position group is compared on its own once it has GROUP_MIN players in the pool (the international desk's rule
+    # for named groups); until then its players are compared with the other outfield players, labelled with their position
+    big = {g for g in ("GK", "DEF", "MID", "FWD") if sum(1 for p in P.values() if p["grp"] == g and in_pool(p)) >= GROUP_MIN}
+    for p in P.values():
+        p["rgrp"] = p["grp"] if p["grp"] in big else "OUT"
     ctx = {"fonts": fonts, "DESK": desk}
     pages, missing = {}, set()
     for lang in ("en", "hr"):
@@ -911,6 +1022,7 @@ def build(root, fonts, desk):
         pre = SLUG + "/" + ("" if lang == "en" else "hr/")
         pages[pre + "index.html"] = home(ctx, D, P, C, K, t)
         pages[pre + "leaders/index.html"] = leaders(ctx, D, P, C, K, t)
+        pages[pre + "radars/index.html"] = radars(ctx, D, P, C, K, t)
         for c in D["clubs"]:
             pages[pre + f"clubs/{c['id']}/index.html"] = club(ctx, D, P, C, K, t, c["id"], pos)
     mf = root / "src/i18n/missing-hr.txt"

@@ -382,4 +382,53 @@ HR = {
         "Osijek je imao više igre iz akcije, 48 ulazaka u napadačku trećinu prema 41 Trnja. Trnje je pobijedilo 2-0 s dva prekida u prvih 35 minuta.",
     "Lokomotiva had 58 final-third entries to Trnje's 24 and scored first. Trnje won it with two second-half corners.":
         "Lokomotiva je imala 58 ulazaka u zadnju trećinu prema 24 Trnja i povela je. Trnje je pobijedilo s dva udarca iz kuta u drugom poluvremenu.",
+    # Radars by position (Andrew, 15 Dec 2026, Gatekeepers 1B 2C 3D)
+    "All radars by position": "Svi radari po pozicijama",
+    "Best clean-sheet rate": "najveći udio utakmica bez primljenog gola",
+    "Best goal difference on the pitch per 90": "najbolja gol-razlika s njim na terenu na 90 minuta",
+    "Clean sheets on the pitch": "Bez primljenog gola na terenu",
+    "Conceded on the pitch/90": "Primljeno na terenu/90",
+    "Decisive goals": "Odlučujući golovi",
+    "Fewest goals conceded on the pitch per 90": "najmanje primljenih golova s njim na terenu na 90 minuta",
+    "For coaches and scouts comparing like with like: every player with {m} or more minutes, set against the other players in the same position, from the official match reports.":
+        "Za trenere i skaute koji uspoređuju istovrsno: svaki igrač s {m} ili više minuta, uspoređen s ostalim igračima na istoj poziciji, prema službenim zapisnicima utakmica.",
+    "Goal difference on the pitch/90": "Gol-razlika na terenu/90",
+    "Goalkeeper, defender, midfielder and forward radars for every player with {m}+ minutes in Croatia's under-19 league, from the official match reports.":
+        "Radari vratara, braniča, veznih igrača i napadača za svakog igrača s {m}+ minuta u hrvatskoj ligi do 19 godina, prema službenim zapisnicima utakmica.",
+    "How to read the radars": "Kako čitati radare",
+    "Minutes, starts, clean sheets per full match in goal, goals conceded per 90 and cards per 90.":
+        "Minute, nastupi u prvoj postavi, utakmice bez primljenog gola po cijeloj utakmici na golu, primljeni golovi na 90 minuta i kartoni na 90 minuta.",
+    "Minutes, starts, goals conceded per 90 with him on the pitch, clean sheets in the matches he played in full, and cards per 90.":
+        "Minute, nastupi u prvoj postavi, primljeni golovi na 90 minuta dok je na terenu, utakmice bez primljenog gola koje je odigrao cijele i kartoni na 90 minuta.",
+    "Minutes, starts, goals per 90, his share of the club's goals, decisive goals and cards per 90.":
+        "Minute, nastupi u prvoj postavi, golovi na 90 minuta, njegov udio u golovima kluba, odlučujući golovi i kartoni na 90 minuta.",
+    "Minutes, starts, the team's goal difference per 90 with him on the pitch, his goals per 90 and cards per 90.":
+        "Minute, nastupi u prvoj postavi, gol-razlika momčadi na 90 minuta dok je na terenu, njegovi golovi na 90 minuta i kartoni na 90 minuta.",
+    "Most goals per 90": "najviše golova na 90 minuta",
+    "On the pitch means from kick-off, or the minute a player came on, to full time, or the minute he went off. A decisive goal is one that levelled the match or put the scorer's side ahead.":
+        "Na terenu znači od početka utakmice, ili minute ulaska u igru, do kraja utakmice, ili minute izlaska. Odlučujući gol je gol koji je izjednačio utakmicu ili doveo strijelčevu momčad u vodstvo.",
+    "Outfield positions are known for {n} of the outfield players who have played. A position group is compared on its own once it has 10 players with {m}+ minutes; until then its players are compared with the other outfield players.":
+        "Pozicija je poznata za {n} igrača iz polja koji su nastupili. Pozicijska skupina uspoređuje se zasebno kad ima 10 igrača s {m}+ minuta; do tada se njezini igrači uspoređuju s ostalim igračima iz polja.",
+    "Outfield players compared together": "Igrači iz polja, uspoređeni zajedno",
+    "outfield players compared together": "igrača iz polja uspoređenih zajedno",
+    "defenders": "braniča",
+    "midfielders": "veznih igrača",
+    "forwards": "napadača",
+    "Percentile against the {n} {grp} with {m}+ minutes: the raw value first, then the percentile. Dashed ring: the middle of the group. For cards and goals conceded, fewer scores higher.":
+        "Percentil u odnosu na {n} {grp} s {m}+ minuta: prvo stvarna vrijednost, zatim percentil. Isprekidani krug: sredina skupine. Za kartone i primljene golove manje je bolje.",
+    "Outfield players whose position is not published, or whose position group has fewer than 10 players to compare: minutes, starts, goals per 90, share of the club's goals and cards per 90. A published position shows on the card.":
+        "Igrači iz polja čija pozicija nije objavljena ili čija pozicijska skupina ima manje od 10 igrača za usporedbu: minute, nastupi u prvoj postavi, golovi na 90 minuta, udio u golovima kluba i kartoni na 90 minuta. Objavljena pozicija prikazana je na kartici.",
+    "Positions come from the federation's match line-ups, then from the squad list on the club's own website. A player with neither is not given a position.":
+        "Pozicije dolaze iz sastava u zapisnicima saveza, a zatim s popisa igrača na službenoj stranici kluba. Igraču bez jednog i drugog pozicija se ne dodjeljuje.",
+    "Radars by position": "Radari po pozicijama",
+    "Radars by position: 1. HNL Juniori 2026/27 | Afritech Sports": "Radari po pozicijama: 1. HNL Juniori 2026./27. | Afritech Sports",
+    "Radars compare a player with every player in the same position group who has {m} or more minutes: goalkeepers, defenders, midfielders, forwards, and outfield players whose position is not published. Each slice is a percentile from 0 to 100; for cards and goals conceded, fewer scores higher.":
+        "Radari uspoređuju igrača sa svim igračima iste pozicijske skupine koji imaju {m} ili više minuta: vratarima, braničima, veznim igračima, napadačima te igračima iz polja čija pozicija nije objavljena. Svaki isječak je percentil od 0 do 100; za kartone i primljene golove manje je bolje.",
+    "Start with the goalkeepers": "Počnite s vratarima",
+    "The match reports give minutes, starts, goals, cards and the minute of every goal and substitution. They do not give tackles, passes or shots, so each position is read through what the reports do give: clean sheets and goals conceded for goalkeepers, goals conceded with the player on the pitch for defenders, goal difference with the player on the pitch for midfielders, and goals for forwards.":
+        "Zapisnici utakmica daju minute, nastupe u prvoj postavi, golove, kartone i minutu svakog gola i izmjene. Ne daju oduzete lopte, dodavanja ni udarce, pa se svaka pozicija čita kroz ono što zapisnici daju: utakmice bez primljenog gola i primljene golove za vratare, primljene golove s igračem na terenu za braniče, gol-razliku s igračem na terenu za vezne igrače i golove za napadače.",
+    "The top three in each position group with {m} or more minutes, on the number that matters most for the position. Every player with {m}+ minutes is on the Radars page and on their club page.":
+        "Prva trojica u svakoj pozicijskoj skupini s {m} ili više minuta, prema broju koji je najvažniji za tu poziciju. Svaki igrač s {m}+ minuta nalazi se na stranici Radari i na stranici svog kluba.",
+    "{n} players have a radar. Each slice is a percentile from 0 to 100 within the position group; the raw number sits beside it.":
+        "Radar ima {n} igrača. Svaki isječak je percentil od 0 do 100 unutar pozicijske skupine; stvarni broj stoji uz njega.",
 }
