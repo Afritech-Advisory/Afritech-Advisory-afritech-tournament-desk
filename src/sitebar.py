@@ -50,9 +50,30 @@ html body :is(.fine,.note,.cap,.how,.howto,.when,.watch,.scout,.u,.d){font-size:
 html body :is(.kpi,.fact,.stat,.tile) > :is(span,small,p):not(.kv):not(.L), html body .kn div > span{font-size:16px!important;line-height:1.4!important}
 @media (max-width:640px){html body .kn{grid-template-columns:1fr!important}html body .kn div{display:flex;align-items:baseline;gap:12px}html body .kn b{flex:0 0 auto}}
 html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.chip,.pill){font-size:13px!important;line-height:1.35!important}
+/* menu bar on laptops v8 (Andrew, 16 Dec 2026: "the desktop has no menu bar at all"): the full bar shows from 900px, compact up to 1239px, so a laptop with display scaling or a half-width window still gets the menu bar in every language */
+@media (min-width:900px){.afs-links{display:flex}.afs-mob{display:none}}
+@media (min-width:900px) and (max-width:1239px){.afs-bar{font-size:13.5px}.afs-bar a,.afs-bar summary{padding:10px 6px}.afs-brand small{display:none}.afs-bar .afs-brand{font-size:16px;margin-right:6px}.afs-in{padding:0 8px;gap:2px}.afs-bar a.afs-talk{white-space:nowrap;max-width:none;padding:8px 10px}}
 </style>"""
 
 WA = "https://wa.me/qr/JU7PO5B5ADCOI1"
+
+HR = {"Home": "Početna", "Sports Technology": "Sportska tehnologija", "Advisory Services": "Savjetodavne usluge",
+      "Innovation": "Inovacije", "Our desks": "Naši deskovi", "Intercontinental Cup Desk": "Desk Interkontinentalnog kupa",
+      "MatchIQ library": "MatchIQ knjižnica", "1. HNL Juniori Desk": "1. HNL Juniori desk", "U-17 Tournament Desk": "Turnirski desk U-17",
+      "CV Desk": "CV desk", "Talk to us": "Razgovarajmo", "Talk to us on WhatsApp": "Javite nam se na WhatsApp",
+      "Technology and Innovation Group": "Technology and Innovation Group", "Menu": "Izbornik"}
+
+
+def bar_hr(active="", src="site"):
+    """The same bar in Croatian, for the Croatian pages (Andrew, 16 Dec 2026, Gatekeeper 2C). Home-site links go to
+    the Croatian address of each page (afritechsports.github.io/technology/hr.html and so on)."""
+    import re
+    b = bar(active, src)
+    for en, hr in sorted(HR.items(), key=lambda kv: -len(kv[0])):
+        b = re.sub(r'>(&#8962; |&#9776; )?' + re.escape(en) + r'<', lambda m: '>' + (m.group(1) or '') + hr + '<', b)
+    b = re.sub(r'href="' + re.escape(H) + r'(technology/|advisory/|innovation/)?"', lambda m: f'href="{H}{m.group(1) or ""}hr.html"', b)
+    return b.replace('aria-label="Afritech Sports"', 'aria-label="Afritech Sports" lang="hr"', 1)
+
 
 def bar(active="", src="site"):
     # Desk pages keep the full bar (Home, Menu, sections, Our desks): these are Afritech Sports' own sites, which stay
@@ -70,8 +91,8 @@ def bar(active="", src="site"):
             f'{prim}<span class="afs-lab">Our desks</span>{desks}<a class="afs-talk" href="{talk}">Talk to us on WhatsApp</a></div></details></div>'
             f'</div></nav>{js}<!-- afs-bar:end -->')
 
-def inject(html, active, src):
+def inject(html, active, src, lang="en"):
     import re
     html = re.sub(r"<!-- afs-bar:start -->.*?<!-- afs-bar:end -->", "", html, flags=re.S)
     i = html.index("<body"); j = html.index(">", i) + 1
-    return html[:j] + bar(active, src) + html[j:]
+    return html[:j] + (bar_hr(active, src) if lang == "hr" else bar(active, src)) + html[j:]

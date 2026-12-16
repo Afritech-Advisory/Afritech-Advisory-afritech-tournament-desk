@@ -129,7 +129,7 @@ context and judge it on what it says.
 - Montserrat only (self-hosted woff2 from app/assets, SIL OFL 1.1), inlined into every page. Never Barlow Condensed, Source Sans 3, IBM Plex Mono, Anton or any other family.
 - Titles in Montserrat 800, sentence case: h1 clamp(34px, 5.6vw, 64px); h2 clamp(26px, 3.6vw, 42px); h3 19 to 23px. Menu links in sentence case.
 - Same as the home site: body text 17px with 1.65 line height on every width; secondary notes and number-tile captions 16px; short labels (eyebrows, badges, source tags) 13px. Body text is never under 16px on a phone.
-- The body scale lives in the "type scale v6" block of the shared bar CSS (sitebar.py), so every page gets it. On phones the three-across number tiles stack, one per row. The shared bar shows its full menu from 1200px and the Menu button below that, so French and Portuguese labels never spill.
+- The body scale lives in the "type scale v6" block of the shared bar CSS (sitebar.py), so every page gets it. On phones the three-across number tiles stack, one per row. The shared bar shows its full menu from 900px (compact up to 1239px) and the Menu button below that, so laptops with display scaling always get the menu bar and French and Portuguese labels never spill (Andrew, 16 Dec 2026).
 - Check every layout change at 390, 768 and 1280 px (plus 1024 for the menus) in all four languages; Montserrat runs wider than the old condensed titles.
 
 ## Video run: pre-check first, hard limit, one agent per match (Andrew, 5 Dec 2026, Gatekeeper 1D 2D 3D 4D 5D)
