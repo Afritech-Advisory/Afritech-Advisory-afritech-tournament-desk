@@ -95,7 +95,7 @@ for out, html in english.items():
 import juniori
 juniori_pages = juniori.build(root, fonts, DESK)
 for out, html in juniori_pages.items():
-    html = _local(sitebar.inject(html, "jun", "desk"))
+    html = _local(sitebar.inject(html, "jun", "desk", "hr" if "/hr/" in out.replace("\\", "/") else "en"))
     html = brand7.apply(html, _MONT)
     html = html if ROBOTS in html else html.replace("</head>", ROBOTS + "</head>", 1)
     (root / out).parent.mkdir(parents=True, exist_ok=True)
