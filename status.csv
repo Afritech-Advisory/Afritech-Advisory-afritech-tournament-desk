@@ -1,4 +1,4 @@
 site,federation,competition,state,method,clubs,table_pulled_at_utc,run_at_utc,source_url,errors,warnings
-hns,HNS (Croatian Football Federation),SuperSport HNL (men's top flight),BLOCKED by the site for cloud servers - table not updated,fixed scraper,0,,2026-12-14T04:26:33Z,https://semafor.hns.family/natjecanja/114137140/supersport-hnl/,BLOCKED: the site's Cloudflare bot protection stops GitHub's servers,
-fkf,FKF (Football Kenya Federation),SportPesa League (men's top flight),OK,fixed scraper,18,2026-12-14T04:26:33Z,2026-12-14T04:26:33Z,https://footballkenya.org/sportpesa-league/table,,
-ferwafa,FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",OK,fixed scraper,12,2026-12-14T04:26:33Z,2026-12-14T04:26:33Z,https://www.ferwafa.rw/men-first-division-table/12/1/3,,
+hns,HNS (Croatian Football Federation),SuperSport HNL (men's top flight),BLOCKED by the site for cloud servers - table not updated,fixed scraper,0,,2026-12-16T00:29:01Z,https://semafor.hns.family/natjecanja/114137140/supersport-hnl/,BLOCKED: the site's Cloudflare bot protection stops GitHub's servers,
+fkf,FKF (Football Kenya Federation),SportPesa League (men's top flight),OK,fixed scraper,18,2026-12-16T00:29:01Z,2026-12-16T00:29:01Z,https://footballkenya.org/sportpesa-league/table,,
+ferwafa,FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",OK,fixed scraper,12,2026-12-16T00:29:01Z,2026-12-16T00:29:01Z,https://www.ferwafa.rw/men-first-division-table/12/1/3,,
