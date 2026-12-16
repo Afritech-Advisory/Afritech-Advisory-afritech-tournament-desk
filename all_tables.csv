@@ -1,31 +1,31 @@
 federation,competition,pos,team,p,w,d,l,gf,ga,gd,pts,source_url,pulled_at_utc,method
-FKF (Football Kenya Federation),SportPesa League (men's top flight),1,KCB,13,9,3,1,24,7,17,30,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),2,Gor Mahia,11,9,1,1,19,7,12,28,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),3,Kenya Police,13,5,6,2,15,11,4,21,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),4,APS Bomet,12,4,6,2,11,7,4,18,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),5,AFC Leopards,12,4,6,2,7,4,3,18,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),6,Nairobi United,11,3,7,1,16,11,5,16,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),7,Shabana,11,4,4,3,12,11,1,16,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),8,Tusker,9,4,2,3,12,9,3,14,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),9,3K,11,3,5,3,11,13,-2,14,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),10,Mara Sugar,11,3,5,3,10,14,-4,14,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),11,Migori Youth,11,2,7,2,10,8,2,13,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),12,Kakamega Homeboyz,11,2,6,3,11,13,-2,12,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),13,Murang'a Seal,12,3,3,6,18,23,-5,12,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),14,Posta Rangers,12,3,3,6,11,17,-6,12,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),15,Bandari,12,2,4,6,5,10,-5,10,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),16,Ulinzi Stars,12,1,7,4,10,16,-6,10,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),17,Mathare United,12,2,4,6,9,15,-6,10,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FKF (Football Kenya Federation),SportPesa League (men's top flight),18,Mombasa United,12,0,3,9,6,21,-15,3,https://footballkenya.org/sportpesa-league/table,2026-12-16T00:29:01Z,fixed scraper
-FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",1,RAYON SPORT WFC,5,,,,19,1,18,15,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T00:29:01Z,fixed scraper
-FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",2,APR WFC,5,,,,7,3,4,12,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T00:29:01Z,fixed scraper
-FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",3,INDAHANGARWA WFC,5,,,,7,4,3,10,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T00:29:01Z,fixed scraper
-FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",4,MACUBA WFC,5,,,,7,4,3,9,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T00:29:01Z,fixed scraper
-FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",5,BUGESERA WFC,5,,,,7,6,1,8,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T00:29:01Z,fixed scraper
-FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",6,INYEMERA WFC,5,,,,10,9,1,7,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T00:29:01Z,fixed scraper
-FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",7,POLICE WFC,5,,,,6,5,1,6,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T00:29:01Z,fixed scraper
-FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",8,KAMONYI WFC,5,,,,4,6,-2,5,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T00:29:01Z,fixed scraper
-FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",9,MUHAZI UNITED WFC,5,,,,4,7,-3,5,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T00:29:01Z,fixed scraper
-FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",10,FOREVER WFC,5,,,,3,13,-10,4,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T00:29:01Z,fixed scraper
-FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",11,RAMBURA WFC,5,,,,3,11,-8,3,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T00:29:01Z,fixed scraper
-FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",12,GAKENKE LADIES,5,,,,3,11,-8,1,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T00:29:01Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),1,KCB,13,9,3,1,24,7,17,30,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),2,Gor Mahia,11,9,1,1,19,7,12,28,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),3,Kenya Police,13,5,6,2,15,11,4,21,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),4,APS Bomet,12,4,6,2,11,7,4,18,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),5,AFC Leopards,12,4,6,2,7,4,3,18,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),6,Nairobi United,11,3,7,1,16,11,5,16,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),7,Shabana,11,4,4,3,12,11,1,16,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),8,Tusker,9,4,2,3,12,9,3,14,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),9,3K,11,3,5,3,11,13,-2,14,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),10,Mara Sugar,11,3,5,3,10,14,-4,14,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),11,Migori Youth,11,2,7,2,10,8,2,13,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),12,Kakamega Homeboyz,11,2,6,3,11,13,-2,12,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),13,Murang'a Seal,12,3,3,6,18,23,-5,12,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),14,Posta Rangers,12,3,3,6,11,17,-6,12,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),15,Bandari,12,2,4,6,5,10,-5,10,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),16,Ulinzi Stars,12,1,7,4,10,16,-6,10,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),17,Mathare United,12,2,4,6,9,15,-6,10,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FKF (Football Kenya Federation),SportPesa League (men's top flight),18,Mombasa United,12,0,3,9,6,21,-15,3,https://footballkenya.org/sportpesa-league/table,2026-12-16T15:28:39Z,fixed scraper
+FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",1,RAYON SPORT WFC,5,,,,19,1,18,15,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T15:28:39Z,fixed scraper
+FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",2,APR WFC,5,,,,7,3,4,12,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T15:28:39Z,fixed scraper
+FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",3,INDAHANGARWA WFC,5,,,,7,4,3,10,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T15:28:39Z,fixed scraper
+FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",4,MACUBA WFC,5,,,,7,4,3,9,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T15:28:39Z,fixed scraper
+FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",5,BUGESERA WFC,5,,,,7,6,1,8,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T15:28:39Z,fixed scraper
+FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",6,INYEMERA WFC,5,,,,10,9,1,7,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T15:28:39Z,fixed scraper
+FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",7,POLICE WFC,5,,,,6,5,1,6,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T15:28:39Z,fixed scraper
+FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",8,KAMONYI WFC,5,,,,4,6,-2,5,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T15:28:39Z,fixed scraper
+FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",9,MUHAZI UNITED WFC,5,,,,4,7,-3,5,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T15:28:39Z,fixed scraper
+FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",10,FOREVER WFC,5,,,,3,13,-10,4,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T15:28:39Z,fixed scraper
+FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",11,RAMBURA WFC,5,,,,3,11,-8,3,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T15:28:39Z,fixed scraper
+FERWAFA (Rwanda Football Federation),"Women's first division (the table on ferwafa.rw, headed 'Women')",12,GAKENKE LADIES,5,,,,3,11,-8,1,https://www.ferwafa.rw/men-first-division-table/12/1/3,2026-12-16T15:28:39Z,fixed scraper
