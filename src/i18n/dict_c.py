@@ -254,5 +254,5 @@ E = [
  "Ligi kuu ya Croatia ya chini ya miaka 19 · klabu 16 · dakika na mabao ya kila mchezaji kutoka ripoti rasmi za mechi",
  "A principal liga sub-19 da Croácia · 16 clubes · minutos e gols de cada jogador a partir das súmulas oficiais"),
 ("Open the Juniori desk", "Ouvrir le desk Juniori", "Fungua dawati la Juniori", "Abrir a central Juniori"),
-("1. HNL Juniori Desk", "Desk 1. HNL Juniori", "Dawati la 1. HNL Juniori", "Central 1. HNL Juniori"),
+("1. HNL Juniori Desk", "Desk 1. HNL Juniori", "Dawati la 1. HNL Juniori", "Central da 1. HNL Juniori"),
 ]

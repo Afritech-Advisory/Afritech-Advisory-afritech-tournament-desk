@@ -92,7 +92,7 @@ SW = {"Home": "Nyumbani", "Sports Technology": "Teknolojia ya Michezo", "Advisor
       "Technology and Innovation Group": "Technology and Innovation Group", "Menu": "Menyu"}
 PT = {"Home": "Início", "Sports Technology": "Tecnologia Esportiva", "Advisory Services": "Consultoria",
       "Innovation": "Inovação", "Our desks": "Nossas centrais de análise", "Intercontinental Cup Desk": "Central da Copa Intercontinental",
-      "MatchIQ library": "Biblioteca MatchIQ", "1. HNL Juniori Desk": "Central 1. HNL Juniori", "U-17 Tournament Desk": "Central de Análise do Mundial Sub-17",
+      "MatchIQ library": "Biblioteca MatchIQ", "1. HNL Juniori Desk": "Central da 1. HNL Juniori", "U-17 Tournament Desk": "Central de Análise do Mundial Sub-17",
       "CV Desk": "Central de CV", "Talk to us": "Fale com a gente", "Talk to us on WhatsApp": "Fale com a gente no WhatsApp",
       "Technology and Innovation Group": "Technology and Innovation Group", "Menu": "Menu"}
 WORDS = {"hr": HR, "fr": FR, "sw": SW, "pt": PT}
