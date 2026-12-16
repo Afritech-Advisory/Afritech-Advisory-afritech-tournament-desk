@@ -431,4 +431,13 @@ HR = {
         "Prva trojica u svakoj pozicijskoj skupini s {m} ili više minuta, prema broju koji je najvažniji za tu poziciju. Svaki igrač s {m}+ minuta nalazi se na stranici Radari i na stranici svog kluba.",
     "{n} players have a radar. Each slice is a percentile from 0 to 100 within the position group; the raw number sits beside it.":
         "Radar ima {n} igrača. Svaki isječak je percentil od 0 do 100 unutar pozicijske skupine; stvarni broj stoji uz njega.",
+    # Anwar Suljić scout card: MatchIQ match profile (16 Dec 2026)
+    "From his MatchIQ match profile: {match}, {m} minutes": "Iz njegova MatchIQ profila igrača: {match}, {m} minuta",
+    "Right winger": "Desno krilo",
+    "{n} actions logged|hr": "{n} zabilježena akcija|{n} zabilježene akcije|{n} zabilježenih akcija",
+    "{won} of {n} dribbles won": "{won} od {n} uspješnih driblinga",
+    "{n} carries forward|hr": "{n} vođenje lopte prema naprijed|{n} vođenja lopte prema naprijed|{n} vođenja lopte prema naprijed",
+    "{n} shots on target|hr": "{n} udarac u okvir gola|{n} udarca u okvir gola|{n} udaraca u okvir gola",
+    "Match profile and player films": "Profil igrača i filmovi o igraču",
+    "Player films on the {club} page": "Filmovi o igraču na stranici kluba {club}",
 }
