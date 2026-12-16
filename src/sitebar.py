@@ -3,11 +3,29 @@ Self-contained (no fonts, images or scripts loaded), so offline match dashboards
 H = "https://afritechsports.github.io/"
 LINKS = [("home", "Home", H), ("tech", "Sports Technology", H + "technology/"),
          ("adv", "Advisory Services", H + "advisory/"), ("inn", "Innovation", H + "innovation/")]
-DESKS = [("icc", "Intercontinental Cup Desk", "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/intercontinental-cup-2026/"),
-         ("miq", "MatchIQ library", "https://afritech-advisory.github.io/afritech-matchiq/"),
-         ("jun", "1. HNL Juniori Desk", "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/hnl-juniori/"),
-         ("desk", "U-17 Tournament Desk", "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"),
-         ("cv", "CV Desk", "https://afritech-advisory.github.io/afritech-sports-cv-desk/")]
+TD = "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"
+MIQ = "https://afritech-advisory.github.io/afritech-matchiq/"
+CVD = "https://afritech-advisory.github.io/afritech-sports-cv-desk/"
+# Every desk, the same list and order on every Afritech site and in every language (Andrew, 16 Dec 2026: "All desks get
+# equal treatment across board and should be easy to find"). Same order as the home site's "Our desks" menu.
+DESKS = [("icc", "Intercontinental Cup Desk", TD + "intercontinental-cup-2026/"),
+         ("desk", "U-17 Tournament Desk", TD),
+         ("jun", "1. HNL Juniori Desk", TD + "hnl-juniori/"),
+         ("cv", "CV Desk", CVD),
+         ("miq", "MatchIQ library", MIQ)]
+# Each desk's own address in each language: a reader on a French page goes to the French copy of every desk that has one.
+DESK_LANGS = {"icc": ("fr", "sw", "pt"), "desk": ("fr", "sw", "pt"), "jun": ("hr", "fr", "sw", "pt"), "miq": ("fr", "sw", "pt"), "cv": ()}
+
+
+def desk_url(key, lang):
+    u = dict((k, u) for k, _, u in DESKS)[key]
+    if lang not in DESK_LANGS[key]:
+        return u
+    if key in ("icc", "desk"):
+        return TD + lang + "/" + u[len(TD):]
+    return u + lang + "/"
+
+
 CSS = """<style id="afs-bar-css">
 /* Afritech brand rule (3 Dec 2026, applied to the desk 14 Dec 2026 by src/brand7.py): navy #041448 + blue #006CD2, Montserrat only; never plain white or black backgrounds; all text AA. Matches afritechsports.github.io (see its CLAUDE.md). Full menu from 1200px, so the longer French and Portuguese labels never spill. */
 .afs-bar{background:#0E1B3F;color:#fff;font:600 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;position:relative;z-index:60}
@@ -62,17 +80,42 @@ HR = {"Home": "Početna", "Sports Technology": "Sportska tehnologija", "Advisory
       "MatchIQ library": "MatchIQ knjižnica", "1. HNL Juniori Desk": "1. HNL Juniori desk", "U-17 Tournament Desk": "Turnirski desk U-17",
       "CV Desk": "CV desk", "Talk to us": "Razgovarajmo", "Talk to us on WhatsApp": "Javite nam se na WhatsApp",
       "Technology and Innovation Group": "Technology and Innovation Group", "Menu": "Izbornik"}
+FR = {"Home": "Accueil", "Sports Technology": "Technologie sportive", "Advisory Services": "Services de conseil",
+      "Innovation": "Innovation", "Our desks": "Nos pôles d'analyse", "Intercontinental Cup Desk": "Desk Coupe intercontinentale",
+      "MatchIQ library": "Bibliothèque MatchIQ", "1. HNL Juniori Desk": "Desk 1. HNL Juniori", "U-17 Tournament Desk": "Desk Tournoi U-17",
+      "CV Desk": "Bureau CV", "Talk to us": "Parlez-nous", "Talk to us on WhatsApp": "Parlez-nous sur WhatsApp",
+      "Technology and Innovation Group": "Technology and Innovation Group", "Menu": "Menu"}
+SW = {"Home": "Nyumbani", "Sports Technology": "Teknolojia ya Michezo", "Advisory Services": "Huduma za Ushauri",
+      "Innovation": "Ubunifu", "Our desks": "Madawati yetu", "Intercontinental Cup Desk": "Dawati la Kombe la Intercontinental",
+      "MatchIQ library": "Maktaba ya MatchIQ", "1. HNL Juniori Desk": "Dawati la 1. HNL Juniori", "U-17 Tournament Desk": "Dawati la Mashindano U-17",
+      "CV Desk": "Dawati la CV", "Talk to us": "Ongea nasi", "Talk to us on WhatsApp": "Ongea nasi kwenye WhatsApp",
+      "Technology and Innovation Group": "Technology and Innovation Group", "Menu": "Menyu"}
+PT = {"Home": "Início", "Sports Technology": "Tecnologia Esportiva", "Advisory Services": "Consultoria",
+      "Innovation": "Inovação", "Our desks": "Nossas centrais de análise", "Intercontinental Cup Desk": "Central da Copa Intercontinental",
+      "MatchIQ library": "Biblioteca MatchIQ", "1. HNL Juniori Desk": "Central 1. HNL Juniori", "U-17 Tournament Desk": "Central de Análise do Mundial Sub-17",
+      "CV Desk": "Central de CV", "Talk to us": "Fale com a gente", "Talk to us on WhatsApp": "Fale com a gente no WhatsApp",
+      "Technology and Innovation Group": "Technology and Innovation Group", "Menu": "Menu"}
+WORDS = {"hr": HR, "fr": FR, "sw": SW, "pt": PT}
+
+
+def bar_lang(active="", src="site", lang="en"):
+    """The bar in the page's language (Croatian from 16 Dec 2026, Gatekeeper 2C; French, Kiswahili and Portuguese the
+    same day). Home-site links go to that language's address of each page (afritechsports.github.io/technology/fr.html
+    and so on) and every desk link goes to that desk's copy in the same language where it has one."""
+    import re
+    b = bar(active, src)
+    if lang == "en":
+        return b
+    for en, tr in sorted(WORDS[lang].items(), key=lambda kv: -len(kv[0])):
+        b = re.sub(r'>(&#8962; |&#9776; )?' + re.escape(en) + r'<', lambda m: '>' + (m.group(1) or '') + tr + '<', b)
+    b = re.sub(r'href="' + re.escape(H) + r'(technology/|advisory/|innovation/|news/|about/)?"', lambda m: f'href="{H}{m.group(1) or ""}{lang}.html"', b)
+    for k, _, u in DESKS:
+        b = b.replace(f'href="{u}"', f'href="{desk_url(k, lang)}"')
+    return b.replace('aria-label="Afritech Sports"', f'aria-label="Afritech Sports" lang="{lang}"', 1)
 
 
 def bar_hr(active="", src="site"):
-    """The same bar in Croatian, for the Croatian pages (Andrew, 16 Dec 2026, Gatekeeper 2C). Home-site links go to
-    the Croatian address of each page (afritechsports.github.io/technology/hr.html and so on)."""
-    import re
-    b = bar(active, src)
-    for en, hr in sorted(HR.items(), key=lambda kv: -len(kv[0])):
-        b = re.sub(r'>(&#8962; |&#9776; )?' + re.escape(en) + r'<', lambda m: '>' + (m.group(1) or '') + hr + '<', b)
-    b = re.sub(r'href="' + re.escape(H) + r'(technology/|advisory/|innovation/)?"', lambda m: f'href="{H}{m.group(1) or ""}hr.html"', b)
-    return b.replace('aria-label="Afritech Sports"', 'aria-label="Afritech Sports" lang="hr"', 1)
+    return bar_lang(active, src, "hr")
 
 
 def bar(active="", src="site"):
@@ -95,4 +138,4 @@ def inject(html, active, src, lang="en"):
     import re
     html = re.sub(r"<!-- afs-bar:start -->.*?<!-- afs-bar:end -->", "", html, flags=re.S)
     i = html.index("<body"); j = html.index(">", i) + 1
-    return html[:j] + (bar_hr(active, src) if lang == "hr" else bar(active, src)) + html[j:]
+    return html[:j] + bar_lang(active, src, lang) + html[j:]

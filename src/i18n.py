@@ -154,6 +154,39 @@ def sw_label_first(html):
     return re.sub(r'(<div(?: class="kpi")?>)<b((?: class="num")?)>([^<]*)</b><span>([^<]*)</span></div>', sub, html)
 
 
+def bar_active(html):
+    """Which item the English page's shared bar marks as the current page."""
+    import sitebar
+    m = re.search(r'<a href="([^"]+)" class=on aria-current=page>', html)
+    if not m:
+        return ""
+    for k, _, u in sitebar.LINKS + sitebar.DESKS:
+        if u == m.group(1):
+            return k
+    return ""
+
+
+def lang_links(html, lang, rels):
+    """Every link to another desk page goes to that page's copy in the same language (Andrew, 16 Dec 2026: all desks
+    equal and easy to find in every language). The Juniori desk keeps its own language folders (hnl-juniori/fr/)."""
+    def sub(m):
+        path = m.group(1)
+        if path.startswith("hnl-juniori/"):
+            rest = path[len("hnl-juniori/"):]
+            if rest.split("/")[0] in ("hr", "fr", "sw", "pt"):
+                return m.group(0)
+            return 'href="' + BASE + "hnl-juniori/" + lang + "/" + rest
+        if path.split("/")[0] in ("fr", "sw", "pt", "app"):
+            return m.group(0)
+        if path.split("#")[0] in rels:
+            return 'href="' + BASE + lang + "/" + path
+        return m.group(0)
+    html = re.sub(r'href="' + re.escape(BASE) + r'([^"]*)', sub, html)
+    # Relative links to the Juniori desk ("hnl-juniori/", "../hnl-juniori/") would land in fr/hnl-juniori/, which does
+    # not exist: send them to the desk's own copy in this language.
+    return re.sub(r'href="(?:\.\./)*hnl-juniori/([^"]*)', lambda m: 'href="' + BASE + "hnl-juniori/" + lang + "/" + m.group(1), html)
+
+
 def build(root, pages):
     """pages: {relative output path: English html}. Writes translated copies and returns English pages with the switcher."""
     report = {}
@@ -170,6 +203,7 @@ def build(root, pages):
     import icc
     NAMES.update(icc.names(root))
     NAMES.update({"Afritech Sports", "Afritech Tournament Desk", "Afritech Sports Technology and Innovation Group Limited", "WhatsApp", "html", "Olympique de Marseille", "Zamalek", "Black Bulls", "Costa do Sol", "Sydney FC"})
+    rels = {(o[:-len("index.html")] if o.endswith("index.html") else o) for o in pages}
     for code, _, _ in LANGS[1:]:
         f = root / "src/i18n" / f"{code}.json"
         d = json.loads(f.read_text()) if f.exists() else {}
@@ -177,6 +211,11 @@ def build(root, pages):
         for out, html in pages.items():
             rel = out[:-len("index.html")] if out.endswith("index.html") else out
             t = translate(html, rel, code, d, missing)
+            # the shared bar in this language, with every desk and home-site link going to this language's copy
+            import sitebar
+            if "<!-- afs-bar:start -->" in t:
+                t = re.sub(r"<!-- afs-bar:start -->.*?<!-- afs-bar:end -->", lambda _: sitebar.bar_lang(bar_active(html), "desk", code), t, count=1, flags=re.S)
+            t = lang_links(t, code, rels)
             t = add_switch(t, rel, code)
             if code == "sw":
                 t = sw_label_first(t)

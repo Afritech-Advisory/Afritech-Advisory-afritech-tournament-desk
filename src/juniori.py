@@ -18,7 +18,20 @@ SLUG = "hnl-juniori"
 POOL_MIN = 270  # minutes (three full matches) before a player gets a radar (Andrew, 15 Dec 2026, Gatekeeper 2C)
 CONTACT_MAIL = "andrewrukidi@gmail.com"
 WA = "https://wa.me/qr/JU7PO5B5ADCOI1"
-MONTHS = {"en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]}
+MONTHS = {"en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+          "fr": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+          "sw": ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ago", "Sep", "Okt", "Nov", "Des"],
+          "pt": ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."]}
+# English at the root, Croatian first (14 Dec 2026), then French, Kiswahili and Brazilian Portuguese (Andrew, 16 Dec 2026:
+# "HNL Juniori desk should be added to all the appropriate language pages not just the Croatian section")
+LANGS = ("en", "hr", "fr", "sw", "pt")
+HREFLANG = {"en": "en", "hr": "hr", "fr": "fr", "sw": "sw", "pt": "pt-BR"}
+NAMES = {"en": "English", "hr": "Hrvatski", "fr": "Français", "sw": "Kiswahili", "pt": "Português"}
+LABEL = {"en": "Language", "hr": "Jezik", "fr": "Langue", "sw": "Lugha", "pt": "Idioma"}
+
+
+def pre(lang):
+    return "" if lang == "en" else lang + "/"
 
 
 class Missing(Exception):
@@ -45,6 +58,11 @@ class T:
         if self.lang == "en":
             return (one if n == 1 else many).format(n=n)
         forms = self(many + "|hr").split("|")
+        if self.lang != "hr":
+            # French, Kiswahili and Portuguese: singular|plural (French and Portuguese take the singular for 0 and 1)
+            if len(forms) < 2:
+                forms = [one, many]
+            return (forms[0] if n == 1 or (n == 0 and self.lang in ("fr", "pt")) else forms[1]).format(n=n)
         if len(forms) < 3:
             forms = [one, many, many]  # missing: already collected, the build stops
         k = n % 100
@@ -55,7 +73,7 @@ class T:
         y, m, d = (int(x) for x in iso.split("-"))
         if self.lang == "hr":
             return f"{d}. {m}. {y}."
-        return f"{d} {MONTHS['en'][m - 1]} {y}"
+        return f"{d} {MONTHS[self.lang][m - 1]} {y}"
 
 
 # ---------------------------------------------------------------- data and counting
@@ -419,20 +437,20 @@ details.rd{background:var(--card);border-radius:12px;margin:8px 0;padding:4px 14
 
 
 def lang_bar(rel, lang, base):
-    links = "".join(f'<a href="{base}{"" if c == "en" else "hr/"}{rel}" hreflang="{c}"{" class=on" if c == lang else ""}>{n}</a>'
-                    for c, n in (("en", "English"), ("hr", "Hrvatski")))
-    return ('<nav class="afs-lang" aria-label="' + ("Language" if lang == "en" else "Jezik") + '" style="background:#0E1B3F;text-align:center;padding:6px 8px;font:600 13px/1 -apple-system,Segoe UI,Arial,sans-serif">'
+    links = "".join(f'<a href="{base}{pre(c)}{rel}" hreflang="{HREFLANG[c]}"{" class=on" if c == lang else ""}>{NAMES[c]}</a>'
+                    for c in LANGS)
+    return ('<nav class="afs-lang" aria-label="' + LABEL[lang] + '" style="background:#0E1B3F;text-align:center;padding:6px 8px;font:600 13px/1 -apple-system,Segoe UI,Arial,sans-serif">'
             + links.replace("<a ", '<a style="color:#C9D6E6;text-decoration:none;padding:6px 8px;border-radius:6px;display:inline-block" ')
             .replace(' class=on', ' class=on style="background:#7FD39B;color:#0E1B3F"') + "</nav>")
 
 
 def shell(ctx, t, rel, title, desc, body, nav):
     base = ctx["DESK"] + SLUG + "/"
-    canon = base + ("" if t.lang == "en" else "hr/") + rel
-    alts = "".join(f'<link rel="alternate" hreflang="{c}" href="{base}{"" if c == "en" else "hr/"}{rel}">' for c in ("en", "hr"))
+    canon = base + pre(t.lang) + rel
+    alts = "".join(f'<link rel="alternate" hreflang="{HREFLANG[c]}" href="{base}{pre(c)}{rel}">' for c in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{base}{rel}">'
     navh = "".join(f'<a href="{h}">{E(t(x))}</a>' for h, x in nav)
     return f"""<!doctype html>
-<html lang="{'en' if t.lang == 'en' else 'hr'}">
+<html lang="{HREFLANG[t.lang]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -858,7 +876,7 @@ def analysis_section(D, P, t, cid):
     if not items:
         return ""
     def film(base, f, label):
-        src = base + (f["hr"] if t.lang == "hr" else f["en"])
+        src = base + f.get(t.lang, f["en"])  # films exist in English and Croatian; other languages show the English film
         return (f'<div class="anf {f["shape"]}"><video controls playsinline preload="none" poster="{E(base + f["poster"])}" aria-label="{E(label)}">'
                 f'<source src="{E(src)}" type="video/mp4"></video></div>')
     out = ""
@@ -998,7 +1016,7 @@ def names(root):
 
 
 def build(root, fonts, desk):
-    """Returns {output path: html} for English (hnl-juniori/...) and Croatian (hnl-juniori/hr/...)."""
+    """Returns {output path: html} for English (hnl-juniori/...) and every other language (hnl-juniori/<lang>/...)."""
     import sys
     sys.path.insert(0, str(root / "src/i18n"))
     import juniori_hr
@@ -1016,19 +1034,26 @@ def build(root, fonts, desk):
     for p in P.values():
         p["rgrp"] = p["grp"] if p["grp"] in big else "OUT"
     ctx = {"fonts": fonts, "DESK": desk}
-    pages, missing = {}, set()
-    for lang in ("en", "hr"):
-        t = T(lang, juniori_hr.HR, missing)
-        pre = SLUG + "/" + ("" if lang == "en" else "hr/")
-        pages[pre + "index.html"] = home(ctx, D, P, C, K, t)
-        pages[pre + "leaders/index.html"] = leaders(ctx, D, P, C, K, t)
-        pages[pre + "radars/index.html"] = radars(ctx, D, P, C, K, t)
+    import juniori_tr
+    dicts = {"en": {}, "hr": juniori_hr.HR, "fr": juniori_tr.FR, "sw": juniori_tr.SW, "pt": juniori_tr.PT}
+    pages, gaps = {}, {}
+    for lang in LANGS:
+        missing = gaps.setdefault(lang, set())
+        t = T(lang, dicts[lang], missing)
+        p = SLUG + "/" + pre(lang)
+        pages[p + "index.html"] = home(ctx, D, P, C, K, t)
+        pages[p + "leaders/index.html"] = leaders(ctx, D, P, C, K, t)
+        pages[p + "radars/index.html"] = radars(ctx, D, P, C, K, t)
         for c in D["clubs"]:
-            pages[pre + f"clubs/{c['id']}/index.html"] = club(ctx, D, P, C, K, t, c["id"], pos)
-    mf = root / "src/i18n/missing-hr.txt"
-    if missing:
-        mf.write_text("\n".join(sorted(missing)) + "\n")
-        raise SystemExit(f"Juniori build stopped: {len(missing)} Croatian translations missing (see src/i18n/missing-hr.txt)")
-    if mf.exists():
-        mf.unlink()
+            pages[p + f"clubs/{c['id']}/index.html"] = club(ctx, D, P, C, K, t, c["id"], pos)
+    stop = []
+    for lang in LANGS[1:]:
+        mf = root / f"src/i18n/missing-juniori-{lang}.txt"
+        if gaps[lang]:
+            mf.write_text("\n".join(sorted(gaps[lang])) + "\n")
+            stop.append(f"{lang} {len(gaps[lang])}")
+        elif mf.exists():
+            mf.unlink()
+    if stop:
+        raise SystemExit("Juniori build stopped, translations missing (see src/i18n/missing-juniori-<lang>.txt): " + ", ".join(stop))
     return pages
