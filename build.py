@@ -89,18 +89,26 @@ for out, html in english.items():
     (root / out).parent.mkdir(parents=True, exist_ok=True)
     (root / out).write_text(html)
     print(out, len(html))
-# 1. HNL Juniori desk (Andrew, 14 Dec 2026, Gatekeeper 1D 2D 3D 4D): its own site at hnl-juniori/, English and Croatian
-# (hnl-juniori/hr/), built from src/data/hnl-juniori-2026-27.json with its own Croatian dictionary; it does not go
+# 1. HNL Juniori desk (Andrew, 14 Dec 2026, Gatekeeper 1D 2D 3D 4D): its own site at hnl-juniori/, English at the root and
+# Croatian, French, Kiswahili and Brazilian Portuguese at hnl-juniori/<lang>/ (Andrew, 16 Dec 2026: every desk gets equal
+# treatment in every language), built from src/data/hnl-juniori-2026-27.json with its own dictionaries; it does not go
 # through the four-language pass above. Same bar, robots line and stay-on-the-desk links as every desk page.
 import juniori
+
+
+def _jlang(out):
+    out = out.replace("\\", "/")
+    return next((c for c in juniori.LANGS[1:] if f"/{c}/" in out), "en")
+
+
 juniori_pages = juniori.build(root, fonts, DESK)
 for out, html in juniori_pages.items():
-    html = _local(sitebar.inject(html, "jun", "desk", "hr" if "/hr/" in out.replace("\\", "/") else "en"))
+    html = _local(sitebar.inject(html, "jun", "desk", _jlang(out)))
     html = brand7.apply(html, _MONT)
     html = html if ROBOTS in html else html.replace("</head>", ROBOTS + "</head>", 1)
     (root / out).parent.mkdir(parents=True, exist_ok=True)
     (root / out).write_text(html)
-print("juniori pages:", len(juniori_pages), "(English and Croatian complete)")
+print("juniori pages:", len(juniori_pages), "(" + ", ".join(juniori.NAMES[c] for c in juniori.LANGS) + " complete)")
 missing = {k: v for k, v in report.items() if v}
 if missing:
     sys.exit("Missing translations (see src/i18n/missing-<lang>.txt): " + ", ".join(f"{k} {v}" for k, v in missing.items()))
@@ -113,11 +121,11 @@ for out in sorted(english):
     alts = "".join(f'<xhtml:link rel="alternate" hreflang="{hl}" href="{DESK + ("" if c == "en" else c + "/") + rel}"/>' for c, _, hl in i18n.LANGS)
     for c, _, _ in i18n.LANGS:
         _rows.append(f'<url><loc>{DESK + ("" if c == "en" else c + "/") + rel}</loc><lastmod>{_today}</lastmod>{alts}</url>')
-for out in sorted(k for k in juniori_pages if not k.startswith(juniori.SLUG + "/hr/")):
+for out in sorted(k for k in juniori_pages if _jlang(k) == "en"):
     rel = out[len(juniori.SLUG) + 1:-len("index.html")]
-    alts = "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{DESK + juniori.SLUG + "/" + ("" if c == "en" else "hr/") + rel}"/>' for c in ("en", "hr"))
-    for c in ("en", "hr"):
-        _rows.append(f'<url><loc>{DESK + juniori.SLUG + "/" + ("" if c == "en" else "hr/") + rel}</loc><lastmod>{_today}</lastmod>{alts}</url>')
+    alts = "".join(f'<xhtml:link rel="alternate" hreflang="{juniori.HREFLANG[c]}" href="{DESK + juniori.SLUG + "/" + juniori.pre(c) + rel}"/>' for c in juniori.LANGS)
+    for c in juniori.LANGS:
+        _rows.append(f'<url><loc>{DESK + juniori.SLUG + "/" + juniori.pre(c) + rel}</loc><lastmod>{_today}</lastmod>{alts}</url>')
 (root / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(_rows) + "\n</urlset>\n")
 print("translations complete:", ", ".join(report))
 # Sources-only check (Andrew, 10 Dec 2026, Gatekeeper 1D): third parties are named only in a Sources section

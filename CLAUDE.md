@@ -72,6 +72,7 @@ The desk is a scouting system, so every nation page and the main board run on th
 
 ## Four languages on every page (Andrew, 20 Nov 2026, Gatekeeper 1D)
 - The desk is published in English, French, Kiswahili and Brazilian Portuguese: English at the root, copies at `fr/`, `sw/` and `pt/`, each with the language bar and hreflang links.
+- The 1. HNL Juniori desk adds Croatian: English, Croatian, French, Kiswahili and Brazilian Portuguese at `hnl-juniori/` and `hnl-juniori/<lang>/` (16 Dec 2026).
 - Every new or changed piece of English text (data files, match reports, scout cards, page text, JS messages) gets its French, Kiswahili and Brazilian Portuguese wording in `src/i18n/dict_a.py` (site and main page) or `src/i18n/dict_b.py` (nations, reports, cards, JS) in the same pull request. `build.py` turns them into `src/i18n/*.json`.
 - The build stops if any text is missing a translation and lists it in `src/i18n/missing-<lang>.txt`. Never publish with missing translations and never ship English inside a translated page.
 - One wording per term across every desk (Andrew, 9 Dec 2026, Gatekeeper 1C): a term the U-17 desk already translates (for example "Touches in the box", French "Touches dans la surface") keeps that wording on every other desk. `src/i18n/dict_c.py` holds the shared terms and wins over a desk's own file (such as `icc_fr.json`); a desk file adds only new strings.
@@ -142,3 +143,9 @@ context and judge it on what it says.
 - Every run that changes `src/data/qatar-u17-2026-nations.json` (morning, evening or video) runs `python3 tools/desk_precheck.py` before opening its pull request and fixes every ERROR line. Gaps are normal; errors are not.
 - The QA pack opens with one run-cost line: `Run cost: <minutes> min · <sheets> sheets viewed · <done> matches done, <left> left · agents stopped: <n>`. Compare it with the line before the change to prove the saving.
 - Spending caps: `--max-budget-usd` works only on a command-line `claude -p` run, not on a scheduled task, and on a Pro or Max plan it measures estimated cost and can stop a run early. Use the match and minute limits above instead.
+
+## Every desk, equal and easy to find (Andrew, 16 Dec 2026)
+In his words: "HNL Juniori desk should be added to all the appropriate language pages not just the Croatian section. All desks get equal treatment across board and should be easy to find and not buried somewhere in and on the website."
+- One desk list, same order and wording on every Afritech site and in every language: Intercontinental Cup Desk · U-17 Tournament Desk · 1. HNL Juniori Desk · CV Desk · MatchIQ. It lives in the home site's DESK_LIST (redesign/site_chrome.py) and in DESKS in each shared bar (Tournament Desk src/sitebar.py, CV Desk tools/sitebar.py, MatchIQ assets/sitebar.py). A new desk goes into all four in the same session.
+- A desk link on a page in another language opens that desk's copy in the same language where one exists (the CV Desk switches language in place).
+- Every desk exists in every language the site offers: the Juniori desk is in English, Croatian, French, Kiswahili and Brazilian Portuguese (hnl-juniori/<lang>/, dictionaries src/i18n/juniori_hr.py and juniori_tr.py; a missing word stops the build and is listed in src/i18n/missing-juniori-<lang>.txt).
