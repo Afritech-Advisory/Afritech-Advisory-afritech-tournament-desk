@@ -87,6 +87,8 @@ def load(root):
     A = json.loads(af.read_text()) if af.exists() else {"analyses": [], "profiles": {}}
     D["_an"], D["_prof"] = A["analyses"], {int(k): v for k, v in A["profiles"].items()}
     D["_facts"] = {int(k): v for k, v in A.get("profile_facts", {}).items()}
+    D["_reports"] = A.get("coach_reports", [])
+    D["_pmatches"] = {int(k): v for k, v in A.get("profile_matches", {}).items()}
     return D
 
 
@@ -626,6 +628,20 @@ def minutes(p):
     return f'{p["min"]}{"*" if p["min_missing"] else ""}'
 
 
+def match_list(D, t, ms):
+    return ", ".join(f'{D["club"][m["home"]]["short"]} {m["score"][0]}-{m["score"][1]} {D["club"][m["away"]]["short"]} ({t.date(m["date"])})'
+                     for m in sorted(ms, key=lambda m: m["date"]))
+
+
+def covered(D, p, t):
+    """Every match MatchIQ has covered for this player, coach reports included (Andrew, 17 Dec 2026, 1D)."""
+    ids = D.get("_pmatches", {}).get(p["id"])
+    if not ids:
+        return ""
+    mid = {m["id"]: m for m in D["matches"]}
+    return f'<p class="note">{E(t("Matches MatchIQ has covered: {list}.", list=match_list(D, t, [mid[i] for i in ids])))}</p>'
+
+
 def mq_block(D, p, t, depth):
     """MatchIQ numbers from a published match profile (Andrew, 15 Dec 2026: "any Anwar Suljic info on cv or matches
     should go on the website"). Only for players with an entry in profile_facts; numbers are copied from that profile."""
@@ -643,7 +659,7 @@ def mq_block(D, p, t, depth):
     if f.get("films_club"):
         links.append(f'<a href="{"../" * depth}clubs/{f["films_club"]}/#analysis">{E(t("Player films on the {club} page", club=D["club"][f["films_club"]]["short"]))}</a>')
     return (f'<div class="mq"><p class="anl">{E(t("From his MatchIQ match profile: {match}, {m} minutes", match=title, m=f["min"]))}</p>'
-            f'<div class="chips">{"".join(f"<span class=chip>{E(c)}</span>" for c in chips)}</div>'
+            f'<div class="chips">{"".join(f"<span class=chip>{E(c)}</span>" for c in chips)}</div>{covered(D, p, t)}'
             f'<p class="note">{" · ".join(links)}</p></div>')
 
 
@@ -922,6 +938,9 @@ def analysis_section(D, P, t, cid):
     intro = (t("Afritech Sports has made MatchIQ video analyses of {n} of this club's matches, from the club's own match recordings. The films and the match numbers are public; the staff notes stay private.", n=len(items))
              if all(a["for"] == cid for a in items) else
              t("Afritech Sports made a MatchIQ video analysis of this club's match against NK Trnje, from NK Trnje's match recording. The public match film plays here."))
+    reps = [mid[r["match"]] for r in D.get("_reports", []) if r["for"] == cid]
+    if reps:
+        out += f'<p class="note">{E(t("MatchIQ coach reports for the club\'s staff also cover {list}. Those reports stay private.", list=match_list(D, t, reps)))}</p>'
     return (f'<section class="s" id="analysis"><div class="wrap"><h2>{E(t("Video analysis"))}</h2><p class="note">{E(intro)}</p>{out}</div></section>')
 
 

@@ -329,6 +329,8 @@ FR = {
     "{n} shots on target|hr": "{n} tir cadré|{n} tirs cadrés",
     "Match profile and player films": "Profil de match et films joueur",
     "Player films on the {club} page": "Films joueur sur la page {club}",
+    "MatchIQ coach reports for the club's staff also cover {list}. Those reports stay private.": "Les rapports MatchIQ destinés au staff du club couvrent aussi {list}. Ces rapports restent privés.",
+    "Matches MatchIQ has covered: {list}.": "Matchs couverts par MatchIQ : {list}.",
 }
 
 SW = {
@@ -657,6 +659,8 @@ SW = {
     "{n} shots on target|hr": "shuti {n} lililolenga lango|mashuti {n} yaliyolenga lango",
     "Match profile and player films": "Wasifu wa mechi na filamu za mchezaji",
     "Player films on the {club} page": "Filamu za mchezaji kwenye ukurasa wa {club}",
+    "MatchIQ coach reports for the club's staff also cover {list}. Those reports stay private.": "Ripoti za MatchIQ kwa benchi la ufundi la klabu pia zinahusu {list}. Ripoti hizo zinabaki za faragha.",
+    "Matches MatchIQ has covered: {list}.": "Mechi zilizochambuliwa na MatchIQ: {list}.",
 }
 
 PT = {
@@ -985,4 +989,6 @@ PT = {
     "{n} shots on target|hr": "{n} chute no gol|{n} chutes no gol",
     "Match profile and player films": "Perfil de jogo e filmes do jogador",
     "Player films on the {club} page": "Filmes do jogador na página do {club}",
+    "MatchIQ coach reports for the club's staff also cover {list}. Those reports stay private.": "Os relatórios MatchIQ para a comissão técnica do clube também cobrem {list}. Esses relatórios continuam privados.",
+    "Matches MatchIQ has covered: {list}.": "Jogos analisados pelo MatchIQ: {list}.",
 }

@@ -440,4 +440,6 @@ HR = {
     "{n} shots on target|hr": "{n} udarac u okvir gola|{n} udarca u okvir gola|{n} udaraca u okvir gola",
     "Match profile and player films": "Profil igrača i filmovi o igraču",
     "Player films on the {club} page": "Filmovi o igraču na stranici kluba {club}",
+    "MatchIQ coach reports for the club's staff also cover {list}. Those reports stay private.": "MatchIQ izvještaji za stručni stožer kluba obuhvaćaju i utakmice {list}. Ti izvještaji ostaju privatni.",
+    "Matches MatchIQ has covered: {list}.": "Utakmice koje je obradio MatchIQ: {list}.",
 }
