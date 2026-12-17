@@ -86,6 +86,7 @@ def load(root):
     af = root / "src/data/hnl-juniori-analyses.json"
     A = json.loads(af.read_text()) if af.exists() else {"analyses": [], "profiles": {}}
     D["_an"], D["_prof"] = A["analyses"], {int(k): v for k, v in A["profiles"].items()}
+    D["_facts"] = {int(k): v for k, v in A.get("profile_facts", {}).items()}
     return D
 
 
@@ -420,7 +421,7 @@ details.rd{background:var(--card);border-radius:12px;margin:8px 0;padding:4px 14
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}.kpi{background:var(--card);border-radius:12px;padding:12px}
 .kpi b{display:block;font-size:1.6rem;color:var(--navy)}.kpi span{font-size:16px;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.card{background:var(--card);border-radius:14px;padding:14px}
-.card h4{margin:0;font-size:1.1rem}.card .meta{font-size:16px;color:var(--muted);margin:2px 0 8px}.card .fed{font-size:13px;font-weight:800;color:var(--gt);letter-spacing:.6px}
+.card h4{margin:0;font-size:1.1rem}.card .meta{font-size:16px;color:var(--muted);margin:2px 0 8px}.card .fed{font-size:13px;font-weight:800;color:var(--gt);letter-spacing:.6px}.card .mq{margin:10px 0 6px;padding-top:10px;border-top:1px solid var(--line,#D6DEE8)}.card .mq .anl{font-weight:700;margin:0 0 6px}.card .mq .note{margin:8px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:#fff0;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:16px}
 .rad{margin:6px 0 0}.rad svg{width:100%;max-width:420px;display:block;margin:0 auto}.rad .rg{fill:none;stroke:#B9C5D9;stroke-width:1}
 .rad .avg{fill:none;stroke:#1B2C55;stroke-width:1.2;stroke-dasharray:4 3}.rad .pl{fill:rgba(22,132,61,.28);stroke:#16843D;stroke-width:2}
@@ -625,6 +626,27 @@ def minutes(p):
     return f'{p["min"]}{"*" if p["min_missing"] else ""}'
 
 
+def mq_block(D, p, t, depth):
+    """MatchIQ numbers from a published match profile (Andrew, 15 Dec 2026: "any Anwar Suljic info on cv or matches
+    should go on the website"). Only for players with an entry in profile_facts; numbers are copied from that profile."""
+    f = D["_facts"].get(p["id"])
+    if not f:
+        return ""
+    m = next(x for x in D["matches"] if x["id"] == f["match"])
+    title = f'{D["club"][m["home"]]["short"]} {m["score"][0]}-{m["score"][1]} {D["club"][m["away"]]["short"]}'
+    chips = [t(f["role"]), t.n(f["actions"], "{n} action logged", "{n} actions logged"),
+             t("{won} of {n} dribbles won", won=f["dribbles_won"], n=f["dribbles"]),
+             t.n(f["carries"], "{n} carry forward", "{n} carries forward"), t.n(f["sot"], "{n} shot on target", "{n} shots on target")]
+    links = []
+    if D["_prof"].get(p["id"]):
+        links.append(f'<a href="{E(D["_prof"][p["id"]])}">{E(t("Match profile and player films"))}</a>')
+    if f.get("films_club"):
+        links.append(f'<a href="{"../" * depth}clubs/{f["films_club"]}/#analysis">{E(t("Player films on the {club} page", club=D["club"][f["films_club"]]["short"]))}</a>')
+    return (f'<div class="mq"><p class="anl">{E(t("From his MatchIQ match profile: {match}, {m} minutes", match=title, m=f["min"]))}</p>'
+            f'<div class="chips">{"".join(f"<span class=chip>{E(c)}</span>" for c in chips)}</div>'
+            f'<p class="note">{" · ".join(links)}</p></div>')
+
+
 def player_card(D, p, P, C, t, depth, pos=None):
     lab = {"GK": "Goalkeeper", "DEF": "Defender", "MID": "Midfielder", "FWD": "Forward"}.get(p["grp"])
     meta = [t(lab)] if lab else []
@@ -638,7 +660,7 @@ def player_card(D, p, P, C, t, depth, pos=None):
         chips.append(t("{n} off the bench", n=p["sub_apps"]))
     rad = radar_svg(p, P, C, t) if in_pool(p) else ""
     return (f'<article class="card"><h4>{E(p["name"])}</h4><p class="meta">{" · ".join(E(x) for x in meta)}</p>'
-            f'<div class="chips">{"".join(f"<span class=chip>{E(c)}</span>" for c in chips)}</div>{rad}'
+            f'<div class="chips">{"".join(f"<span class=chip>{E(c)}</span>" for c in chips)}</div>{rad}{mq_block(D, p, t, depth)}'
             f'<p class="fed">{E(t("Club MONITOR · Agent DEVELOP FIRST"))}</p></article>')
 
 

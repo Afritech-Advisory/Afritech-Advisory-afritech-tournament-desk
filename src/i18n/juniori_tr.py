@@ -319,7 +319,16 @@ FR = {
     "Start with the goalkeepers": "Commencer par les gardiens",
     "The match reports give minutes, starts, goals, cards and the minute of every goal and substitution. They do not give tackles, passes or shots, so each position is read through what the reports do give: clean sheets and goals conceded for goalkeepers, goals conceded with the player on the pitch for defenders, goal difference with the player on the pitch for midfielders, and goals for forwards.": "Les feuilles de match donnent les minutes, les titularisations, les buts, les cartons et la minute de chaque but et de chaque remplacement. Elles ne donnent ni les tacles, ni les passes, ni les tirs : chaque poste est donc lu à travers ce que donnent les feuilles : matchs sans but encaissé et buts encaissés pour les gardiens, buts encaissés avec le joueur sur le terrain pour les défenseurs, différence de buts avec le joueur sur le terrain pour les milieux, et buts pour les attaquants.",
     "The top three in each position group with {m} or more minutes, on the number that matters most for the position. Every player with {m}+ minutes is on the Radars page and on their club page.": "Les trois meilleurs de chaque groupe de postes ayant {m} minutes ou plus, sur le chiffre qui compte le plus pour le poste. Chaque joueur ayant {m}+ minutes figure sur la page Radars et sur la page de son club.",
-    "{n} players have a radar. Each slice is a percentile from 0 to 100 within the position group; the raw number sits beside it.": "{n} joueurs ont un radar. Chaque segment est un percentile de 0 à 100 au sein du groupe de postes ; le chiffre brut figure à côté."
+    "{n} players have a radar. Each slice is a percentile from 0 to 100 within the position group; the raw number sits beside it.": "{n} joueurs ont un radar. Chaque segment est un percentile de 0 à 100 au sein du groupe de postes ; le chiffre brut figure à côté.",
+    # Anwar Suljić scout card: MatchIQ match profile (16 Dec 2026)
+    "From his MatchIQ match profile: {match}, {m} minutes": "D'après son profil de match MatchIQ : {match}, {m} minutes",
+    "Right winger": "Ailier droit",
+    "{n} actions logged|hr": "{n} action relevée|{n} actions relevées",
+    "{won} of {n} dribbles won": "{won} dribbles réussis sur {n}",
+    "{n} carries forward|hr": "{n} conduite vers l'avant|{n} conduites vers l'avant",
+    "{n} shots on target|hr": "{n} tir cadré|{n} tirs cadrés",
+    "Match profile and player films": "Profil de match et films joueur",
+    "Player films on the {club} page": "Films joueur sur la page {club}",
 }
 
 SW = {
@@ -638,7 +647,16 @@ SW = {
     "Start with the goalkeepers": "Anza na makipa",
     "The match reports give minutes, starts, goals, cards and the minute of every goal and substitution. They do not give tackles, passes or shots, so each position is read through what the reports do give: clean sheets and goals conceded for goalkeepers, goals conceded with the player on the pitch for defenders, goal difference with the player on the pitch for midfielders, and goals for forwards.": "Ripoti za mechi zinatoa dakika, mechi alizoanza mchezaji, mabao, kadi na dakika ya kila bao na kila mabadiliko ya mchezaji. Hazitoi ukabaji, pasi wala mashuti, kwa hiyo kila nafasi inasomwa kupitia kile ambacho ripoti zinatoa: kutoruhusu bao na mabao ya kufungwa kwa makipa, mabao ya kufungwa mchezaji akiwa uwanjani kwa mabeki, tofauti ya mabao mchezaji akiwa uwanjani kwa viungo, na mabao kwa washambuliaji.",
     "The top three in each position group with {m} or more minutes, on the number that matters most for the position. Every player with {m}+ minutes is on the Radars page and on their club page.": "Watatu bora katika kila kundi la nafasi wenye dakika {m} au zaidi, kwa takwimu muhimu zaidi kwa nafasi hiyo. Kila mchezaji mwenye dakika {m}+ yuko kwenye ukurasa wa Rada na kwenye ukurasa wa klabu yake.",
-    "{n} players have a radar. Each slice is a percentile from 0 to 100 within the position group; the raw number sits beside it.": "Wachezaji {n} wana rada. Kila kipande ni percentile kuanzia 0 hadi 100 ndani ya kundi la nafasi; takwimu halisi iko kando yake."
+    "{n} players have a radar. Each slice is a percentile from 0 to 100 within the position group; the raw number sits beside it.": "Wachezaji {n} wana rada. Kila kipande ni percentile kuanzia 0 hadi 100 ndani ya kundi la nafasi; takwimu halisi iko kando yake.",
+    # Anwar Suljić scout card: MatchIQ match profile (16 Dec 2026)
+    "From his MatchIQ match profile: {match}, {m} minutes": "Kutoka wasifu wake wa mechi wa MatchIQ: {match}, dakika {m}",
+    "Right winger": "Winga wa kulia",
+    "{n} actions logged|hr": "tukio {n} limerekodiwa|matukio {n} yamerekodiwa",
+    "{won} of {n} dribbles won": "chenga {won} kati ya {n} zimefanikiwa",
+    "{n} carries forward|hr": "kubeba mpira mbele mara {n}|kubeba mpira mbele mara {n}",
+    "{n} shots on target|hr": "shuti {n} lililolenga lango|mashuti {n} yaliyolenga lango",
+    "Match profile and player films": "Wasifu wa mechi na filamu za mchezaji",
+    "Player films on the {club} page": "Filamu za mchezaji kwenye ukurasa wa {club}",
 }
 
 PT = {
@@ -957,5 +975,14 @@ PT = {
     "Start with the goalkeepers": "Comece pelos goleiros",
     "The match reports give minutes, starts, goals, cards and the minute of every goal and substitution. They do not give tackles, passes or shots, so each position is read through what the reports do give: clean sheets and goals conceded for goalkeepers, goals conceded with the player on the pitch for defenders, goal difference with the player on the pitch for midfielders, and goals for forwards.": "As súmulas trazem minutos, jogos como titular, gols, cartões e o minuto de cada gol e substituição. Não trazem desarmes, passes nem finalizações, então cada posição é lida pelo que as súmulas trazem: jogos sem sofrer gol e gols sofridos para goleiros, gols sofridos com o jogador em campo para defensores, saldo de gols com o jogador em campo para meio-campistas, e gols para atacantes.",
     "The top three in each position group with {m} or more minutes, on the number that matters most for the position. Every player with {m}+ minutes is on the Radars page and on their club page.": "Os três melhores de cada grupo de posição com {m} minutos ou mais, no número que mais importa para a posição. Todo jogador com {m}+ minutos está na página Radares e na página do seu clube.",
-    "{n} players have a radar. Each slice is a percentile from 0 to 100 within the position group; the raw number sits beside it.": "{n} jogadores têm radar. Cada fatia é um percentil de 0 a 100 dentro do grupo de posição; o número bruto fica ao lado."
+    "{n} players have a radar. Each slice is a percentile from 0 to 100 within the position group; the raw number sits beside it.": "{n} jogadores têm radar. Cada fatia é um percentil de 0 a 100 dentro do grupo de posição; o número bruto fica ao lado.",
+    # Anwar Suljić scout card: MatchIQ match profile (16 Dec 2026)
+    "From his MatchIQ match profile: {match}, {m} minutes": "Do perfil de jogo MatchIQ dele: {match}, {m} minutos",
+    "Right winger": "Ponta-direita",
+    "{n} actions logged|hr": "{n} ação registrada|{n} ações registradas",
+    "{won} of {n} dribbles won": "{won} de {n} dribles certos",
+    "{n} carries forward|hr": "{n} condução para a frente|{n} conduções para a frente",
+    "{n} shots on target|hr": "{n} chute no gol|{n} chutes no gol",
+    "Match profile and player films": "Perfil de jogo e filmes do jogador",
+    "Player films on the {club} page": "Filmes do jogador na página do {club}",
 }

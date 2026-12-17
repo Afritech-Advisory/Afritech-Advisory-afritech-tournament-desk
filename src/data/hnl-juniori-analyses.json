@@ -20,5 +20,9 @@
   ],
   "profiles": {
     "364958": "https://afritech-advisory.github.io/afritech-sports-cv-desk/anwar-suljic/"
+  },
+  "_profile_facts_note": "Numbers copied from the published match profile (CV Desk anwar-suljic/, from the MatchIQ report on that match). Change them only when the profile changes.",
+  "profile_facts": {
+    "364958": {"role": "Right winger", "match": 114653545, "min": 90, "actions": 68, "dribbles": 2, "dribbles_won": 2, "carries": 6, "sot": 1, "films_club": "trnje"}
   }
 }
