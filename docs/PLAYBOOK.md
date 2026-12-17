@@ -15,7 +15,7 @@ Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14
 1. Minors: if any player is under 18, every card says Club MONITOR and Agent DEVELOP FIRST; no valuation, no transfer language, no contact with players or families. Grades and pizzas go public only after Andrew approves them.
 2. Final scores only. A match still live, or not reported as finished by two sources, waits for the next run.
 3. Fixture record: kick-off (local time), pitch or stadium and score come only from the official match report (finished match) or official match schedule (fixture). Never a preview, feed or pre-tournament schedule. The official goal minute is the record.
-4. Video: clips play the official highlights inside the desk through the shared player; never re-upload match video except Afritech analysis films Andrew has approved. If the rights holder blocks embedding, show three key frames per goal with the self-closing "Watch the goal" tab.
+4. Video: any official footage counts: the organiser's highlights, official TV broadcast footage or club/team-released footage (Andrew, 17 Dec 2026), credited in Sources; never fan uploads. Footage Andrew sends in chat is used directly in the cloud session; never hold a clip or film for his computer. Clips play the official video inside the desk through the shared player; never re-upload match video except Afritech analysis films Andrew has approved. If the rights holder blocks embedding, show three key frames per goal with the self-closing "Watch the goal" tab.
 5. Readers stay on the desk: no outside links except WhatsApp, Afritech Sports' and Andrew's LinkedIn, Afritech Sports' own sites and the self-closing "Watch the goal" button. The build turns other links into plain text.
 6. Third parties (data providers, broadcasters, news sites, YouTube) are named only in a page's Sources section; the build checks it.
 7. Languages: every desk ships in all agreed languages from launch (U-17: English, French, Kiswahili, Brazilian Portuguese). The build stops on a missing translation; one wording per term across desks.
@@ -28,7 +28,7 @@ Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14
 ## Phase 0: Commission and gate (T-21 to T-14)
 - [ ] Gatekeeper round: tournament and edition, teams in focus, languages, reader, one action, video source and format, public or private desk, film standard, launch date.
 - [ ] Four Sentences for this desk's reader, in the buyer's words, passed by the stranger test.
-- [ ] Video condition confirmed: every match recorded and shared, or official highlights posted per match. Note where files will land (Andrew's Afritech_Video folder or a shared Drive folder).
+- [ ] Video condition confirmed: every match recorded and shared, or official highlights, broadcast or club/team footage available per match. Note where files will land (chat uploads in the cloud session, Andrew's Afritech_Video folder or a shared Drive folder).
 - [ ] Minors check and, for organiser desks, guardian consent route.
 - [ ] Drive folder: Afritech Sports Projects > <desk name>. Duet channel for the desk. Sync-log entry opened.
 
@@ -40,7 +40,7 @@ Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14
 - [ ] Tools tested on a real match; any tool that cannot do its job is dropped before launch (ChatGPT could not play match video on the U-17 desk).
 - [ ] Scheduled tasks created, each with a stop date, a health line in its final message and a check that its own branch or PR does not already exist:
   - Morning run (results, reports, cards; one PR)
-  - Video run (download official highlights with yt-dlp on Andrew's computer, pre-check, clips, key frames; one PR); steps in afritech-desk-video-catchup
+  - Video run (get official highlights, broadcast or club footage in the cloud session or on Andrew's computer, pre-check, clips, key frames; one PR); steps in afritech-desk-video-catchup
   - Evening run (late results, next fixtures, What to watch; one PR)
   - Daily QA (open PRs and age, conflicts, task health, leaks, pre-check warnings, whole-page read)
 - [ ] Gate: Andrew merges the launch PR. Home-site News item.
@@ -77,7 +77,7 @@ Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14
 
 ## Surfaces
 - Claude Code: builds features, pages and films; opens PRs. Desk builds go to Code with one structured prompt that carries every approval.
-- Claude Chat: QA, fixes, clip timing on Andrew's computer (device bridge), reports and plans.
+- Claude Chat: QA, fixes, clip timing (cloud session, or Andrew's computer when the device bridge is on), reports and plans.
 - Claude Duet: one channel per desk; posts and outreach only once the desk is ready (desk videos first, then the carousel).
 - Every surface logs desk work in the sync log and reads it before starting, so nothing is done twice.
 - Desk tour films (a narrated walkthrough of a live desk page for LinkedIn or a briefing): `tools/video-tour/` (README there). Only facts from the live page, test frames before the full render, and the GIF and end-card still always sent with the MP4. Worked example: the U-17 desk tour (Drive, Afritech Sports Projects > LinkedIn kits). Added 15 Dec 2026 with Andrew's approval (move plan, 4D).
