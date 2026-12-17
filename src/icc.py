@@ -689,7 +689,7 @@ def report_page(ctx, mid):
 
 
 def sources_html(facts, extra=""):
-    srcs = "".join(f'<li><a href="{E(s["url"])}">{E(s["name"])}</a></li>' for s in facts["sources"])
+    srcs = "".join((f'<li><a href="{E(s["url"])}">{E(s["name"])}</a></li>' if s.get("url") else f'<li>{E(s["name"])}</li>') for s in facts["sources"])
     return (f'<section id="sources"><h2>Sources</h2>{extra}<p class="cap">Times are given in UTC with the local time beside them. '
             f'The play-off was played on 26 August in Jeddah, which was already 27 August in New Zealand.</p><ul class="srcs" translate="no">{srcs}</ul></section>')
 

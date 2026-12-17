@@ -319,7 +319,7 @@ MATCHES = {
     ],
     red=[],
     verdict="Sundowns won through delivery, not volume: two crosses, two headers, and a second half in which Al-Ahli did not take one shot inside the box.",
-    matters="Sundowns carried Africa to Doha, beat Palmeiras 5-4 on penalties on Saturday 12 December and play Paris Saint-Germain in the final on Wednesday 16 December.",
+    matters="Sundowns carried Africa to Doha, beat Palmeiras 5-4 on penalties on Saturday 12 December and lost the final 2-0 to Paris Saint-Germain on Wednesday 16 December.",
     evidence=[
         "Final score 2-1 confirmed by FIFA, CAF and FotMob (Opta).",
         "17 minutes: Nuno Santos, header, assisted by Teboho Mokoena's in-swinging cross (FIFA, CAF, FotMob).",
@@ -437,7 +437,7 @@ MATCHES = {
     next=[
         "Read the Challenger Cup result card on the desk: Sundowns beat Palmeiras 5-4 on penalties.",
         "Watch both Santos headers: the delivery is the pattern.",
-        "Book a briefing for the Sundowns pack before the final on 16 December.",
+        "Read the final result card on the desk: Paris Saint-Germain 2-0 Sundowns.",
     ],
 ),
 }
@@ -508,72 +508,74 @@ CARDS = [
         "Two goals against Al-Ahli, both headers: 17 minutes from Teboho Mokoena's cross, 80 minutes diving from Thabang Matuludi's.",
         "Player of the match: 2 shots, 2 goals, and 39 of 41 passes completed.",
         "Booked at 81 minutes, a minute after the winner."],
-        next="Doha: whether he finds the same late runs against a side that defends crosses well.",
+        next="Sundowns' league season after Doha: whether he finds the same late runs against a side that defends crosses well.",
         up="Goals from open play or a third type of finish in Doha.",
         down="No touches in the box when Sundowns cannot cross."),
     dict(name="Teboho Mokoena", team="SUN", role="Midfielder", facts=[
         "73 of 81 passes completed, 19 of them into the final third.",
         "Assist for the first goal: an in-swinging cross Santos headed into the top corner.",
         "Won 1 of 9 duels: he controls the game with the ball, not in contests."],
-        next="Doha: his passing range under a higher press.",
+        next="Sundowns' league season after Doha: his passing range under a higher press.",
         up="The same passing numbers against a side that presses him.",
         down="Losing duels in his own half against quicker midfielders."),
     dict(name="Thabang Matuludi", team="SUN", role="Defender", facts=[
         "Assist for the winner: the cross Santos met with a diving header at 80 minutes.",
         "7 duels won and 44 of 54 passes completed in 85 minutes.",
-        "The match was reported as his debut."],
-        next="Doha: whether he starts, and his crossing when he does.",
+        "The match was reported as his debut.",
+        "Final v Paris Saint-Germain: his run from the flank after 62 minutes ended in a save from Matvey Safonov, Sundowns' one shot on target."],
+        next="Sundowns' league season after Doha: his crossing from the right.",
         up="A second assist or a clean defensive game against a quick winger.",
         down="Losing his place when Sundowns need a more defensive full-back."),
     dict(name="Ronwen Williams", team="SUN", role="Goalkeeper", facts=[
         "3 saves; Al-Ahli's equaliser rebounded in off him from Al-Buraikan's shot and counts as his own goal.",
         "40 of 43 passes completed: Sundowns build through him.",
         "A penalty given for his challenge on Toney was overturned by VAR for offside in the build-up.",
-        "Challenger Cup v Palmeiras: 7 saves and a clean sheet over 120 minutes, then penalty saves from Gustavo Gómez and Felipe Anderson in the 5-4 shootout win."],
-        next="The final v Paris Saint-Germain on 16 December: his saves against Europe's champions.",
+        "Challenger Cup v Palmeiras: 7 saves and a clean sheet over 120 minutes, then penalty saves from Gustavo Gómez and Felipe Anderson in the 5-4 shootout win.",
+        "Final v Paris Saint-Germain: 4 saves, including Nuno Mendes' shot palmed over after 58 minutes and Mika Godts' effort tipped over after 85; beaten by Ferran Torres and Quentin Ndjantou in the 2-0 defeat."],
+        next="Sundowns' league season after Doha: his saves against the league's best attacks.",
         up="Saves pushed wide of danger and a clean sheet.",
         down="Another rebound conceded in front of goal."),
     dict(name="Thapelo Morena", team="SUN", role="Defender", facts=[
         "5 interceptions, the most of any player in the match.",
         "2 shots, both blocked, and 28 of 34 passes completed."],
-        next="The final v Paris Saint-Germain on 16 December: his reading of runs in behind.",
+        next="Sundowns' league season after Doha: his reading of runs in behind.",
         up="Interceptions turned into Sundowns attacks.",
         down="Beaten for pace by a direct winger."),
     dict(name="Tashreeq Matthews", team="SUN", role="Winger", facts=[
         "5 tackles and 7 duels won in 84 minutes: Sundowns' first defender on his side.",
         "24 of 25 passes completed and 1 shot on target."],
-        next="Doha: whether his work rate frees the full-back behind him.",
+        next="Sundowns' league season after Doha: whether his work rate frees the full-back behind him.",
         up="A goal or assist added to the defensive work.",
         down="Replaced early when Sundowns need goals."),
     dict(name="Aubrey Maphosa Modiba", team="SUN", role="Defender", facts=[
         "3 chances created, the most for Sundowns.",
         "2 of 10 crosses found a team-mate; his free kick set up Ndamane's header over the bar."],
-        next="Doha: his set-piece delivery.",
+        next="Sundowns' league season after Doha: his set-piece delivery.",
         up="A goal from his set pieces.",
         down="Crosses that do not beat the first defender."),
     dict(name="Brayan León", team="SUN", role="Striker", facts=[
         "3 shots, 2 on target; one header held by Mendy.",
         "8 duels won as the reference point up front."],
-        next="Doha: his finishing when Sundowns cross to him, not to Santos.",
+        next="Sundowns' league season after Doha: his finishing when Sundowns cross to him, not to Santos.",
         up="A goal from the crosses Sundowns create.",
         down="Few touches in the box again."),
     dict(name="Khulumani Ndamane", team="SUN", role="Defender", facts=[
         "46 of 54 passes completed and 4 of 5 aerial duels won.",
         "Headed Modiba's free kick over the bar in the second half."],
-        next="Doha: his aerial game at both ends.",
+        next="Sundowns' league season after Doha: his aerial game at both ends.",
         up="A set-piece goal.",
         down="Lost aerial contests in his own box."),
     dict(name="Marcelo Allende", team="SUN", role="Midfielder", facts=[
         "65 of 69 passes completed with 10 into the final third.",
         "1 chance created.",
         "Challenger Cup v Palmeiras: scored Sundowns' penalty in sudden death, before Ronwen Williams' winning save."],
-        next="The final v Paris Saint-Germain on 16 December: his final pass when space is tight.",
+        next="Sundowns' league season after Doha: his final pass when space is tight.",
         up="Chances created, not only passes completed.",
         down="Safe passing that does not move the ball forward."),
     dict(name="Grant Kekana", team="SUN", role="Defender", facts=[
         "41 of 47 passes completed before he was replaced at 59 minutes."],
-        next="The final v Paris Saint-Germain on 16 December: whether he starts.",
-        up="A full 90 minutes in the final.",
+        next="Sundowns' league season after Doha: whether he starts.",
+        up="A run of full 90 minutes.",
         down="Replaced again early."),
     dict(name="Eduard Spertsyan", team="AHL", role="Midfielder", facts=[
         "Against Auckland: 4 chances created, 5 of 7 dribbles completed, and the assist for the only goal.",
@@ -687,12 +689,12 @@ CLAIMS = [
 ]
 
 TEAMS = {
-    "SUN": dict(slug="sundowns", intro="CAF's champions. Beat Al-Ahli 2-1 in Pretoria, then Palmeiras 5-4 on penalties in the Challenger Cup in Doha on Saturday 12 December. Play Paris Saint-Germain in the final on Wednesday 16 December."),
+    "SUN": dict(slug="sundowns", intro="CAF's champions. Beat Al-Ahli 2-1 in Pretoria, then Palmeiras 5-4 on penalties in the Challenger Cup in Doha on Saturday 12 December. The first African club in the FIFA Intercontinental Cup final, they lost 2-0 to Paris Saint-Germain on Wednesday 16 December."),
     "AHL": dict(slug="al-ahli", intro="The Asian champions. Beat Auckland FC 1-0 in Jeddah, then lost 2-1 to Mamelodi Sundowns in Pretoria."),
     "AUK": dict(slug="auckland", intro="Oceania's representative. Lost 1-0 to Al-Ahli in Jeddah in the first match of the tournament."),
     "TOL": dict(slug="toluca", intro="CONCACAF's champions. Lost 2-1 to Palmeiras in the Derby of the Americas on Wednesday 9 December in Doha."),
     "PAL": dict(slug="palmeiras", intro="CONMEBOL's champions: won the 2026 Copa Libertadores final 1-0 against Estudiantes on 28 November. Beat Toluca 2-1 in Doha on Wednesday 9 December, then lost the Challenger Cup to Mamelodi Sundowns 5-4 on penalties on Saturday 12 December."),
-    "PSG": dict(slug="psg", intro="UEFA's champions. Enter the tournament in the final against Mamelodi Sundowns on Wednesday 16 December at Ahmad Bin Ali Stadium, Al Rayyan."),
+    "PSG": dict(slug="psg", intro="UEFA's champions. Beat Mamelodi Sundowns 2-0 in the final on Wednesday 16 December at Ahmad Bin Ali Stadium, Al Rayyan, and keep the FIFA Intercontinental Cup."),
 }
 
 NEXT_PITCH = "Next review: the playing surface for each Doha venue, from the official stadium information."
@@ -730,7 +732,7 @@ TEAM_REPORTS = {
     kickoff="17:00 UTC (20:00 in Doha)",
     potm="Ronwen Williams",
     verdict="Sundowns reached the final by defending their own box: Palmeiras had 26 shots to 15 and hit the post twice, but Ronwen Williams made 7 saves in the match and 2 more in the shootout.",
-    matters="Mamelodi Sundowns are the first African club in the FIFA Intercontinental Cup final and play Paris Saint-Germain on Wednesday 16 December at Ahmad Bin Ali Stadium, Al Rayyan. Palmeiras, the Copa Libertadores winners, go home.",
+    matters="Mamelodi Sundowns became the first African club in the FIFA Intercontinental Cup final and lost 2-0 to Paris Saint-Germain on Wednesday 16 December at Ahmad Bin Ali Stadium, Al Rayyan. Palmeiras, the Copa Libertadores winners, went home.",
     timeline=[
         ["6", "Ramón Sosa's goal is ruled out: José Manuel López was offside in the build-up."],
         ["23", "Murilo is booked."],
@@ -806,7 +808,7 @@ TEAM_REPORTS = {
     ],
     final="Sundowns go into the final having kept Palmeiras out for 120 minutes: 58 clearances, 7 saves from Williams and 2 more in the shootout. Palmeiras made the chances and hit the post twice, but did not score.",
     decision=["Mamelodi Sundowns analysis staff", "Plan the final around the back five's box defence and the changes after the hour", "Before Wednesday 16 December 2026", "58 clearances, 7 saves from Williams and 26 Palmeiras shots kept out"],
-    next=["Read the Paris Saint-Germain team page on this desk before Wednesday's final.", "Follow Ronwen Williams, Marcelo Allende and Khulumani Ndamane on the Mamelodi Sundowns page.", "Book a briefing for the full Paris Saint-Germain opponent pack before 16 December."],
+    next=["Read the final result card on the desk: Paris Saint-Germain 2-0 Sundowns.", "Follow Ronwen Williams, Marcelo Allende and Khulumani Ndamane on the Mamelodi Sundowns page.", "Book a briefing for a scouting pack on the Sundowns players to follow."],
     evidence=[
         "Final score 0-0 and Sundowns 5-4 on penalties: ESPN, IOL, BusinessDay and the EFE match sheet.",
         "Team numbers (possession, shots, passes, corners, offsides, tackles, clearances, saves, fouls): ESPN match centre, read 13 Dec 2026.",
