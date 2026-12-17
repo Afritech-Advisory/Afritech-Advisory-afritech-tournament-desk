@@ -689,7 +689,7 @@ def report_page(ctx, mid):
 
 
 def sources_html(facts, extra=""):
-    srcs = "".join(f'<li><a href="{E(s["url"])}">{E(s["name"])}</a></li>' for s in facts["sources"])
+    srcs = "".join((f'<li><a href="{E(s["url"])}">{E(s["name"])}</a></li>' if s.get("url") else f'<li>{E(s["name"])}</li>') for s in facts["sources"])
     return (f'<section id="sources"><h2>Sources</h2>{extra}<p class="cap">Times are given in UTC with the local time beside them. '
             f'The play-off was played on 26 August in Jeddah, which was already 27 August in New Zealand.</p><ul class="srcs" translate="no">{srcs}</ul></section>')
 
@@ -802,9 +802,15 @@ def light_card(facts, fm, link="", cls="match"):
     """A finished match from the facts file alone (published reports and team stats). The full report, ratings and
     radars follow once the FotMob (Opta) player feed is in src/data/intercontinental-cup-2026-players.json."""
     h, a = fm["home"], fm["away"]
+    fl = FILMS.get(fm["id"])
+    def fbtn(i):   # a film on a result card: each goal jumps the film to its start (per language where timings differ)
+        if not fl or i >= len(fl["goals"]):
+            return ""
+        bl = "".join(f' data-t-{lg}="{ts[i]}"' for lg, ts in fl.get("goals_by_lang", {}).items() if i < len(ts))
+        return f'<button class="clipbtn" type="button" data-film="{fm["id"]}" data-t="{fl["goals"][i]}"{bl}>&#9654; Watch the goal</button>'
     gl = "".join(f'<li><b translate="no">{g["min"]}\'</b> {name_html(g["who"])}'
                  + (f' <span class="as">(<span>assist</span> {name_html(g["assist"])})</span>' if g.get("assist") else "")
-                 + f'<br><span class="how">{E(g["how"])}</span></li>' for g in fm["goals"])
+                 + f'<br><span class="how">{E(g["how"])}</span>{fbtn(i)}</li>' for i, g in enumerate(fm["goals"]))
     mo = "".join(f'<li><b translate="no">{m["min"]}\'</b> {name_html(m["who"])} <span class="cap">({tn(facts, m["team"])})</span>'
                  f'<br><span class="how">{E(m["how"])}</span></li>' for m in fm.get("moments", []))
     if mo:
@@ -819,7 +825,7 @@ def light_card(facts, fm, link="", cls="match"):
     srcs = ", ".join(next(x["name"] for x in facts["sources"] if x["id"] == i) for i in fm["src"])
     return (f'<article class="{cls}" id="{fm["id"]}"><p class="meta"><span>{E(fm["stage"])}</span> · <span>{E(fm["date"])}</span> · <span translate="no">{E(fm["venue"])}</span></p>'
             f'<h3 class="sc"><span>{club(facts, h, link)}</span> <b translate="no">{fm["score"][0]}-{fm["score"][1]}</b> <span>{club(facts, a, link)}</span></h3>{pens}'
-            f'<p>{E(fm["story"])}</p><ul class="goals">{gl}</ul><div class="kn">{kn}</div><ul>{an}</ul>'
+            f'<p>{E(fm["story"])}</p>{film_html(facts, fm["id"], h, a, fm["score"]) + FILM_JS if fl else ""}<ul class="goals">{gl}</ul><div class="kn">{kn}</div><ul>{an}</ul>'
             f'<p><b>{E(fm["scout"])}</b></p>'
             f'<p class="cap"><span>From the bench:</span> <span>{E(fm["bench"])}</span></p>'
             f'<p class="cap"><span>Discipline:</span> <span>{E(fm["discipline"])}</span> <span>Referee:</span> {ref_html(fm["ref"])}. '
@@ -828,8 +834,8 @@ def light_card(facts, fm, link="", cls="match"):
             + (f'<p class="cap">Player ratings, position-group radars and the pass map follow once the per-player data is in.</p>'
                f'<p><a class="btn primary" href="{link}{fm["id"]}/">Full match report ›</a></p>' if fm["id"] in C.TEAM_REPORTS else
                f'<p class="cap">Full match report, player ratings and position-group radars follow once the player data is in.</p>')
-            + 
-            f'<p class="src"><span>Sources</span>: <span translate="no">{E(srcs)}</span>.</p></article>')
+            + (f'<p class="cap tr"><span>{E(fl["src"])}</span></p>' if fl and fl.get("src") else "")
+            + f'<p class="src"><span>Sources</span>: <span translate="no">{E(srcs)}</span>.</p></article>')
 
 
 # ---------- team-level report: the match is in the facts file, the per-player feed is not in yet ----------

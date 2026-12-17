@@ -63,6 +63,40 @@
     "pt": 263.74,
     "sw": 270.7
    }
+  },
+  "psg-sun": {
+   "goals": [
+    17.44,
+    132.52
+   ],
+   "dur": 201.4,
+   "goals_by_lang": {
+    "en": [
+     17.44,
+     132.52
+    ],
+    "fr": [
+     18.84,
+     140.36
+    ],
+    "sw": [
+     22.08,
+     149.24
+    ],
+    "pt": [
+     20.2,
+     145.16
+    ]
+   },
+   "dur_by_lang": {
+    "en": 201.4,
+    "fr": 211.0,
+    "sw": 224.4,
+    "pt": 220.4
+   },
+   "intro": "The whole match for coaches: each moment plays first, then the analysis board, measured from the video, with a coaching point.",
+   "src": "Coach film: match statistics from the public match centre at full time; positions measured from the official highlights by Afritech Sports, about 2 metres.",
+   "v": "1"
   }
  },
  "tele": {

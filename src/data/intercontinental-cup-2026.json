@@ -1,5 +1,5 @@
 {
- "updated": "12 Dec 2026",
+ "updated": "17 Dec 2026",
  "slug": "intercontinental-cup-2026",
  "sources": [
   {
@@ -131,6 +131,46 @@
    "id": "fotmob4",
    "name": "FotMob (Opta), Palmeiras v Mamelodi Sundowns line-ups, events and Player of the Match, read 13 Dec 2026",
    "url": "https://www.fotmob.com/matches/mamelodi-sundowns-fc-vs-palmeiras/1tbrwl#6834177"
+  },
+  {
+   "id": "espn6",
+   "name": "ESPN match centre, Paris Saint-Germain 2-0 Mamelodi Sundowns, line-ups, substitutions and team statistics, read 17 Dec 2026",
+   "url": "https://africa.espn.com/football/match/_/gameId/401931554"
+  },
+  {
+   "id": "espn7",
+   "name": "ESPN match report, Paris Saint-Germain 2-0 Mamelodi Sundowns, 16 Dec 2026",
+   "url": "https://www.espn.com.au/football/report/_/gameId/401931554"
+  },
+  {
+   "id": "iol6",
+   "name": "IOL match report, PSG end Mamelodi Sundowns' dream run with 2-0 victory, 16 Dec 2026",
+   "url": "https://iol.co.za/sport/soccer/psl/2026-12-16-psg-end-mamelodi-sundowns-dream-run-with-2-0-victory-in-fifa-intercontinental-cup-final/"
+  },
+  {
+   "id": "iol7",
+   "name": "Pretoria News (IOL), Sundowns beaten 2-0 by PSG after brave showing in Doha, 17 Dec 2026",
+   "url": "https://iol.co.za/pretoria-news/sport/2026-12-17-sundowns-beaten-2-0-by-psg-in-intercontinental-cup-final-after-brave-showing-in-doha/"
+  },
+  {
+   "id": "ss6",
+   "name": "SuperSport, PSG see off Sundowns to retain Intercontinental Cup, 16 Dec 2026",
+   "url": "https://supersport.com/football/news/87b67165-017f-4ce2-a2d4-e2aa4d25a2dd/psg-see-off-sundowns-to-retain-intercontinental-cup"
+  },
+  {
+   "id": "psg6",
+   "name": "Paris Saint-Germain, Paris Saint-Germain win the FIFA Intercontinental Cup for the second successive year, 16 Dec 2026",
+   "url": "https://www.psg.fr/en/content/paris-saint-germain-win-the-fifa-intercontinental-cup-for-the-second-successive-year-2026-2027"
+  },
+  {
+   "id": "ref6",
+   "name": "Emisoras Unidas, Iván Barton to referee the Intercontinental Cup final, 15 Dec 2026",
+   "url": "https://emisorasunidas.com/deportes/2026/12/15/el-salvadoreno-ivan-barton-dirigira-la-final-de-la-copa-intercontinental/"
+  },
+  {
+   "id": "vid6",
+   "name": "Paris Saint-Germain, official match highlights (scoreboard minutes for each moment and the analysis film's footage)",
+   "url": ""
   }
  ],
  "clubs": {
@@ -172,6 +212,145 @@
   }
  },
  "matches": [
+  {
+   "id": "psg-sun",
+   "stage": "FIFA Intercontinental Cup final",
+   "date": "16 Dec 2026",
+   "home": "PSG",
+   "away": "SUN",
+   "score": [
+    2,
+    0
+   ],
+   "venue": "Ahmad Bin Ali Stadium, Al Rayyan",
+   "att": "Not published",
+   "ref": "Iván Barton (El Salvador)",
+   "coaches": {
+    "PSG": "Luis Enrique",
+    "SUN": "Miguel Cardoso"
+   },
+   "shape": {
+    "PSG": "4-3-3",
+    "SUN": "5-4-1"
+   },
+   "ht": "1-0",
+   "goals": [
+    {
+     "min": "44",
+     "team": "PSG",
+     "who": "Ferran Torres",
+     "assist": "Nuno Mendes",
+     "how": "Senny Mayulu released Nuno Mendes down the left, and Mendes found Torres unmarked inside the box",
+     "src": "iol7"
+    },
+    {
+     "min": "87",
+     "team": "PSG",
+     "who": "Quentin Ndjantou",
+     "how": "A substitute, he beat Ronwen Williams with a low shot",
+     "src": "iol7"
+    }
+   ],
+   "moments": [
+    {
+     "min": "45+1",
+     "team": "PSG",
+     "who": "Ousmane Dembélé",
+     "how": "Appealed for a penalty after a collision with Teboho Mokoena; it was not given",
+     "src": "ss6"
+    },
+    {
+     "min": "58",
+     "team": "SUN",
+     "who": "Ronwen Williams",
+     "how": "Palmed Nuno Mendes' shot over the crossbar",
+     "src": "iol7"
+    },
+    {
+     "min": "62",
+     "team": "PSG",
+     "who": "Matvey Safonov",
+     "how": "Saved from Thabang Matuludi after his run from the flank, Sundowns' one shot on target",
+     "src": "iol7"
+    },
+    {
+     "min": "85",
+     "team": "SUN",
+     "who": "Ronwen Williams",
+     "how": "Tipped Mika Godts' effort over the bar",
+     "src": "iol7"
+    }
+   ],
+   "story": "Paris Saint-Germain beat Mamelodi Sundowns 2-0 and keep the FIFA Intercontinental Cup. Ferran Torres scored after 44 minutes from Nuno Mendes' pass, and substitute Quentin Ndjantou added the second after 87. Sundowns defended in a back five for most of the match and had two shots to Paris Saint-Germain's 21; Ronwen Williams made four saves.",
+   "keys": [
+    [
+     "Shots, Paris Saint-Germain v Sundowns",
+     "21-2"
+    ],
+    [
+     "Possession, Paris Saint-Germain",
+     "67%"
+    ],
+    [
+     "Saves, Ronwen Williams",
+     "4"
+    ]
+   ],
+   "analysis": [
+    "Sundowns held their back five until the 44th minute: the goal came down their right side, where Senny Mayulu and Nuno Mendes combined and Mendes found Ferran Torres unmarked in the box.",
+    "Paris Saint-Germain had 67% of the ball, 21 shots and 10 corners; Sundowns had 2 shots and made 26 clearances, and Williams kept the score at 1-0 until the 87th minute.",
+    "Percy Tau went off injured after 19 minutes, and Sundowns' later changes came between the 72nd and 83rd minutes.",
+    "Sundowns end the tournament as the first African club to reach the FIFA Intercontinental Cup final, after wins over Al-Ahli and Palmeiras."
+   ],
+   "scout": "For clubs: Ronwen Williams, with four saves in the final after his seven against Palmeiras, Khulumani Ndamane and Mothobi Mvala in the back line, and Thabang Matuludi, who made Sundowns' one shot on target, are the Sundowns players to follow.",
+   "discipline": "No yellow or red cards recorded in the match centre.",
+   "bench": "Paris Saint-Germain substitute Quentin Ndjantou scored the second goal. Sundowns brought on Themba Zwane, Iqraam Rayners and Antonio Van Wyk in the last 18 minutes.",
+   "src": [
+    "espn6",
+    "espn7",
+    "iol6",
+    "iol7",
+    "ss6",
+    "psg6",
+    "ref6",
+    "vid6"
+   ],
+   "team": {
+    "src": [
+     "espn6"
+    ],
+    "PSG": {
+     "possession": 67,
+     "shots": 21,
+     "on_target": 6,
+     "passes": [
+      689,
+      752
+     ],
+     "corners": 10,
+     "offsides": 9,
+     "tackles": 2,
+     "clearances": 4,
+     "saves": 1,
+     "fouls": 5
+    },
+    "SUN": {
+     "possession": 33,
+     "shots": 2,
+     "on_target": 1,
+     "passes": [
+      294,
+      375
+     ],
+     "corners": 0,
+     "offsides": 5,
+     "tackles": 12,
+     "clearances": 26,
+     "saves": 4,
+     "fouls": 8
+    }
+   }
+  },
   {
    "id": "pal-sun",
    "stage": "FIFA Challenger Cup",
@@ -510,20 +689,7 @@
    "ht": "1-1"
   }
  ],
- "fixtures": [
-  {
-   "id": "final",
-   "name": "FIFA Intercontinental Cup final",
-   "date": "Wed 16 Dec 2026",
-   "doha": "19:00",
-   "utc": "16:00",
-   "sast": "18:00",
-   "eat": "19:00",
-   "home": "PSG",
-   "away": "SUN",
-   "venue": "Ahmad Bin Ali Stadium, Al Rayyan"
-  }
- ],
+ "fixtures": [],
  "impact": [],
  "officials": []
 }
