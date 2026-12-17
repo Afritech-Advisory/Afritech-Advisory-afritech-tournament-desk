@@ -18,6 +18,14 @@
       "player_film": {"pid": 364958, "en": "player-16x9.mp4", "hr": "player-16x9.mp4", "poster": "player-poster.jpg", "shape": "wide"}
     }
   ],
+  "_coach_reports_note": "MatchIQ coach reports made for the club's staff that have no public film yet (Andrew, 17 Dec 2026, 1D: every match we covered on Anwar Suljić is listed). Only the match is named; the reports stay private. Solin's player-level review waits for the footage on Andrew's computer.",
+  "coach_reports": [
+    {"match": 114653560, "for": "trnje"},
+    {"match": 114653587, "for": "trnje"}
+  ],
+  "profile_matches": {
+    "364958": [114653560, 114653587, 114653545, 114653620]
+  },
   "profiles": {
     "364958": "https://afritech-advisory.github.io/afritech-sports-cv-desk/anwar-suljic/"
   },
