@@ -48,6 +48,10 @@ import stats
 stats_pages, stats_data = stats.build(root, fonts, emblem, flags)
 for out, html in stats_pages.items():
     built[out] = sitebar.inject(html, "desk", "desk")
+# Searchable tables trial (Andrew, 18 Dec 2026, Gatekeeper 1D 2A 3C 4C 5D): Parquet files read in the browser by DuckDB-Wasm
+import tables
+for out, html in tables.build(root, fonts, emblem, flags).items():
+    built[out] = sitebar.inject(html, "desk", "desk")
 for out, html in commission.build(root, fonts, emblem, flags).items():
     html = html.replace('<section class="s" id="get">', stats.preview(*stats_data) + '\n<section class="s" id="get">', 1)
     html = html.replace("</style>", stats.CSS + stats.PERIOD_CSS + "</style>", 1)
