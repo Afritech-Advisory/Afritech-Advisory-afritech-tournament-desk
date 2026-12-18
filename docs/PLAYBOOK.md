@@ -43,6 +43,7 @@ Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14
   - Video run (get official highlights, broadcast or club footage in the cloud session or on Andrew's computer, pre-check, clips, key frames; one PR); steps in afritech-desk-video-catchup
   - Evening run (late results, next fixtures, What to watch; one PR)
   - Daily QA (open PRs and age, conflicts, task health, leaks, pre-check warnings, whole-page read)
+- [ ] Searchable tables page where the desk has league tables or match data (added 18 Dec 2026, Gatekeeper 1A 2D 3C): `tools/desk_parquet.py` writes the data as Parquet to `tables/data/`, and `src/tables.py` builds `tables/`, searched in the reader's browser by DuckDB-Wasm 1.32.0 (engine from cdn.jsdelivr.net, Parquet reader from extensions.duckdb.org, both named in Sources). Rows are drawn at build time, so the tables read and sort with no signal. Linked from the desk home, the desk's section menu and the commission page. Test every language copy in a real browser, not only English.
 - [ ] Gate: Andrew merges the launch PR. Home-site News item.
 
 ## Phase 2: Live coverage (every matchday)
@@ -91,6 +92,12 @@ Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14
 6. A one-off task can repeat finished work: it checks for its own branch or PR first.
 7. Close cleanly: no open PRs or running tasks left without an owner. At the U-17 close, two video catch-up tasks and a recurring daily QA were still enabled with no end date: give every desk task an end date or a switch-off step when it is created.
 8. A close report is QA'd by an independent agent against the repo, the API and the logs before it is filed: on 14 Dec it caught overclaims (every match, every team, in-desk playback) that a client could have disproved.
+
+## Lessons from the searchable tables trial (18 Dec 2026)
+1. The language pass swaps JS dictionary entries inside page scripts as plain text (" of " became " sur " and broke the French, Kiswahili and Portuguese search), so page scripts use index loops, not for-of, and every language copy is tested in a real browser before the PR.
+2. Language copies sit one folder deeper than the English page: shared data files are addressed from their one home (`tables/data/`), never copied per language.
+3. A browser engine's add-ons are downloads too: DuckDB-Wasm fetches its Parquet reader from a second host on the first query. Name every outside host in Sources, and prove the whole path works end to end before saying it does.
+4. A tool is judged on a real deliverable: Quarto 2 made a branded HTML page of a MatchIQ report but no PDF and no single offline file, so the current report build stays (re-test 20 Jan 2027, `docs/quarto2-matchiq-trial-2026-12.md`).
 
 ## Refresh the Juniori desk (1. HNL Juniori, added 14 Dec 2026)
 Run only when Andrew says so (Gatekeeper 4D): no scheduled or automatic checks.
