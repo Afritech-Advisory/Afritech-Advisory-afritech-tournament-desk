@@ -7,7 +7,7 @@
     "method": "fixed scraper",
     "clubs": 0,
     "table_pulled_at_utc": "",
-    "run_at_utc": "2026-12-17T11:02:08Z",
+    "run_at_utc": "2026-12-18T10:38:16Z",
     "source_url": "https://semafor.hns.family/natjecanja/114137140/supersport-hnl/",
     "errors": "BLOCKED: the site's Cloudflare bot protection stops GitHub's servers",
     "warnings": ""
@@ -19,8 +19,8 @@
     "state": "OK",
     "method": "fixed scraper",
     "clubs": 18,
-    "table_pulled_at_utc": "2026-12-17T11:02:08Z",
-    "run_at_utc": "2026-12-17T11:02:08Z",
+    "table_pulled_at_utc": "2026-12-18T10:38:16Z",
+    "run_at_utc": "2026-12-18T10:38:16Z",
     "source_url": "https://footballkenya.org/sportpesa-league/table",
     "errors": "",
     "warnings": ""
@@ -32,8 +32,8 @@
     "state": "OK",
     "method": "fixed scraper",
     "clubs": 12,
-    "table_pulled_at_utc": "2026-12-17T11:02:08Z",
-    "run_at_utc": "2026-12-17T11:02:08Z",
+    "table_pulled_at_utc": "2026-12-18T10:38:16Z",
+    "run_at_utc": "2026-12-18T10:38:16Z",
     "source_url": "https://www.ferwafa.rw/men-first-division-table/12/1/3",
     "errors": "",
     "warnings": ""
