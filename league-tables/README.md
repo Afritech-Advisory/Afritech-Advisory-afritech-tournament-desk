@@ -2,7 +2,7 @@
 
 Replaces a paid browser agent for reading live league tables from federation sites.
 
-**Sites:** HNS Semafor (SuperSport HNL), FKF (SportPesa League), FERWAFA (women's first division; the men's BK Pro League table is not on ferwafa.rw).
+**Sites:** FKF (Kenya, SportPesa League), FERWAFA (Rwanda, women's first division, on ferwafa.rw) and the Rwanda Premier League (men's top flight, on rwandapremierleague.rw, which ferwafa.rw links to). HNS Semafor (Croatia) was dropped on 18 Dec 2026 because its Cloudflare protection blocks GitHub's servers.
 
 **How it works, every day at 04:17 UTC (free GitHub Actions):**
 1. `pull_tables.py` opens each page in headless Chromium with Playwright (Apache-2.0), declines cookie banners, and reads the table with a fixed scraper.
@@ -12,6 +12,6 @@ Replaces a paid browser agent for reading live league tables from federation sit
 
 Nothing is filled in or guessed. If both steps fail, the last good table stays and the status says STALE; the run turns red so GitHub emails the owner.
 
-**Run it by hand:** Actions → League tables → Run workflow. To test the AI agent on a site, type its key (`hns`, `fkf`, `ferwafa`) in the box.
+**Run it by hand:** Actions → League tables → Run workflow. To test the AI agent on a site, type its key (`fkf`, `ferwafa`, `rpl`) in the box.
 
 **Change a page address:** edit `sites.py`.

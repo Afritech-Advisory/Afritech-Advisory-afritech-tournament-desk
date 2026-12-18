@@ -1,6 +1,6 @@
 name: League tables (open-source puller)
 
-# Pulls the HNS Semafor, FKF and FERWAFA league tables once a day for free.
+# Pulls the FKF, FERWAFA (women) and Rwanda Premier League (men) tables once a day for free.
 # Fixed Playwright scrapers first; an open-source AI browser agent (Browser Use + a local
 # Ollama model) only for a site whose scraper fails its checks. Results go to the
 # league-tables-data branch, which the Google Sheet reads. The desk pages are not touched.
@@ -94,6 +94,9 @@ jobs:
           python league-tables/pull_tables.py --out out --previous data --fallback-results out/ai_results.json 2>&1 | tee -a logs/ai.log
 
       - name: Publish to the data branch
+        # Only the daily run and a hand run on main publish. A pull request's test run
+        # never changes the live tables; its results are kept on the logs branch.
+        if: github.event_name != 'pull_request'
         run: |
           rm -f data/*.csv data/*.json
           cp out/*.csv out/status.json data/

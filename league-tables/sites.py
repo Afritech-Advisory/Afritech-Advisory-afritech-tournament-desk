@@ -1,18 +1,9 @@
-"""The three federation pages, checked by hand in a browser on 14 Dec 2026."""
+"""The league pages, checked by hand in a browser (FKF and FERWAFA on 14 Dec 2026, RPL on 18 Dec 2026).
+
+HNS Semafor was dropped from the daily run on 18 Dec 2026 (Andrew's pick): its Cloudflare
+bot protection blocks GitHub's servers."""
 
 SITES = {
-    "hns": {
-        "federation": "HNS (Croatian Football Federation)",
-        "competition": "SuperSport HNL (men's top flight)",
-        "url": "https://semafor.hns.family/natjecanja/114137140/supersport-hnl/",
-        "expected_teams": 10,
-        "columns": ["pos", "team", "p", "w", "d", "l", "gf", "ga", "gd", "pts"],
-        "agent_hint": (
-            "The page is in Croatian. If a cookie banner shows, press 'Odbijam' (decline). "
-            "Scroll to the section headed 'Ljestvica' and read the 'Ukupno' (overall) table. "
-            "Columns: Poz=pos, Klub=team, Uk=p, Pob=w, Ner=d, Por=l, G+=gf, G-=ga, GR=gd, Bod=pts."
-        ),
-    },
     "fkf": {
         "federation": "FKF (Football Kenya Federation)",
         "competition": "SportPesa League (men's top flight)",
@@ -33,6 +24,17 @@ SITES = {
         "agent_hint": (
             "Read the league table under the heading 'Women' (columns #, Team, P, GF, GA, GD, Pts). "
             "This table has no W, D or L columns; leave those empty."
+        ),
+    },
+    "rpl": {
+        "federation": "Rwanda Premier League (FERWAFA's men's top flight)",
+        "competition": "Rwanda Premier League / BK Pro League (men's top flight)",
+        "url": "https://rwandapremierleague.rw/table",
+        "expected_teams": 18,
+        "columns": ["pos", "team", "p", "w", "d", "l", "gf", "ga", "gd", "pts"],
+        "agent_hint": (
+            "Read the 'League Table' for the current season with Round 'All rounds' and venue 'All': "
+            "position, team, P, W, D, L, GF, GA, GD, PTS for every club. Ignore 'Last 5' and 'Next 3'."
         ),
     },
 }
