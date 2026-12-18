@@ -417,3 +417,12 @@ E += [
 ("Your table and your results.", "Votre classement et vos résultats.", "Jedwali lako na matokeo yako.", "A sua tabela e os seus resultados."),
 ("Rows found: {n} ({ms} ms, on this device).", "Lignes trouvées : {n} ({ms} ms, sur cet appareil).", "Safu zilizopatikana: {n} (ms {ms}, kwenye kifaa hiki).", "Linhas encontradas: {n} ({ms} ms, neste aparelho)."),
 ]
+
+# Links to the searchable tables page (Andrew, 18 Dec 2026, Gatekeeper 2D)
+E += [
+("Search the data", "Rechercher dans les données", "Tafuta kwenye data", "Pesquise nos dados"),
+("League tables and match data", "Classements et données de match", "Majedwali ya ligi na data za mechi", "Tabelas e dados de partidas"),
+("Kenya and Rwanda league tables and the 104 matches of the FIFA U-17 World Cup Qatar 2026, searchable on any phone", "Les classements du Kenya et du Rwanda et les 104 matchs de la Coupe du Monde U-17 de la FIFA Qatar 2026, consultables sur n'importe quel téléphone", "Majedwali ya ligi ya Kenya na Rwanda na mechi 104 za Kombe la Dunia la FIFA U-17 Qatar 2026, yanayotafutika kwenye simu yoyote", "As tabelas do Quênia e de Ruanda e as 104 partidas da Copa do Mundo Sub-17 da FIFA Catar 2026, pesquisáveis em qualquer celular"),
+("Live sample", "Exemple en direct", "Mfano hai", "Exemplo ao vivo"),
+("Try a live sample: search two league tables and 104 matches on your phone ›", "Essayez un exemple en direct : recherchez dans deux classements et 104 matchs sur votre téléphone ›", "Jaribu mfano hai: tafuta kwenye majedwali mawili ya ligi na mechi 104 kwenye simu yako ›", "Experimente um exemplo ao vivo: pesquise duas tabelas e 104 partidas no seu celular ›"),
+]

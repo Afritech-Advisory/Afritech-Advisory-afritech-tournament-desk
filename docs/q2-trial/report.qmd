@@ -1,0 +1,72 @@
+---
+title: "Home 2-1 Away"
+subtitle: "A Croatian U19 league match, November 2026 · Home side in blue, visitors in pink and black"
+lang: en-GB
+format:
+  html:
+    css: brand.css
+    toc: false
+---
+
+::: {.eyebrow}
+Afritech Sports · MatchIQ · Event-coded post-match intelligence report
+:::
+
+**The match story.** The visitors had more than twice the home side's final-third entries (58 to 24) and scored first at 14:18. The home side came back from a goal down: they equalised at 54\' and won it at 78\', both from second-half corners. The visitors had no shot after 49:08.
+
+::: {.cols}
+::: {}
+**Special focus · #14 Anwar Suljić**
+
+Right wing, full 90 minutes. 68 actions logged: 35 on the ball, 33 forward runs. Made the home side's best first-half chance (29:40), had a shot on target (61:53) and was in the six-yard box for the equaliser.
+:::
+::: {}
+**How it was built**
+
+473 events coded from the full match recording, each with its video time. Every number in this report goes back to a moment in the footage.
+:::
+:::
+
+## 1 The verdict
+
+The home side won 2-1 from a goal down. The visitors had the territory and scored with one of their 3 shots. The home side made the better chances, scored twice from corners and kept the visitors without a shot for the last 41 minutes.
+
+::: {.kpis}
+::: {}
+**2-1**
+Final score
+:::
+::: {}
+**58 → 3**
+Visitors' entries → shots
+:::
+::: {}
+**6 of 7**
+Home shots on target
+:::
+::: {}
+**2 of 2**
+Home goals from corners
+:::
+:::
+
+::: {.cols}
+::: {}
+### What should encourage the home side
+
+- The comeback: level at 54\', ahead at 78\'.
+- Box defending: 3 shots conceded from 58 entries, none after 49:08.
+- Chance quality: 6 of 7 shots on target.
+- A strong finish: 7 entries and 3 shots after 75\', the winner among them.
+:::
+::: {}
+### What the win should not hide
+
+- The first goal: the visitors' #5 controlled on his chest at the penalty spot and finished (14:18).
+- 10 of 13 presses were bypassed; the home side pressed one player at a time.
+- 9 of the home side's 13 lost balls were in midfield.
+- #14 was free at least 7 times and the pass didn't come.
+:::
+:::
+
+**Why it mattered.** A goal down at 14:18 to the visitors' first shot, the home side stayed in the game. The second half turned on set pieces: they won 16 of their 18 set pieces after the break, and two corners became goals. The cost: 27 of their 44 ball wins came in their own third, a long way from goal.
