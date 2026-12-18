@@ -27,6 +27,9 @@ Gatekeeper 1D 2A 3C 4C 5D (Andrew, 18 Dec 2026). The question came from a Dreamb
 - Repository `koolreport/core`, MIT licence (KoolPHP). Tags v6.8.0 (30 Oct 2026) and v6.8.1 (15 Dec 2026); the changelog lists the 6.8.1 fixes (HTML escaping, values shown as text, PHP 7.0 or newer).
 - The story mentions validators; we are still checking where those live, as none turned up in the core package's PHP source.
 
+## Quarto 2 on a real MatchIQ report
+See `docs/quarto2-matchiq-trial-2026-12.md` (Gatekeeper 3C): branded HTML works; PDF, single-file offline output and minute marks do not yet.
+
 ## What was built
 - `tools/desk_parquet.py` converts the FKF and FERWAFA tables (from the `league-tables-data` branch, only when their status is OK) and the U-17 match reports to Parquet in `tables/data/`, with `meta.json` recording when each table was read.
 - `src/tables.py` builds the trial page at `tables/` in English, French, Kiswahili and Brazilian Portuguese. Each table names its source and when it was read.

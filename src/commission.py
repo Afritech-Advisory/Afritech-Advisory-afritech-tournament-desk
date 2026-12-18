@@ -127,7 +127,7 @@ def build(root, fonts, emblem, flags):
 <body>
 <header class="bar"><div class="wrap">
   <a class="brand" href="../"><img src="{emblem}" alt="Afritech Sports emblem" width="36" height="39">Tournament Desk</a>
-  <nav aria-label="Sections"><a href="#get">What you get</a><a href="#need">What we need</a><a href="#see">See it</a><a href="#who">Who it is for</a><a href="../qatar-u17-2026/">Live desk</a><a class="cta" href="{WA}" target="_blank" rel="noopener">Book a briefing</a></nav>
+  <nav aria-label="Sections"><a href="#get">What you get</a><a href="#need">What we need</a><a href="#see">See it</a><a href="#who">Who it is for</a><a href="../qatar-u17-2026/">Live desk</a><a href="../tables/">Live sample</a><a class="cta" href="{WA}" target="_blank" rel="noopener">Book a briefing</a></nav>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
@@ -170,7 +170,8 @@ def build(root, fonts, emblem, flags):
   <figure class="shot"><div class="frame" inert aria-hidden="true">{card}</div><figcaption><b>Scout card.</b> Every standout, with their numbers, their clips, a Tournament read and what moves them up or down.</figcaption></figure>
   <figure class="shot"><div class="frame" inert aria-hidden="true">{rd}</div><figcaption><b>Player radar.</b> Six areas from the match reports, against the rest of the tournament. On the desk it draws itself as you scroll.</figcaption></figure>
   <figure class="shot wide"><div class="frame" inert aria-hidden="true">{rep}</div><figcaption><b>Match report.</b> The goals, the numbers, our analysis and three decision lines for scouts, coaches and technical directors.</figcaption></figure>
-</div></section>
+</div>
+<p style="margin:18px 0 0"><a href="../tables/">Try a live sample: search two league tables and 104 matches on your phone ›</a></p></section>
 
 <section class="s" id="how"><div class="s-head"><p class="eyebrow">How it runs</p><h2>What happens on a matchday</h2></div>
 <ol class="steps">
