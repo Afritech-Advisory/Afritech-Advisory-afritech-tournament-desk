@@ -136,7 +136,7 @@ E = [
 ('Finished', 'Terminés', 'Yaliyokamilika', 'Encerrados'),
 ('Link play', 'Jeu combiné', 'Kuunganisha mchezo', 'Jogo de ligação'),
 ('Live now', 'En cours', 'Inaendelea sasa', 'Agora'),
-('Live tournament coverage', 'Couverture des tournois en direct', 'Ufuatiliaji wa mashindano moja kwa moja', 'Cobertura de torneios ao vivo'),
+('Tournament and league coverage', 'Couverture des tournois et des championnats', 'Ufuatiliaji wa mashindano na ligi', 'Cobertura de torneios e campeonatos'),
 ('Live tournament scouting coverage from Afritech Sports Technology and Innovation Group Limited.', 'Observation de tournois en direct par Afritech Sports Technology and Innovation Group Limited.', 'Uskauti wa mashindano moja kwa moja kutoka Afritech Sports Technology and Innovation Group Limited.', 'Observação de torneios ao vivo pela Afritech Sports Technology and Innovation Group Limited.'),
 ('Live tournament scouting coverage of African talent, for clubs, agents and federations.', 'Observation en direct des talents africains, pour les clubs, agents et fédérations.', 'Uskauti wa moja kwa moja wa vipaji vya Afrika, kwa vilabu, mawakala na mashirikisho.', 'Observação ao vivo de talentos africanos, para clubes, agentes e federações.'),
 ('MONITOR', 'SUIVRE', 'KUFUATILIA', 'ACOMPANHAR'),
