@@ -40,6 +40,8 @@ h1{font-family:var(--display);font-size:2.4rem;line-height:1.05;margin:26px 0 8p
 .t{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--orange);border-radius:12px;padding:18px;text-decoration:none;color:var(--fg)}
 .t:hover,.t:focus-visible{border-color:var(--teal);outline:none}
 .t .live{grid-row:span 3;align-self:start;font:500 .72rem var(--mono);letter-spacing:.08em;background:var(--orange);color:#FFFFFF;border-radius:4px;padding:3px 7px}
+@media(max-width:480px){.t{grid-template-columns:1fr}.t .live{grid-row:auto;justify-self:start}}
+.t .live.done{background:transparent;color:var(--fg);border:1px solid var(--muted)}
 .t b{font-family:var(--display);font-size:1.6rem;line-height:1.1}
 .t span{color:var(--muted)}
 .t .go{color:var(--teal);font-weight:700}
@@ -134,9 +136,9 @@ html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.ch
 <main class="wrap">
 <h1>Couverture des tournois en direct</h1>
 <p class="lead">Afritech couvre les tournois où se révèlent les prochains joueurs africains : chaque sélection africaine, chaque match et une recommandation claire sur les joueurs qui comptent. Touchez un tournoi pour les groupes, les joueurs à suivre et le centre des matchs.</p>
-<p class="eyebrow">En cours</p>
-<a class="t" href="intercontinental-cup-2026/" style="margin-bottom:12px"><span class="live">EN DIRECT</span><b>Coupe intercontinentale de la FIFA 2026</b><span>Six clubs champions, une seule route vers Doha · 9 au 16 décembre 2026</span><span class="go">Ouvrir le desk de la Coupe intercontinentale</span></a>
-<a class="t" href="qatar-u17-2026/"><span class="live">EN DIRECT</span><b>Coupe du monde U-17 de la FIFA, Qatar 2026</b><span>Les dix nations africaines · du 19 novembre au 13 décembre 2026 · Aspire Zone, Doha</span><span class="go">Ouvrir le Tournament Desk</span></a>
+<p class="eyebrow">Terminés</p>
+<a class="t" href="intercontinental-cup-2026/" style="margin-bottom:12px"><span class="live done">TERMINÉ</span><b>Coupe intercontinentale de la FIFA 2026</b><span>Six clubs champions, une seule route vers Doha · 9 au 16 décembre 2026</span><span class="go">Ouvrir le desk de la Coupe intercontinentale</span></a>
+<a class="t" href="qatar-u17-2026/"><span class="live done">TERMINÉ</span><b>Coupe du monde U-17 de la FIFA, Qatar 2026</b><span>Les dix nations africaines · du 19 novembre au 13 décembre 2026 · Aspire Zone, Doha</span><span class="go">Ouvrir le Tournament Desk</span></a>
 <p class="eyebrow" style="margin-top:18px">Desk de championnat</p>
 <a class="t" href="https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/hnl-juniori/fr/"><b>1. HNL Juniori 2026/27</b><span>Le meilleur championnat croate des moins de 19 ans · 16 clubs · les minutes et les buts de chaque joueur, tirés des feuilles de match officielles</span><span class="go">Ouvrir le desk Juniori</span></a>
 <p class="eyebrow" style="margin-top:18px">Rechercher dans les données</p>
