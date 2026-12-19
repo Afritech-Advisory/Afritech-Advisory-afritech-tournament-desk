@@ -55,39 +55,6 @@ async def goto(page, url, tries=3):
     raise last
 
 
-async def scrape_hns(page, site):
-    await goto(page, site["url"])
-    await dismiss(page, ["Odbijam"])
-    heading = "//h2[normalize-space()='Ljestvica']"
-    await page.locator("xpath=" + heading).first.wait_for(state="attached", timeout=45000)
-    items = page.locator(f"xpath={heading}/following::li[.//a[contains(@href,'/klubovi/')]]")
-    rows = []
-    for i in range(min(await items.count(), 60)):
-        if len(rows) >= site["expected_teams"]:
-            break
-        li = items.nth(i)
-        if not await li.is_visible():
-            continue
-        parts = await li.evaluate(
-            """(li) => {const out=[]; const w=document.createTreeWalker(li, NodeFilter.SHOW_TEXT); let n;
-            while ((n=w.nextNode())) { const t=n.textContent.trim(); if (!t) continue;
-              const el=n.parentElement; const st=getComputedStyle(el);
-              if (st.display==='none' || st.visibility==='hidden') continue;
-              out.push({t, link: !!el.closest("a[href*='/klubovi/']")}); }
-            return out;}"""
-        )
-        team = " ".join(p["t"] for p in parts if p["link"]).strip()
-        first_link = next(i for i, p in enumerate(parts) if p["link"])
-        before = [p["t"] for p in parts[:first_link] if NUM.match(p["t"])]
-        after = [p["t"] for p in parts[first_link:] if not p["link"] and NUM.match(p["t"])]
-        if not before or len(after) < 8:
-            continue
-        p, w, d, l, gf, ga, gd, pts = (to_int(x) for x in after[:8])
-        rows.append(dict(pos=to_int(before[0]), team=team, p=p, w=w, d=d, l=l, gf=gf, ga=ga, gd=gd, pts=pts))
-    # The overall table is the first list; drop anything after the first full table.
-    return rows[: site["expected_teams"]] if len(rows) > site["expected_teams"] else rows
-
-
 async def scrape_fkf(page, site):
     await goto(page, site["url"])
     table = page.locator("table").filter(has=page.locator("caption", has_text=re.compile("overall", re.I))).first
@@ -129,7 +96,32 @@ async def scrape_ferwafa(page, site):
     return rows
 
 
-SCRAPERS = {"hns": scrape_hns, "fkf": scrape_fkf, "ferwafa": scrape_ferwafa}
+async def scrape_rpl(page, site):
+    """rwandapremierleague.rw draws its table from divs, not a <table>.
+    Each club row holds the club's logo (alt '<club> logo'); its text reads
+    pos, club, P, W, D, L, GF, GA, GD, PTS, then form letters and next fixtures."""
+    await goto(page, site["url"])
+    await page.locator('img[alt$=" logo"]').first.wait_for(state="attached", timeout=45000)
+    texts = await page.evaluate(
+        r"""() => { const out=[]; const seen=new Set();
+        const isNum = s => /^[+\-\u2212]?\d+$/.test(s);
+        for (const img of document.querySelectorAll('img[alt$=" logo"]')) {
+          let el = img.parentElement;
+          while (el && (el.innerText||'').split('\n').map(s=>s.trim()).filter(isNum).length < 9) el = el.parentElement;
+          if (!el || seen.has(el)) continue; seen.add(el);
+          out.push(el.innerText.split('\n').map(s=>s.trim()).filter(Boolean));
+        } return out; }"""
+    )
+    rows = []
+    for lines in texts:
+        if len(lines) < 10 or not NUM.match(lines[0]) or not all(NUM.match(x) for x in lines[2:10]):
+            continue
+        p, w, d, l, gf, ga, gd, pts = (to_int(x) for x in lines[2:10])
+        rows.append(dict(pos=to_int(lines[0]), team=lines[1], p=p, w=w, d=d, l=l, gf=gf, ga=ga, gd=gd, pts=pts))
+    return rows
+
+
+SCRAPERS = {"fkf": scrape_fkf, "ferwafa": scrape_ferwafa, "rpl": scrape_rpl}
 
 
 async def run_fixed(keys):
