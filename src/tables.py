@@ -1,8 +1,8 @@
 """League tables and match data you can search on a phone (/tables/): the DuckDB-Wasm trial page.
 
 Four Sentences: for tournament organisers; they get their league table and their match results on one
-page that readers search and filter on their own phone, with no app and no server; shown here on two federation
-tables and the 104 matches of the FIFA U-17 World Cup Qatar 2026, each number labelled with its source; one action:
+page that readers search and filter on their own phone, with no app and no server; shown here on the Kenya and
+Rwanda league tables and the 104 matches of the FIFA U-17 World Cup Qatar 2026, each number labelled with its source; one action:
 commission a desk.
 
 Trial for Andrew's Gatekeeper answers of 18 Dec 2026 (1D 2A 3C 4C 5D). The rows are drawn at build time from the
@@ -10,7 +10,11 @@ Parquet files in tables/data/ (written by tools/desk_parquet.py), so the whole p
 four languages. Search and the stage filter load DuckDB-Wasm (MIT, pinned) only when a reader starts to search; the
 engine reads the same Parquet files in the browser and returns the keys of the matching rows, which the page then
 shows. The engine comes from jsDelivr, pinned to one version, because its WebAssembly file (34 MB, about 8 MB
-compressed) is too large to keep in this repository without Andrew's say-so (PR note, Gatekeeper question)."""
+compressed) is too large to keep in this repository without Andrew's say-so (PR note, Gatekeeper question).
+
+Desk feed (Andrew's yes, 18 Dec 2026): the daily league-table run refreshes the league Parquet files and rebuilds this page,
+so each table shows the read time of its last pull that passed the checks. The Rwanda men's table (rpl, Rwanda Premier
+League) shows once its file exists; until then the page reads as before."""
 import datetime as dt, html as H, json, re
 
 DUCKDB_WASM = "1.32.0"  # last stable npm release, 16 Dec 2025 (checked 18 Dec 2026)
@@ -18,7 +22,7 @@ DESK = "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournamen
 URL = DESK + "tables/"
 WA = "https://wa.me/qr/JU7PO5B5ADCOI1"
 TITLE = "League tables and match data you can search on a phone | Afritech Sports"
-DESC = ("Two federation league tables and the 104 matches of the FIFA U-17 World Cup Qatar 2026 on one page that "
+DESC = ("The Kenya and Rwanda league tables and the 104 matches of the FIFA U-17 World Cup Qatar 2026 on one page that "
         "readers search and filter on their own phone, with no app and no server. A trial by the Afritech Tournament Desk.")
 
 CSS = """
@@ -53,9 +57,11 @@ let engine=null,busy=null,timer=null;
 const TABLES=[
  {t:'fkf',file:'fkf.parquet',key:"CAST(pos AS VARCHAR)",text:"team"},
  {t:'ferwafa',file:'ferwafa.parquet',key:"CAST(pos AS VARCHAR)",text:"team"},
+ {t:'rpl',file:'rpl.parquet',key:"CAST(pos AS VARCHAR)",text:"team"},
  {t:'u17m',file:'u17_matches.parquet',key:"id",text:"home||' '||away||' '||stage||' '||coalesce(venue,'')",stage:"stage"},
  {t:'u17g',file:'u17_goals.parquet',key:"match_id||'-'||goal_no",text:"team||' '||coalesce(scorer,'')||' '||minute",
-  stage:"(SELECT stage FROM read_parquet('u17_matches.parquet') m WHERE m.id=match_id)"}];
+  stage:"(SELECT stage FROM read_parquet('u17_matches.parquet') m WHERE m.id=match_id)"}]
+ .filter(x=>document.querySelector('table[data-tb="'+x.t+'"]'));
 // The data files live once, in tables/data/; the French, Kiswahili and Portuguese copies read them from there.
 const DATA=/\/(fr|sw|pt)\/tables\//.test(location.pathname)?'../../tables/data/':'data/';
 const q=s=>"'"+String(s).replace(/'/g,"''")+"'";
@@ -118,12 +124,14 @@ def _read(root):
     p = lambda f: str(root / "tables" / "data" / f)
     fkf = con.execute(f"SELECT pos, team, p, w, d, l, gf, ga, gd, pts FROM read_parquet('{p('fkf.parquet')}') ORDER BY pos").fetchall()
     fer = con.execute(f"SELECT pos, team, p, gf, ga, gd, pts FROM read_parquet('{p('ferwafa.parquet')}') ORDER BY pos").fetchall()
+    meta = json.loads((root / "tables" / "data" / "meta.json").read_text())
+    rpl = (con.execute(f"SELECT pos, team, p, w, d, l, gf, ga, gd, pts FROM read_parquet('{p('rpl.parquet')}') ORDER BY pos").fetchall()
+           if "rpl" in meta["leagues"] and (root / "tables" / "data" / "rpl.parquet").exists() else None)
     ms = con.execute(f"SELECT id, match_date, stage, home, away, home_goals, away_goals, pens FROM read_parquet('{p('u17_matches.parquet')}') "
                      "ORDER BY match_date, id").fetchall()
     gs = con.execute(f"SELECT g.match_id, g.goal_no, g.minute, g.team, g.scorer, m.home, m.away, m.match_date FROM read_parquet('{p('u17_goals.parquet')}') g "
                      f"JOIN read_parquet('{p('u17_matches.parquet')}') m ON m.id = g.match_id ORDER BY m.match_date, g.match_id, g.goal_no").fetchall()
-    meta = json.loads((root / "tables" / "data" / "meta.json").read_text())
-    return fkf, fer, ms, gs, meta
+    return fkf, fer, rpl, ms, gs, meta
 
 
 def _head(cols):
@@ -152,7 +160,7 @@ def _read_at(s):
 
 
 def content(root):
-    fkf, fer, ms, gs, meta = _read(root)
+    fkf, fer, rpl, ms, gs, meta = _read(root)
     L = meta["leagues"]
     dm = lambda d: f"{d.day}/{d.month}"
     fkf_rows = [(str(r[0]), [(r[0], str(r[0]), False), (r[1], H.escape(r[1]), True)] + [(v, str(v), False) for v in r[2:8]]
@@ -169,18 +177,29 @@ def content(root):
     T = lambda cols: [(c, "txt" if c in ("Club", "Team", "Stage", "Home", "Away", "Scorer", "Match", "Penalties", "Minute", "Date") else "num") for c in cols]
     fk = _table("fkf", T(["Position", "Club", "Played", "Won", "Drawn", "Lost", "Goals for", "Goals against", "Goal difference", "Points"]),
                 fkf_rows, "Kenya, men's top flight, as published by the national federation")
+    rp = _table("rpl", T(["Position", "Club", "Played", "Won", "Drawn", "Lost", "Goals for", "Goals against", "Goal difference", "Points"]),
+                [(str(r[0]), [(r[0], str(r[0]), False), (r[1], H.escape(r[1]), True)] + [(v, str(v), False) for v in r[2:8]]
+                  + [(r[8], _gd(r[8]), False), (r[9], f"<b>{r[9]}</b>", False)]) for r in rpl],
+                "Rwanda, men's top flight, as published by the Rwanda Premier League") if rpl else ""
     fe = _table("ferwafa", T(["Position", "Club", "Played", "Goals for", "Goals against", "Goal difference", "Points"]),
                 fer_rows, "Rwanda, women's first division, as published by the national federation")
     mt = _table("u17m", T(["Date", "Stage", "Home", "Score", "Away", "Penalties"]), m_rows, "The 104 matches of the FIFA U-17 World Cup Qatar 2026")
     gt = _table("u17g", T(["Date", "Minute", "Team", "Scorer", "Match"]), g_rows, "The 356 goals of the FIFA U-17 World Cup Qatar 2026", long=True)
     stage_opts = '<option value="">All stages</option>' + "".join(f'<option value="{H.escape(s)}">{H.escape(s)}</option>' for s in STAGES)
     none = lambda t: f'<p class="tb-none" id="none-{t}">Nothing in this table matches your search.</p>'
+    rpl_sec = f"""
+<section class="s" id="rwanda-men"><div class="s-head"><p class="eyebrow">Rwanda · Premier League · men's top flight</p><h2>The table, as the league publishes it</h2>
+<p>Tap any column to sort it.</p></div>
+{rp}{none('rpl')}
+<p class="tb-read">Read on <span translate="no">{_read_at(L['rpl']['pulled_at_utc'])}</span>. <a class="tb-src" href="#src-4">Source 4</a></p>
+</section>
+""" if rpl else ""
     u = meta["u17"]
     return f"""
 <section class="s" id="search"><div class="s-head"><p class="eyebrow">Search the tables</p><h2>Type a club, a country or a player</h2>
 <p>The search runs on your own phone or computer. The first search loads the search engine once, up to 8 MB; after that every answer comes back in a moment, even with a weak signal.</p></div>
 <form class="tb-search" role="search" onsubmit="return false">
-<div class="row"><label for="tb-q">Search all four tables<input id="tb-q" type="search" autocomplete="off" placeholder="For example Gor Mahia, APR or Senegal"></label>
+<div class="row"><label for="tb-q">Search every table<input id="tb-q" type="search" autocomplete="off" placeholder="For example Gor Mahia, APR or Senegal"></label>
 <label for="tb-stage">U-17 World Cup stage<select id="tb-stage">{stage_opts}</select></label>
 <button type="button" id="tb-clear">Show everything</button></div>
 <p class="tb-status" id="tb-status" role="status" aria-live="polite"></p>
@@ -206,7 +225,7 @@ def content(root):
 {fe}{none('ferwafa')}
 <p class="tb-read">Read on <span translate="no">{_read_at(L['ferwafa']['pulled_at_utc'])}</span>. <a class="tb-src" href="#src-2">Source 2</a></p>
 </section>
-
+{rpl_sec}
 <section class="s" id="u17"><div class="s-head"><p class="eyebrow">FIFA U-17 World Cup Qatar 2026</p><h2>All {u['matches']} matches and {u['goals']} goals</h2>
 <p>Final scores only. A match settled on penalties shows the shoot-out score in its own column.</p></div>
 {mt}{none('u17m')}
@@ -233,18 +252,23 @@ def build(root, fonts, emblem, flags):
         head = re.sub(pat, val, head, 1)
     head = head.replace("</style>", nations.EXTRA_CSS + stats.CSS + stats.PERIOD_CSS + CSS + "</style>", 1)
     L = meta["leagues"]
+    men = "rpl" in L and (root / "tables" / "data" / "rpl.parquet").exists()
+    nav_rw = ('<a href="#rwanda">Rwanda, women</a><a href="#rwanda-men">Rwanda, men</a>' if men else '<a href="#rwanda">Rwanda</a>')
+    src_rpl = (f'<li class="tr" id="src-4">Rwanda Premier League, men\'s top flight table (rwandapremierleague.rw), which the FERWAFA site links to, '
+               f'read on <span translate="no">{_read_at(L["rpl"]["pulled_at_utc"])}</span>. A table is used only after it passes its checks: '
+               'positions in order, played equals won plus drawn plus lost, goal difference and points in order.</li>\n') if men else ""
     body = f"""
 <body>
 <header class="bar"><div class="wrap">
   <a class="brand" href="../"><img src="{emblem}" alt="Afritech Sports emblem" width="36" height="39">Tournament Desk</a>
-  <nav aria-label="Sections"><a href="#search">Search</a><a href="#kenya">Kenya</a><a href="#rwanda">Rwanda</a><a href="#u17">U-17 World Cup</a><a class="cta" href="../commission/">Commission a desk</a></nav>
+  <nav aria-label="Sections"><a href="#search">Search</a><a href="#kenya">Kenya</a>{nav_rw}<a href="#u17">U-17 World Cup</a><a class="cta" href="../commission/">Commission a desk</a></nav>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
   <div>
     <p class="eyebrow">Tournament Desk · searchable tables</p>
     <h1>Your table and your results. <em>Searchable on any phone.</em></h1>
-    <p class="lead">For tournament organisers: your league table and your match results on one page that players, families and scouts search and filter on their own phones, with no app to install. Shown here with two federation league tables and the 104 matches of the FIFA U-17 World Cup Qatar 2026, each number labelled with its source.</p>
+    <p class="lead">For tournament organisers: your league table and your match results on one page that players, families and scouts search and filter on their own phones, with no app to install. Shown here with the Kenya and Rwanda league tables and the 104 matches of the FIFA U-17 World Cup Qatar 2026, each number labelled with its source.</p>
     <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a class="btn primary" href="../commission/">Commission a desk for your tournament</a><a class="btn ghost" href="{WA}" target="_blank" rel="noopener">Talk to us</a></p>
   </div>
 </div></section>
@@ -257,7 +281,7 @@ def build(root, fonts, emblem, flags):
 <li class="tr" id="src-1">Football Kenya Federation, SportPesa League table (footballkenya.org), read by the Afritech league-table reader on <span translate="no">{_read_at(L['fkf']['pulled_at_utc'])}</span>. A table is used only after it passes its checks: positions in order, played equals won plus drawn plus lost, goal difference and points in order.</li>
 <li class="tr" id="src-2">Rwanda Football Federation (FERWAFA), women's first division table (ferwafa.rw), read on <span translate="no">{_read_at(L['ferwafa']['pulled_at_utc'])}</span>, with the checks that apply to its columns.</li>
 <li class="tr" id="src-3">Afritech Sports desk match reports for the FIFA U-17 World Cup Qatar 2026, built from FIFA's official match reports: final scores, goal minutes and scorers.</li>
-<li class="tr">Search engine: DuckDB-Wasm {DUCKDB_WASM} (MIT licence), loaded from jsDelivr only when you search, with its Parquet reader from extensions.duckdb.org. The data files are Apache Parquet, kept on this desk.</li>
+{src_rpl}<li class="tr">Search engine: DuckDB-Wasm {DUCKDB_WASM} (MIT licence), loaded from jsDelivr only when you search, with its Parquet reader from extensions.duckdb.org. The data files are Apache Parquet, kept on this desk.</li>
 </ol></div></section>
 </main>
 

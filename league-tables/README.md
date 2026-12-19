@@ -15,3 +15,5 @@ Nothing is filled in or guessed. If both steps fail, the last good table stays a
 **Run it by hand:** Actions → League tables → Run workflow. To test the AI agent on a site, type its key (`fkf`, `ferwafa`, `rpl`) in the box.
 
 **Change a page address:** edit `sites.py`.
+
+**Desk feed (on since Andrew's yes, 18 Dec 2026):** after each daily run publishes, the same run refreshes the desk's searchable tables page (`tables/`, with its French, Kiswahili and Portuguese copies): `tools/desk_parquet.py --leagues out --leagues-only` writes the league Parquet files, `build.py` rebuilds the site, and only the tables pages and their data are committed to `main`. A league that failed its checks keeps its last good table and its old read time. The run summary ends with a "Desk feed:" line. A pull request's test run never feeds the desk.

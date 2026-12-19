@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: write
+  pages: write # the desk feed asks GitHub Pages to publish the refreshed tables page
 
 concurrency:
   group: league-tables
@@ -108,6 +109,36 @@ jobs:
           git add -A
           if git commit -m "League tables $(date -u +%Y-%m-%dT%H:%MZ)"; then git push origin "HEAD:$DATA_BRANCH"; else echo "No change"; fi
 
+      - name: Desk feed (refresh the tables page on the desk)
+        # Andrew's yes, 18 Dec 2026 ("Turn desk feed on"). Only the daily run and a hand run on main feed the desk;
+        # a pull request's test run never does. A league that failed its checks keeps its last good table and read time.
+        # Only the tables page and its data change: tables/, fr/tables/, sw/tables/, pt/tables/.
+        id: feed
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          pip install -q -r requirements-desk.txt 2>&1 | tail -5 | tee logs/desk-install.log
+          python tools/desk_parquet.py --leagues out --leagues-only 2>&1 | tee logs/desk-feed.log
+          if ! python build.py > logs/desk-build.log 2>&1; then
+            tail -40 logs/desk-build.log
+            echo "state=build failed, desk left as it was" >> "$GITHUB_OUTPUT"; exit 1
+          fi
+          git add tables/data tables/index.html fr/tables sw/tables pt/tables
+          if git diff --cached --quiet; then echo "state=no change" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Desk feed: league tables $(date -u +%Y-%m-%dT%H:%MZ)"
+          git checkout -- .
+          pushed=no
+          for i in 1 2 3; do
+            if git pull --rebase -q origin main && git push origin HEAD:main; then pushed=yes; break; fi
+            sleep 15
+          done
+          [ "$pushed" = yes ] || { echo "state=push to main failed" >> "$GITHUB_OUTPUT"; exit 1; }
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null 2>&1 || echo "Pages build request not accepted; Pages publishes from the push"
+          echo "state=tables page refreshed" >> "$GITHUB_OUTPUT"
+
       - name: Keep this run's logs (league-tables-logs branch)
         if: always()
         run: |
@@ -121,6 +152,8 @@ jobs:
 
       - name: Summary (fails the run if a table is stale)
         if: always()
+        env:
+          FEED: ${{ steps.feed.outputs.state }}
         run: |
           [ -f out/status.json ] || { echo "No status file: an earlier step failed (see the league-tables-logs branch)"; exit 1; }
           python - <<'PY'
@@ -130,6 +163,10 @@ jobs:
           lines += [f"| {s['federation']} | {s['state']} | {s['method']} | {s['clubs']} | {s['errors']} |" for s in st]
           open(os.environ["GITHUB_STEP_SUMMARY"], "a").write("\n".join(lines) + "\n")
           print("\n".join(lines))
+          feed = os.environ.get("FEED") or "not run (pull request test)"
+          lines.append(f"\nDesk feed: {feed}")
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(lines[-1] + "\n")
+          print(lines[-1])
           bad = [s["site"] for s in st if s["state"].startswith(("FAILED", "STALE"))]
           raise SystemExit(f"Not updated: {bad}" if bad else 0)
           PY

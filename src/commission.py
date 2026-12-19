@@ -171,7 +171,7 @@ def build(root, fonts, emblem, flags):
   <figure class="shot"><div class="frame" inert aria-hidden="true">{rd}</div><figcaption><b>Player radar.</b> Six areas from the match reports, against the rest of the tournament. On the desk it draws itself as you scroll.</figcaption></figure>
   <figure class="shot wide"><div class="frame" inert aria-hidden="true">{rep}</div><figcaption><b>Match report.</b> The goals, the numbers, our analysis and three decision lines for scouts, coaches and technical directors.</figcaption></figure>
 </div>
-<p style="margin:18px 0 0"><a href="../tables/">Try a live sample: search two league tables and 104 matches on your phone ›</a></p></section>
+<p style="margin:18px 0 0"><a href="../tables/">Try a live sample: search the Kenya and Rwanda league tables and 104 matches on your phone ›</a></p></section>
 
 <section class="s" id="how"><div class="s-head"><p class="eyebrow">How it runs</p><h2>What happens on a matchday</h2></div>
 <ol class="steps">
