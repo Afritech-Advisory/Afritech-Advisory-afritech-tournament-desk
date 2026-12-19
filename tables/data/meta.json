@@ -5,7 +5,7 @@
    "competition": "SportPesa League (men's top flight)",
    "clubs": 18,
    "source_url": "https://footballkenya.org/sportpesa-league/table",
-   "pulled_at_utc": "2026-12-18T23:48:54Z",
+   "pulled_at_utc": "2026-12-19T10:07:56Z",
    "method": "fixed scraper"
   },
   "ferwafa": {
@@ -13,7 +13,7 @@
    "competition": "Women's first division (the table on ferwafa.rw, headed 'Women')",
    "clubs": 12,
    "source_url": "https://www.ferwafa.rw/men-first-division-table/12/1/3",
-   "pulled_at_utc": "2026-12-18T23:48:54Z",
+   "pulled_at_utc": "2026-12-19T10:07:56Z",
    "method": "fixed scraper"
   },
   "rpl": {
@@ -21,7 +21,7 @@
    "competition": "Rwanda Premier League / BK Pro League (men's top flight)",
    "clubs": 18,
    "source_url": "https://rwandapremierleague.rw/table",
-   "pulled_at_utc": "2026-12-18T23:48:54Z",
+   "pulled_at_utc": "2026-12-19T10:07:56Z",
    "method": "fixed scraper"
   }
  },
