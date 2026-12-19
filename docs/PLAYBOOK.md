@@ -63,6 +63,7 @@ Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14
 ## Phase 4: Close (final day + 1)
 - [ ] Final and third-place match carry the same treatment as every other card (scorers, goal clips, key frames).
 - [ ] Closing summary computed from the data (records, stage reached, top scorers and assist providers, points for clubs, one action); hero, counters, dates and footer read as finished, in the past tense.
+- [ ] Desk home: the desk's card moves from the live list to Finished (ENDED tag) in every language, and no heading, search description (`meta description`) or link-preview description (`og:description`) still says live once nothing is live; check at 390 px in every language and on the live site after the merge.
 - [ ] Every scheduled desk task switched off or ended by its date guard; one-off tasks that already did their work are switched off.
 - [ ] Every open PR merged, closed or handed to Andrew with a decision question.
 - [ ] Close pack: internal project report with lessons, client case study (no internal language, no prices), staff training guide; Claude Doc, PDF in the Drive project folder and a standalone HTML copy; QA'd by an independent agent before filing.
@@ -98,6 +99,12 @@ Source: the FIFA U-17 World Cup Qatar 2026 desk (launched 10 Nov 2026, closed 14
 2. Language copies sit one folder deeper than the English page: shared data files are addressed from their one home (`tables/data/`), never copied per language.
 3. A browser engine's add-ons are downloads too: DuckDB-Wasm fetches its Parquet reader from a second host on the first query. Name every outside host in Sources, and prove the whole path works end to end before saying it does.
 4. A tool is judged on a real deliverable: Quarto 2 made a branded HTML page of a MatchIQ report but no PDF and no single offline file, so the current report build stays (re-test 20 Jan 2027, `docs/quarto2-matchiq-trial-2026-12.md`).
+
+## Lessons from closing the Intercontinental Cup and U-17 desks (19 Dec 2026)
+1. Before building from a QA list, check the repositories' recent PRs and main: the 18 Dec QA items (Finished section, PLAN.md out of the public repos) were already merged by an overnight run, so the job was a check, not a rebuild.
+2. Moving desks to Finished is not the whole close: the front-page heading and its search and link-preview descriptions still said "live" in four languages. Read every line of the desk home, including meta tags, for words that are no longer true.
+3. A pull request for Andrew to merge is opened ready for review, not as a draft: GitHub will not merge a draft, so his merge did not go through on 19 Dec 2026. Confirm the merge through the GitHub API before checking the live site, then check the live pages in every language (GitHub Pages took about a minute).
+4. Wording "live" stays where it is still true: the app link offers live scores, so it keeps the word.
 
 ## Refresh the Juniori desk (1. HNL Juniori, added 14 Dec 2026)
 Run only when Andrew says so (Gatekeeper 4D): no scheduled or automatic checks.
