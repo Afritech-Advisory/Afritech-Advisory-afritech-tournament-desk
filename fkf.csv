@@ -1,19 +1,19 @@
 pos,team,p,w,d,l,gf,ga,gd,pts,source_url,pulled_at_utc,method
-1,KCB,13,9,3,1,24,7,17,30,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-2,Gor Mahia,11,9,1,1,19,7,12,28,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-3,APS Bomet,13,5,6,2,12,7,5,21,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-4,Kenya Police,13,5,6,2,15,11,4,21,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-5,Nairobi United,12,4,7,1,18,12,6,19,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-6,Shabana,12,5,4,3,13,11,2,19,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-7,AFC Leopards,13,4,6,3,8,6,2,18,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-8,Posta Rangers,13,4,3,6,13,18,-5,15,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-9,Tusker,10,4,2,4,12,10,2,14,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-10,3K,12,3,5,4,11,14,-3,14,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-11,Mara Sugar,12,3,5,4,10,15,-5,14,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-12,Migori Youth,12,2,7,3,11,10,1,13,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-13,Kakamega Homeboyz,12,2,7,3,12,14,-2,13,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-14,Bandari,13,3,4,6,6,10,-4,13,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-15,Murang'a Seal,13,3,4,6,19,24,-5,13,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-16,Mathare United,13,3,4,6,10,15,-5,13,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-17,Ulinzi Stars,12,1,7,4,10,16,-6,10,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
-18,Mombasa United,13,0,3,10,6,22,-16,3,https://footballkenya.org/sportpesa-league/table,2026-12-18T10:38:16Z,fixed scraper
+1,KCB,13,9,3,1,24,7,17,30,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+2,Gor Mahia,11,9,1,1,19,7,12,28,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+3,APS Bomet,13,5,6,2,12,7,5,21,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+4,Kenya Police,13,5,6,2,15,11,4,21,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+5,Nairobi United,12,4,7,1,18,12,6,19,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+6,Shabana,12,5,4,3,13,11,2,19,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+7,AFC Leopards,13,4,6,3,8,6,2,18,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+8,Posta Rangers,13,4,3,6,13,18,-5,15,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+9,Tusker,10,4,2,4,12,10,2,14,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+10,3K,12,3,5,4,11,14,-3,14,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+11,Mara Sugar,12,3,5,4,10,15,-5,14,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+12,Migori Youth,12,2,7,3,11,10,1,13,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+13,Kakamega Homeboyz,12,2,7,3,12,14,-2,13,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+14,Bandari,13,3,4,6,6,10,-4,13,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+15,Murang'a Seal,13,3,4,6,19,24,-5,13,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+16,Mathare United,13,3,4,6,10,15,-5,13,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+17,Ulinzi Stars,12,1,7,4,10,16,-6,10,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
+18,Mombasa United,13,0,3,10,6,22,-16,3,https://footballkenya.org/sportpesa-league/table,2026-12-19T10:07:56Z,fixed scraper
