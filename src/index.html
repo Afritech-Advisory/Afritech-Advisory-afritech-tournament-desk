@@ -31,6 +31,8 @@ h1{font-family:var(--display);font-size:2.4rem;line-height:1.05;margin:26px 0 8p
 .t{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--orange);border-radius:12px;padding:18px;text-decoration:none;color:var(--fg)}
 .t:hover,.t:focus-visible{border-color:var(--teal);outline:none}
 .t .live{grid-row:span 3;align-self:start;font:500 .72rem var(--mono);letter-spacing:.08em;background:var(--orange);color:#FFFFFF;border-radius:4px;padding:3px 7px}
+@media(max-width:480px){.t{grid-template-columns:1fr}.t .live{grid-row:auto;justify-self:start}}
+.t .live.done{background:transparent;color:var(--fg);border:1px solid var(--muted)}
 .t b{font-family:var(--display);font-size:1.6rem;line-height:1.1}
 .t span{color:var(--muted)}
 .t .go{color:var(--teal);font-weight:700}
@@ -46,9 +48,9 @@ footer{font-size:.88rem;color:var(--muted);text-align:center;padding-block:22px 
 <main class="wrap">
   <h1>Live tournament coverage</h1>
   <p class="lead">Afritech covers the tournaments where Africa's next players are found: every African squad, every match and a clear recommendation on the players who matter. Tap a tournament for groups, players to watch and the match centre.</p>
-  <p class="eyebrow">Live now</p>
-  <a class="t" href="intercontinental-cup-2026/" style="margin-bottom:12px"><span class="live">LIVE</span><b>FIFA Intercontinental Cup 2026</b><span>Six club champions, one road to Doha · 9 to 16 December 2026</span><span class="go">Open the Intercontinental Cup desk</span></a>
-  <a class="t" href="qatar-u17-2026/"><span class="live">LIVE</span><b>FIFA U-17 World Cup Qatar 2026</b><span>Africa's ten nations · 19 November to 13 December 2026 · Aspire Zone, Doha</span><span class="go">Open the tournament desk</span></a>
+  <p class="eyebrow">Finished</p>
+  <a class="t" href="intercontinental-cup-2026/" style="margin-bottom:12px"><span class="live done">ENDED</span><b>FIFA Intercontinental Cup 2026</b><span>Six club champions, one road to Doha · 9 to 16 December 2026</span><span class="go">Open the Intercontinental Cup desk</span></a>
+  <a class="t" href="qatar-u17-2026/"><span class="live done">ENDED</span><b>FIFA U-17 World Cup Qatar 2026</b><span>Africa's ten nations · 19 November to 13 December 2026 · Aspire Zone, Doha</span><span class="go">Open the tournament desk</span></a>
   <p class="eyebrow" style="margin-top:18px">League desk</p>
   <a class="t" href="hnl-juniori/"><b>1. HNL Juniori 2026/27</b><span>Croatia's top under-19 league · 16 clubs · every player's minutes and goals from the official match reports</span><span class="go">Open the Juniori desk</span></a>
   <p class="eyebrow" style="margin-top:18px">Search the data</p>

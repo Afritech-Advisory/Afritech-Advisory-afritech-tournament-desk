@@ -40,6 +40,8 @@ h1{font-family:var(--display);font-size:2.4rem;line-height:1.05;margin:26px 0 8p
 .t{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--orange);border-radius:12px;padding:18px;text-decoration:none;color:var(--fg)}
 .t:hover,.t:focus-visible{border-color:var(--teal);outline:none}
 .t .live{grid-row:span 3;align-self:start;font:500 .72rem var(--mono);letter-spacing:.08em;background:var(--orange);color:#FFFFFF;border-radius:4px;padding:3px 7px}
+@media(max-width:480px){.t{grid-template-columns:1fr}.t .live{grid-row:auto;justify-self:start}}
+.t .live.done{background:transparent;color:var(--fg);border:1px solid var(--muted)}
 .t b{font-family:var(--display);font-size:1.6rem;line-height:1.1}
 .t span{color:var(--muted)}
 .t .go{color:var(--teal);font-weight:700}
@@ -134,9 +136,9 @@ html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.ch
 <main class="wrap">
 <h1>Ufuatiliaji wa mashindano moja kwa moja</h1>
 <p class="lead">Afritech inafuatilia mashindano ambapo wachezaji wajao wa Afrika hupatikana: kila kikosi cha Afrika, kila mechi na pendekezo la wazi kuhusu wachezaji muhimu. Gusa mashindano kuona makundi, wachezaji wa kufuatilia na kituo cha mechi.</p>
-<p class="eyebrow">Inaendelea sasa</p>
-<a class="t" href="intercontinental-cup-2026/" style="margin-bottom:12px"><span class="live">MUBASHARA</span><b>Kombe la Intercontinental la FIFA 2026</b><span>Mabingwa sita wa vilabu, njia moja kuelekea Doha · 9 hadi 16 Desemba 2026</span><span class="go">Fungua dawati la Kombe la Intercontinental</span></a>
-<a class="t" href="qatar-u17-2026/"><span class="live">MUBASHARA</span><b>Kombe la Dunia la FIFA U-17, Qatar 2026</b><span>Mataifa kumi ya Afrika · 19 Novemba hadi 13 Desemba 2026 · Aspire Zone, Doha</span><span class="go">Fungua Dawati la Mashindano</span></a>
+<p class="eyebrow">Yaliyokamilika</p>
+<a class="t" href="intercontinental-cup-2026/" style="margin-bottom:12px"><span class="live done">IMEKWISHA</span><b>Kombe la Intercontinental la FIFA 2026</b><span>Mabingwa sita wa vilabu, njia moja kuelekea Doha · 9 hadi 16 Desemba 2026</span><span class="go">Fungua dawati la Kombe la Intercontinental</span></a>
+<a class="t" href="qatar-u17-2026/"><span class="live done">IMEKWISHA</span><b>Kombe la Dunia la FIFA U-17, Qatar 2026</b><span>Mataifa kumi ya Afrika · 19 Novemba hadi 13 Desemba 2026 · Aspire Zone, Doha</span><span class="go">Fungua Dawati la Mashindano</span></a>
 <p class="eyebrow" style="margin-top:18px">Dawati la ligi</p>
 <a class="t" href="https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/hnl-juniori/sw/"><b>1. HNL Juniori 2026/27</b><span>Ligi kuu ya Kroatia ya chini ya miaka 19 · klabu 16 · dakika na mabao ya kila mchezaji kutoka ripoti rasmi za mechi</span><span class="go">Fungua dawati la Juniori</span></a>
 <p class="eyebrow" style="margin-top:18px">Tafuta kwenye data</p>

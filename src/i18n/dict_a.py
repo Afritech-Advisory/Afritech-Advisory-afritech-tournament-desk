@@ -132,6 +132,8 @@ E = [
 ('Innovation', 'Innovation', 'Ubunifu', 'Inovação'),
 ("Kick-off times from the official match schedule, shown in Doha time (the same as Nairobi). Group letter on the right. All matches at the Aspire Zone. We re-check every time on matchday.", "Horaires tirés du calendrier officiel des matchs, en heure de Doha (la même qu'à Nairobi). Lettre du groupe à droite. Tous les matchs à l'Aspire Zone. Nous revérifions chaque horaire le jour du match.", 'Muda wa kuanza kutoka ratiba rasmi ya mechi, kwa saa za Doha (sawa na Nairobi). Herufi ya kundi iko kulia. Mechi zote ziko Aspire Zone. Tunakagua tena kila muda siku ya mechi.', 'Horários do calendário oficial dos jogos, no horário de Doha (o mesmo de Nairóbi). Letra do grupo à direita. Todos os jogos na Aspire Zone. Conferimos cada horário de novo no dia do jogo.'),
 ('LIVE', 'EN DIRECT', 'MUBASHARA', 'AO VIVO'),
+('ENDED', 'TERMINÉ', 'IMEKWISHA', 'ENCERRADO'),
+('Finished', 'Terminés', 'Yaliyokamilika', 'Encerrados'),
 ('Link play', 'Jeu combiné', 'Kuunganisha mchezo', 'Jogo de ligação'),
 ('Live now', 'En cours', 'Inaendelea sasa', 'Agora'),
 ('Live tournament coverage', 'Couverture des tournois en direct', 'Ufuatiliaji wa mashindano moja kwa moja', 'Cobertura de torneios ao vivo'),
