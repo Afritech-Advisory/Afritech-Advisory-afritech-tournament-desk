@@ -1,8 +1,10 @@
 """Afritech Sports site bar: one shared header (Home button + menu) for pages outside the home site.
 Self-contained (no fonts, images or scripts loaded), so offline match dashboards stay offline-safe."""
 H = "https://afritechsports.github.io/"
-LINKS = [("home", "Home", H), ("tech", "Sports Technology", H + "technology/"),
+# Same menu as the home site, the CV Desk and MatchIQ (21 Dec 2026): Home · What we do ▾ · Our desks ▾ · News · About us
+LINKS = [("tech", "Sports Technology", H + "technology/"),
          ("adv", "Advisory Services", H + "advisory/"), ("inn", "Innovation", H + "innovation/")]
+MORE = [("news", "News", H + "news/"), ("about", "About us", H + "about/")]
 TD = "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"
 MIQ = "https://afritech-advisory.github.io/afritech-matchiq/"
 CVD = "https://afritech-advisory.github.io/afritech-sports-cv-desk/"
@@ -14,7 +16,7 @@ DESKS = [("icc", "Intercontinental Cup Desk", TD + "intercontinental-cup-2026/")
          ("cv", "CV Desk", CVD),
          ("miq", "MatchIQ library", MIQ)]
 # Each desk's own address in each language: a reader on a French page goes to the French copy of every desk that has one.
-DESK_LANGS = {"icc": ("fr", "sw", "pt"), "desk": ("fr", "sw", "pt"), "jun": ("hr", "fr", "sw", "pt"), "miq": ("fr", "sw", "pt"), "cv": ()}
+DESK_LANGS = {"icc": ("fr", "sw", "pt"), "desk": ("fr", "sw", "pt"), "jun": ("hr", "fr", "sw", "pt"), "miq": ("hr", "fr", "sw", "pt"), "cv": ()}
 
 
 def desk_url(key, lang):
@@ -48,6 +50,8 @@ CSS = """<style id="afs-bar-css">
 .afs-list .afs-talk{margin:8px 4px 4px;justify-content:center}
 .afs-lab{color:#7FD39B;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;padding:12px 10px 4px;border-top:1px solid rgba(255,255,255,.12);margin-top:6px}
 .afs-mob{display:flex;align-items:center;margin-left:auto;gap:4px}
+.afs-bar a.afs-home{font-weight:700;color:#fff}
+.afs-mob a.afs-home{border:1px solid rgba(255,255,255,.28)}
 .afs-mob .afs-list{left:auto;right:0}
 @media (min-width:1200px){.afs-links{display:flex}.afs-mob{display:none}}
 @media (max-width:1199px){.afs-bar a.afs-talk{white-space:normal;text-align:center;line-height:1.15;padding:8px 10px;max-width:58%}.afs-brand small{display:none}.afs-brand{margin-right:0;font-size:16px}.afs-in{padding:0 8px}}
@@ -75,22 +79,22 @@ html body :is(.eyebrow,.badge,.src-ref,.swipe,.comp,.kicker,.lbl,.label,.tag,.ch
 
 WA = "https://wa.me/qr/JU7PO5B5ADCOI1"
 
-HR = {"Home": "Početna", "Sports Technology": "Sportska tehnologija", "Advisory Services": "Savjetodavne usluge",
+HR = {"What we do": "Što radimo", "News": "Novosti", "About us": "O nama", "Home": "Početna", "Sports Technology": "Sportska tehnologija", "Advisory Services": "Savjetodavne usluge",
       "Innovation": "Inovacije", "Our desks": "Naši deskovi", "Intercontinental Cup Desk": "Desk Interkontinentalnog kupa",
       "MatchIQ library": "MatchIQ knjižnica", "1. HNL Juniori Desk": "1. HNL Juniori desk", "U-17 Tournament Desk": "Turnirski desk U-17",
       "CV Desk": "CV desk", "Talk to us": "Razgovarajmo", "Talk to us on WhatsApp": "Javite nam se na WhatsApp",
       "Technology and Innovation Group": "Technology and Innovation Group", "Menu": "Izbornik"}
-FR = {"Home": "Accueil", "Sports Technology": "Technologie sportive", "Advisory Services": "Services de conseil",
+FR = {"What we do": "Ce que nous faisons", "News": "Actualités", "About us": "À propos", "Home": "Accueil", "Sports Technology": "Technologie sportive", "Advisory Services": "Services de conseil",
       "Innovation": "Innovation", "Our desks": "Nos pôles d'analyse", "Intercontinental Cup Desk": "Desk Coupe intercontinentale",
       "MatchIQ library": "Bibliothèque MatchIQ", "1. HNL Juniori Desk": "Desk 1. HNL Juniori", "U-17 Tournament Desk": "Desk Tournoi U-17",
       "CV Desk": "Bureau CV", "Talk to us": "Parlez-nous", "Talk to us on WhatsApp": "Parlez-nous sur WhatsApp",
       "Technology and Innovation Group": "Technology and Innovation Group", "Menu": "Menu"}
-SW = {"Home": "Nyumbani", "Sports Technology": "Teknolojia ya Michezo", "Advisory Services": "Huduma za Ushauri",
+SW = {"What we do": "Tunachofanya", "News": "Habari", "About us": "Kuhusu sisi", "Home": "Nyumbani", "Sports Technology": "Teknolojia ya Michezo", "Advisory Services": "Huduma za Ushauri",
       "Innovation": "Ubunifu", "Our desks": "Madawati yetu", "Intercontinental Cup Desk": "Dawati la Kombe la Intercontinental",
       "MatchIQ library": "Maktaba ya MatchIQ", "1. HNL Juniori Desk": "Dawati la 1. HNL Juniori", "U-17 Tournament Desk": "Dawati la Mashindano U-17",
       "CV Desk": "Dawati la CV", "Talk to us": "Ongea nasi", "Talk to us on WhatsApp": "Ongea nasi kwenye WhatsApp",
       "Technology and Innovation Group": "Technology and Innovation Group", "Menu": "Menyu"}
-PT = {"Home": "Início", "Sports Technology": "Tecnologia Esportiva", "Advisory Services": "Consultoria",
+PT = {"What we do": "O que fazemos", "News": "Notícias", "About us": "Sobre nós", "Home": "Início", "Sports Technology": "Tecnologia Esportiva", "Advisory Services": "Consultoria",
       "Innovation": "Inovação", "Our desks": "Nossas centrais de análise", "Intercontinental Cup Desk": "Central da Copa Intercontinental",
       "MatchIQ library": "Biblioteca MatchIQ", "1. HNL Juniori Desk": "Central da 1. HNL Juniori", "U-17 Tournament Desk": "Central de Análise do Mundial Sub-17",
       "CV Desk": "Central de CV", "Talk to us": "Fale com a gente", "Talk to us on WhatsApp": "Fale com a gente no WhatsApp",
@@ -123,15 +127,19 @@ def bar(active="", src="site"):
     # live under the contact-routes rule (Andrew, 23 Nov 2026). "Talk to us" on desk pages goes straight to WhatsApp.
     talk = WA if src == "desk" else H + "?src=" + src + "#talk"
     prim = "".join(f'<a href="{u}"{" class=on aria-current=page" if k == active else ""}>{t}</a>' for k, t, u in LINKS)
+    more = "".join(f'<a href="{u}">{t}</a>' for k, t, u in MORE)
     desks = "".join(f'<a href="{u}"{" class=on aria-current=page" if k == active else ""}>{t}</a>' for k, t, u in DESKS)
     js = ("<script>(function(){document.addEventListener('click',function(e){document.querySelectorAll('.afs-bar details[open]')"
           ".forEach(function(d){if(!d.contains(e.target))d.open=false})})})();</script>")
     return (f'<!-- afs-bar:start -->{CSS}<nav class="afs-bar" aria-label="Afritech Sports"><div class="afs-in">'
             f'<a class="afs-brand" href="{H}">Afritech Sports<small>Technology and Innovation Group</small></a>'
-            f'<div class="afs-links">{prim}<details class="afs-dd"><summary>Our desks</summary><div class="afs-list">{desks}</div></details>'
+            f'<div class="afs-links"><a class="afs-home" href="{H}">Home</a>'
+            f'<details class="afs-dd"><summary>What we do</summary><div class="afs-list">{prim}</div></details>'
+            f'<details class="afs-dd"><summary>Our desks</summary><div class="afs-list">{desks}</div></details>{more}'
             f'<a class="afs-talk" href="{talk}">Talk to us</a></div>'
-            f'<div class="afs-mob"><a href="{H}">&#8962; Home</a><details class="afs-dd"><summary>&#9776; Menu</summary><div class="afs-list">'
-            f'{prim}<span class="afs-lab">Our desks</span>{desks}<a class="afs-talk" href="{talk}">Talk to us on WhatsApp</a></div></details></div>'
+            f'<div class="afs-mob"><a class="afs-home" href="{H}">&#8962; Home</a><details class="afs-dd"><summary>&#9776; Menu</summary><div class="afs-list">'
+            f'<a href="{H}">Home</a><span class="afs-lab">What we do</span>{prim}<span class="afs-lab">Our desks</span>{desks}<span class="afs-lab">Afritech Sports</span>{more}'
+            f'<a class="afs-talk" href="{talk}">Talk to us on WhatsApp</a></div></details></div>'
             f'</div></nav>{js}<!-- afs-bar:end -->')
 
 def inject(html, active, src, lang="en"):
