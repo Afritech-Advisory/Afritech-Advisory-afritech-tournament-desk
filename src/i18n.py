@@ -17,13 +17,20 @@ def lookup(k, lang, d):
         return k
     if k in d:
         return d[k]
+    if lang == "hr":  # no phrase rules: every Croatian text is written out in hr.json
+        return k if k in NAMES or re.fullmatch(r"[A-Z]{3}|[\w.+-]+@[\w.-]+", k) else None
     sub = lambda x: lookup(x, lang, d)
     return i18n_rules.rule(lang, k, NAMES, sub)
 
 BASE = "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"
 HOME = "https://afritechsports.github.io/"
-LABEL = {"en": "Language", "fr": "Langue", "sw": "Lugha", "pt": "Idioma"}
+LABEL = {"en": "Language", "fr": "Langue", "sw": "Lugha", "pt": "Idioma", "hr": "Jezik"}
 LANGS = [("en", "English", "en"), ("fr", "Français", "fr"), ("sw", "Kiswahili", "sw"), ("pt", "Português", "pt-BR")]
+# Croatian (Andrew, 21 Dec 2026, "selling pages first"): these pages only, under /hr/, from src/i18n/hr.json (edited by hand,
+# not written by make_json.py). A link to a page with no Croatian copy yet opens the English one. The 1. HNL Juniori desk has
+# its own Croatian pages. To add a page: put its path here and its texts in hr.json; the build stops on a missing text.
+HR_PAGES = {"index.html", "commission/index.html", "tables/index.html"}
+HR_LANG = ("hr", "Hrvatski", "hr")
 ATTRS = ("alt", "title", "aria-label", "placeholder")
 META = {("name", "description"), ("property", "og:title"), ("property", "og:description"), ("name", "twitter:title"), ("name", "twitter:description")}
 LETTER = re.compile(r"[A-Za-zÀ-ÿ]{2,}")
@@ -75,16 +82,22 @@ def keys(html):
     return out
 
 
+def langs(rel):
+    """The languages this page exists in."""
+    out = rel + "index.html" if rel == "" or rel.endswith("/") else rel
+    return LANGS + ([HR_LANG] if out in HR_PAGES else [])
+
+
 def switcher(rel, lang):
     links = []
-    for code, name, _ in LANGS:
+    for code, name, _ in langs(rel):
         href = BASE + ("" if code == "en" else code + "/") + rel
         links.append(f'<a href="{href}" hreflang="{code}"{" class=on" if code == lang else ""}>{name}</a>')
     return f'<!-- afs-lang:start -->{SWITCH_CSS}<nav class="afs-lang" aria-label="' + LABEL[lang] + '">' + "".join(links) + "</nav><!-- afs-lang:end -->"
 
 
 def alternates(rel):
-    return "".join(f'<link rel="alternate" hreflang="{hl}" href="{BASE + ("" if c == "en" else c + "/") + rel}">' for c, _, hl in LANGS)
+    return "".join(f'<link rel="alternate" hreflang="{hl}" href="{BASE + ("" if c == "en" else c + "/") + rel}">' for c, _, hl in langs(rel)) + f'<link rel="alternate" hreflang="x-default" href="{BASE + rel}">'
 
 
 def add_switch(html, rel, lang):
@@ -137,7 +150,7 @@ def translate(html, rel, lang, d, missing):
                 txt = txt.replace(en_s, t)
             sc.string = txt
     out = str(soup)
-    hl = dict((c, h) for c, _, h in LANGS)[lang]
+    hl = dict((c, h) for c, _, h in LANGS + [HR_LANG])[lang]
     out = re.sub(r'<html lang="[^"]*"', f'<html lang="{hl}"', out, 1)
     # canonical, og:url and the desk's own links point at this language's copy
     out = out.replace(BASE + rel + '"', BASE + lang + "/" + rel + '"')
@@ -176,7 +189,7 @@ def lang_links(html, lang, rels):
             if rest.split("/")[0] in ("hr", "fr", "sw", "pt"):
                 return m.group(0)
             return 'href="' + BASE + "hnl-juniori/" + lang + "/" + rest
-        if path.split("/")[0] in ("fr", "sw", "pt", "app"):
+        if path.split("/")[0] in ("fr", "sw", "pt", "hr", "app"):
             return m.group(0)
         if path.split("#")[0] in rels:
             return 'href="' + BASE + lang + "/" + path
@@ -185,6 +198,21 @@ def lang_links(html, lang, rels):
     # Relative links to the Juniori desk ("hnl-juniori/", "../hnl-juniori/") would land in fr/hnl-juniori/, which does
     # not exist: send them to the desk's own copy in this language.
     return re.sub(r'href="(?:\.\./)*hnl-juniori/([^"]*)', lambda m: 'href="' + BASE + "hnl-juniori/" + lang + "/" + m.group(1), html)
+
+
+def english_links(html, out):
+    """On a Croatian page, relative links to pages and files without a Croatian copy get their full address."""
+    import posixpath
+    here = posixpath.dirname(out)
+    def sub(m):
+        u = m.group(2)
+        if re.match(r"(https?:|mailto:|tel:|#|data:|javascript:|\{)", u) or not u:
+            return m.group(0)
+        path, sep, rest = re.match(r"([^?#]*)([?#]?)(.*)", u, re.S).groups()
+        t = posixpath.normpath(posixpath.join(here, path or "."))
+        t = "" if t == "." else t + ("/" if path.endswith("/") else "")
+        return f'{m.group(1)}"{BASE}{t}{sep}{rest}"'
+    return re.sub(r'((?<![\w-])(?:href|src|poster)=)"([^"]*)"', sub, html)
 
 
 def build(root, pages):
@@ -204,7 +232,10 @@ def build(root, pages):
     NAMES.update(icc.names(root))
     NAMES.update({"Afritech Sports", "Afritech Tournament Desk", "Afritech Sports Technology and Innovation Group Limited", "WhatsApp", "html", "Olympique de Marseille", "Zamalek", "Black Bulls", "Costa do Sol", "Sydney FC"})
     rels = {(o[:-len("index.html")] if o.endswith("index.html") else o) for o in pages}
-    for code, _, _ in LANGS[1:]:
+    all_pages, all_rels = pages, rels
+    for code, _, _ in LANGS[1:] + [HR_LANG]:
+        pages = {o: h for o, h in all_pages.items() if o in HR_PAGES} if code == "hr" else all_pages
+        rels = {o[:-len("index.html")] for o in HR_PAGES} if code == "hr" else all_rels
         f = root / "src/i18n" / f"{code}.json"
         d = json.loads(f.read_text()) if f.exists() else {}
         missing = set()
@@ -215,12 +246,18 @@ def build(root, pages):
             import sitebar
             if "<!-- afs-bar:start -->" in t:
                 t = re.sub(r"<!-- afs-bar:start -->.*?<!-- afs-bar:end -->", lambda _: sitebar.bar_lang(bar_active(html), "desk", code), t, count=1, flags=re.S)
+            if code == "hr":
+                t = english_links(t, out)
             t = lang_links(t, code, rels)
             t = add_switch(t, rel, code)
             if code == "sw":
                 t = sw_label_first(t)
             # Analysis films: each language page names its own film and poster in the HTML (the page script also sets them).
             t = re.sub(r'<video class="film"[^>]*>', lambda m: re.sub(r'-en\.(mp4|jpg)', rf'-{code}.\1', m.group(0)), t)
+            # brand v7 again: the bar put in above carries its own colours, so without this the French, Kiswahili,
+            # Portuguese and Croatian pages kept the old green and navy (21 Dec 2026)
+            import brand7, icc
+            t = brand7.apply(t, icc.fonts(root))
             p = root / code / out
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(t)
@@ -231,7 +268,7 @@ def build(root, pages):
             mf.unlink()
         report[code] = len(missing)
     english = {}
-    for out, html in pages.items():
+    for out, html in all_pages.items():
         rel = out[:-len("index.html")] if out.endswith("index.html") else out
         english[out] = add_switch(html, rel, "en")
     return english, report

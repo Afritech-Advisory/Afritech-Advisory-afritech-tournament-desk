@@ -16,7 +16,7 @@ DESKS = [("icc", "Intercontinental Cup Desk", TD + "intercontinental-cup-2026/")
          ("cv", "CV Desk", CVD),
          ("miq", "MatchIQ library", MIQ)]
 # Each desk's own address in each language: a reader on a French page goes to the French copy of every desk that has one.
-DESK_LANGS = {"icc": ("fr", "sw", "pt"), "desk": ("fr", "sw", "pt"), "jun": ("hr", "fr", "sw", "pt"), "miq": ("hr", "fr", "sw", "pt"), "cv": ()}
+DESK_LANGS = {"icc": ("fr", "sw", "pt"), "desk": ("hr", "fr", "sw", "pt"), "jun": ("hr", "fr", "sw", "pt"), "miq": ("hr", "fr", "sw", "pt"), "cv": ("hr", "fr", "sw", "pt")}
 
 
 def desk_url(key, lang):
@@ -25,6 +25,8 @@ def desk_url(key, lang):
         return u
     if key in ("icc", "desk"):
         return TD + lang + "/" + u[len(TD):]
+    if key == "cv":
+        return u + lang + ".html"  # the CV Desk's own address per language (21 Dec 2026)
     return u + lang + "/"
 
 
