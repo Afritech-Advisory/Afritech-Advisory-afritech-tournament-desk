@@ -122,8 +122,8 @@ _today = _dt.date.today().isoformat()
 _rows = []
 for out in sorted(english):
     rel = out[:-len("index.html")] if out.endswith("index.html") else out
-    alts = "".join(f'<xhtml:link rel="alternate" hreflang="{hl}" href="{DESK + ("" if c == "en" else c + "/") + rel}"/>' for c, _, hl in i18n.LANGS)
-    for c, _, _ in i18n.LANGS:
+    alts = "".join(f'<xhtml:link rel="alternate" hreflang="{hl}" href="{DESK + ("" if c == "en" else c + "/") + rel}"/>' for c, _, hl in i18n.langs(rel))
+    for c, _, _ in i18n.langs(rel):
         _rows.append(f'<url><loc>{DESK + ("" if c == "en" else c + "/") + rel}</loc><lastmod>{_today}</lastmod>{alts}</url>')
 for out in sorted(k for k in juniori_pages if _jlang(k) == "en"):
     rel = out[len(juniori.SLUG) + 1:-len("index.html")]
