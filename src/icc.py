@@ -7,6 +7,7 @@ src/data/intercontinental-cup-2026.json; the written analysis is src/icc_content
 any mismatch between the players' numbers, the team totals, the goals and the numbers written in the analysis.
 Brand for this desk (Andrew, 8 Dec 2026): navy #041448, blue #006CD2, Montserrat only."""
 import base64, html, json, math, re
+import newest
 import icc_content as C
 import scouting
 import keymoments
@@ -757,12 +758,13 @@ def team_page(ctx, code):
     facts, M = ctx["facts"], ctx["M"]
     k = facts["clubs"][code]; t = C.TEAMS[code]
     played = [mid for mid, m in M.items() if code in (m["home"], m["away"])]
-    res = "".join(light_card(facts, fm, "../", "fx") for fm in facts["matches"] if fm["id"] not in M and code in (fm["home"], fm["away"]))
+    res = [(fm["date"], light_card(facts, fm, "../", "fx")) for fm in facts["matches"] if fm["id"] not in M and code in (fm["home"], fm["away"])]
     for mid in played:
         m = M[mid]; sc = score(M, mid); cm = C.MATCHES[mid]
-        res += (f'<div class="fx"><p class="eyebrow">{E(cm["stage"])} · <span>{E(cm["date"])}</span></p><h3>{club(facts, m["home"], "../")} <b translate="no">{sc[0]}-{sc[1]}</b> {club(facts, m["away"], "../")}</h3>{pens_html(facts, mid)}'
+        res.append((cm["date"], f'<div class="fx"><p class="eyebrow">{E(cm["stage"])} · <span>{E(cm["date"])}</span></p><h3>{club(facts, m["home"], "../")} <b translate="no">{sc[0]}-{sc[1]}</b> {club(facts, m["away"], "../")}</h3>{pens_html(facts, mid)}'
                 f'<p>{E(cm["verdict"])}</p><p><span>Coach</span>: <span translate="no">{E(cm["coaches"][code])}</span></p>'
-                f'<p><a class="btn primary" href="../{mid}/">Full match report ›</a>{film_link(mid, "../")}</p></div>')
+                f'<p><a class="btn primary" href="../{mid}/">Full match report ›</a>{film_link(mid, "../")}</p></div>'))
+    res = "".join(h for _, h in newest.first(res, lambda r: r[0]))  # the latest match on top
     fx = "".join(fixture_card(facts, f, "../") for f in facts["fixtures"] if code in (f["home"], f["away"]))
     cards = "".join(card(facts, M, c, "../") for c in C.CARDS if c["team"] == code)
     coach = "".join(coach_radar(facts, M, mid) for mid in played)
@@ -910,7 +912,7 @@ def team_report_page(ctx, mid):
 # ---------- main page ----------
 def main_page(ctx):
     facts, M = ctx["facts"], ctx["M"]
-    res = "".join(light_card(facts, fm) for fm in facts["matches"] if fm["id"] not in M)
+    res = [(fm["date"], light_card(facts, fm)) for fm in facts["matches"] if fm["id"] not in M]
     for mid in ("pal-sun", "pal-tol", "sun-ahl", "ahl-auk"):
         m = M[mid]; sc = score(M, mid); cm = C.MATCHES[mid]; t = m["team"]["all"]
         sc_line = "".join(f'<li><b translate="no">{g["min"]}\'</b> {name_html(g["who"])}'
@@ -922,10 +924,11 @@ def main_page(ctx):
                  (vs(t[0]["on_target"], t[1]["on_target"]), "Shots on target"),
                  (vs(t[0]["box_touches"], t[1]["box_touches"]), "Touches in the opposition box")]
         kn = "".join(f'<div><b>{v}</b><span>{E(l)}</span></div>' for v, l in tiles)
-        res += (f'<article class="match"><p class="meta"><span>{E(cm["stage"])}</span> · <span>{E(cm["date"])}</span></p>'
+        res.append((cm["date"], f'<article class="match"><p class="meta"><span>{E(cm["stage"])}</span> · <span>{E(cm["date"])}</span></p>'
                 f'<h3 class="sc"><span>{club(facts, m["home"], "")}</span> <b translate="no">{sc[0]}-{sc[1]}</b> <span>{club(facts, m["away"], "")}</span></h3>{pens_html(facts, mid)}'
                 f'<p>{E(cm["verdict"])}</p>{f'<ul class="goals">{sc_line}</ul>' if sc_line else ""}<div class="kn">{kn}</div>'
-                f'<p><a class="btn primary" href="{mid}/">Full match report ›</a>{film_link(mid, "")}</p></article>')
+                f'<p><a class="btn primary" href="{mid}/">Full match report ›</a>{film_link(mid, "")}</p></article>'))
+    res = "".join(h for _, h in newest.first(res, lambda r: r[0]))  # the latest match on top
     cards = "".join(card(facts, M, c) for c in C.CARDS)
     teams = "".join(f'<a class="tm" href="{C.TEAMS[c]["slug"]}/">{club(facts, c)}<span class="cap">{E(facts["clubs"][c]["conf"])}</span></a>' for c in ("SUN", "AHL", "AUK", "TOL", "PAL", "PSG"))
     fx = "".join(fixture_card(facts, f) for f in facts["fixtures"])

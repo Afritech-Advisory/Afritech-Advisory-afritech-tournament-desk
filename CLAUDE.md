@@ -150,3 +150,9 @@ In his words: "HNL Juniori desk should be added to all the appropriate language 
 - One desk list, same order and wording on every Afritech site and in every language: Intercontinental Cup Desk · U-17 Tournament Desk · 1. HNL Juniori Desk · CV Desk · MatchIQ. It lives in the home site's DESK_LIST (redesign/site_chrome.py) and in DESKS in each shared bar (Tournament Desk src/sitebar.py, CV Desk tools/sitebar.py, MatchIQ assets/sitebar.py). A new desk goes into all four in the same session.
 - A desk link on a page in another language opens that desk's copy in the same language where one exists (the CV Desk switches language in place).
 - Every desk exists in every language the site offers: the Juniori desk is in English, Croatian, French, Kiswahili and Brazilian Portuguese (hnl-juniori/<lang>/, dictionaries src/i18n/juniori_hr.py and juniori_tr.py; a missing word stops the build and is listed in src/i18n/missing-juniori-<lang>.txt).
+
+## Newest first, everywhere (Andrew, 23 Dec 2026)
+In his words: "Always the new info needs to be on top and the rest descending in that order as otherwise it would not attract repeat visitors, and this applies to the whole website in all languages. That's the rule."
+- Every dated list is sorted by date in the build (`src/newest.py`), never by typed order: "From our LinkedIn" on the desk home, match reports on nation and club pages, results, the match centre, Juniori rounds and the matches and goals tables. An item with no date stops the build.
+- The match centre in `src/qatar-u17-2026.html` is typed by hand: the last round and the latest day go on top.
+- A list of coming fixtures keeps the next match on top. Lists with no date, and numbered source lists, keep their set order.

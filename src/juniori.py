@@ -630,7 +630,7 @@ def minutes(p):
 
 def match_list(D, t, ms):
     return ", ".join(f'{D["club"][m["home"]]["short"]} {m["score"][0]}-{m["score"][1]} {D["club"][m["away"]]["short"]} ({t.date(m["date"])})'
-                     for m in sorted(ms, key=lambda m: m["date"]))
+                     for m in sorted(ms, key=lambda m: m["date"], reverse=True))
 
 
 def covered(D, p, t):
@@ -734,10 +734,10 @@ def home(ctx, D, P, C, K, t):
     rounds = sorted({m["round"] for m in D["matches"]})
     last = max(rounds)
     lm = [m for m in D["matches"] if m["round"] == last]
-    latest = "".join(result_card(D, m, t, 0) for m in sorted(lm, key=lambda m: (m["date"], m["time"])))
+    latest = "".join(result_card(D, m, t, 0) for m in sorted(lm, key=lambda m: (m["date"], m["time"]), reverse=True))
     allr = ""
     for r in sorted(rounds, reverse=True):
-        ms = sorted([m for m in D["matches"] if m["round"] == r], key=lambda m: (m["date"], m["time"]))
+        ms = sorted([m for m in D["matches"] if m["round"] == r], key=lambda m: (m["date"], m["time"]), reverse=True)
         allr += f'<details class="rd"><summary>{E(t("Round {r}", r=r))} · {t.n(len(ms), "{n} match", "{n} matches")}</summary>{"".join(result_card(D, m, t, 0) for m in ms)}</details>'
     nxt = sorted(D["fixtures"], key=lambda f: (f["date"], f.get("time") or ""))[:6]
     fx = "".join(fixture_row(D, f, t, 0) for f in nxt)

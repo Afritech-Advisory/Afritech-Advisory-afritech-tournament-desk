@@ -128,9 +128,9 @@ def _read(root):
     rpl = (con.execute(f"SELECT pos, team, p, w, d, l, gf, ga, gd, pts FROM read_parquet('{p('rpl.parquet')}') ORDER BY pos").fetchall()
            if "rpl" in meta["leagues"] and (root / "tables" / "data" / "rpl.parquet").exists() else None)
     ms = con.execute(f"SELECT id, match_date, stage, home, away, home_goals, away_goals, pens FROM read_parquet('{p('u17_matches.parquet')}') "
-                     "ORDER BY match_date, id").fetchall()
+                     "ORDER BY match_date DESC, id").fetchall()
     gs = con.execute(f"SELECT g.match_id, g.goal_no, g.minute, g.team, g.scorer, m.home, m.away, m.match_date FROM read_parquet('{p('u17_goals.parquet')}') g "
-                     f"JOIN read_parquet('{p('u17_matches.parquet')}') m ON m.id = g.match_id ORDER BY m.match_date, g.match_id, g.goal_no").fetchall()
+                     f"JOIN read_parquet('{p('u17_matches.parquet')}') m ON m.id = g.match_id ORDER BY m.match_date DESC, g.match_id, g.goal_no").fetchall()
     return fkf, fer, rpl, ms, gs, meta
 
 
