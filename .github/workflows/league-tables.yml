@@ -112,7 +112,7 @@ jobs:
       - name: Desk feed (refresh the tables page on the desk)
         # Andrew's yes, 18 Dec 2026 ("Turn desk feed on"). Only the daily run and a hand run on main feed the desk;
         # a pull request's test run never does. A league that failed its checks keeps its last good table and read time.
-        # Only the tables page and its data change: tables/, fr/tables/, sw/tables/, pt/tables/.
+        # Only the tables page and its data change: tables/, fr/tables/, sw/tables/, pt/tables/, hr/tables/.
         id: feed
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
@@ -125,7 +125,7 @@ jobs:
             tail -40 logs/desk-build.log
             echo "state=build failed, desk left as it was" >> "$GITHUB_OUTPUT"; exit 1
           fi
-          git add tables/data tables/index.html fr/tables sw/tables pt/tables
+          git add tables/data tables/index.html fr/tables sw/tables pt/tables hr/tables
           if git diff --cached --quiet; then echo "state=no change" >> "$GITHUB_OUTPUT"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -qm "Desk feed: league tables $(date -u +%Y-%m-%dT%H:%MZ)"

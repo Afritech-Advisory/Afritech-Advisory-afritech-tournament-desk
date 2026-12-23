@@ -591,8 +591,8 @@ const TABLES=[
  {t:'u17g',file:'u17_goals.parquet',key:"match_id||'-'||goal_no",text:"team||' '||coalesce(scorer,'')||' '||minute",
   stage:"(SELECT stage FROM read_parquet('u17_matches.parquet') m WHERE m.id=match_id)"}]
  .filter(x=>document.querySelector('table[data-tb="'+x.t+'"]'));
-// The data files live once, in tables/data/; the French, Kiswahili and Portuguese copies read them from there.
-const DATA=/\/(fr|sw|pt)\/tables\//.test(location.pathname)?'../../tables/data/':'data/';
+// The data files live once, in tables/data/; the French, Kiswahili, Portuguese and Croatian copies read them from there.
+const DATA=/\/(fr|sw|pt|hr)\/tables\//.test(location.pathname)?'../../tables/data/':'data/';
 const q=s=>"'"+String(s).replace(/'/g,"''")+"'";
 async function load(){
   if(engine)return engine;
