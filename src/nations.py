@@ -2,6 +2,7 @@
 official highlights), next fixtures, players to watch and a briefing call to action.
 Data: src/data/qatar-u17-2026-nations.json. Styles come from the main desk page so the look stays one system."""
 import json
+import newest
 import motion, html as H
 import scouting
 import keymoments
@@ -206,7 +207,7 @@ def watch_block(m, scout):
 
 def page(n, all_nations, head, emblem, updated, scout=None):
     name = n["name"]
-    played = [m for m in n["matches"] if m.get("score")]
+    played = newest.first([m for m in n["matches"] if m.get("score")], lambda m: m["date"])  # the latest report on top
     upcoming = [m for m in n["matches"] if not m.get("score")]
     if played:
         rec = [outcome(m, name) for m in played]

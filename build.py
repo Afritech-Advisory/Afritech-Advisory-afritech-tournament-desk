@@ -3,7 +3,7 @@ and render the player radars from src/data/qatar-u17-2026-radars.json."""
 import base64, pathlib, sys
 root = pathlib.Path(__file__).parent
 sys.path.insert(0, str(root / "src"))
-import radar, sitebar, nations, scouting, i18n, commission, icc
+import radar, sitebar, nations, scouting, i18n, commission, icc, newest
 
 fonts = (root / "src/fonts.css").read_text()
 emblem = "data:image/png;base64," + base64.b64encode((root / "src/emblem.png").read_bytes()).decode()
@@ -19,6 +19,8 @@ for src, (out, extra) in pages.items():
     html = (root / src).read_text().replace("{{FONTS}}", fonts).replace("{{EMBLEM}}", emblem).replace("{{FLAGS}}", flags)
     for k, v in extra.items():
         html = html.replace(k, v)
+    if src == "src/index.html":
+        html = newest.posts(html)
     if src == "src/qatar-u17-2026.html":
         nd, sd = scouting.load(root)
         a = html.index('<div class="board">') + len('<div class="board">')
