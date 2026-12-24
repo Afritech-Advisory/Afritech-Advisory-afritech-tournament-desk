@@ -1,4 +1,20 @@
 """Arithmetic checks every table must pass before it is published. Nothing is filled in or guessed."""
+import re
+
+SCORE = r"\d{1,2}\s*[-\u2013]\s*\d{1,2}"
+# A score with the minute or HT after it ("0-0 25'", "1-0 HT"), or a ticker that says a match is live.
+LIVE_TEXT = re.compile(rf"(?<![\d-]){SCORE}\s+(?:\d{{1,3}}(?:\s*\+\s*\d+)?\s*['\u2019\u2032]|HT\b)|\u2022\s*LIVE\s*\u2022")
+ROW_SCORE = re.compile(rf"(?:^|\s){SCORE}(?:\s|$)")
+
+
+def live_text(text):
+    """True when page text shows a match being played. Federation sites count it in the table before it ends."""
+    return bool(LIVE_TEXT.search(text))
+
+
+def live_result(what, method):
+    """The result for a table read during a match: nothing is taken from it."""
+    return dict(rows=[], errors=[f"live match, totals not final: {what}"], warnings=[], live=True, method=method)
 
 
 def check_table(rows, site):

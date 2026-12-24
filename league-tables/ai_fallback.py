@@ -22,7 +22,7 @@ os.environ.setdefault("BROWSER_USE_CLOUD_SYNC", "false")
 from browser_use import Agent, Browser, ChatOpenAI  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from checks import check_table  # noqa: E402
+from checks import check_table, live_result, live_text  # noqa: E402
 from sites import SITES  # noqa: E402
 
 
@@ -66,6 +66,8 @@ async def extract_from_text(key, model, base_url):
         area = page.locator("main") if await page.locator("main").count() else page.locator("body")
         text = (await area.first.inner_text())[:20000]
         await browser.close()
+    if live_text(text):
+        return live_result("the page shows a match in play", "AI fallback: page text (not sent to the model)")
     schema = Table.model_json_schema()
     prompt = (
         f"Below is the visible text of a football federation web page. {site['agent_hint']}\n"
@@ -116,7 +118,7 @@ async def main_async(keys, model, base_url):
         except Exception as exc:  # noqa: BLE001
             out[key] = dict(rows=[], errors=[f"text read error: {type(exc).__name__}: {exc}"[:300]], warnings=[], method=f"AI fallback: page text ({model})")
         print(f"[ai text] {key}: {len(out[key]['rows'])} rows, errors={out[key]['errors']}")
-        if out[key]["errors"]:
+        if out[key]["errors"] and not out[key].get("live"):
             # Second try: let the browser agent find and read the table (e.g. if the page moved).
             try:
                 out[key] = await run_one(key, model, base_url)

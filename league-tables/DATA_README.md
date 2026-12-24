@@ -12,3 +12,4 @@ Updated once a day by `.github/workflows/league-tables.yml` on `main`.
 
 Every row carries the page it came from (`source_url`) and when it was read (`pulled_at_utc`).
 A table that fails its checks is never guessed: the last good copy stays and `status` says STALE.
+A table read during a match keeps its last good copy too, because its totals are not final; `status` says LIVE MATCH.
