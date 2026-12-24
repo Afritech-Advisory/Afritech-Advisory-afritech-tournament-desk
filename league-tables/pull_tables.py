@@ -19,15 +19,20 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from checks import check_table  # noqa: E402
+from checks import ROW_SCORE, check_table, live_result  # noqa: E402
 from sites import SITES  # noqa: E402
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 NUM = re.compile(r"^[+\-−]?\d+$")
+LIVE_MAX_DAYS = 3  # a "live" page that keeps the table back for longer than this is a fault, not a match
 
 
 def to_int(s):
     return int(str(s).strip().replace("−", "-").replace("+", ""))
+
+
+class LiveMatch(Exception):
+    """The table is being updated by a match in play."""
 
 
 async def dismiss(page, names):
@@ -99,7 +104,8 @@ async def scrape_ferwafa(page, site):
 async def scrape_rpl(page, site):
     """rwandapremierleague.rw draws its table from divs, not a <table>.
     Each club row holds the club's logo (alt '<club> logo'); its text reads
-    pos, club, P, W, D, L, GF, GA, GD, PTS, then form letters and next fixtures."""
+    pos, club, P, W, D, L, GF, GA, GD, PTS, then form letters and next fixtures.
+    During a match the club's score and the minute follow its name, and the match already counts in the totals."""
     await goto(page, site["url"])
     await page.locator('img[alt$=" logo"]').first.wait_for(state="attached", timeout=45000)
     texts = await page.evaluate(
@@ -112,6 +118,14 @@ async def scrape_rpl(page, site):
           out.push(el.innerText.split('\n').map(s=>s.trim()).filter(Boolean));
         } return out; }"""
     )
+    return parse_rpl(texts)
+
+
+def parse_rpl(texts):
+    live = [" ".join(x for x in lines[1:4] if not NUM.match(x))
+            for lines in texts if len(lines) > 3 and NUM.match(lines[0]) and any(ROW_SCORE.search(x) for x in lines[1:3])]
+    if live:
+        raise LiveMatch(", ".join(live))
     rows = []
     for lines in texts:
         if len(lines) < 10 or not NUM.match(lines[0]) or not all(NUM.match(x) for x in lines[2:10]):
@@ -136,6 +150,8 @@ async def run_fixed(keys):
                 rows = await SCRAPERS[key](page, site)
                 errors, warnings = check_table(rows, site)
                 results[key] = dict(rows=rows, errors=errors, warnings=warnings, method="fixed scraper")
+            except LiveMatch as exc:
+                results[key] = live_result(exc, "fixed scraper")
             except Exception as exc:  # noqa: BLE001
                 results[key] = dict(rows=[], errors=[f"scraper error: {type(exc).__name__}: {exc}"[:300]], warnings=[], method="fixed scraper")
             if results[key]["errors"]:
@@ -157,6 +173,11 @@ async def run_fixed(keys):
                     pass
             await ctx.close()
     return results
+
+
+def age_days(then, now):
+    a, b = (dt.datetime.strptime(x, "%Y-%m-%dT%H:%M:%SZ") for x in (then, now))
+    return (b - a) / dt.timedelta(days=1)
 
 
 def write_outputs(out, previous, results, pulled_at):
@@ -184,6 +205,8 @@ def write_outputs(out, previous, results, pulled_at):
                     first = next(csv.DictReader(fh), None)
                 table_time = first["pulled_at_utc"] if first else ""
                 state = "STALE - showing last good pull"
+                if res and res.get("live") and table_time and age_days(table_time, pulled_at) <= LIVE_MAX_DAYS:
+                    state = "LIVE MATCH - showing last good pull"
         if path.exists():
             with path.open(encoding="utf-8") as fh:
                 for r in csv.DictReader(fh):
@@ -225,6 +248,8 @@ def main():
         ai = json.loads(Path(args.fallback_results).read_text())
         tests = {}
         for key, res in ai.items():
+            if fixed.get(key, {}).get("live"):
+                continue  # read during a match: the AI's copy would hold the same unfinished totals
             if not fixed.get(key, {}).get("errors"):
                 # Forced test: the fixed scraper passed, so keep its table and record how the agent did.
                 fr = {(r["pos"], r["team"]): r for r in fixed[key]["rows"]}
@@ -242,7 +267,8 @@ def main():
         (out).mkdir(parents=True, exist_ok=True)
         (out / "fixed_results.json").write_text(json.dumps(results, indent=2, ensure_ascii=False))
         forced = [k for k in args.force_fallback.split(",") if k]
-        need = sorted({k for k, r in results.items() if r["errors"] and not r.get("blocked")} | set(forced))
+        need = sorted(({k for k, r in results.items() if r["errors"] and not r.get("blocked")} | set(forced))
+                      - {k for k, r in results.items() if r.get("live")})
         (out / "needs_fallback.txt").write_text("\n".join(need))
         for key, res in results.items():
             print(f"[fixed] {key}: {len(res['rows'])} rows, errors={res['errors']}, warnings={len(res['warnings'])}")
