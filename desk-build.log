@@ -1,0 +1,37 @@
+/home/runner/work/Afritech-Advisory-afritech-tournament-desk/Afritech-Advisory-afritech-tournament-desk/src/tables.py:66: SyntaxWarning: invalid escape sequence '\/'
+  const DATA=/\/(fr|sw|pt|hr)\/tables\//.test(location.pathname)?'../../tables/data/':'data/';
+sources-only check passed
+fr 3348
+sw 3348
+pt 3348
+qatar-u17-2026/index.html 792892
+index.html 206903
+qatar-u17-2026/radars/index.html 1205409
+qatar-u17-2026/egypt/index.html 372607
+qatar-u17-2026/cote-divoire/index.html 367453
+qatar-u17-2026/senegal/index.html 412150
+qatar-u17-2026/mali/index.html 395016
+qatar-u17-2026/morocco/index.html 392754
+qatar-u17-2026/tanzania/index.html 359720
+qatar-u17-2026/algeria/index.html 367816
+qatar-u17-2026/cameroon/index.html 356038
+qatar-u17-2026/mozambique/index.html 374884
+qatar-u17-2026/uganda/index.html 364831
+intercontinental-cup-2026/index.html 333965
+intercontinental-cup-2026/radars/index.html 466187
+intercontinental-cup-2026/ahl-auk/index.html 319359
+intercontinental-cup-2026/sun-ahl/index.html 323773
+intercontinental-cup-2026/pal-tol/index.html 319145
+intercontinental-cup-2026/pal-sun/index.html 317440
+intercontinental-cup-2026/sundowns/index.html 216660
+intercontinental-cup-2026/al-ahli/index.html 194505
+intercontinental-cup-2026/auckland/index.html 185803
+intercontinental-cup-2026/toluca/index.html 189441
+intercontinental-cup-2026/palmeiras/index.html 195469
+intercontinental-cup-2026/psg/index.html 185440
+qatar-u17-2026/stats/index.html 832140
+tables/index.html 431942
+commission/index.html 309761
+juniori pages: 95 (English, Hrvatski, Français, Kiswahili, Português complete)
+translations complete: fr, sw, pt, hr
+script-string check passed
