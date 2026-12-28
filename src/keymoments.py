@@ -58,7 +58,7 @@ def matches(m, spec, us=None):
     if spec.get("phase") and low("phase") != spec["phase"].lower():
         return False
     for k in ("zone", "half", "control_state", "directness"):
-        if spec.get(k) and low(k) != spec[k]:
+        if spec.get(k) and low(k) != spec[k].lower():
             return False
     if spec.get("group_by") in ("directness", "control_state") and not m.get(spec["group_by"]):
         return False
@@ -72,6 +72,8 @@ def matches(m, spec, us=None):
     if spec.get("cutback") and m.get("cutback") not in spec["cutback"]:
         return False
     if spec.get("checked") and m.get("checked_before_receiving") not in spec["checked"]:
+        return False
+    if spec.get("set_piece") and m.get("set_piece") not in spec["set_piece"]:
         return False
     for k in ("goal_start", "ball_lost", "arrived"):
         if spec.get(k) and not m.get(k):
@@ -115,7 +117,7 @@ def for_match(km, mid):
 
 
 READS = ("action", "team", "phase", "zone", "control_state", "directness", "opponents_bypassed", "defenders_bypassed",
-         "midfield_line_broken", "cutback", "checked_before_receiving", "goal_start", "ball_lost", "half", "arrived")
+         "midfield_line_broken", "cutback", "checked_before_receiving", "goal_start", "ball_lost", "half", "arrived", "set_piece")
 
 
 def _card(m):
@@ -165,6 +167,7 @@ def finder(km, mids):
             f'<p>Pick a chip and only the key moments that match stay on the page; each one plays its clip in place.</p></div>'
             f'{ask_block(ms, SAVED_Q)}{rows}'
             f'<p class="km-count" aria-live="polite"></p>'
+            f'<p class="km-novideo" hidden><b></b> <span>of these have no video here</span></p>'
             f'<div class="km-reel" hidden><button class="km-reel-go" type="button">&#9654; <span>Play these clips in a row</span> <b></b></button>'
             f'<p class="km-now" aria-live="polite"></p><div class="km-player" hidden></div></div></section>')
 
@@ -228,13 +231,14 @@ function fits(m,s,us){if(s.actions&&s.actions.indexOf(m.action)<0)return false;v
  if(t==='us'&&m.team!==us)return false;if(t==='them'&&(m.team==null||m.team===us))return false;
  if(t&&t!=='us'&&t!=='them'&&m.team!==t)return false;
  if(s.phase&&String(m.phase||'').toLowerCase()!==s.phase.toLowerCase())return false;
- var ks=['zone','half','control_state','directness'];for(var i=0;i<ks.length;i++){if(s[ks[i]]&&m[ks[i]]!==s[ks[i]])return false;}
+ var ks=['zone','half','control_state','directness'];for(var i=0;i<ks.length;i++){if(s[ks[i]]&&String(m[ks[i]]||'').toLowerCase()!==s[ks[i]].toLowerCase())return false;}
  if((s.group_by==='directness'||s.group_by==='control_state')&&!m[s.group_by])return false;
  if(s.min_bypassed!=null&&!(m.opponents_bypassed!=null&&m.opponents_bypassed>=s.min_bypassed))return false;
  if(s.min_defenders_bypassed!=null&&!(m.defenders_bypassed!=null&&m.defenders_bypassed>=s.min_defenders_bypassed))return false;
  if(s.midfield_line_broken&&!m.midfield_line_broken)return false;
  if(s.cutback&&s.cutback.indexOf(m.cutback)<0)return false;
  if(s.checked&&s.checked.indexOf(m.checked_before_receiving)<0)return false;
+ if(s.set_piece&&s.set_piece.indexOf(m.set_piece)<0)return false;
  if((s.goal_start&&!m.goal_start)||(s.ball_lost&&!m.ball_lost)||(s.arrived&&!m.arrived))return false;return true;}
 function draw(){var n=0;document.querySelectorAll('.km-card').forEach(function(c){var d=c.dataset,ok=true;
  if(ask.spec){ok=fits(JSON.parse(d.m||'{}'),ask.spec,ask.us);c.hidden=!ok;if(ok)n++;return;}
@@ -248,6 +252,8 @@ function reelSet(){if(!reel)return;run++;var box=reel.querySelector('.km-player'
  if(box.__af){try{box.__af.o.onEnd=null;box.__af.p.pauseVideo()}catch(x){}}
  box.hidden=true;reel.querySelector('.km-now').textContent='';
  reel._c=[].slice.call(document.querySelectorAll('.km-card:not([hidden]) button.km-play'));
+ var gone=document.querySelectorAll('.km-card:not([hidden])').length-reel._c.length,nv=f.querySelector('.km-novideo');
+ nv.hidden=!gone;nv.querySelector('b').textContent=gone;
  reel.hidden=reel._c.length<2;reel.querySelector('.km-reel-go b').textContent=reel._c.length;}
 function reelPlay(i,me){var b=reel._c[i],d=b.dataset,box=reel.querySelector('.km-player');if(me!==run)return;box.hidden=false;
  reel.querySelector('.km-now').textContent=(i+1)+' / '+reel._c.length+'  '+b.closest('.km-card').querySelector('h4').textContent;
