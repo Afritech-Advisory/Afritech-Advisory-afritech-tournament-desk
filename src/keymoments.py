@@ -12,6 +12,8 @@ package (requirements-keymoments.txt). Nothing here asks a person to place a pla
   src/data/saved-questions.json by tools/sync_saved_questions.py). Pressing one filters the cards and shows
   "How we read your question". A question shows only when a moment on the page answers it. Questions that
   say "we" get a team switch ("Ask for") with the two teams on the page. No free-text box.
+* One request, one reel (28 Dec 2026): with two or more clips on show, "Play these clips in a row" plays them
+  one after the other in the finder, in page order, through the same clip player. The viewer never leaves the desk.
 * Scout cards get "Lines broken" and "Checked before receiving" chips only when the player has frames.
   No frames, no chip: a number is never shown as zero for lack of video.
 
@@ -55,7 +57,7 @@ def matches(m, spec, us=None):
         return False
     if spec.get("phase") and low("phase") != spec["phase"].lower():
         return False
-    for k in ("zone", "control_state", "directness"):
+    for k in ("zone", "half", "control_state", "directness"):
         if spec.get(k) and low(k) != spec[k]:
             return False
     if spec.get("group_by") in ("directness", "control_state") and not m.get(spec["group_by"]):
@@ -71,8 +73,9 @@ def matches(m, spec, us=None):
         return False
     if spec.get("checked") and m.get("checked_before_receiving") not in spec["checked"]:
         return False
-    if spec.get("goal_start") and not m.get("goal_start"):
-        return False
+    for k in ("goal_start", "ball_lost", "arrived"):
+        if spec.get(k) and not m.get(k):
+            return False
     return True
 
 
@@ -112,7 +115,7 @@ def for_match(km, mid):
 
 
 READS = ("action", "team", "phase", "zone", "control_state", "directness", "opponents_bypassed", "defenders_bypassed",
-         "midfield_line_broken", "cutback", "checked_before_receiving", "goal_start")
+         "midfield_line_broken", "cutback", "checked_before_receiving", "goal_start", "ball_lost", "half", "arrived")
 
 
 def _card(m):
@@ -161,7 +164,9 @@ def finder(km, mids):
     return (f'<section class="s km-find" id="find-the-moment"><div class="s-head"><p class="eyebrow">Key moments</p><h2>Find the moment</h2>'
             f'<p>Pick a chip and only the key moments that match stay on the page; each one plays its clip in place.</p></div>'
             f'{ask_block(ms, SAVED_Q)}{rows}'
-            f'<p class="km-count" aria-live="polite"></p></section>')
+            f'<p class="km-count" aria-live="polite"></p>'
+            f'<div class="km-reel" hidden><button class="km-reel-go" type="button">&#9654; <span>Play these clips in a row</span> <b></b></button>'
+            f'<p class="km-now" aria-live="polite"></p><div class="km-player" hidden></div></div></section>')
 
 
 def card_chips(km, pid):
@@ -200,7 +205,8 @@ CSS = """
 .km-lab{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#0059AD;min-width:150px}
 .km-find button.chip{font-weight:700;font-size:15px;border:2px solid #006CD2;background:#EEF1F7;color:#0059AD;border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
 .km-find button.chip[aria-pressed=true]{background:#006CD2;color:#fff}
-.km-count{font-weight:700}
+.km-count,.km-now{font-weight:700}
+.km-reel-go{font-family:inherit;font-weight:800;font-size:16px;background:#006CD2;color:#fff;border:0;border-radius:10px;padding:12px 16px;min-height:44px;cursor:pointer}
 .km-asks{margin:6px 0 14px}
 .km-ask-list{display:flex;flex-direction:column;gap:8px;margin:6px 0}
 .km-ask{font-family:inherit;font-weight:700;font-size:16px;text-align:left;border:2px solid #1B2C55;background:#EEF1F7;color:#1B2C55;border-radius:12px;padding:11px 14px;min-height:44px;cursor:pointer}
@@ -222,20 +228,32 @@ function fits(m,s,us){if(s.actions&&s.actions.indexOf(m.action)<0)return false;v
  if(t==='us'&&m.team!==us)return false;if(t==='them'&&(m.team==null||m.team===us))return false;
  if(t&&t!=='us'&&t!=='them'&&m.team!==t)return false;
  if(s.phase&&String(m.phase||'').toLowerCase()!==s.phase.toLowerCase())return false;
- var ks=['zone','control_state','directness'];for(var i=0;i<ks.length;i++){if(s[ks[i]]&&m[ks[i]]!==s[ks[i]])return false;}
+ var ks=['zone','half','control_state','directness'];for(var i=0;i<ks.length;i++){if(s[ks[i]]&&m[ks[i]]!==s[ks[i]])return false;}
  if((s.group_by==='directness'||s.group_by==='control_state')&&!m[s.group_by])return false;
  if(s.min_bypassed!=null&&!(m.opponents_bypassed!=null&&m.opponents_bypassed>=s.min_bypassed))return false;
  if(s.min_defenders_bypassed!=null&&!(m.defenders_bypassed!=null&&m.defenders_bypassed>=s.min_defenders_bypassed))return false;
  if(s.midfield_line_broken&&!m.midfield_line_broken)return false;
  if(s.cutback&&s.cutback.indexOf(m.cutback)<0)return false;
  if(s.checked&&s.checked.indexOf(m.checked_before_receiving)<0)return false;
- if(s.goal_start&&!m.goal_start)return false;return true;}
+ if((s.goal_start&&!m.goal_start)||(s.ball_lost&&!m.ball_lost)||(s.arrived&&!m.arrived))return false;return true;}
 function draw(){var n=0;document.querySelectorAll('.km-card').forEach(function(c){var d=c.dataset,ok=true;
  if(ask.spec){ok=fits(JSON.parse(d.m||'{}'),ask.spec,ask.us);c.hidden=!ok;if(ok)n++;return;}
  if(st.phase&&d.phase!==st.phase)ok=false;if(st.team&&d.team!==st.team)ok=false;if(st.player&&d.player!==st.player)ok=false;
  if(st.nb&&!(d.nb!==''&&+d.nb>=+st.nb))ok=false;if(st.cut&&d.cut!=='available'&&d.cut!=='taken')ok=false;if(st.chk&&d.chk!=='yes')ok=false;
  c.hidden=!ok;if(ok)n++;});
- if(f){var c=f.querySelector('.km-count');c.textContent='';var b=document.createElement('b');b.textContent=n;c.appendChild(b);}}
+ if(f){var c=f.querySelector('.km-count');c.textContent='';var b=document.createElement('b');b.textContent=n;c.appendChild(b);reelSet();}}
+/* one reel: the clips on show, one after the other. Changing the filter stops it. */
+var reel=f&&f.querySelector('.km-reel'),run=0;
+function reelSet(){if(!reel)return;run++;var box=reel.querySelector('.km-player');
+ if(box.__af){try{box.__af.o.onEnd=null;box.__af.p.pauseVideo()}catch(x){}}
+ box.hidden=true;reel.querySelector('.km-now').textContent='';
+ reel._c=[].slice.call(document.querySelectorAll('.km-card:not([hidden]) button.km-play'));
+ reel.hidden=reel._c.length<2;reel.querySelector('.km-reel-go b').textContent=reel._c.length;}
+function reelPlay(i,me){var b=reel._c[i],d=b.dataset,box=reel.querySelector('.km-player');if(me!==run)return;box.hidden=false;
+ reel.querySelector('.km-now').textContent=(i+1)+' / '+reel._c.length+'  '+b.closest('.km-card').querySelector('h4').textContent;
+ var go=i+1<reel._c.length?function(){reelPlay(i+1,me)}:null;
+ if(window.afClip)window.afClip(box,{v:d.v,s:+d.s,e:+d.e,next:go,onEnd:go,fb:{m:d.mt||'',g:d.g||'',st:[]}});}
+if(reel)reel.querySelector('.km-reel-go').addEventListener('click',function(){reelPlay(0,++run)});
 function clearAsk(){ask.q=ask.spec=null;if(!f)return;f.querySelectorAll('.km-ask').forEach(function(o){o.setAttribute('aria-pressed','false')});
  var h=f.querySelector('.km-howread');if(h)h.hidden=true;}
 function showAsk(){var h=f.querySelector('.km-howread');if(!h)return;h.hidden=!ask.q;

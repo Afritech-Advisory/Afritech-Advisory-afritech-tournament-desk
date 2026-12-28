@@ -1268,6 +1268,7 @@ E = [
 ('Lines broken:', 'Lignes franchies :', 'Mistari iliyovunjwa:', 'Linhas quebradas:'),
 ('opponents bypassed (estimated automatically from video)', 'adversaires éliminés (estimation automatique à partir de la vidéo)', 'wapinzani waliopitwa (makadirio ya kiotomatiki kutoka video)', 'adversários superados (estimativa automática a partir do vídeo)'),
 ('Estimated automatically from match video by Afritech Sports', 'Estimé automatiquement à partir de la vidéo du match par Afritech Sports', 'Imekadiriwa kiotomatiki kutoka video ya mechi na Afritech Sports', 'Estimado automaticamente a partir do vídeo da partida pela Afritech Sports'),
+('Play these clips in a row', "Lire ces clips à la suite", 'Cheza klipu hizi mfululizo', 'Assistir a estes clipes em sequência'),
 ('Yes', 'Oui', 'Ndiyo', 'Sim'),
 ('Build-up', 'Construction', 'Ujenzi wa shambulizi', 'Construção'),
 ('Progression', 'Progression', 'Kusonga mbele', 'Progressão'),
