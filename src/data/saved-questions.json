@@ -98,6 +98,17 @@
    },
    "read": "Moments that started a move ending in a goal.",
    "us": false
+  },
+  {
+   "id": "lost-own-half",
+   "question": "Where did we lose the ball in our own half?",
+   "spec": {
+    "team": "us",
+    "ball_lost": true,
+    "half": "own half"
+   },
+   "read": "Balls lost in the team's own half.",
+   "us": true
   }
  ]
 }
