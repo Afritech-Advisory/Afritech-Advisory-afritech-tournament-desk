@@ -29,7 +29,7 @@ const r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t)),q=
  const o={all:n()};q('.km-ask').click();o.asked=n();o.cards=q('.km-count b').textContent;o.gone=q('.km-novideo').hidden?'':q('.km-novideo').textContent;go.click();await w(500);o.played=window.log.slice();
  window.log=[];go.click();await w(20);q('button.chip[data-v="Finish"]').click();await w(300);o.stopped=window.log.slice();q('.km-ask[data-q=corner]').click();o.corner=q('.km-count b').textContent;q('.km-ask[data-q=corner]').click();q('button.chip[data-v="Finish"]').click();o.after=n();
  q('button.chip[data-k="phase"][data-v="Finish"]').click();o.wide=[...q('#find-the-moment').querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).length;return o});
-await b.close();const s=JSON.stringify,ok=r.all==='4'&&r.asked==='3'&&r.cards==='4'&&r.corner==='1'&&r.gone==='1 of these have no video here'&&s(r.played)===s([['v0',0,5],['v3',30,35],['v4',40,45]])
+await b.close();const s=JSON.stringify,ok=r.all==='4'&&r.asked==='3'&&r.cards==='4'&&r.corner==='1'&&r.gone==='Moments here with no video: 1'&&s(r.played)===s([['v0',0,5],['v3',30,35],['v4',40,45]])
  &&s(r.stopped)===s(['stop',['v0',0,5],'stop'].slice(r.stopped[0]==='stop'?0:1))&&r.after==='2'&&!r.wide&&!bad.length&&!errs.length;
 console.log(s({ok,...r,bad,errs}));process.exit(ok?0:1)})();
 """

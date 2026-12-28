@@ -167,7 +167,7 @@ def finder(km, mids):
             f'<p>Pick a chip and only the key moments that match stay on the page; each one plays its clip in place.</p></div>'
             f'{ask_block(ms, SAVED_Q)}{rows}'
             f'<p class="km-count" aria-live="polite"></p>'
-            f'<p class="km-novideo" hidden><b></b> <span>of these have no video here</span></p>'
+            f'<p class="km-novideo" hidden><span>Moments here with no video:</span> <b></b></p>'
             f'<div class="km-reel" hidden><button class="km-reel-go" type="button">&#9654; <span>Play these clips in a row</span> <b></b></button>'
             f'<p class="km-now" aria-live="polite"></p><div class="km-player" hidden></div></div></section>')
 
