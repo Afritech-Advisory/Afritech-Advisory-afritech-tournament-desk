@@ -6,8 +6,8 @@
     "state": "OK",
     "method": "fixed scraper",
     "clubs": 18,
-    "table_pulled_at_utc": "2026-12-28T13:17:57Z",
-    "run_at_utc": "2026-12-28T13:17:57Z",
+    "table_pulled_at_utc": "2026-12-29T12:43:50Z",
+    "run_at_utc": "2026-12-29T12:43:50Z",
     "source_url": "https://footballkenya.org/sportpesa-league/table",
     "errors": "",
     "warnings": ""
@@ -19,8 +19,8 @@
     "state": "OK",
     "method": "fixed scraper",
     "clubs": 12,
-    "table_pulled_at_utc": "2026-12-28T13:17:57Z",
-    "run_at_utc": "2026-12-28T13:17:57Z",
+    "table_pulled_at_utc": "2026-12-29T12:43:50Z",
+    "run_at_utc": "2026-12-29T12:43:50Z",
     "source_url": "https://www.ferwafa.rw/men-first-division-table/12/1/3",
     "errors": "",
     "warnings": ""
@@ -29,13 +29,13 @@
     "site": "rpl",
     "federation": "Rwanda Premier League (FERWAFA's men's top flight)",
     "competition": "Rwanda Premier League / BK Pro League (men's top flight)",
-    "state": "LIVE MATCH - showing last good pull",
+    "state": "OK",
     "method": "fixed scraper",
-    "clubs": 0,
-    "table_pulled_at_utc": "2026-12-27T11:15:04Z",
-    "run_at_utc": "2026-12-28T13:17:57Z",
+    "clubs": 18,
+    "table_pulled_at_utc": "2026-12-29T12:43:50Z",
+    "run_at_utc": "2026-12-29T12:43:50Z",
     "source_url": "https://rwandapremierleague.rw/table",
-    "errors": "live match, totals not final: MUSANZE FC 1-0 19', BUGESERA FC 1-0 19'",
+    "errors": "",
     "warnings": ""
   }
 ]
