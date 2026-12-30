@@ -1,3 +1,7 @@
+> **Moved on 30 December 2026.** This desk runs from the main website: https://afritechsports.github.io/tournament-desk/
+> The pages here only forward old links there, because those links are in posts, emails and PDFs. Never delete this repository, and don't run the build here: it would overwrite the forwarding pages.
+> Work on the desk in https://github.com/AfritechSports/tournament-desk, where `tools/old_address.py` writes these pages.
+
 # Afritech Tournament Desk
 
 > **Working rules for Claude (all runs):** follow `CLAUDE.md`. Anything that goes out (briefings, emails, WhatsApp, posts) is a copy-ready block, one per channel; notes for Andrew go in a separate section after it. Deliver complete packages in one reply.
